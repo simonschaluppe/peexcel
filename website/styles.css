@@ -128,3 +128,14 @@ main img{max-width:100%}
 .schema-catalog[data-source="PRESET"] th{width:30%;font-weight:400}
 .schema-catalog[data-source="PRESET"] td:nth-child(2){width:70%}
 @media(max-width:700px){.schema-catalog[data-source="PRESET"] table{min-width:0}}
+
+/* Scrollable teaching sequence; shared by the German and English mobility page. */
+.mobility-story{max-width:1120px;margin-inline:auto;font-size:1.1rem}
+body:has(.mobility-story) .translation-note{display:none}
+.mobility-story h2{margin-top:4rem;padding-top:1.5rem;border-top:2px solid #d8e9df;scroll-margin-top:5rem}
+.mobility-story .mobility-figure{overflow-x:auto;margin:1.5rem 0 .5rem;border:1px solid #d8e9df;border-radius:12px;background:#fff}
+.mobility-figure object{display:block;width:100%;min-width:1000px;aspect-ratio:1500/1120}
+.mobility-story .mobility-input-figure{display:block;width:100%;max-width:960px;height:auto;margin:1.5rem auto}
+.mobility-story table{font-size:1rem}
+.mobility-story .manual-figure{max-height:650px;object-fit:contain}
+@media print{.mobility-story h2{break-before:page}.mobility-figure object{min-width:0}.mobility-story .callout{break-inside:avoid}}

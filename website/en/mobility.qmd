@@ -1,67 +1,141 @@
 ---
-title: "Mobility"
+title: "Modelling mobility"
+page-layout: full
+toc: false
 ---
+
+::: {.mobility-story}
+
+## Objective and accounting approach
+
+PEXL translates a district's **location, use mix and statistical mobility behaviour** into energy demand. A share of Austrian private motorised transport is attributed to the district as **destination traffic**.
+
+A nationally uniform **budget reference by use** connects this allocation to the Austrian system. The district's use mix determines its mobility context factor. This provides a consistent assessment framework; it does not automatically provide physical energy to meet mobility demand.
+
+The **hourly simulation** complements this assessment: it calculates charging flows, average vehicle states of charge and the use of flexibility to shift electricity imports and supply district demand.
+
+[Deutsch](../mobility.html) · [Location](#standort) · [Calculation](#rechenweg) · [Boundaries](#bilanzgrenzen) · [Charging flexibility](#verschiebepotenzial)
+
+::: {.excel-operation}
+**Where in PEXL?** Sheet [🚗]{.excel-menu .orange} **Mobilität**. Annual results on [📊 Erg]{.excel-menu .red}; hourly profiles in the [📈 Dashboard](excel-dashboard.qmd).
+:::
+
+## Location and statistical mobility demand {#standort}
+
+**Location determines statistical mobility assumptions; the calculation method determines how they are applied.**
+
+![Calculation method, location selection and derived mobility indicators. Blue frames: input; green frames: result.](../illustrations/mobility/inputs-location.svg){.mobility-input-figure}
+
+1. **Enable mobility and select the method:** The screenshot shows mobility enabled and “Vereinfacht” (simplified) selected. A declaration including mobility must observe the requirements of the detailed method.
+2. **Select the location:** Check the municipality and mobility type or preset. The screenshot shows Vienna-Donaustadt and the available location types.
+3. **Derived indicators:** Mobility region, annual private-car travel and the budget/context factor follow from the underlying assumptions. They are not measured project traffic data.
 
 {{< include _includes/preset-help-mobility.qmd >}}
 
-Distinguish physical charging flows from causation-based assessment. Both matter, but answer different questions.
+## Calculation of attributed energy demand {#rechenweg}
 
-## Which mobility is attributed?
+**External data and project inputs determine travel and vehicle stock. The hourly simulation connects these to the energy system.**
 
-The method considers responsibility for generated mobility. Destination traffic and an allocated national budget reference belong to this perspective. On-site charging energy is therefore not automatically identical to total attributed mobility energy.
+```{=html}
+<div class="mobility-figure"><object type="image/svg+xml" data="../illustrations/mobility/calculation-en.svg" aria-label="Calculation of mobility energy flows"><a href="../illustrations/mobility/calculation-en.svg">Calculation of mobility energy flows</a></object></div>
+```
 
-![Mobility balance: destination traffic and other traffic by use. Source: PEXL training.](../media/manual/mobility-boundary.png){.manual-figure}
-
-[![Mobility model and balance relationships.](../media/mobility.png){.full-figure}](../media/mobility.png)
-
-Source: `docs/mobilität.png`; [training, slides 17–20](../downloads/schulung.pdf). The training cites *Österreich unterwegs 2014* as a data source. Assumptions and declaration values belonging to the tool version remain decisive.
-
-## From inputs to hourly vehicle groups {#anwesenheit}
-
-The model connects statistical floor-area occupancy and travel data with EV share, vehicle density and use-specific simultaneity. It creates vehicle groups for housing, work and shopping, tracking presence and average states of charge throughout the year.
-
-| Input or data basis | Meaning in the model |
-|---|---|
-| Usable floor area and statistical occupancy | Expected number of mobile people by use |
-| Mean distance travelled per person and location | Annual travel demand; mobility measures can change it |
-| EV share and vehicle density | Electric share and number of assigned vehicles |
-| Simultaneity factors | Relationship between statistical use and actual participants |
-| Presence profiles | Hourly vehicle shares on site, off site, departing and arriving |
-| Charging points, power and battery capacity | Technical limits on transferable energy |
-| Minimum charge levels | Boundary between necessary charging and flexible headroom |
-
-![Hourly presence profiles for one week: housing in orange at the bottom, work in blue in the middle, shopping in purple at the top. Red indicates departures, green arrivals.](../illustrations/mobprofiles.png){.manual-figure}
-
-**Hourly convention:** Departing vehicles remain present during the current hour and may charge before leaving. Arriving vehicles remain outside until the end of that hour. Profiles describe expected shares of a vehicle group, not individual schedules.
-
-The data basis includes statistical mobility surveys, travel-distance literature and assumptions about EV shares and simultaneity. Charging/discharging responds to local PV and regional enable signals. The [hourly e-mobility research example](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) explains the derivation.
-
-## Where does charging actually happen?
-
-For the energy system, what matters is when vehicles charge on site, their charging demand and interaction with PV, the grid and storage where applicable. This perspective considers the charging and traffic flows assumed in the model.
-
-## Comparing with a clear question
-
-Investigate mobility concepts while keeping the building model unchanged. Record location assumptions, travel distance, transport modes and charging concept. Evaluate mobility assessment and physical electricity balance separately.
+[Open full-size SVG](../illustrations/mobility/calculation-en.svg). Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.
 
 ::: {.callout-note collapse=true title="Research / Expert"}
-Charging location alone does not determine causation-based allocation. Physical charging and assessment balances have different system boundaries. The tool's documented allocation is decisive.
+**IN** includes inputs and derived model quantities, **SIM** contains hourly quantities and **OUT** contains annual/results quantities. Colours indicate the functional role, not the table. Identifiers were checked against schema 1.13.3; cell locations can vary between tool versions.
+
+Statistical occupancy, regional travel distances, destination shares and location profiles form the data basis. [Hourly e-mobility modelling methodology](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
 :::
 
-[Winter and summer mobility behaviour](mobility-analysis.qmd) · [Results and indicators](results.qmd#kennzahlen)
+## Physical balance and causation-based assessment {#bilanzgrenzen}
 
-## Mobility in Excel {#excel-mobilitaet}
+**The physical balance describes energy flows. The assessment balance attributes mobility demand and the budget reference to the district.**
 
-::: {.excel-operation}
-**Where in PEXL?** [🚗]{.excel-menu .orange} **Mobilität**.
+```{=html}
+<div class="mobility-figure"><object type="image/svg+xml" data="../illustrations/mobility/balances-en.svg" aria-label="Mobility demand, physical balance and assessment"><a href="../illustrations/mobility/balances-en.svg">Mobility demand, physical balance and assessment</a></object></div>
+```
+
+[Open full-size SVG](../illustrations/mobility/balances-en.svg). Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.
+
+**Off-site charging is not local electricity supply. The mobility context factor is an assessment contribution, not an energy source.** Arrows show relationships; their widths do not represent energy quantities.
+
+## Vehicle stock and charging infrastructure
+
+**Travel distance and vehicle count are determined separately. Mobility measures change travel demand; vehicle density and EV share help determine the electric vehicle stock.**
+
+![Mobility measures, vehicle densities, EV share and calculated vehicle groups.](../illustrations/mobility/inputs-vehicles.svg){.mobility-input-figure}
+
+1. **Travel scaling:** 100% retains the full statistical travel demand. Enter a substantiated mobility-measure factor here.
+2. **Vehicle density:** Cars per 100 m² of use affect vehicle stock and storage capacity; this is not a travel-distance input.
+3. **EV share:** The value shown is 70%. It affects the electric share of mobility and the EV groups.
+4. **Vehicle groups:** Average simultaneous presence and the total number of distinct vehicles are different quantities. Presence varies hourly.
+
+::: {.declaration-note}
+**Declaration:** The methodology shown assumes an average EV share of 70% over the assessment period. Exceeding this requires additional project-specific evidence. Mobility measures require evidence through the klimaaktiv mobility tool; the applicable methodology remains decisive.
 :::
 
-The training distinguishes **actual potential use** from **causation-based responsibility**. Storage and load-flow simulation considers EVs travelling in the district and their charging. The assessment allocates generated destination traffic, both electric and fossil.
+![Charging infrastructure and technical vehicle battery parameters.](../illustrations/mobility/inputs-charging.svg){.mobility-input-figure}
 
-::: {.excel-operation}
-Select private motorised transport (MIV) modelling and calculation method. Check location, mobility measures, statistical MIV scaling, EV share and charging points. For actual charging, set capacities, efficiencies, internal/external minimum charge levels and, where applicable, bidirectional charging. After calculation, check mobility contributions on the [results sheet](results.qmd) and EV charge levels in the [dashboard](excel-dashboard.qmd).
+1. **Charging-point density and count:** Density is an input; the station count is calculated and rounded. The example uses 20 points per 100 EVs simultaneously present and yields one station.
+2. **Station power:** The screenshot shows **0 kW per station**. On-site charging requires a positive station power.
+3. **Battery parameters:** The values shown are 41 kWh per vehicle, 2% weekly self-discharge, 90% charging efficiency, a maximum of 50% battery capacity per hour and 0.17 kWh/km. At 41 kWh, the relative charging limit corresponds to 20.5 kW per vehicle; other constraints may reduce actual transfer power.
+
+## Hourly vehicle availability and states of charge {#anwesenheit}
+
+**A vehicle can only provide on-site charging or storage flexibility while it is available in the district.**
+
+![Weekly presence: housing at the bottom in orange, work in the middle in blue, shopping at the top in purple. Red: departures; green: arrivals.](../illustrations/mobprofiles.png){.manual-figure}
+
+Departing vehicles are still present during the current hour. Arriving vehicles remain outside until the end of that hour.
+
+**These curves show expected group shares, not individual travel schedules.**
+
+## Charging flexibility and bidirectional operation {#verschiebepotenzial}
+
+| Process | Meaning |
+|---|---|
+| Minimum charging | Charge towards the specified threshold, within technical limits. |
+| Flexible additional charging | Use free battery capacity when PV or an enable signal permits it. |
+| Bidirectional discharging | Supply district demand from stored energy while respecting the discharge threshold. |
+
+**Usable storage capacity depends on vehicle presence, state of charge and minimum charge thresholds.** Charging power and available time windows limit the energy transferred.
+
+::: {.callout-note collapse=true title="Research / Expert"}
+On-site charging, off-site charging and discharging have different minimum charge levels. In the inspected schema 1.13.3, bidirectional discharging is enabled for the residential group and disabled for work and retail. Check the tool version in use. Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.
 :::
 
-Location, parking spaces, alternative mobility services and charging infrastructure are different measures. Do not equate physical district charging with attributed mobility demand.
+![On-site and off-site minimum charge levels, bidirectional use and simultaneity.](../illustrations/mobility/inputs-thresholds.svg){.mobility-input-figure}
 
-Source: [Training, slides 17–20](../downloads/schulung.pdf#page=19) (German).
+1. **On-site minimum charging:** Housing is set to 60%; work and shopping to 50%. Grid electricity may also be used to charge towards these thresholds when necessary; technical limits still apply.
+2. **Off-site minimum charging:** The 40% threshold applies to vehicles outside the district. Evaluate this charging separately from the local electricity balance.
+3. **Bidirectional use:** The switch is off in the screenshot. When enabled, residential vehicles can supply district demand down to the shown discharge threshold of 50%. Charging and discharging thresholds are different parameters.
+4. **Simultaneity:** Education, shopping and work factors affect the mapping of statistical uses to the physical vehicle group. They are not the hourly presence profiles.
+
+## Scenario comparison procedure {#excel-mobilitaet}
+
+1. **Save a reference:** Document building, weather, PV, uses and mobility assumptions.
+2. **Change one setting:** For example, the minimum discharge SoC with bidirectional use enabled.
+3. **Calculate and save:** Give reference and intervention scenarios distinct names.
+4. **Compare the same period:** Read charging flows, SoC, off-site charging and grid imports together.
+
+The evaluation covers daily profiles, annual balances, losses and equivalent EV full cycles.
+
+[Save scenarios](variants.qmd) · [Use the dashboard](excel-dashboard.qmd) · [Export project scenarios](migration.qmd)
+
+## Interpretation of results and model limitations
+
+| Evaluation quantities | Model limitations |
+|---|---|
+| Use mix, charging infrastructure and flexibility | No optimisation of individual charging schedules |
+| Average charge levels and hourly energy flows | No vehicle-specific verification of required charge levels |
+| Annual imports and hourly grid exchange | No resolution of quarter-hour or shorter power peaks |
+| Battery throughput and equivalent full cycles | No calculation of battery service life |
+
+::: {.callout-warning title="Attention"}
+Less on-site charging may mean more off-site charging. More flexible charging guarantees neither lower electricity demand nor lower emissions. Keep assessment boundaries and factors consistent.
+:::
+
+[Winter/summer results and research](mobility-analysis.qmd) · [Flexibility](flexibility.qmd) · [Indicators](results.qmd#kennzahlen)
+
+:::

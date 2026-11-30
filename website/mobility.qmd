@@ -1,65 +1,141 @@
 ---
-title: "Mobilität"
+title: "Mobilität modellieren"
+page-layout: full
+toc: false
 ---
+
+::: {.mobility-story}
+
+## Ziel und Bilanzierungsansatz
+
+PEExcel übersetzt **Standort, Nutzungsmischung und statistisches Mobilitätsverhalten** eines Quartiers in einen Energiebedarf. Dem Quartier wird ein Anteil des österreichischen motorisierten Individualverkehrs (MIV) als **Zielverkehr** zugerechnet.
+
+Ein national einheitlicher **Budgetansatz je Nutzung** stellt den Bezug zum österreichischen Gesamtsystem her. Aus der Nutzungsmischung ergibt sich der Mobilitäts-Kontextfaktor des Quartiers. Die Zuordnung schafft einen konsistenten Bewertungsrahmen; sie bedeutet keine automatische physische Deckung des Mobilitätsbedarfs.
+
+Die **stündliche Simulation** ergänzt diese Bewertung: Sie berechnet Ladeflüsse und mittlere Fahrzeug-Ladezustände sowie die Nutzung von Flexibilität zur zeitlichen Verschiebung des Strombezugs und zur Quartiersversorgung.
+
+[English](en/mobility.html) · [Standort](#standort) · [Berechnung](#rechenweg) · [Bilanzgrenzen](#bilanzgrenzen) · [Ladeflexibilität](#verschiebepotenzial)
+
+::: {.excel-operation}
+**Wo im PEExcel?** Blatt [🚗]{.excel-menu .orange} **Mobilität**. Jahresergebnisse im Blatt [📊 Erg]{.excel-menu .red}, Stundenverläufe im [📈 Dashboard](excel-dashboard.qmd).
+:::
+
+## Standort und statistischer Mobilitätsbedarf {#standort}
+
+**Der Standort bestimmt die statistischen Mobilitätsannahmen; das Berechnungsverfahren legt deren Anwendung fest.**
+
+![Berechnungsverfahren, Standortauswahl und abgeleitete Mobilitätskennwerte. Blaue Rahmen: Eingabe; grüne Rahmen: Ergebnis.](illustrations/mobility/inputs-location.svg){.mobility-input-figure}
+
+1. **MIV und Berechnungsverfahren:** Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für einen Nachweis mit Mobilität sind die Anforderungen des detaillierten Verfahrens zu beachten.
+2. **Standortauswahl:** Gemeinde und Mobilitätstyp beziehungsweise Vorauswahl prüfen. Der Ausschnitt zeigt Wien-Donaustadt und die verfügbaren Standorttypen.
+3. **Abgeleitete Kennwerte:** Mobilitätsregion, jährliche MIV-Fahrleistung und Budget/Kontextfaktor werden aus den zugrunde liegenden Annahmen bestimmt. Sie sind keine gemessenen Verkehrsdaten des Projekts.
 
 {{< include assets/preset-help-mobility.qmd >}}
 
+## Berechnung des zugerechneten Energiebedarfs {#rechenweg}
 
-Physische Ladeflüsse von der verursacherbezogenen Bewertung unterscheiden. Beide sind relevant, beantworten aber verschiedene Fragen.
+**Datengrundlagen und Projekteingaben bestimmen Fahrleistung und Fahrzeugbestand. Die stündliche Simulation verknüpft diese mit dem Energiesystem.**
 
-## Welche Mobilität wird zugerechnet?
+```{=html}
+<div class="mobility-figure"><object type="image/svg+xml" data="illustrations/mobility/calculation-de.svg" aria-label="Berechnung der Mobilitätsenergieflüsse"><a href="illustrations/mobility/calculation-de.svg">Berechnung der Mobilitätsenergieflüsse</a></object></div>
+```
 
-Die Bewertungsmethode betrachtet die Verantwortung für verursachte Mobilität. Zielverkehr und ein zugeteilter nationaler Budgetbezug gehören zu dieser Perspektive. Ladeenergie am Standort ist deshalb nicht automatisch mit der gesamten zugerechneten Mobilitätsenergie identisch.
+[SVG in Großansicht](illustrations/mobility/calculation-de.svg). Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.
 
-![Mobilitätsbilanz: Zielverkehr und anderer Verkehr nach Nutzungen; Quelle: PEXL-Schulung.](media/manual/mobility-boundary.png){.manual-figure}
+::: {.callout-note collapse=true title="Forschung / Experte"}
+**IN** umfasst Eingaben und abgeleitete Modellgrößen, **SIM** stündliche Größen und **OUT** Jahres- beziehungsweise Ergebnisgrößen. Die Farbe kennzeichnet die fachliche Funktion, nicht die Tabelle. Feldkennungen wurden mit Schema 1.13.3 abgeglichen; Zellpositionen können sich zwischen Toolversionen ändern.
 
-[![Mobilitätsmodell und Bilanzzusammenhänge](media/mobility.png){.full-figure}](media/mobility.png)
-
-Quelle: `docs/mobilität.png`; [Schulung, Folien 17–20](downloads/schulung.pdf). Die Schulung verweist auf *Österreich unterwegs 2014* als Datengrundlage. Maßgeblich bleiben die zum Toolstand gehörenden Annahmen und Deklarationswerte.
-
-## Von Eingaben zu stündlichen Fahrzeuggruppen {#anwesenheit}
-
-Das Mobilitätsmodell verbindet statistische Daten zu Flächenbelegung und Fahrleistung mit dem EV-Anteil, der Fahrzeugdichte und nutzungsspezifischen Gleichzeitigkeiten. Daraus entstehen Fahrzeuggruppen für Wohnen, Arbeit und Einkauf. Die Simulation verfolgt ihre Anwesenheit und mittleren Ladezustände über das Jahr.
-
-| Eingabe oder Datengrundlage | Bedeutung im Modell |
-|---|---|
-| Nutzfläche und statistische Flächenbelegung | Erwartete Zahl mobiler Personen nach Nutzung |
-| Mittlere Fahrleistung pro Person und Standort | Jährlicher Fahrbedarf; Mobilitätsmaßnahmen können ihn verändern |
-| EV-Anteil und Fahrzeugdichte | Elektrischer Anteil und Zahl der zugeordneten Fahrzeuge |
-| Gleichzeitigkeitsfaktoren | Verhältnis zwischen statistischer Nutzung und tatsächlich beteiligten Personen |
-| Anwesenheitsprofile | Stündlicher Anteil der Fahrzeuge vor Ort, außerhalb, bei Abfahrt und Ankunft |
-| Ladepunkte, Ladeleistung und Batteriekapazität | Technischer Rahmen für die übertragbare Energie |
-| Mindestladestände | Grenze zwischen notwendiger Ladung und flexiblem Spielraum |
-
-![Stündliche Anwesenheitsprofile einer Woche: Wohnen unten in Orange, Arbeit in der Mitte in Blau und Einkauf oben in Violett. Rot zeigt abfahrende, Grün ankommende Fahrzeuge.](illustrations/mobprofiles.png){.manual-figure}
-
-**Die Stundenkonvention:** Abfahrende Fahrzeuge gelten während der aktuellen Stunde noch als anwesend und können vor der Abfahrt laden. Ankommende Fahrzeuge gelten bis zum Ende dieser Stunde als außerhalb. Die Profile beschreiben erwartete Anteile einer Fahrzeuggruppe, keine individuellen Fahrpläne.
-
-Die Datengrundlage umfasst statistische Mobilitätserhebungen, Literatur zu Fahrleistungen sowie Annahmen zu EV-Anteilen und Gleichzeitigkeit. Die Lade- und Entladelogik reagiert auf lokale PV-Verfügbarkeit und regionale Freigabesignale. Das [Forschungsbeispiel zur stündlichen E-Mobilität](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) erläutert die Herleitung.
-
-## Wo wird tatsächlich geladen?
-
-Für das Energiesystem zählt, wann Fahrzeuge vor Ort laden, wie hoch der Ladebedarf ist und wie Ladung mit PV, Netz und gegebenenfalls Speichern zusammenwirkt. Diese Sicht berücksichtigt die im Modell angesetzten Lade- und Verkehrsflüsse.
-
-## Vergleich mit klarer Fragestellung
-
-Ein Mobilitätskonzept kann bei unverändertem Gebäudemodell untersucht werden. Standortannahmen, Fahrleistung, Verkehrsmittel und Ladekonzept sind festzuhalten. Mobilitätsbewertung und physische Strombilanz werden getrennt ausgewertet.
-
-<details><summary>Fachliche Einordnung</summary>Der Ladeort allein entscheidet nicht über die verursacherbezogene Zuordnung. Physische Ladebilanz und Bewertungsbilanz haben unterschiedliche Systemgrenzen. Maßgeblich ist die im Tool dokumentierte Zuordnung.</details>
-
-[Mobilitätsverhalten im Winter und Sommer](mobility-analysis.qmd) · [Ergebnisse und Kennzahlen](results.qmd#kennzahlen)
-
-## Mobilität im Excel-Tool {#excel-mobilitaet}
-
-**Excel-Ort:** Blatt [🚗]{.excel-menu .orange} ("Mobilität").
-
-Die Schulung trennt **reale Potenzialnutzung** von **Verursacher-Verantwortung**: Für die Speicher- und Lastflusssimulation werden die im Quartier verkehrenden E-Fahrzeuge und ihre Ladung betrachtet. Die Bewertungsbilanz ordnet dem Quartier den verursachten Zielverkehr zu, elektrisch und fossil.
-
-::: {.excel-operation}
-### Im Excel-Tool
-MIV-Modellierung und Berechnungsverfahren wählen. Standort und Mobilitätsmaßnahmen, Skalierung des statistischen MIV, E-Mobilitätsanteil und Ladepunkte prüfen. Für die reale Ladung Kapazitäten, Wirkungsgrade, interne/externe Mindestladestände und gegebenenfalls bidirektionales Laden einstellen. Nach der Berechnung Mobilitätsbeiträge im [Ergebnisblatt](results.qmd) und EV-Ladezustände im [Dashboard](excel-dashboard.qmd) kontrollieren.
+Statistische Belegung, regionale Fahrleistungen, Zielverkehrsanteile und Ortsprofile bilden die Datengrundlage. [Methodische Vertiefung zur stündlichen E-Mobilitätsmodellierung](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
 :::
 
-Standort, Stellplätze, alternative Mobilitätsangebote und Ladeinfrastruktur sind unterschiedliche Maßnahmen. Physische Ladung im Quartier und zugerechneter Mobilitätsbedarf dürfen nicht gleichgesetzt werden.
+## Physische Bilanz und verursacherbezogene Bewertung {#bilanzgrenzen}
 
-Quelle: [Schulung, Folien 17–20](downloads/schulung.pdf#page=19).
+**Die physische Bilanz beschreibt Energieflüsse. Die Bewertungsbilanz ordnet Mobilitätsbedarf und Budgetbezug dem Quartier zu.**
+
+```{=html}
+<div class="mobility-figure"><object type="image/svg+xml" data="illustrations/mobility/balances-de.svg" aria-label="Mobilitätsbedarf, physische Bilanz und Bewertung"><a href="illustrations/mobility/balances-de.svg">Mobilitätsbedarf, physische Bilanz und Bewertung</a></object></div>
+```
+
+[SVG in Großansicht](illustrations/mobility/balances-de.svg). Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.
+
+**Externe Ladung ist keine lokale Stromdeckung. Der Mobilitäts-Kontextfaktor ist ein Bewertungsbeitrag und keine Energiequelle.** Die Pfeile zeigen Zusammenhänge; ihre Breite stellt keine Energiemenge dar.
+
+## Fahrzeugbestand und Ladeinfrastruktur
+
+**Fahrleistung und Fahrzeugzahl werden getrennt bestimmt. Mobilitätsmaßnahmen verändern den Fahrbedarf; Fahrzeugdichte und EV-Anteil bestimmen den elektrischen Fahrzeugbestand mit.**
+
+![Mobilitätsmaßnahmen, Fahrzeugdichten, EV-Anteil und berechnete Fahrzeuggruppen.](illustrations/mobility/inputs-vehicles.svg){.mobility-input-figure}
+
+1. **MIV-Skalierung:** 100 % entspricht dem unverminderten statistischen Fahrbedarf. Ein nachgewiesener Maßnahmenfaktor wird hier übernommen.
+2. **Fahrzeugdichte:** Autos je 100 m² Nutzung beeinflussen den Fahrzeugbestand und damit das Speicherangebot; sie sind keine Fahrleistungsangabe.
+3. **EV-Anteil:** Der gezeigte Wert beträgt 70 %. Er beeinflusst den elektrischen Anteil der Mobilität und die EV-Gruppen.
+4. **Fahrzeuggruppen:** Durchschnittlich gleichzeitig anwesende Fahrzeuge und insgesamt unterschiedliche Fahrzeuge sind getrennte Größen. Die Anwesenheit verändert sich stündlich.
+
+::: {.declaration-note}
+**Deklaration:** Für die dargestellte Methodik wird im Betrachtungszeitraum ein durchschnittlicher E-Car-Anteil von 70 % angesetzt. Ein Überschreiten erfordert zusätzliche projektspezifische Nachweise. Mobilitätsmaßnahmen sind über das klimaaktiv Mobilitätstool nachzuweisen; maßgeblich bleiben die Vorgaben des verwendeten Methodenstands.
+:::
+
+![Ladeinfrastruktur und technische Parameter der Fahrzeugbatterien.](illustrations/mobility/inputs-charging.svg){.mobility-input-figure}
+
+1. **Ladepunktdichte und Anzahl:** Die Dichte ist eine Eingabe; die Stationsanzahl wird berechnet und gerundet. Im Beispiel stehen 20 Ladepunkte je 100 gleichzeitig anwesende E-Cars und eine berechnete Station.
+2. **Stationsleistung:** Die Abbildung enthält **0 kW je Station**. Lokale Ladung setzt eine positive Stationsleistung voraus.
+3. **Batterieparameter:** 41 kWh je Fahrzeug, 2 % Selbstentladung je Woche, 90 % Ladeeffizienz, maximal 50 % der Batteriekapazität je Stunde und 0,17 kWh/km sind die gezeigten Annahmen. Die relative Ladegrenze entspricht bei 41 kWh rechnerisch 20,5 kW je Fahrzeug; weitere Grenzen können die tatsächlich übertragene Leistung reduzieren.
+
+## Stündliche Fahrzeugverfügbarkeit und Ladezustände {#anwesenheit}
+
+**Ein Fahrzeug kann dem Quartier nur dann als Lade- oder Speicheroption dienen, wenn es vor Ort verfügbar ist.**
+
+![Anwesenheit im Wochenverlauf: Wohnen unten in Orange, Arbeit in der Mitte in Blau, Einkauf oben in Violett. Rot: Abfahrt; Grün: Ankunft.](illustrations/mobprofiles.png){.manual-figure}
+
+Abfahrende Fahrzeuge sind in der aktuellen Stunde noch anwesend. Ankommende Fahrzeuge gelten bis zum Stundenende als außerhalb.
+
+**Die Kurven zeigen erwartete Anteile einer Gruppe – keine individuellen Fahrpläne.**
+
+## Ladeflexibilität und bidirektionale Nutzung {#verschiebepotenzial}
+
+| Vorgang | Bedeutung |
+|---|---|
+| Mindestladung | Bis zur angesetzten Schwelle laden, soweit die technischen Grenzen es erlauben. |
+| Flexible Zusatzladung | Freien Batteriespeicher bei passender PV-Verfügbarkeit oder Freigabe nutzen. |
+| Bidirektionale Entladung | Gespeicherte Energie für Quartiersbedarfe abgeben; die Entladegrenze einhalten. |
+
+**Die nutzbare Speicherkapazität hängt von Fahrzeuganwesenheit, Ladezustand und Mindestladeständen ab.** Ladeleistung und verfügbare Zeitfenster begrenzen die übertragbare Energie.
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. Im geprüften Schema 1.13.3 ist bidirektionale Entladung für die Wohngruppe aktiviert, für Arbeit und Handel deaktiviert. Die eingesetzte Toolversion prüfen. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.
+:::
+
+![Lokale und externe Mindestladestände, bidirektionale Nutzung und Gleichzeitigkeit.](illustrations/mobility/inputs-thresholds.svg){.mobility-input-figure}
+
+1. **Lokale Mindestladung:** Für Wohnen sind 60 %, für Arbeit und Einkauf jeweils 50 % eingestellt. Bis zu diesen Schwellen kann bei Bedarf auch Netzstrom zur Ladung eingesetzt werden; technische Grenzen bleiben wirksam.
+2. **Externe Mindestladung:** Die 40-%-Schwelle betrifft Fahrzeuge außerhalb des Quartiers. Diese Ladung ist getrennt von der lokalen Strombilanz auszuwerten.
+3. **Bidirektionale Nutzung:** Der Schalter ist im Screenshot ausgeschaltet. Bei Aktivierung können Wohnfahrzeuge bis zur gezeigten Entladegrenze von 50 % Quartiersbedarfe versorgen. Lade- und Entladegrenze sind unterschiedliche Parameter.
+4. **Gleichzeitigkeit:** Die Faktoren für Ausbildung, Einkaufen und Arbeit beeinflussen die Zuordnung statistischer Nutzungen zur realen Fahrzeuggruppe. Sie sind nicht mit den stündlichen Anwesenheitsprofilen gleichzusetzen.
+
+## Durchführung eines Variantenvergleichs {#excel-mobilitaet}
+
+1. **Referenz speichern:** Gebäude, Wetter, PV, Nutzungen und Mobilitätsannahmen dokumentieren.
+2. **Eine Einstellung ändern:** Zum Beispiel den Mindestladestand für Entladung bei aktivierter bidirektionaler Nutzung.
+3. **Berechnen und speichern:** Referenz und Maßnahmenvariante eindeutig benennen.
+4. **Denselben Zeitraum vergleichen:** Ladeflüsse, SoC, externe Ladung und Netzbezug gemeinsam lesen.
+
+Die Auswertung umfasst Tagesverläufe, Jahresbilanzen, Verluste und EV-Vollzyklen.
+
+[Varianten speichern](variants.qmd) · [Dashboard bedienen](excel-dashboard.qmd) · [Projektvarianten exportieren](migration.qmd)
+
+## Ergebnisinterpretation und Modellgrenzen
+
+| Auswertungsgrößen | Modellgrenzen |
+|---|---|
+| Nutzungsmix, Ladeinfrastruktur und Flexibilität | Keine Optimierung individueller Ladepläne |
+| Mittlere Ladezustände und stündliche Energieflüsse | Keine fahrzeugindividuelle Prüfung des erforderlichen Ladezustands |
+| Jahresbezug und stündlicher Netzaustausch | Keine Auflösung von Viertelstunden- oder kürzeren Leistungsspitzen |
+| Batteriedurchsatz und Vollzyklen | Keine Berechnung der Batterielebensdauer |
+
+::: {.callout-warning title="Achtung"}
+Weniger lokale Ladung kann mehr externe Ladung bedeuten. Mehr flexible Ladung garantiert weder weniger Strombedarf noch geringere Emissionen. Immer dieselbe Bilanzgrenze und dieselben Bewertungsfaktoren vergleichen.
+:::
+
+[Winter-/Sommerergebnisse und Forschung](mobility-analysis.qmd) · [Flexibilität](flexibility.qmd) · [Kennzahlen](results.qmd#kennzahlen)
+
+:::
