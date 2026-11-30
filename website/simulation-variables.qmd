@@ -1,0 +1,25 @@
+---
+title: "Simulationsvariablen und Parameter"
+---
+
+Die **Versionsauswahl gilt gemeinsam für IN, OUT, SIM und Presets**. Wähle die Version deines PEExcel-Tools. Die Suche und Domänenfilter lassen sich innerhalb jedes Bereichs unabhängig verwenden.
+
+[IN: Eingaben](#parameterkatalog) · [OUT: Ergebnisse](#kennzahlenkatalog) · [SIM: Zeitreihen](#simulationsvariablen) · [Preset-Finder](#presetkatalog)
+
+**IN** enthält Eingaben und abgeleitete Eingangsgrößen, **OUT** Ergebnis- und Hilfsgrößen. **SIM** dokumentiert die zeitaufgelösten Simulationsvariablen einschließlich hinterlegter Formeln. SIM-Bezeichnungen sind Zeitreihen- bzw. Spaltennamen und nicht automatisch Excel-Named-Ranges. Die Kataloge enthalten Definitionen, keine berechneten Projektwerte. Fehlende Einheiten bedeuten nicht „dimensionslos“. Ein Schemaeintrag garantiert nicht, dass jeder Export diese Variable enthält.
+
+Unter **Metadaten anzeigen** stehen Zuordnungen, Beschreibungen sowie Formeln oder Zellreferenzen, soweit im Schema hinterlegt. [Variablen über das Excel-Namensfeld finden](glossary.qmd#begriffe).
+
+Presets setzen mehrere Eingaben gemeinsam. Der Katalog öffnet mit der aktuellen PEXL-Version. Wähle bei Bedarf die Version deines Nachweistools, um die dort hinterlegten Werte nachzuschlagen. Die [Bedienanleitung](presets.qmd) erklärt die Auswahl im Tool.
+
+**So liest du die Tabellen:** Öffne eine Eingabegruppe und anschließend die Wertebelegung eines Presets. Leere Zellen bedeuten **nicht setzen**; bestehende Eingaben bleiben erhalten. Eine ausdrücklich eingetragene Null wird dagegen übernommen. Zahlen sind als gespeicherte Werte dargestellt: Ein Anteil von `0.3` entspricht 30 %, eine Effizienz von `4.5` entspricht 450 %.
+
+::: {.callout-warning title="Achtung"}
+Der Excel-Export enthält auch DEFAULT-/Auswahlspalten, Testeinträge und noch nicht hinterlegte Standardfälle. Sie bleiben zur vollständigen Einsicht sichtbar. Ein Tabellenname oder eine Deklarationsbezeichnung ist keine Bestätigung fachlicher Eignung. Prüfe die Belegung und die Hinweise vor der Anwendung.
+:::
+
+{{< include assets/preset-catalog.qmd >}}
+
+```{=html}
+<script src="output-catalog.js?v=shared-reference-1"></script>
+```

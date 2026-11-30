@@ -1,18 +1,23 @@
 ---
-title: "Begriffe, Parameter und Kennzahlen"
-description: "PEXL-Begriffe verstehen und alle im aktiven Schema definierten IN- und OUT-Variablen durchsuchen."
+title: "Glossar"
 ---
 
-[Preset-Katalog: Standardfälle und konkrete Werte nachschlagen](preset-catalog.qmd)
-
-
-Welche Eingaben verwendet PEXL, welche Zahlen liefert das Tool – und wie sind sie zu lesen?
-Hier findest du die wichtigsten Begriffe sowie die **vollständigen IN- und OUT-Kataloge**
-mit Einheiten, Labels und Zuordnungen aus dem aktiven Schema.
-
-[Begriffe](#begriffe) · [Input-Parameter](#parameterkatalog) · [Output-Kennzahlen](#kennzahlenkatalog)
+Wichtige Begriffe für Modellierung, Simulation und Bewertung mit PEExcel. [Variablen, Parameter und Presets nachschlagen](simulation-variables.qmd).
 
 ## Begriffe {#begriffe}
+
+PEExcel verwendet **benannte Bereiche (Named Ranges)**, um wichtige Eingaben und Ausgaben eindeutig ihren Zellen zuzuordnen. Über den Variablennamen aus dem Katalog kannst du direkt zur zugehörigen Zelle springen. [Microsoft: Definieren und Verwenden von Namen in Excel](https://support.microsoft.com/de-de/excel/get-started/define-and-use-names-in-formulas).
+
+::: {.excel-operation}
+**Wo im PEExcel?** Zuerst im Menüband ganz rechts in der Gruppe **Expertenmodus** auf [Entwicklerblätter]{.excel-action} klicken, um die Blätter **IN** (Input) und **OUT** (Output) anzuzeigen.
+:::
+
+![Über „Entwicklerblätter“ (1) die Input- und Output-Blätter anzeigen.](illustrations/named-ranges/developer-sheets.svg){width=330px}
+
+Kopiere den Variablennamen, zum Beispiel `NFA_total`, in das **Namensfeld links neben der Bearbeitungsleiste (1)** und drücke **Enter**. Excel springt zur Zelle, auf die dieser Name verweist **(2)** – je nach Variable im Input- oder Output-Blatt. Im Beispiel wird `NFA_total` im Blatt **IN** ausgewählt. Gib nur den Namen ein, ohne `IN.` oder `OUT.` davor.
+
+![Namensfeld (1) und die über NFA_total ausgewählte Zelle im Input-Blatt (2).](illustrations/named-ranges/name-box.svg){.manual-figure}
+
 
 ### Flächen, Energie und Bilanzgrenzen
 
@@ -45,7 +50,7 @@ Der Katalog enthält unter anderem Kosten für Netzbezug, flexiblen Bezug und
 Netzeinspeisung sowie eine Kostensumme. Die vorhandenen OUT-Definitionen sind
 **kein vollständiges Wirtschaftlichkeitsmodell**. Tarifannahmen, Vorzeichen,
 Bezugszeitraum und enthaltene Kostenbestandteile am konkreten Projekt prüfen.
-Fehlende Angaben im Schema werden unten ausdrücklich als solche angezeigt.
+Fehlende Angaben werden im [Variablenkatalog](simulation-variables.qmd) ausdrücklich gekennzeichnet.
 
 | Begriff | Bedeutung und Bezugsgröße | Weiterführend |
 |---|---|---|
@@ -65,44 +70,41 @@ Fehlende Angaben im Schema werden unten ausdrücklich als solche angezeigt.
 | Nutzerstrom | Strombedarf aus der Nutzung; für Deklarationen gelten die ausgewiesenen Vorgaben. |
 | Deklarationswert / AUDIT | Verbindlicher Deklarationswert bzw. toolgestützte Prüfung deklarationsrelevanter Eingaben und Abweichungen. |
 | IN / OUT | Eingabe- und Ergebnistabellen. OUT enthält auch Hilfsgrößen und nicht nur fachlich eigenständige KPIs. |
-| SIM2 | Stundenexport; separat von den OUT-Ergebnissen betrachten. Die Kataloge zeigen keine SIM-Zeitreihenkanäle. |
+| SIM2 | Stundenexport; separat von den OUT-Ergebnissen betrachten. Die SIM-Definitionen stehen im Katalog der Simulationsvariablen. |
 
 [Excel-Blätter finden](excel-navigation.qmd) · [Nachweis vorbereiten](declaration.qmd)
 
-## Input-Parameter {#parameterkatalog}
+### Modellannahmen und Ergebnisinterpretation
 
-Der IN-Katalog zeigt alle im aktiven Schema definierten Eingabevariablen. Öffne eine
-Domäne oder suche nach einem Begriff oder Variablennamen. Domäne und Entity Group
-grenzen die Treffer weiter ein. Die Filter beider Kataloge arbeiten unabhängig voneinander.
+| Begriff | Bedeutung und Abgrenzung |
+|---|---|
+| Bilanzgrenze | Legt fest, welche räumlichen Bereiche, Energieflüsse und Prozesse berücksichtigt werden. Physische Flüsse und bewertete Bilanzbeiträge getrennt lesen. |
+| Referenzfall | Dokumentierter Ausgangsfall für Vergleiche. Änderungen werden gegenüber denselben übrigen Randbedingungen bewertet. |
+| Sensitivität | Änderung eines Ergebnisses bei gezielter Änderung einer Annahme. Sie zeigt die Abhängigkeit vom Parameter, keine Eintrittswahrscheinlichkeit. |
+| Lastprofil | Zeitlicher Verlauf von Bedarf oder Leistung. Einheit und Zeitschritt bestimmen, wie daraus Energie berechnet wird. |
+| Zeitschritt | Zeitintervall der Berechnung. Stundenwerte bilden kurzfristige Leistungsspitzen innerhalb einer Stunde nicht aufgelöst ab. |
+| Preset | Benannter Satz vorbelegter Eingaben. Er ersetzt keine Prüfung der Eignung für das konkrete Projekt. |
+| Named Range | Excel-Name für eine Zelle oder einen Bereich; ermöglicht den Zugriff über den Variablennamen. |
+| IN / OUT / SIM | IN beschreibt Eingaben und abgeleitete Eingangsgrößen, OUT zusammengefasste Ergebnisse, SIM zeitaufgelöste Simulationsgrößen. Definition und tatsächlicher Exportinhalt sind zu unterscheiden. |
 
-Deutsche Labels, Einheiten, **Emojis aus dem Feld `icon`** und Metadaten werden
-unverändert aus dem Schema übernommen. Die Emojis stehen neben den Bezeichnungen
-und helfen bei der Zuordnung; fehlende Icons werden nicht ergänzt. Das gilt auch
-für den OUT-Katalog. Deutsche Domänenüberschriften dienen der Orientierung;
-der Originalschlüssel bleibt sichtbar.
+### Mobilität und zeitliche Flexibilität
 
-Unter „Metadaten anzeigen“ stehen Größentyp (`measure`), Entity Group, Entity Key,
-räumlicher und zeitlicher Bezug sowie die zusätzliche Beschreibung, soweit hinterlegt.
-Der Katalog enthält Definitionen, keine aktuellen Eingabewerte, Standardwerte oder
-Prüfung auf zulässige Werte. Über den Variablenlink lässt sich jeder Eintrag direkt teilen.
-
-{{< include assets/in-catalog.qmd >}}
-
-## Output-Kennzahlen {#kennzahlenkatalog}
-
-Öffne eine Domäne oder suche über alle Variablen. Die **deutschen Labels,
-Einheiten und Metadaten werden unverändert aus dem aktiven Python-Schema
-übernommen**; die Domänenüberschriften ergänzen deutsche Orientierungstitel.
-Ein Schemaeintrag belegt, dass die Variable definiert ist – nicht, dass sie in
-jeder Exportdatei vorhanden, ausgefüllt oder für jedes Szenario aussagekräftig ist.
-
-Unter „Metadaten anzeigen“ findest du Größentyp (`measure`), Entity Group,
-Entity Key, räumlichen und zeitlichen Bezug sowie die zusätzliche Beschreibung,
-sofern im Schema hinterlegt. Die Versionsangabe hilft beim Abgleich mit deinem
-Excel-Export. Über den Kennzahlenlink kannst du einen einzelnen Eintrag teilen.
-
-{{< include assets/out-catalog.qmd >}}
+| Begriff | Bedeutung und Abgrenzung |
+|---|---|
+| MIV | Motorisierter Individualverkehr. Welche Verkehrsarten und Fahrleistungen berücksichtigt werden, bestimmt der Modellansatz. |
+| Personenkilometer / Fahrzeugkilometer | Personenkilometer beschreiben transportierte Personen mal Strecke; Fahrzeugkilometer Fahrzeuge mal Strecke. Eine Umrechnung benötigt eine Belegungsannahme. |
+| Zielverkehr / Quellverkehr | Zielverkehr endet im betrachteten Quartier, Quellverkehr beginnt dort. Daraus folgt noch nicht, wo das Fahrzeug lädt. |
+| Gleichzeitigkeitsfaktor | Beschreibt eine nutzungsbezogene Gleichzeitigkeit oder Zuordnung im Modell. Er ist kein pauschaler Wirkungsgrad; die jeweilige Formel entscheidet über seine Wirkung. |
+| Ladeverschiebung | Zeitliche Verlagerung des Ladens innerhalb von Anwesenheit, Leistungsgrenzen und erforderlichem Ladezustand. Der Fahrenergiebedarf entfällt dadurch nicht. |
+| Bidirektionales Laden / V2B | Zusätzliches Entladen eines Fahrzeugs zur Versorgung des Gebäudes bzw. Quartiers, soweit Modell und Einstellungen dies zulassen. |
+| Verschiebepotenzial | Unter den Modellannahmen zeitlich verlagerbare Energie. Batteriekapazität allein ist kein Maß dafür: Anwesenheit, Ladeleistung und Mindestladestände begrenzen die Nutzung. |
+| Mindestladestand | Untere Ladezustandsgrenze für den jeweiligen Betriebsfall. Ladeanforderung und Entladegrenze können unterschiedliche Werte haben. |
+| Externe Ladung | Ladung außerhalb des Quartiers. Sie ist von der lokalen Ladeleistung und lokalen PV-Deckung zu unterscheiden. |
 
 ```{=html}
-<script src="output-catalog.js"></script>
+<script>
+if (/^#(?:in-|out-|sim-|parameterkatalog$|kennzahlenkatalog$|simulationsvariablen$)/.test(location.hash)) {
+  location.replace('simulation-variables.html' + location.search + location.hash);
+}
+</script>
 ```

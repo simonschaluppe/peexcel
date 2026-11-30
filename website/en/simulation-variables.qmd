@@ -1,0 +1,27 @@
+---
+title: "Simulation variables and parameters"
+---
+
+The **version selector applies jointly to IN, OUT, SIM and presets**. Choose your PEXL tool version. Search and domain filters work independently within each section.
+
+[IN: Inputs](#parameterkatalog) · [OUT: Results](#kennzahlenkatalog) · [SIM: Time series](#simulationsvariablen) · [Preset finder](#presetkatalog)
+
+**IN** contains inputs and derived input quantities, **OUT** results and auxiliary quantities. **SIM** documents time-resolved simulation variables and recorded formulas. SIM names identify time-series columns and are not automatically Excel named ranges. These are definitions, not calculated project values. A missing unit does not mean dimensionless. A definition does not guarantee that every export contains that variable.
+
+**Metadaten anzeigen** (show metadata) reveals assignments, descriptions, formulas and cell references where recorded. Workbook labels and catalogue controls retain the original German wording. [Find variables using the Excel Name Box](glossary.qmd#begriffe).
+
+Presets set several inputs together. The catalogue opens with the current PEXL version. Select the version of your verification tool to look up its stored values. The [guide](presets.qmd) explains selection in the tool.
+
+**Reading the tables:** Open an input group, then a preset's values. Blank cells mean **do not set**; existing inputs remain. An explicit zero is applied. Numbers show stored values: a share of `0.3` means 30%, and an efficiency of `4.5` means 450%.
+
+::: {.callout-warning title="Caution"}
+The Excel export also contains DEFAULT/selection columns, test entries and standard cases without values. They remain visible for completeness. A table name or declaration label does not confirm technical suitability. Check values and notes before applying.
+:::
+
+The existing searchable catalogue below is shared unchanged with the German site. Preset names, input labels and controls remain in German so they match the workbook.
+
+{{< include ../assets/preset-catalog.qmd >}}
+
+```{=html}
+<script src="../output-catalog.js?v=shared-reference-1"></script>
+```

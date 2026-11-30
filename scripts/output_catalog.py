@@ -1,12 +1,15 @@
-"""Render the active IN, OUT and preset catalogs as searchable Quarto fragments."""
+"""Render version-consistent IN, OUT, SIM and preset reference catalogs."""
 from collections import defaultdict
 from html import escape
 from pathlib import Path
 import hashlib
 import re
+import csv
+from types import SimpleNamespace
 
 from pexl.i18n import domain_text
 from pexl.schema import current
+from pexl.schema import _normalize_version_name
 from pexl.schema._presets import load_preset_catalogs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,7 +73,7 @@ def build_presets(output=None):
     generated = set()
     for data in historical:
         fragment = versions / f"{data['version_key']}.html"
-        fragment.write_text(_render_presets(data, history_titles), encoding='utf-8')
+        fragment.write_text(render_reference(data, history_titles), encoding='utf-8')
         generated.add(fragment)
     for stale in set(versions.glob('*.html')) - generated:
         stale.unlink()
@@ -83,7 +86,7 @@ def build_presets(output=None):
         f'<select id="preset-version" class="form-select w-auto d-inline-block">{options}</select>'
         '<p data-preset-version-status role="status" hidden></p></div>'
     )
-    catalog = _render_presets(active, notes)
+    catalog = render_reference(active, notes)
     target = out / 'preset-catalog.qmd'
     target.write_text(f'```{{=html}}\n{chooser}\n<div id="preset-catalog-content">{catalog}</div>\n```\n', encoding='utf-8')
 
@@ -93,10 +96,10 @@ def build_presets(output=None):
         for page in note.get('pages', []):
             lines = help_by_page.setdefault(page, [])
             if name in active_names:
-                lines.append(f'- **[{note["title"]}](preset-catalog.qmd#{preset_anchor(name)}):** {note["text"]}')
+                lines.append(f'- **[{note["title"]}](simulation-variables.qmd#{preset_anchor(name)}):** {note["text"]}')
     for page, lines in help_by_page.items():
         if not lines:
-            lines = ['[Standardfälle im aktuellen Preset-Katalog](preset-catalog.qmd)']
+            lines = ['[Standardfälle im aktuellen Preset-Katalog](simulation-variables.qmd#presetkatalog)']
         (out / f'preset-help-{page}.qmd').write_text(
             '::: {.callout-note collapse=true title="Noch keine eigenen Werte? Standardfälle nutzen"}\n\n'
             + '\n'.join(lines)
@@ -112,8 +115,11 @@ def output_variables():
 
 def catalog_variables(source="OUT"):
     """Reuse VariableMeta records from the active registry; do not infer missing fields."""
+    if source == "SIM":
+        return tuple(_catalog_record(vars(getattr(current.TIMESERIES_META, attr)))
+                     for attr in current.TIMESERIES_ATTR_NAME_MAP.values())
     if source not in {"IN", "OUT"}:
-        raise ValueError("Catalog source must be IN or OUT")
+        raise ValueError("Catalog source must be IN, OUT or SIM")
     return tuple(meta for attr in current.ATTR_NAME_MAP.values()
                  if (meta := getattr(current.SCHEMA_META, attr)).source == source)
 
@@ -122,10 +128,59 @@ def _text(value):
     return escape(str(value)) if value is not None and str(value).strip() else "Nicht hinterlegt"
 
 
-def render_catalog(source="OUT"):
-    variables = catalog_variables(source)
+def _catalog_record(row):
+    fields = ('var_name', 'domain', 'measure', 'unit', 'label_de', 'comment',
+              'entity_group', 'entity_key', 'spatial_scope', 'temporal_scope', 'icon', 'formula')
+    normalized = {str(key).lower(): value for key, value in row.items() if key}
+    normalized['formula'] = normalized.get('formula') or normalized.get('formel')
+    return SimpleNamespace(**{field: normalized.get(field) for field in fields})
+
+
+def render_reference(data, notes):
+    """One version-consistent HTML snapshot using the existing schema export."""
+    from openpyxl import load_workbook
+    workbook = load_workbook(data['source'], read_only=True, data_only=False)
+    parts = []
+    try:
+        for source, anchor in [('IN', 'parameterkatalog'), ('OUT', 'kennzahlenkatalog'), ('SIM', 'simulationsvariablen')]:
+            parts.append(f'<section><h2 id="{anchor}">{source}</h2>')
+            if data['version_key'] == current.SCHEMA_VERSION:
+                variables = catalog_variables(source)
+            elif source in workbook.sheetnames:
+                rows = iter(workbook[source].values)
+                fields = next(rows)
+                variables = tuple(record for row in rows
+                                  if (record := _catalog_record(dict(zip(fields, row)))).var_name)
+            else:
+                # Earlier Excel exports omit SIM, but version-matched CSV
+                # snapshots may still contain the complete time-series schema.
+                snapshots = [folder / f'{source}.csv'
+                             for folder in (ROOT / 'data/schemas').glob('*')
+                             if _normalize_version_name(folder.name) == data['version_key']
+                             and (folder / f'{source}.csv').is_file()]
+                if len(snapshots) > 1:
+                    raise ValueError(f'Ambiguous {source} snapshot for {data["version_key"]}')
+                if snapshots:
+                    with snapshots[0].open(encoding='utf-8-sig', newline='') as stream:
+                        variables = tuple(_catalog_record(row) for row in csv.DictReader(stream, delimiter=';') if row.get('var_name'))
+                else:
+                    variables = ()
+            if variables:
+                parts.append(render_catalog(source, variables, data['tool_version']))
+            else:
+                parts.append(f'<p class="catalog-unavailable">{source}: Kein Definitionsbestand in diesem Schemaexport / No definitions in this schema export.</p>')
+            parts.append('</section>')
+    finally:
+        workbook.close()
+    parts.append('<section><h2 id="presetkatalog">Presets</h2>' + _render_presets(data, notes) + '</section>')
+    return '\n'.join(parts)
+
+
+def render_catalog(source="OUT", variables=None, version=None):
+    variables = catalog_variables(source) if variables is None else variables
+    version = version or current.SCHEMA_VERSION
     prefix = source.lower()
-    noun = "Parameter" if source == "IN" else "Kennzahl"
+    noun = {"IN": "Parameter", "OUT": "Kennzahl", "SIM": "Simulationsvariable"}[source]
     groups = defaultdict(list)
     for meta in variables:
         groups[meta.domain or ""].append(meta)
@@ -134,7 +189,7 @@ def render_catalog(source="OUT"):
     missing = {field: sum(not getattr(m, field) for m in variables)
                for field in ("domain", "unit", "label_de", "comment")}
     parts = [f'''<section id="{prefix}-catalog" class="schema-catalog" data-source="{source}" aria-label="{source}-Katalog">
-<p><strong>{len(variables)} {source}-Variablen</strong> aus Schema <code>{escape(current.SCHEMA_VERSION)}</code>.
+<p><strong>{len(variables)} {source}-Variablen</strong> aus Schema <code>{escape(version)}</code>.
 Vollständiger Definitionsbestand, keine Projektwerte. Auch Hilfsgrößen sind enthalten.</p>
 <p class="catalog-note">Metadatenlücken: {missing['domain']} ohne Domäne,
 {missing['unit']} ohne Einheit, {missing['label_de']} ohne deutsches Label und
@@ -173,10 +228,11 @@ Vollständiger Definitionsbestand, keine Projektwerte. Auch Hilfsgrößen sind e
             details = ''.join(f'<dt>{label}</dt><dd>{_text(getattr(meta, field))}</dd>' for field, label in (
                 ('measure', 'Größentyp (measure)'), ('entity_group', 'Entity Group'),
                 ('entity_key', 'Entity Key'), ('spatial_scope', 'Räumlicher Bezug'),
-                ('temporal_scope', 'Zeitlicher Bezug'), ('comment', 'Zusätzliche Beschreibung')))
+                ('temporal_scope', 'Zeitlicher Bezug'), ('comment', 'Zusätzliche Beschreibung'),
+                ('formula', 'Formel / Zellreferenz')))
             icon = f'<span class="catalog-icon" aria-hidden="true">{escape(meta.icon)}</span> ' if meta.icon else ''
             parts.append(f'''<tr id="{prefix}-{escape(meta.var_name, quote=True)}" data-entity="{escape(meta.entity_group or '', quote=True)}">
-<th scope="row">{icon}<a href="#{prefix}-{escape(meta.var_name, quote=True)}">{_text(meta.label_de)}</a><br><code>{escape(meta.var_name)}</code></th>
+<th scope="row">{icon}<a href="#{prefix}-{escape(meta.var_name, quote=True)}">{_text(meta.label_de or meta.var_name)}</a><br><code>{escape(meta.var_name)}</code></th>
 <td>{_text(meta.unit)}</td><td><span class="catalog-measure">{_text(meta.measure)}</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl>{details}</dl></details></td></tr>''')
         parts.append('</tbody></table></div></details>')

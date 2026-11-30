@@ -80,9 +80,9 @@ def test_navigation_separates_excel_python_and_project():
     sections = config['website']['sidebar']['contents']
     start = next(s for s in sections if s.get('section') == 'Starten')
     assert all(x.get('href') != 'glossary.qmd' for x in start['contents'])
-    assert {'href': 'glossary.qmd', 'text': 'Nachschlagen'} in navbar
+    assert {'href': 'glossary.qmd', 'text': 'Glossar'} in navbar
     glossary = next(i for i, s in enumerate(sections) if s.get('section') == 'Nachschlagen')
-    assert {s['href'] for s in sections[glossary]['contents']} == {'glossary.qmd', 'preset-catalog.qmd'}
+    assert {s['href'] for s in sections[glossary]['contents']} == {'glossary.qmd', 'simulation-variables.qmd'}
     assert sections[glossary - 1]['section'] == 'Deklarieren'
     assert sections[glossary + 1]['section'] == 'Python & Automatisierung'
     assert any(s.get('section') == 'Python & Automatisierung' for s in sections)
@@ -150,4 +150,43 @@ def test_both_catalogs_have_unique_ids_and_keep_existing_out_anchors():
     assert 'in-query' in parser.ids and 'out-query' in parser.ids
     assert 'out-Batt_FEC' in parser.ids
     with pytest.raises(ValueError):
-        output_catalog.render_catalog('SIM')
+        output_catalog.render_catalog('UNKNOWN')
+
+
+def test_sim_catalog_covers_active_timeseries_and_formulas():
+    parser = CatalogParser('SIM')
+    html = output_catalog.render_catalog('SIM')
+    parser.feed(html)
+    assert set(parser.ids) == set(current.TIMESERIES_ATTR_NAME_MAP)
+    assert len(parser.ids) == len(set(parser.ids))
+    assert 'Formel / Zellreferenz' in html
+    assert 'EV_maxpower' in parser.ids
+
+
+def test_reference_snapshot_uses_one_version_and_preserves_missing_sim(tmp_path):
+    from openpyxl import Workbook
+    wb = Workbook()
+    wb.active.title = 'IN'
+    wb['IN'].append(['var_name', 'domain', 'label_de', 'Formel'])
+    wb['IN'].append(['historical_only', 'mobility', 'Historischer Parameter', 'OLD!D5'])
+    wb.create_sheet('OUT').append(['var_name'])
+    path = tmp_path / 'historical.xlsx'
+    wb.save(path)
+    data = dict(source=path, version_key='old', tool_version='old', exported_at='', tables=[], content_sha256='123')
+    # Source paths normally reside inside the repository.
+    original = output_catalog.ROOT
+    try:
+        output_catalog.ROOT = tmp_path
+        html = output_catalog.render_reference(data, {})
+        snapshot = tmp_path / 'data/schemas/old'
+        snapshot.mkdir(parents=True)
+        (snapshot / 'SIM.csv').write_text('var_name;Domain;Measure;Unit;Formula\nold_hour;Time;Hour;h;1\n', encoding='utf-8')
+        with_sim = output_catalog.render_reference(data, {})
+    finally:
+        output_catalog.ROOT = original
+    assert 'historical_only' in html and 'OLD!D5' in html
+    assert 'SIM: Kein Definitionsbestand' in html
+    assert 'EV_maxpower' not in html
+    assert 'sim-old_hour' in with_sim
+    assert 'SIM: Kein Definitionsbestand' not in with_sim
+    assert 'EV_maxpower' not in with_sim

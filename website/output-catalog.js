@@ -4,7 +4,7 @@
   function initializeCatalog(catalog) {
     catalog.querySelectorAll('[data-in-var]').forEach(label => {
       const link = document.createElement('a');
-      link.href = 'glossary.html#in-' + encodeURIComponent(label.dataset.inVar);
+      link.href = '#in-' + encodeURIComponent(label.dataset.inVar);
       link.textContent = label.textContent;
       label.replaceWith(link);
     });
@@ -81,7 +81,11 @@
   const currentHtml = content.innerHTML;
   const available = new Set([...select.options].map(option => option.value));
   let displayed = current;
-  let dispose = initializeCatalog(content.querySelector('.schema-catalog'));
+  function initializeAll() {
+    const disposers = [...content.querySelectorAll('.schema-catalog')].map(initializeCatalog);
+    return () => disposers.forEach(dispose => dispose());
+  }
+  let dispose = initializeAll();
 
   async function showVersion(version) {
     if (!available.has(version) || version === displayed) return;
@@ -97,12 +101,13 @@
       }
       const fragment = document.createElement('template');
       fragment.innerHTML = html;
-      const catalog = fragment.content.querySelector('.schema-catalog[data-source="PRESET"]');
-      if (!catalog) throw new Error('Preset catalog is missing');
+      if (!fragment.content.querySelector('.schema-catalog[data-source="PRESET"]')) {
+        throw new Error('Reference catalog is missing');
+      }
 
       dispose();
-      content.replaceChildren(catalog);
-      dispose = initializeCatalog(catalog);
+      content.replaceChildren(fragment.content);
+      dispose = initializeAll();
       displayed = version;
       const url = new URL(location.href);
       if (version === current) url.searchParams.delete('version');
