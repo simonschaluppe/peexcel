@@ -1,0 +1,95 @@
+---
+title: "Ökobilanz"
+---
+
+{{< include assets/preset-help-climate.qmd >}}
+
+
+**Excel-Ort:** Blatt [☁ THG]{.excel-menu .teal} ("Graue Emissionen, Ökobilanz"), im Handbuch auch „Global Warming Potential“.
+
+Die klimaneutrale PEQ-Bewertung soll die kumulierten Emissionen eines Quartiers mit einem begrenzten verbleibenden Klimabudget verknüpfen. Deshalb werden graue und betriebliche Emissionen gemeinsam über den Betrachtungszeitraum bilanziert. Die [Budgetherleitung im Hintergrundbericht](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html) verwendet einen Klimabudgetansatz für **1,5 °C mit 66 % Wahrscheinlichkeit** und erläutert die nationale und sektorale Zuteilung. Das ist eine Grundlage des Bewertungsbudgets, keine Eintrittswahrscheinlichkeit für ein einzelnes Quartier.
+
+Bei Neubau und Sanierung sind die jeweils angesetzten baulichen Eingriffe und betrieblichen Einsparungen gemeinsam zu betrachten. Erhalt vorhandener Bauteile, zusätzliche Materialien und Erneuerungen beeinflussen die Bilanz; maßgeblich bleiben die [Bilanzregeln](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html) der verwendeten Methode.
+
+## Drei Zeitbegriffe auseinanderhalten
+
+| Begriff | Bedeutung |
+|---|---|
+| Betrachtungszeitraum | Zeitraum der Bilanz: 50 Jahre von 2025 bis 2075 |
+| Zieljahr | Politisches oder methodisches Klimaziel, etwa 2040 oder 2050; nicht mit dem Bilanzende gleichzusetzen |
+| Dekarbonisierungspfad | Entwicklung der Emissionsfaktoren im Energiesystem; beeinflusst zukünftige Betriebsenergie |
+
+Eine kumulierte Darstellung integriert Beiträge über die Zeit. Sie ist weder eine einzelne Jahresbilanz noch automatisch ein Beleg für das Erreichen eines nationalen Klimaziels. Die hinterlegten Absenkpfade und Budgetregeln gehören zur verwendeten Methode.
+
+## THG-Absenkpfade und Lebenszyklus
+
+![Methodik: THG-Absenkpfade bis 2050 für unterschiedliche Energieträger, Quelle: PEXL-Schulung.](media/manual/decarbonisation.png){.manual-figure}
+
+Die Methodik verwendet einen Betrachtungszeitraum 2025–2075 und sektorale Dekarbonisierungspfade bis 2050. Nach 2050 dekarbonisierte Systeme sind eine Bewertungsannahme. Das in der Schulung genannte Budget von 320 kg CO₂eq/m² BGF ist ein kumulierter Referenzwert, keine jährliche Emissionsrate.
+
+![Methodik: kumulative Emissionen aus Errichtung, Betrieb und Instandsetzung sowie biogene Speicherung. Quelle: PEXL-Schulung.](media/manual/lifecycle.png){.manual-figure}
+
+Die zeitliche Zuordnung von Emissionen, Instandsetzung und biogener Speicherung beeinflusst die Lebenszyklusbilanz. Die in der Darstellung genannten Anrechnungen sind methodische Annahmen und keine frei übertragbaren Materialkennwerte.
+
+![Bilanzgrenze betrieblicher Emissionen: Bezug, lokale PV-Nutzung und Einspeisung. Schulungsgrafik; englische Originalbeschriftung. 
+Quelle: [Schulung, Folien 22–23 und 31](downloads/schulung.pdf#page=31).](media/manual/operational-emissions.png){.manual-figure}
+
+
+## Bauteile, Betrieb und Budget
+
+Konstruktionen und Mengen sind nachvollziehbar zuzuordnen. Graue und betriebliche Beiträge werden gemeinsam mit Bewertungsgrenze, Zeitraum und Budget interpretiert. Der [Variantenvergleich](examples.qmd#thg-bilanz) zeigt die exportierten Lebenszyklusergebnisse einschließlich negativer Bewertungsbeiträge.
+
+::: {.declaration-note}
+**Deklaration – PV-LCA:**
+Graue Emissionen der PV-Herstellung können im Tool modelliert werden. In der **klimaaktiv-Bewertungsmethode werden sie nicht berücksichtigt**. Ein Eingabefeld oder Ergebnis bedeutet nicht automatisch, dass der Beitrag in die Deklaration eingeht. Diese Aussage nicht pauschal auf andere Anlagen oder Bewertungsverfahren übertragen.
+:::
+
+## Ökobilanz eingeben {#excel-thg}
+
+**Ökobilanz:** Blatt [☁ THG]{.excel-menu .teal} ("Graue Emissionen, Ökobilanz") → [Baulich]{.excel-section}.
+
+::: {.excel-operation}
+### Im Excel-Tool
+1. Unter [Baulich]{.excel-section} die Konstruktionen beziehungsweise das Preset auswählen und die Mengen prüfen.
+2. Sammelmaßnahmen oder eine LCA-Gesamteingabe ergänzen, ohne bereits erfasste Maßnahmen doppelt zu berücksichtigen.
+3. Fossile und biogene Beiträge sowie Lebensdauer bis zur Erneuerung nachvollziehbar zuordnen.
+4. Unter [Technische Gebäudeausstattung]{.excel-section} die relevanten Anlagen und Bezugsgrößen erfassen; Fahrzeugherstellung mit der Mobilitätskonfiguration abgleichen.
+5. Neu berechnen und im [Ergebnisblatt](results.qmd) bauliche und betriebliche Beiträge gemeinsam prüfen.
+:::
+
+
+Bauteilzuordnung verbindet Geometrie, Mengen und Lebenszyklusbilanz. **Eine geometrische Fläche ist noch keine vollständige LCA-Zuordnung.** Konstruktion, Randbedingung und Nutzung müssen nachvollziehbar sein.
+
+[![Bauteiltypen: Zuordnung im Gebäudeschnitt](media/components.png){.full-figure}](media/components.png)
+
+Die Originalgrafik ergänzt die reduzierten schematischen Schnitte um weitere Situationen. Vergrößern durch Anklicken. Quelle: `docs/ComponentTypes.png`; siehe auch [Schulung, Folien 13–14](downloads/schulung.pdf).
+
+## Vorgehen bei der Projektbearbeitung
+
+1. Flächen und Bauteile anhand der tatsächlichen Konstruktion zuordnen.
+2. Außenluft, Erdreich, beheizte und unbeheizte Nachbarräume unterscheiden.
+3. Mengen und Einheiten vor dem Import von LCA-Kennwerten prüfen.
+4. Nicht dargestellte Elemente, etwa Balkone, Stützen oder Fensterrahmen, separat dokumentieren.
+5. Übernommene Bauteilwerte und Bewertungsgrenze kontrollieren.
+
+<details><summary>Fachliche Einordnung</summary>Die Kellerdecke trennt im zweiten Referenzmodell beheizt von unbeheizt und gehört zur Wärmebilanzgrenze. Die innere Geschoßdecke ist ebenfalls ein bilanziertes Konstruktionsbauteil, bildet dort aber keine äußere thermische Grenze. Thermische und Lebenszyklusbilanz betrachten unterschiedliche Eigenschaften desselben Bauteils.</details>
+
+
+
+
+[Ökobilanz und Eco2soft-Import](climate.qmd#eco2soft)
+
+
+
+Eine interaktive Ansicht ist über den separaten Link unten verfügbar.
+
+[Bauteilkatalog separat öffnen](assets/components/index.html)
+
+## Verknüpfung mit Eco2soft {#eco2soft}
+
+
+::: {.excel-operation}
+Die passende Bilanz in Eco2soft erstellen und als CSV exportieren. Für die Übernahme ins Tool Systemgrenze, Bezugsfläche, Einheiten, fossile/biogene Beiträge und Erneuerungsannahmen abgleichen. Nach dem Import prüfen, welche Bauteile beziehungsweise Sammelergebnisse übernommen wurden, und bereits vorhandene Eingaben auf Doppelzählung kontrollieren.
+:::
+
+Für den CSV-Import die Feldzuordnung im Importdialog prüfen. Unterschiedliche Systemgrenzen oder bereits erfasste Bauteile können sonst zu fehlenden Beiträgen oder Doppelzählung führen.

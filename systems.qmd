@@ -1,0 +1,111 @@
+---
+title: "Speicher und Flexibilität"
+---
+
+{{< include assets/preset-help-systems.qmd >}}
+
+
+**Excel-Ort:** Blatt [🔋]{.excel-menu .darkred} ("Flexibilität und Speicher").
+
+Energieflexibilität verknüpft die zeitliche Verfügbarkeit erneuerbarer Energie mit dem Betrieb des Quartiers. Lokale PV-Überschüsse und externe Flexibilitätssignale können für zusätzliche Konditionierung und Speicherladung genutzt werden. Diese **flexible Überdeckung** bleibt dabei eine von der **Deckung der Mindestbedarfe** getrennte Größe.
+
+Flexible Konditionierung kann Energieaufnahme in Stunden mit erneuerbaren Überschüssen oder günstigeren Primärenergie- und CO₂-Faktoren verschieben. Vorheizen im Winter und Vorkühlen im Sommer können zugleich den Wärmeaustausch mit der Umgebung und damit den Energiebedarf erhöhen. Entscheidend ist die gemeinsame Auswertung von Energiemenge, Zeitpunkt und Bewertung.
+
+**Nutzerflexibilität** bezeichnet hier die Bereitschaft, zeitweise Abweichungen von den Heiz- und Kühlsolltemperaturen zuzulassen. Das eingestellte Komfortband begrenzt diese Abweichungen; mögliche Auswirkungen auf den Komfort sind projektspezifisch zu beurteilen.
+
+## Wie die Speicher zusammenwirken
+
+![Zusammenspiel von Wärmepumpen, thermischer Gebäudemasse, stationärer Batterie und gepoolter E-Mobilität. Bei einem Freigabesignal werden nutzbare Speicher beladen; außerhalb der Freigabe können sie Bedarfe decken. Die Grafik zeigt das Prinzip, keinen für jedes Quartier identischen Fahrplan.](illustrations/userflexmodel.svg){.manual-figure}
+
+Das Modell unterscheidet zwei Signaltypen für die flexible Nutzung:
+
+- **Lokale PV-Überschüsse** zeigen an, dass vor Ort erzeugter PV-Strom für zusätzliche Anwendungen verfügbar ist.
+- **Ein externes Freigabesignal** erlaubt flexible Nutzung auf Grundlage einer externen Zeitreihe. Das im Tool hinterlegte Signal basiert auf Windkraftüberschüssen in Österreich. Für eigene Untersuchungen können externe Freigaben auch aus anderen Quellen abgeleitet werden, etwa aus stündlichen CO₂-Intensitäten.
+
+In der Praxis kann eine solche Freigabe aus einem Steuer- oder Regelsignal oder einem dynamischen Strompreis abgeleitet werden. Im Modell bildet eine hinterlegte Zeitreihe diese Betriebsentscheidung ab; sie ist keine direkte Anbindung an eine reale Regelung. Ein günstiger Preis bedeutet nicht automatisch geringe CO₂-Intensität oder Netzdienlichkeit. Signalquelle und Entscheidungskriterium daher getrennt dokumentieren.
+
+Die **Flexibilitätspotenziale** des Quartiers bestimmen, wie eine Freigabe genutzt werden kann. Ob tatsächlich Energie aufgenommen wird, hängt von verfügbarem Überschuss beziehungsweise Bezug, Anlagenleistung und Speicherzustand ab.
+
+
+![Stromflüsse: Deckungsreihenfolge, Mindestbedarfe und flexible Speicherladung. Quelle: PEXL-Schulung; die tatsächlich aktiven Pfade hängen von der Modellkonfiguration ab.](media/manual/dispatch.png){.manual-figure}
+
+
+| Flexibilitätspotenzial | Was wird getan? | Was begrenzt die Nutzung? | Was zeigt die Wirkung? |
+|---|---|---|---|
+| Thermische Gebäudemasse | Heizen oder Kühlen wird temporär erhöht | Wirksame Speichermasse, Komfortband und Anlagenleistung | Raumtemperatur und späterer Heiz-/Kühlbedarf |
+| Warmwasserspeicher | Zusätzliche Erwärmung des (Puffer-)Speichers | Speichervolumen, obere Temperatur und Ladeleistung | Speicherzustand, Beladung und Verluste |
+| Stationäre Batterie | Strom wird gespeichert und später genutzt | Kapazität, C-Rate und Wirkungsgrade | SoC, Ladung, Entladung und Vollzyklen |
+| Elektrofahrzeuge | Flexible Ladung; bei Freigabe auch Versorgung des Quartiers | Anwesenheit, Ladepunkte, Leistung und Mindest-SoC | Ladeflüsse und SoC nach Nutzung |
+
+Die Mindestversorgung bleibt Bestandteil der Simulation. Flexible Beladung nutzt den darüber hinaus verfügbaren Spielraum. Ein hoher Freigabeanteil allein sagt deshalb wenig über die tatsächlich verschobene Energiemenge aus.
+
+## Freigaben und Quellen {#excel-flexibilitaet}
+
+::: {.excel-operation}
+### Im Excel-Tool
+PV-Überschussnutzung und [Signal verwenden]{.excel-field} getrennt prüfen. Festlegen, welche Anwendungen das Signal nutzen dürfen und welche Leistungsgrenzen gelten. [Presets](presets.qmd) dienen der Vorauswahl; entscheidend sind die tatsächlichen Schalter und Parameter.
+:::
+
+Die PV-Erzeugung wird auf der eigenen Seite [PV-Eingabe](pv.qmd) konfiguriert. Konventioneller Netzbezug, flexibler Netzbezug und Eigenverbrauch sind in der Auswertung getrennt zu verfolgen.
+
+## Thermische Gebäudemasse
+
+Zusätzliche elektrische Heizung beziehungsweise Kühlung kann die Gebäudemasse als Speicher nutzen. Verwendetes System und zulässige Abweichung vom Solltemperaturniveau bestimmen die Vor-Konditionierung. Die Bauweise beziehungsweise wirksame Speichermasse wird im Blatt [🧱]{.excel-menu .darkred} ("Bauphysik") eingestellt; siehe [Bauphysik](envelope.qmd#excel-bauphysik).
+
+### Komfortband und Systemauswahl
+
+Die folgenden Felder legen fest, wie weit die Raumtemperatur bei flexibler Konditionierung vom Sollwert abweichen darf:
+
+| Feld | Beispiel aus der Schulungsfolie | Bedeutung |
+|---|---|---|
+| [Heizfall]{.excel-field} | 3 K | Bei 22 °C Heizsollwert darf bis 25 °C vorgeheizt werden |
+| [Verwendetes Heiz-System]{.excel-field} | System 1 | Erzeuger für die flexible Erwärmung |
+| [Kühlfall]{.excel-field} | 2 K | Bei 25 °C Kühlsollwert darf bis 23 °C vorgekühlt werden |
+| [Verwendetes Kühl-System]{.excel-field} | System 1 | Erzeuger für die flexible Kühlung |
+
+Die Werte illustrieren das Prinzip und sind keine allgemeinen Vorgaben. Das Temperaturband ist eine Differenz in Kelvin; der daraus berechnete Sollwert eine Temperatur in °C. Zusätzlich begrenzen Anlagen- und Abgabeleistung die tatsächlich mögliche Konditionierung.
+
+## Warmwasserspeicher {#warmwasserspeicher}
+
+Flexible Erwärmung erhöht zeitweise das Temperaturniveau vorhandener Speicher. Aktivierung und obere Temperatur prüfen. Speichergröße, Grundversorgung und Verluste gehören zur [Warmwasser-Konfiguration](hvac.qmd#warmwasser).
+
+| Feld | Beispiel aus der Schulungsfolie | Bedeutung |
+|---|---|---|
+| [Dynamische WW-Speicherung]{.excel-field} | Aktivierung über Kontrollkästchen | Flexible Speicherbeladung freigeben |
+| [Maximale Speichertemperatur]{.excel-field} | 70 °C | Obere Temperatur im gezeigten Beispiel |
+
+Eine höhere Temperatur schafft zusätzlichen Spielraum, kann aber die Speicherverluste erhöhen. Ob die zusätzliche Beladung wirksam genutzt wird, zeigt der Verlauf im [Excel-Dashboard](excel-dashboard.qmd).
+
+## Elektrische Batterie
+
+Aktivierung, Kapazität, Lade-/Entladeleistung, Wirkungsgrade und Selbstentladung gemeinsam festlegen. Kapazität in kWh und Leistung in kW sind unterschiedliche Größen. Die Herkunft der Beladung und Verwendung der Entladung bestimmen die Wirkung auf Bezug und Einspeisung. Die C-Rate verknüpft Leistung und Kapazität: 20 kWh bei 0,5 h⁻¹ entsprechen einer maximalen Leistung von 10 kW.
+
+## E-Fahrzeuge
+
+Flexible Ladung und bidirektionale Nutzung hängen von Standzeiten, Ladeleistung, Kapazität und Mindestladestand (SoC) ab. Diese Eingaben stehen im Blatt [🚗]{.excel-menu .orange} ("Mobilität"); siehe [Mobilitätsmodell](mobility.qmd).
+
+## Dynamische Bewertung
+
+![Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung.](media/manual/dynamic-assessment.png){.manual-figure}
+
+Stündliche Konversionsfaktoren bewerten den zeitlichen Energieeinsatz. Physische Einsparung, zeitliche Verschiebung und Verbesserung einer bewerteten Bilanz sind deshalb getrennt auszuweisen.
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Stündliche Konversionsfaktoren kannst du im Blatt **⚖️** festlegen. Die zugehörigen Freigabesignale hinterlegst du im Blatt **🚦 Signale**. Im Blatt **🔋 Flexibilität und Speicher** legst du fest, welche Anwendungen das Signal verwenden dürfen und welche Leistungsgrenzen gelten.
+
+Für eine Untersuchung der CO₂-abhängigen Steuerung kannst du aus einer stündlichen CO₂-Intensitätsreihe ein Freigabesignal für Stunden unter einem gewählten Schwellenwert ableiten und hinterlegen. Dokumentiere Datenquelle, Einheit, Zeitbezug und Schwellenwert. Konversionsfaktoren und Freigabesignal müssen denselben Stunden zugeordnet sein.
+
+Das Freigabesignal erlaubt den flexiblen Betrieb innerhalb der eingestellten Grenzen. Die Konversionsfaktoren bewerten den resultierenden Energieeinsatz. Vergleiche eine Referenz und die signalgesteuerte Variante anhand von Energiebezug, Speicherzuständen und bewerteten Emissionen. Die Vorgaben für eine Deklaration sind gesondert zu beachten.
+:::
+
+::: {.declaration-note}
+**Deklaration:** ausgewiesene Vorgaben für Freigaben, Leistungen und Konversionsfaktoren verwenden. Freie Modellannahmen sind möglich, begründen aber keinen automatischen Nachweisstatus.
+:::
+
+[Flexibilität Schritt für Schritt analysieren](flexibility.qmd)
+
+**Ergebnisprüfung:** [Jahreskennwerte](results.qmd) und [Stundenflüsse/Speicherzustände](excel-dashboard.qmd) gemeinsam auswerten.
+
+Quelle: [Schulung, Folien 9, 15 und 21](downloads/schulung.pdf#page=15).
+
+Die Feldbeispiele zum Komfortband und zur Warmwasserspeicherung stammen aus der bereitgestellten KlimSta-Folie „Building as Battery, thermische Speicher Gebäude“.

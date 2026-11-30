@@ -163,7 +163,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Nachschlagen</span></a>
+<span class="menu-text">Glossar</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -296,7 +296,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mobility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mobilität</span></a>
+ <span class="menu-text">Mobilität modellieren</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -425,13 +425,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Begriffe, Parameter und Kennzahlen</span></a>
+ <span class="menu-text">Glossar</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./preset-catalog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preset-Katalog</span></a>
+  <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simulationsvariablen und Parameter</span></a>
   </div>
 </li>
       </ul>
@@ -650,12 +650,12 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong><a href="./preset-catalog.html#preset-renovation">Neubau und Sanierung</a>:</strong> Wenn Neubau und Sanierung gemeinsam vorkommen, beginne mit dem passenden Sanierungsanteil.</li>
-<li><strong><a href="./preset-catalog.html#preset-hulls">Hüllqualität nach Baualter</a>:</strong> Für eine erste Bestandsabschätzung wähle Gebäudetyp und Baualter; prüfe anschließend die tatsächlichen Bauteile.</li>
-<li><strong><a href="./preset-catalog.html#preset-shading_geometry">Geometrische Verschattung</a>:</strong> Die Auswahl <span class="excel-value">ÖNORM 8110:6 (57% exkl. Rahmenanteil)</span> bietet einen Ausgangspunkt; gleiche sie mit der örtlichen Verschattung ab.</li>
-<li><strong><a href="./preset-catalog.html#preset-air_tightness">Luftdichtheit</a>:</strong> Wähle einen zum Gebäudestandard passenden Ansatz, etwa Altbau oder Neubau mit mechanischer Lüftung.</li>
-<li><strong><a href="./preset-catalog.html#preset-building_mass">Speichermasse</a>:</strong> Wähle für eine erste thermische Annahme beispielsweise <span class="excel-value">Leicht (z.B. Holzbau, 60 Wh/m²K)</span> und prüfe die wirksame Speichermasse.</li>
-<li><strong><a href="./preset-catalog.html#preset-mobile_shading">Mobiler Sonnenschutz</a>:</strong> Wähle die vorhandene Sonnenschutzart, beispielsweise <span class="excel-value">Heller Rollo/Vorhang innen</span> oder <span class="excel-value">Außenraffstore / -jalousie</span>.</li>
+<li><strong><a href="./simulation-variables.html#preset-renovation">Neubau und Sanierung</a>:</strong> Wenn Neubau und Sanierung gemeinsam vorkommen, beginne mit dem passenden Sanierungsanteil.</li>
+<li><strong><a href="./simulation-variables.html#preset-hulls">Hüllqualität nach Baualter</a>:</strong> Für eine erste Bestandsabschätzung wähle Gebäudetyp und Baualter; prüfe anschließend die tatsächlichen Bauteile.</li>
+<li><strong><a href="./simulation-variables.html#preset-shading_geometry">Geometrische Verschattung</a>:</strong> Die Auswahl <span class="excel-value">ÖNORM 8110:6 (57% exkl. Rahmenanteil)</span> bietet einen Ausgangspunkt; gleiche sie mit der örtlichen Verschattung ab.</li>
+<li><strong><a href="./simulation-variables.html#preset-air_tightness">Luftdichtheit</a>:</strong> Wähle einen zum Gebäudestandard passenden Ansatz, etwa Altbau oder Neubau mit mechanischer Lüftung.</li>
+<li><strong><a href="./simulation-variables.html#preset-building_mass">Speichermasse</a>:</strong> Wähle für eine erste thermische Annahme beispielsweise <span class="excel-value">Leicht (z.B. Holzbau, 60 Wh/m²K)</span> und prüfe die wirksame Speichermasse.</li>
+<li><strong><a href="./simulation-variables.html#preset-mobile_shading">Mobiler Sonnenschutz</a>:</strong> Wähle die vorhandene Sonnenschutzart, beispielsweise <span class="excel-value">Heller Rollo/Vorhang innen</span> oder <span class="excel-value">Außenraffstore / -jalousie</span>.</li>
 </ul>
 <p>Prüfe die übernommenen Werte für dein Projekt. <a href="./presets.html">So wendest du Presets an</a>.</p>
 </div>
@@ -907,7 +907,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

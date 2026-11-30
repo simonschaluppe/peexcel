@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Mobilität – PEXL</title>
+<title>Mobilität modellieren – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Nachschlagen</span></a>
+<span class="menu-text">Glossar</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -166,14 +166,14 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./mobility.html">Mobilität</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./mobility.html">Mobilität modellieren</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
@@ -267,7 +267,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mobility.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Mobilität</span></a>
+ <span class="menu-text">Mobilität modellieren</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -396,13 +396,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Begriffe, Parameter und Kennzahlen</span></a>
+ <span class="menu-text">Glossar</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./preset-catalog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preset-Katalog</span></a>
+  <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simulationsvariablen und Parameter</span></a>
   </div>
 </li>
       </ul>
@@ -574,33 +574,18 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Auf dieser Seite</h2>
-   
-  <ul>
-  <li><a href="#welche-mobilität-wird-zugerechnet" id="toc-welche-mobilität-wird-zugerechnet" class="nav-link active" data-scroll-target="#welche-mobilität-wird-zugerechnet">Welche Mobilität wird zugerechnet?</a></li>
-  <li><a href="#anwesenheit" id="toc-anwesenheit" class="nav-link" data-scroll-target="#anwesenheit">Von Eingaben zu stündlichen Fahrzeuggruppen</a></li>
-  <li><a href="#wo-wird-tatsächlich-geladen" id="toc-wo-wird-tatsächlich-geladen" class="nav-link" data-scroll-target="#wo-wird-tatsächlich-geladen">Wo wird tatsächlich geladen?</a></li>
-  <li><a href="#vergleich-mit-klarer-fragestellung" id="toc-vergleich-mit-klarer-fragestellung" class="nav-link" data-scroll-target="#vergleich-mit-klarer-fragestellung">Vergleich mit klarer Fragestellung</a></li>
-  <li><a href="#excel-mobilitaet" id="toc-excel-mobilitaet" class="nav-link" data-scroll-target="#excel-mobilitaet">Mobilität im Excel-Tool</a>
-  <ul class="collapse">
-  <li><a href="#im-excel-tool" id="toc-im-excel-tool" class="nav-link" data-scroll-target="#im-excel-tool">Im Excel-Tool</a></li>
-  </ul></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page-right" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./mobility.html">Mobilität</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./mobility.html">Mobilität modellieren</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Mobilität</h1>
+<h1 class="title">Mobilität modellieren</h1>
 </div>
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page-right">
 
     
   
@@ -612,6 +597,31 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="mobility-story">
+<section id="ziel-und-bilanzierungsansatz" class="level2">
+<h2 class="anchored" data-anchor-id="ziel-und-bilanzierungsansatz">Ziel und Bilanzierungsansatz</h2>
+<p>PEExcel übersetzt <strong>Standort, Nutzungsmischung und statistisches Mobilitätsverhalten</strong> eines Quartiers in einen Energiebedarf. Dem Quartier wird ein Anteil des österreichischen motorisierten Individualverkehrs (MIV) als <strong>Zielverkehr</strong> zugerechnet.</p>
+<p>Ein national einheitlicher <strong>Budgetansatz je Nutzung</strong> stellt den Bezug zum österreichischen Gesamtsystem her. Aus der Nutzungsmischung ergibt sich der Mobilitäts-Kontextfaktor des Quartiers. Die Zuordnung schafft einen konsistenten Bewertungsrahmen; sie bedeutet keine automatische physische Deckung des Mobilitätsbedarfs.</p>
+<p>Die <strong>stündliche Simulation</strong> ergänzt diese Bewertung: Sie berechnet Ladeflüsse und mittlere Fahrzeug-Ladezustände sowie die Nutzung von Flexibilität zur zeitlichen Verschiebung des Strombezugs und zur Quartiersversorgung.</p>
+<p><a href="en/mobility.html">English</a> · <a href="#standort">Standort</a> · <a href="#rechenweg">Berechnung</a> · <a href="#bilanzgrenzen">Bilanzgrenzen</a> · <a href="#verschiebepotenzial">Ladeflexibilität</a></p>
+<div class="excel-operation">
+<p><strong>Wo im PEExcel?</strong> Blatt <span class="excel-menu orange">🚗</span> <strong>Mobilität</strong>. Jahresergebnisse im Blatt <span class="excel-menu red">📊 Erg</span>, Stundenverläufe im <a href="./excel-dashboard.html">📈 Dashboard</a>.</p>
+</div>
+</section>
+<section id="standort" class="level2">
+<h2 class="anchored" data-anchor-id="standort">Standort und statistischer Mobilitätsbedarf</h2>
+<p><strong>Der Standort bestimmt die statistischen Mobilitätsannahmen; das Berechnungsverfahren legt deren Anwendung fest.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/mobility/inputs-location.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Berechnungsverfahren, Standortauswahl und abgeleitete Mobilitätskennwerte. Blaue Rahmen: Eingabe; grüne Rahmen: Ergebnis."><img src="illustrations/mobility/inputs-location.svg" class="mobility-input-figure img-fluid figure-img" alt="Berechnungsverfahren, Standortauswahl und abgeleitete Mobilitätskennwerte. Blaue Rahmen: Eingabe; grüne Rahmen: Ergebnis."></a></p>
+<figcaption>Berechnungsverfahren, Standortauswahl und abgeleitete Mobilitätskennwerte. Blaue Rahmen: Eingabe; grüne Rahmen: Ergebnis.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>MIV und Berechnungsverfahren:</strong> Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für einen Nachweis mit Mobilität sind die Anforderungen des detaillierten Verfahrens zu beachten.</li>
+<li><strong>Standortauswahl:</strong> Gemeinde und Mobilitätstyp beziehungsweise Vorauswahl prüfen. Der Ausschnitt zeigt Wien-Donaustadt und die verfügbaren Standorttypen.</li>
+<li><strong>Abgeleitete Kennwerte:</strong> Mobilitätsregion, jährliche MIV-Fahrleistung und Budget/Kontextfaktor werden aus den zugrunde liegenden Annahmen bestimmt. Sie sind keine gemessenen Verkehrsdaten des Projekts.</li>
+</ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Noch keine eigenen Werte? Standardfälle nutzen">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -625,33 +635,87 @@ ul.task-list li input[type="checkbox"] {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong><a href="./preset-catalog.html#preset-mobility">Mobilität nach Standort</a>:</strong> Wähle den Standorttyp, etwa <span class="excel-value">Urban</span> oder <span class="excel-value">Ländlich mit Pendelverkehr</span>, und gleiche die Annahmen mit dem Quartier ab.</li>
+<li><strong><a href="./simulation-variables.html#preset-mobility">Mobilität nach Standort</a>:</strong> Wähle den Standorttyp, etwa <span class="excel-value">Urban</span> oder <span class="excel-value">Ländlich mit Pendelverkehr</span>, und gleiche die Annahmen mit dem Quartier ab.</li>
 </ul>
 <p>Prüfe die übernommenen Werte für dein Projekt. <a href="./presets.html">So wendest du Presets an</a>.</p>
 </div>
 </div>
 </div>
-<p>Physische Ladeflüsse von der verursacherbezogenen Bewertung unterscheiden. Beide sind relevant, beantworten aber verschiedene Fragen.</p>
-<section id="welche-mobilität-wird-zugerechnet" class="level2">
-<h2 class="anchored" data-anchor-id="welche-mobilität-wird-zugerechnet">Welche Mobilität wird zugerechnet?</h2>
-<p>Die Bewertungsmethode betrachtet die Verantwortung für verursachte Mobilität. Zielverkehr und ein zugeteilter nationaler Budgetbezug gehören zu dieser Perspektive. Ladeenergie am Standort ist deshalb nicht automatisch mit der gesamten zugerechneten Mobilitätsenergie identisch.</p>
+</section>
+<section id="rechenweg" class="level2">
+<h2 class="anchored" data-anchor-id="rechenweg">Berechnung des zugerechneten Energiebedarfs</h2>
+<p><strong>Datengrundlagen und Projekteingaben bestimmen Fahrleistung und Fahrzeugbestand. Die stündliche Simulation verknüpft diese mit dem Energiesystem.</strong></p>
+<div class="mobility-figure"><object type="image/svg+xml" data="illustrations/mobility/calculation-de.svg" aria-label="Berechnung der Mobilitätsenergieflüsse"><a href="illustrations/mobility/calculation-de.svg">Berechnung der Mobilitätsenergieflüsse</a></object></div>
+<p><a href="illustrations/mobility/calculation-de.svg">SVG in Großansicht</a>. Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>IN</strong> umfasst Eingaben und abgeleitete Modellgrößen, <strong>SIM</strong> stündliche Größen und <strong>OUT</strong> Jahres- beziehungsweise Ergebnisgrößen. Die Farbe kennzeichnet die fachliche Funktion, nicht die Tabelle. Feldkennungen wurden mit Schema 1.13.3 abgeglichen; Zellpositionen können sich zwischen Toolversionen ändern.</p>
+<p>Statistische Belegung, regionale Fahrleistungen, Zielverkehrsanteile und Ortsprofile bilden die Datengrundlage. <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Methodische Vertiefung zur stündlichen E-Mobilitätsmodellierung</a>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="bilanzgrenzen" class="level2">
+<h2 class="anchored" data-anchor-id="bilanzgrenzen">Physische Bilanz und verursacherbezogene Bewertung</h2>
+<p><strong>Die physische Bilanz beschreibt Energieflüsse. Die Bewertungsbilanz ordnet Mobilitätsbedarf und Budgetbezug dem Quartier zu.</strong></p>
+<div class="mobility-figure"><object type="image/svg+xml" data="illustrations/mobility/balances-de.svg" aria-label="Mobilitätsbedarf, physische Bilanz und Bewertung"><a href="illustrations/mobility/balances-de.svg">Mobilitätsbedarf, physische Bilanz und Bewertung</a></object></div>
+<p><a href="illustrations/mobility/balances-de.svg">SVG in Großansicht</a>. Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.</p>
+<p><strong>Externe Ladung ist keine lokale Stromdeckung. Der Mobilitäts-Kontextfaktor ist ein Bewertungsbeitrag und keine Energiequelle.</strong> Die Pfeile zeigen Zusammenhänge; ihre Breite stellt keine Energiemenge dar.</p>
+</section>
+<section id="fahrzeugbestand-und-ladeinfrastruktur" class="level2">
+<h2 class="anchored" data-anchor-id="fahrzeugbestand-und-ladeinfrastruktur">Fahrzeugbestand und Ladeinfrastruktur</h2>
+<p><strong>Fahrleistung und Fahrzeugzahl werden getrennt bestimmt. Mobilitätsmaßnahmen verändern den Fahrbedarf; Fahrzeugdichte und EV-Anteil bestimmen den elektrischen Fahrzeugbestand mit.</strong></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/manual/mobility-boundary.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Mobilitätsbilanz: Zielverkehr und anderer Verkehr nach Nutzungen; Quelle: PEXL-Schulung."><img src="media/manual/mobility-boundary.png" class="manual-figure img-fluid figure-img" alt="Mobilitätsbilanz: Zielverkehr und anderer Verkehr nach Nutzungen; Quelle: PEXL-Schulung."></a></p>
-<figcaption>Mobilitätsbilanz: Zielverkehr und anderer Verkehr nach Nutzungen; Quelle: PEXL-Schulung.</figcaption>
+<p><a href="illustrations/mobility/inputs-vehicles.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Mobilitätsmaßnahmen, Fahrzeugdichten, EV-Anteil und berechnete Fahrzeuggruppen."><img src="illustrations/mobility/inputs-vehicles.svg" class="mobility-input-figure img-fluid figure-img" alt="Mobilitätsmaßnahmen, Fahrzeugdichten, EV-Anteil und berechnete Fahrzeuggruppen."></a></p>
+<figcaption>Mobilitätsmaßnahmen, Fahrzeugdichten, EV-Anteil und berechnete Fahrzeuggruppen.</figcaption>
 </figure>
+</div>
+<ol type="1">
+<li><strong>MIV-Skalierung:</strong> 100 % entspricht dem unverminderten statistischen Fahrbedarf. Ein nachgewiesener Maßnahmenfaktor wird hier übernommen.</li>
+<li><strong>Fahrzeugdichte:</strong> Autos je 100 m² Nutzung beeinflussen den Fahrzeugbestand und damit das Speicherangebot; sie sind keine Fahrleistungsangabe.</li>
+<li><strong>EV-Anteil:</strong> Der gezeigte Wert beträgt 70 %. Er beeinflusst den elektrischen Anteil der Mobilität und die EV-Gruppen.</li>
+<li><strong>Fahrzeuggruppen:</strong> Durchschnittlich gleichzeitig anwesende Fahrzeuge und insgesamt unterschiedliche Fahrzeuge sind getrennte Größen. Die Anwesenheit verändert sich stündlich.</li>
+</ol>
+<div class="declaration-note">
+<p><strong>Deklaration:</strong> Für die dargestellte Methodik wird im Betrachtungszeitraum ein durchschnittlicher E-Car-Anteil von 70 % angesetzt. Ein Überschreiten erfordert zusätzliche projektspezifische Nachweise. Mobilitätsmaßnahmen sind über das klimaaktiv Mobilitätstool nachzuweisen; maßgeblich bleiben die Vorgaben des verwendeten Methodenstands.</p>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/mobility.png" class="full-figure img-fluid figure-img"></p>
-<figcaption>Mobilitätsmodell und Bilanzzusammenhänge</figcaption>
+<p><a href="illustrations/mobility/inputs-charging.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Ladeinfrastruktur und technische Parameter der Fahrzeugbatterien."><img src="illustrations/mobility/inputs-charging.svg" class="mobility-input-figure img-fluid figure-img" alt="Ladeinfrastruktur und technische Parameter der Fahrzeugbatterien."></a></p>
+<figcaption>Ladeinfrastruktur und technische Parameter der Fahrzeugbatterien.</figcaption>
 </figure>
 </div>
-<p>Quelle: <code>docs/mobilität.png</code>; <a href="downloads/schulung.pdf">Schulung, Folien 17–20</a>. Die Schulung verweist auf <em>Österreich unterwegs 2014</em> als Datengrundlage. Maßgeblich bleiben die zum Toolstand gehörenden Annahmen und Deklarationswerte.</p>
+<ol type="1">
+<li><strong>Ladepunktdichte und Anzahl:</strong> Die Dichte ist eine Eingabe; die Stationsanzahl wird berechnet und gerundet. Im Beispiel stehen 20 Ladepunkte je 100 gleichzeitig anwesende E-Cars und eine berechnete Station.</li>
+<li><strong>Stationsleistung:</strong> Die Abbildung enthält <strong>0 kW je Station</strong>. Lokale Ladung setzt eine positive Stationsleistung voraus.</li>
+<li><strong>Batterieparameter:</strong> 41 kWh je Fahrzeug, 2 % Selbstentladung je Woche, 90 % Ladeeffizienz, maximal 50 % der Batteriekapazität je Stunde und 0,17 kWh/km sind die gezeigten Annahmen. Die relative Ladegrenze entspricht bei 41 kWh rechnerisch 20,5 kW je Fahrzeug; weitere Grenzen können die tatsächlich übertragene Leistung reduzieren.</li>
+</ol>
 </section>
 <section id="anwesenheit" class="level2">
-<h2 class="anchored" data-anchor-id="anwesenheit">Von Eingaben zu stündlichen Fahrzeuggruppen</h2>
-<p>Das Mobilitätsmodell verbindet statistische Daten zu Flächenbelegung und Fahrleistung mit dem EV-Anteil, der Fahrzeugdichte und nutzungsspezifischen Gleichzeitigkeiten. Daraus entstehen Fahrzeuggruppen für Wohnen, Arbeit und Einkauf. Die Simulation verfolgt ihre Anwesenheit und mittleren Ladezustände über das Jahr.</p>
+<h2 class="anchored" data-anchor-id="anwesenheit">Stündliche Fahrzeugverfügbarkeit und Ladezustände</h2>
+<p><strong>Ein Fahrzeug kann dem Quartier nur dann als Lade- oder Speicheroption dienen, wenn es vor Ort verfügbar ist.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/mobprofiles.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Anwesenheit im Wochenverlauf: Wohnen unten in Orange, Arbeit in der Mitte in Blau, Einkauf oben in Violett. Rot: Abfahrt; Grün: Ankunft."><img src="illustrations/mobprofiles.png" class="manual-figure img-fluid figure-img" alt="Anwesenheit im Wochenverlauf: Wohnen unten in Orange, Arbeit in der Mitte in Blau, Einkauf oben in Violett. Rot: Abfahrt; Grün: Ankunft."></a></p>
+<figcaption>Anwesenheit im Wochenverlauf: Wohnen unten in Orange, Arbeit in der Mitte in Blau, Einkauf oben in Violett. Rot: Abfahrt; Grün: Ankunft.</figcaption>
+</figure>
+</div>
+<p>Abfahrende Fahrzeuge sind in der aktuellen Stunde noch anwesend. Ankommende Fahrzeuge gelten bis zum Stundenende als außerhalb.</p>
+<p><strong>Die Kurven zeigen erwartete Anteile einer Gruppe – keine individuellen Fahrpläne.</strong></p>
+</section>
+<section id="verschiebepotenzial" class="level2">
+<h2 class="anchored" data-anchor-id="verschiebepotenzial">Ladeflexibilität und bidirektionale Nutzung</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -659,78 +723,116 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <thead>
 <tr class="header">
-<th>Eingabe oder Datengrundlage</th>
-<th>Bedeutung im Modell</th>
+<th>Vorgang</th>
+<th>Bedeutung</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Nutzfläche und statistische Flächenbelegung</td>
-<td>Erwartete Zahl mobiler Personen nach Nutzung</td>
+<td>Mindestladung</td>
+<td>Bis zur angesetzten Schwelle laden, soweit die technischen Grenzen es erlauben.</td>
 </tr>
 <tr class="even">
-<td>Mittlere Fahrleistung pro Person und Standort</td>
-<td>Jährlicher Fahrbedarf; Mobilitätsmaßnahmen können ihn verändern</td>
+<td>Flexible Zusatzladung</td>
+<td>Freien Batteriespeicher bei passender PV-Verfügbarkeit oder Freigabe nutzen.</td>
 </tr>
 <tr class="odd">
-<td>EV-Anteil und Fahrzeugdichte</td>
-<td>Elektrischer Anteil und Zahl der zugeordneten Fahrzeuge</td>
-</tr>
-<tr class="even">
-<td>Gleichzeitigkeitsfaktoren</td>
-<td>Verhältnis zwischen statistischer Nutzung und tatsächlich beteiligten Personen</td>
-</tr>
-<tr class="odd">
-<td>Anwesenheitsprofile</td>
-<td>Stündlicher Anteil der Fahrzeuge vor Ort, außerhalb, bei Abfahrt und Ankunft</td>
-</tr>
-<tr class="even">
-<td>Ladepunkte, Ladeleistung und Batteriekapazität</td>
-<td>Technischer Rahmen für die übertragbare Energie</td>
-</tr>
-<tr class="odd">
-<td>Mindestladestände</td>
-<td>Grenze zwischen notwendiger Ladung und flexiblem Spielraum</td>
+<td>Bidirektionale Entladung</td>
+<td>Gespeicherte Energie für Quartiersbedarfe abgeben; die Entladegrenze einhalten.</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Die nutzbare Speicherkapazität hängt von Fahrzeuganwesenheit, Ladezustand und Mindestladeständen ab.</strong> Ladeleistung und verfügbare Zeitfenster begrenzen die übertragbare Energie.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. Im geprüften Schema 1.13.3 ist bidirektionale Entladung für die Wohngruppe aktiviert, für Arbeit und Handel deaktiviert. Die eingesetzte Toolversion prüfen. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.</p>
+</div>
+</div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/mobprofiles.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Stündliche Anwesenheitsprofile einer Woche: Wohnen unten in Orange, Arbeit in der Mitte in Blau und Einkauf oben in Violett. Rot zeigt abfahrende, Grün ankommende Fahrzeuge."><img src="illustrations/mobprofiles.png" class="manual-figure img-fluid figure-img" alt="Stündliche Anwesenheitsprofile einer Woche: Wohnen unten in Orange, Arbeit in der Mitte in Blau und Einkauf oben in Violett. Rot zeigt abfahrende, Grün ankommende Fahrzeuge."></a></p>
-<figcaption>Stündliche Anwesenheitsprofile einer Woche: Wohnen unten in Orange, Arbeit in der Mitte in Blau und Einkauf oben in Violett. Rot zeigt abfahrende, Grün ankommende Fahrzeuge.</figcaption>
+<p><a href="illustrations/mobility/inputs-thresholds.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Lokale und externe Mindestladestände, bidirektionale Nutzung und Gleichzeitigkeit."><img src="illustrations/mobility/inputs-thresholds.svg" class="mobility-input-figure img-fluid figure-img" alt="Lokale und externe Mindestladestände, bidirektionale Nutzung und Gleichzeitigkeit."></a></p>
+<figcaption>Lokale und externe Mindestladestände, bidirektionale Nutzung und Gleichzeitigkeit.</figcaption>
 </figure>
 </div>
-<p><strong>Die Stundenkonvention:</strong> Abfahrende Fahrzeuge gelten während der aktuellen Stunde noch als anwesend und können vor der Abfahrt laden. Ankommende Fahrzeuge gelten bis zum Ende dieser Stunde als außerhalb. Die Profile beschreiben erwartete Anteile einer Fahrzeuggruppe, keine individuellen Fahrpläne.</p>
-<p>Die Datengrundlage umfasst statistische Mobilitätserhebungen, Literatur zu Fahrleistungen sowie Annahmen zu EV-Anteilen und Gleichzeitigkeit. Die Lade- und Entladelogik reagiert auf lokale PV-Verfügbarkeit und regionale Freigabesignale. Das <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Forschungsbeispiel zur stündlichen E-Mobilität</a> erläutert die Herleitung.</p>
-</section>
-<section id="wo-wird-tatsächlich-geladen" class="level2">
-<h2 class="anchored" data-anchor-id="wo-wird-tatsächlich-geladen">Wo wird tatsächlich geladen?</h2>
-<p>Für das Energiesystem zählt, wann Fahrzeuge vor Ort laden, wie hoch der Ladebedarf ist und wie Ladung mit PV, Netz und gegebenenfalls Speichern zusammenwirkt. Diese Sicht berücksichtigt die im Modell angesetzten Lade- und Verkehrsflüsse.</p>
-</section>
-<section id="vergleich-mit-klarer-fragestellung" class="level2">
-<h2 class="anchored" data-anchor-id="vergleich-mit-klarer-fragestellung">Vergleich mit klarer Fragestellung</h2>
-<p>Ein Mobilitätskonzept kann bei unverändertem Gebäudemodell untersucht werden. Standortannahmen, Fahrleistung, Verkehrsmittel und Ladekonzept sind festzuhalten. Mobilitätsbewertung und physische Strombilanz werden getrennt ausgewertet.</p>
-<details>
-<summary>
-Fachliche Einordnung
-</summary>
-Der Ladeort allein entscheidet nicht über die verursacherbezogene Zuordnung. Physische Ladebilanz und Bewertungsbilanz haben unterschiedliche Systemgrenzen. Maßgeblich ist die im Tool dokumentierte Zuordnung.
-</details>
-<p><a href="./mobility-analysis.html">Mobilitätsverhalten im Winter und Sommer</a> · <a href="./results.html#kennzahlen">Ergebnisse und Kennzahlen</a></p>
+<ol type="1">
+<li><strong>Lokale Mindestladung:</strong> Für Wohnen sind 60 %, für Arbeit und Einkauf jeweils 50 % eingestellt. Bis zu diesen Schwellen kann bei Bedarf auch Netzstrom zur Ladung eingesetzt werden; technische Grenzen bleiben wirksam.</li>
+<li><strong>Externe Mindestladung:</strong> Die 40-%-Schwelle betrifft Fahrzeuge außerhalb des Quartiers. Diese Ladung ist getrennt von der lokalen Strombilanz auszuwerten.</li>
+<li><strong>Bidirektionale Nutzung:</strong> Der Schalter ist im Screenshot ausgeschaltet. Bei Aktivierung können Wohnfahrzeuge bis zur gezeigten Entladegrenze von 50 % Quartiersbedarfe versorgen. Lade- und Entladegrenze sind unterschiedliche Parameter.</li>
+<li><strong>Gleichzeitigkeit:</strong> Die Faktoren für Ausbildung, Einkaufen und Arbeit beeinflussen die Zuordnung statistischer Nutzungen zur realen Fahrzeuggruppe. Sie sind nicht mit den stündlichen Anwesenheitsprofilen gleichzusetzen.</li>
+</ol>
 </section>
 <section id="excel-mobilitaet" class="level2">
-<h2 class="anchored" data-anchor-id="excel-mobilitaet">Mobilität im Excel-Tool</h2>
-<p><strong>Excel-Ort:</strong> Blatt <span class="excel-menu orange">🚗</span> (“Mobilität”).</p>
-<p>Die Schulung trennt <strong>reale Potenzialnutzung</strong> von <strong>Verursacher-Verantwortung</strong>: Für die Speicher- und Lastflusssimulation werden die im Quartier verkehrenden E-Fahrzeuge und ihre Ladung betrachtet. Die Bewertungsbilanz ordnet dem Quartier den verursachten Zielverkehr zu, elektrisch und fossil.</p>
-<section id="im-excel-tool" class="level3 excel-operation">
-<h3 class="anchored" data-anchor-id="im-excel-tool">Im Excel-Tool</h3>
-<p>MIV-Modellierung und Berechnungsverfahren wählen. Standort und Mobilitätsmaßnahmen, Skalierung des statistischen MIV, E-Mobilitätsanteil und Ladepunkte prüfen. Für die reale Ladung Kapazitäten, Wirkungsgrade, interne/externe Mindestladestände und gegebenenfalls bidirektionales Laden einstellen. Nach der Berechnung Mobilitätsbeiträge im <a href="./results.html">Ergebnisblatt</a> und EV-Ladezustände im <a href="./excel-dashboard.html">Dashboard</a> kontrollieren.</p>
+<h2 class="anchored" data-anchor-id="excel-mobilitaet">Durchführung eines Variantenvergleichs</h2>
+<ol type="1">
+<li><strong>Referenz speichern:</strong> Gebäude, Wetter, PV, Nutzungen und Mobilitätsannahmen dokumentieren.</li>
+<li><strong>Eine Einstellung ändern:</strong> Zum Beispiel den Mindestladestand für Entladung bei aktivierter bidirektionaler Nutzung.</li>
+<li><strong>Berechnen und speichern:</strong> Referenz und Maßnahmenvariante eindeutig benennen.</li>
+<li><strong>Denselben Zeitraum vergleichen:</strong> Ladeflüsse, SoC, externe Ladung und Netzbezug gemeinsam lesen.</li>
+</ol>
+<p>Die Auswertung umfasst Tagesverläufe, Jahresbilanzen, Verluste und EV-Vollzyklen.</p>
+<p><a href="./variants.html">Varianten speichern</a> · <a href="./excel-dashboard.html">Dashboard bedienen</a> · <a href="./migration.html">Projektvarianten exportieren</a></p>
 </section>
-<p>Standort, Stellplätze, alternative Mobilitätsangebote und Ladeinfrastruktur sind unterschiedliche Maßnahmen. Physische Ladung im Quartier und zugerechneter Mobilitätsbedarf dürfen nicht gleichgesetzt werden.</p>
-<p>Quelle: <a href="downloads/schulung.pdf#page=19">Schulung, Folien 17–20</a>.</p>
+<section id="ergebnisinterpretation-und-modellgrenzen" class="level2">
+<h2 class="anchored" data-anchor-id="ergebnisinterpretation-und-modellgrenzen">Ergebnisinterpretation und Modellgrenzen</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Auswertungsgrößen</th>
+<th>Modellgrenzen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nutzungsmix, Ladeinfrastruktur und Flexibilität</td>
+<td>Keine Optimierung individueller Ladepläne</td>
+</tr>
+<tr class="even">
+<td>Mittlere Ladezustände und stündliche Energieflüsse</td>
+<td>Keine fahrzeugindividuelle Prüfung des erforderlichen Ladezustands</td>
+</tr>
+<tr class="odd">
+<td>Jahresbezug und stündlicher Netzaustausch</td>
+<td>Keine Auflösung von Viertelstunden- oder kürzeren Leistungsspitzen</td>
+</tr>
+<tr class="even">
+<td>Batteriedurchsatz und Vollzyklen</td>
+<td>Keine Berechnung der Batterielebensdauer</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled" title="Achtung">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warnung</span>Achtung
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Weniger lokale Ladung kann mehr externe Ladung bedeuten. Mehr flexible Ladung garantiert weder weniger Strombedarf noch geringere Emissionen. Immer dieselbe Bilanzgrenze und dieselben Bewertungsfaktoren vergleichen.</p>
+</div>
+</div>
+<p><a href="./mobility-analysis.html">Winter-/Sommerergebnisse und Forschung</a> · <a href="./flexibility.html">Flexibilität</a> · <a href="./results.html#kennzahlen">Kennzahlen</a></p>
+</section>
+</div>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>
@@ -879,7 +981,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1206,7 +1308,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
   });
   </script>
-<nav class="page-navigation">
+<nav class="page-navigation column-page-right">
   <div class="nav-page nav-page-previous">
       <a href="./interfaces.html" class="pagination-link" aria-label="Daten und Schnittstellen">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Daten und Schnittstellen</span>

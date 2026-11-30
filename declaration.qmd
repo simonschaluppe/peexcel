@@ -1,0 +1,58 @@
+---
+title: "Nachweisführung"
+---
+
+{{< include assets/preset-help-declaration.qmd >}}
+
+
+**Deklarationswerte sind verbindliche Vorgaben für die Deklaration, keine technischen Grenzen des Modells.** PEXL kann abweichende Annahmen rechnen. Zu dokumentieren ist, ob eine Variante explorativ modelliert oder für einen klimaaktiv-Nachweis vorbereitet wurde.
+
+## Was darf variieren, was gilt für den Nachweis?
+
+| Thema | Freie Modellierung | klimaaktiv-Deklaration |
+|---|---|---|
+| PV-LCA | Im Tool modellierbar | In der ka-Bewertungsmethode nicht berücksichtigt |
+| Stündliche Konversionsfaktoren | Eigene Annahmen modellierbar | Vorgeschriebene Deklarationswerte verwenden |
+| Nutzerstrom | Abweichende Annahmen modellierbar | Vorgeschriebene Deklarationswerte verwenden |
+| Innere Wärmegewinne | Abweichende Annahmen modellierbar | Vorgeschriebene Deklarationswerte verwenden |
+
+Diese Beispiele erläutern das allgemeine Prinzip. Konkrete Werte und Eingabefelder sind im **verwendeten Toolstand** und seinen Unterlagen dokumentiert; diese Seite führt keine zweite Wertetabelle.
+
+## Nachweis vorbereiten
+
+1. **Version und Ziel:** Toolstand, Qualitätsstufe und Projektgrenze dokumentieren.
+2. **Eingaben belegen:** Flächen, Energieausweis, Wetter, PV, Mobilität und Bauteildaten mit Quellen versehen.
+3. **Deklarationswerte:** Abweichende Modellannahmen erkennen und für den Nachweis Vorgaben verwenden.
+4. **Berechnen und kontrollieren:** Ergebnisse und AUDIT prüfen; Fehler und Hinweise bearbeiten.
+5. **Bewertungsgrenze:** Physische Flüsse, virtuelle Kontextbeiträge und bewertete Emissionen unterscheiden.
+6. **Unterlagen sichern:** Variante, Export, Rechenstand und Nachweisdokumentation zusammen ablegen.
+
+AUDIT unterstützt die Qualitätssicherung. Die Website führt keine eigene Zulässigkeitsprüfung durch. Für fachliche Nachweisfragen stehen die offiziellen Kontaktstellen in den [Unterlagen](download.qmd).
+
+[Handbuch](downloads/handbuch.pdf) · [Schulung, Folien 34–35](downloads/schulung.pdf) · [Kontakt](about.qmd)
+
+## Nachweisblätter {#excel-nachweise}
+
+**Excel-Orte:** Blatt [PEQ]{.excel-menu .darkred} ("Plus-Energie-Quartier"), Blatt [PEQ+M]{.excel-menu .orange} ("Plus-Energie-Quartier mit Mobilität") und Blatt [KN PEQ]{.excel-menu .teal} ("Klimaneutrales Plus-Energie-Quartier").
+
+::: {.excel-path}
+**Menüband:** klimaaktiv PEQ → Nachweise → PEQ im Betrieb / PEQ mit Mobilität / Klimaneutrales PEQ
+:::
+
+Die Blätter fassen Projektwert, Zielwert beziehungsweise Budget und Differenz für die jeweilige Systemgrenze zusammen. PEQ betrachtet den Betrieb; PEQ+M ergänzt den motorisierten Individualverkehr; KN PEQ zusätzlich die Lebenszyklus-THG-Bewertung. Die Ausgabe dient der Nachweisdokumentation, ersetzt aber nicht deren fachliche Prüfung.
+
+## Qualitätssicherung {#qualitaetssicherung}
+
+Gleiche für den Nachweis die eingegebenen Flächen und Nutzungsanteile mit den Projektunterlagen ab. Kontrolliere auch die daraus berechneten Nettogrundflächen, Volumina und die Geschoßflächenzahl. Dokumentiere die verwendeten Grundlagen, damit sich Modell und eingereichter Projektstand nachvollziehbar zuordnen lassen.
+
+
+**Excel-Ort:** Blatt [AUDIT]{.excel-menu .red} ("Qualitätssicherung").
+
+AUDIT unterstützt die **automatisierte Plausibilitätskontrolle**. Es zeigt für die aktuell eingegebene Variante Abweichungen von vordefinierten Deklarationswerten. Eine Abweichung muss kein Modellfehler sein; sie ist für die Nachweisführung zu prüfen und im Auditbericht zu begründen. Eine Begründung allein ersetzt keine fachliche Anerkennung einer Abweichung.
+
+::: {.excel-operation}
+### Nachweisstand prüfen
+Projekt-/Variantenname, Toolversion und Rechenstand sichern. Datenquellen und Bilanzgrenzen kontrollieren; AUDIT-Hinweise einzeln bearbeiten. Für den Nachweis die verbindlichen Vorgaben verwenden beziehungsweise Abweichungen fachlich klären. Ergebnisblätter und Export zusammen mit der Nachweisdokumentation ablegen.
+:::
+
+Quelle: [Schulung, Folien 4 und 35](downloads/schulung.pdf#page=35).

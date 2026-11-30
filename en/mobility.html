@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Mobility – PEXL</title>
+<title>Modelling mobility – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Reference</span></a>
+<span class="menu-text">Glossary</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -154,14 +154,14 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modelling</a></li><li class="breadcrumb-item"><a href="./mobility.html">Mobility</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modelling</a></li><li class="breadcrumb-item"><a href="./mobility.html">Modelling mobility</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
@@ -255,7 +255,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mobility.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Mobility</span></a>
+ <span class="menu-text">Modelling mobility</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -384,13 +384,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Terms, parameters and indicators</span></a>
+ <span class="menu-text">Glossary</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./preset-catalog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preset catalogue</span></a>
+  <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simulation variables and parameters</span></a>
   </div>
 </li>
       </ul>
@@ -518,21 +518,9 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#which-mobility-is-attributed" id="toc-which-mobility-is-attributed" class="nav-link active" data-scroll-target="#which-mobility-is-attributed">Which mobility is attributed?</a></li>
-  <li><a href="#anwesenheit" id="toc-anwesenheit" class="nav-link" data-scroll-target="#anwesenheit">From inputs to hourly vehicle groups</a></li>
-  <li><a href="#where-does-charging-actually-happen" id="toc-where-does-charging-actually-happen" class="nav-link" data-scroll-target="#where-does-charging-actually-happen">Where does charging actually happen?</a></li>
-  <li><a href="#comparing-with-a-clear-question" id="toc-comparing-with-a-clear-question" class="nav-link" data-scroll-target="#comparing-with-a-clear-question">Comparing with a clear question</a></li>
-  <li><a href="#excel-mobilitaet" id="toc-excel-mobilitaet" class="nav-link" data-scroll-target="#excel-mobilitaet">Mobility in Excel</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page-right" id="quarto-document-content">
 <div role="note" class="translation-note" aria-label="Translation information" style="max-width:80rem;margin:0.75rem auto;padding:0.5rem 1rem;font-size:0.875rem;color:#555;">
 
 English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.
@@ -540,14 +528,14 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </div>
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modelling</a></li><li class="breadcrumb-item"><a href="./mobility.html">Mobility</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modelling</a></li><li class="breadcrumb-item"><a href="./mobility.html">Modelling mobility</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Mobility</h1>
+<h1 class="title">Modelling mobility</h1>
 </div>
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page-right">
 
     
   
@@ -559,6 +547,31 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </header>
 
 
+<div class="mobility-story">
+<section id="objective-and-accounting-approach" class="level2">
+<h2 class="anchored" data-anchor-id="objective-and-accounting-approach">Objective and accounting approach</h2>
+<p>PEXL translates a district’s <strong>location, use mix and statistical mobility behaviour</strong> into energy demand. A share of Austrian private motorised transport is attributed to the district as <strong>destination traffic</strong>.</p>
+<p>A nationally uniform <strong>budget reference by use</strong> connects this allocation to the Austrian system. The district’s use mix determines its mobility context factor. This provides a consistent assessment framework; it does not automatically provide physical energy to meet mobility demand.</p>
+<p>The <strong>hourly simulation</strong> complements this assessment: it calculates charging flows, average vehicle states of charge and the use of flexibility to shift electricity imports and supply district demand.</p>
+<p><a href="../mobility.html">Deutsch</a> · <a href="#standort">Location</a> · <a href="#rechenweg">Calculation</a> · <a href="#bilanzgrenzen">Boundaries</a> · <a href="#verschiebepotenzial">Charging flexibility</a></p>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> Sheet <span class="excel-menu orange">🚗</span> <strong>Mobilität</strong>. Annual results on <span class="excel-menu red">📊 Erg</span>; hourly profiles in the <a href="./excel-dashboard.html">📈 Dashboard</a>.</p>
+</div>
+</section>
+<section id="standort" class="level2">
+<h2 class="anchored" data-anchor-id="standort">Location and statistical mobility demand</h2>
+<p><strong>Location determines statistical mobility assumptions; the calculation method determines how they are applied.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/mobility/inputs-location.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Calculation method, location selection and derived mobility indicators. Blue frames: input; green frames: result."><img src="../illustrations/mobility/inputs-location.svg" class="mobility-input-figure img-fluid figure-img" alt="Calculation method, location selection and derived mobility indicators. Blue frames: input; green frames: result."></a></p>
+<figcaption>Calculation method, location selection and derived mobility indicators. Blue frames: input; green frames: result.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Enable mobility and select the method:</strong> The screenshot shows mobility enabled and “Vereinfacht” (simplified) selected. A declaration including mobility must observe the requirements of the detailed method.</li>
+<li><strong>Select the location:</strong> Check the municipality and mobility type or preset. The screenshot shows Vienna-Donaustadt and the available location types.</li>
+<li><strong>Derived indicators:</strong> Mobility region, annual private-car travel and the budget/context factor follow from the underlying assumptions. They are not measured project traffic data.</li>
+</ol>
 <div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -572,91 +585,18 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong><a href="./preset-catalog.html#preset-mobility">Mobility by location</a>:</strong> Choose a location type, such as <span class="excel-value">Urban</span> or <span class="excel-value">Ländlich mit Pendelverkehr</span> (rural with commuting), and compare assumptions with the district.</li>
+<li><strong><a href="./simulation-variables.html#preset-mobility">Mobility by location</a>:</strong> Choose a location type, such as <span class="excel-value">Urban</span> or <span class="excel-value">Ländlich mit Pendelverkehr</span> (rural with commuting), and compare assumptions with the district.</li>
 </ul>
 <p>Check the applied values for your project. <a href="./presets.html">How to apply presets</a>.</p>
 </div>
 </div>
 </div>
-<p>Distinguish physical charging flows from causation-based assessment. Both matter, but answer different questions.</p>
-<section id="which-mobility-is-attributed" class="level2">
-<h2 class="anchored" data-anchor-id="which-mobility-is-attributed">Which mobility is attributed?</h2>
-<p>The method considers responsibility for generated mobility. Destination traffic and an allocated national budget reference belong to this perspective. On-site charging energy is therefore not automatically identical to total attributed mobility energy.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../media/manual/mobility-boundary.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Mobility balance: destination traffic and other traffic by use. Source: PEXL training."><img src="../media/manual/mobility-boundary.png" class="manual-figure img-fluid figure-img" alt="Mobility balance: destination traffic and other traffic by use. Source: PEXL training."></a></p>
-<figcaption>Mobility balance: destination traffic and other traffic by use. Source: PEXL training.</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../media/mobility.png" class="full-figure img-fluid figure-img"></p>
-<figcaption>Mobility model and balance relationships.</figcaption>
-</figure>
-</div>
-<p>Source: <code>docs/mobilität.png</code>; <a href="../downloads/schulung.pdf">training, slides 17–20</a>. The training cites <em>Österreich unterwegs 2014</em> as a data source. Assumptions and declaration values belonging to the tool version remain decisive.</p>
 </section>
-<section id="anwesenheit" class="level2">
-<h2 class="anchored" data-anchor-id="anwesenheit">From inputs to hourly vehicle groups</h2>
-<p>The model connects statistical floor-area occupancy and travel data with EV share, vehicle density and use-specific simultaneity. It creates vehicle groups for housing, work and shopping, tracking presence and average states of charge throughout the year.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Input or data basis</th>
-<th>Meaning in the model</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Usable floor area and statistical occupancy</td>
-<td>Expected number of mobile people by use</td>
-</tr>
-<tr class="even">
-<td>Mean distance travelled per person and location</td>
-<td>Annual travel demand; mobility measures can change it</td>
-</tr>
-<tr class="odd">
-<td>EV share and vehicle density</td>
-<td>Electric share and number of assigned vehicles</td>
-</tr>
-<tr class="even">
-<td>Simultaneity factors</td>
-<td>Relationship between statistical use and actual participants</td>
-</tr>
-<tr class="odd">
-<td>Presence profiles</td>
-<td>Hourly vehicle shares on site, off site, departing and arriving</td>
-</tr>
-<tr class="even">
-<td>Charging points, power and battery capacity</td>
-<td>Technical limits on transferable energy</td>
-</tr>
-<tr class="odd">
-<td>Minimum charge levels</td>
-<td>Boundary between necessary charging and flexible headroom</td>
-</tr>
-</tbody>
-</table>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/mobprofiles.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Hourly presence profiles for one week: housing in orange at the bottom, work in blue in the middle, shopping in purple at the top. Red indicates departures, green arrivals."><img src="../illustrations/mobprofiles.png" class="manual-figure img-fluid figure-img" alt="Hourly presence profiles for one week: housing in orange at the bottom, work in blue in the middle, shopping in purple at the top. Red indicates departures, green arrivals."></a></p>
-<figcaption>Hourly presence profiles for one week: housing in orange at the bottom, work in blue in the middle, shopping in purple at the top. Red indicates departures, green arrivals.</figcaption>
-</figure>
-</div>
-<p><strong>Hourly convention:</strong> Departing vehicles remain present during the current hour and may charge before leaving. Arriving vehicles remain outside until the end of that hour. Profiles describe expected shares of a vehicle group, not individual schedules.</p>
-<p>The data basis includes statistical mobility surveys, travel-distance literature and assumptions about EV shares and simultaneity. Charging/discharging responds to local PV and regional enable signals. The <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">hourly e-mobility research example</a> explains the derivation.</p>
-</section>
-<section id="where-does-charging-actually-happen" class="level2">
-<h2 class="anchored" data-anchor-id="where-does-charging-actually-happen">Where does charging actually happen?</h2>
-<p>For the energy system, what matters is when vehicles charge on site, their charging demand and interaction with PV, the grid and storage where applicable. This perspective considers the charging and traffic flows assumed in the model.</p>
-</section>
-<section id="comparing-with-a-clear-question" class="level2">
-<h2 class="anchored" data-anchor-id="comparing-with-a-clear-question">Comparing with a clear question</h2>
-<p>Investigate mobility concepts while keeping the building model unchanged. Record location assumptions, travel distance, transport modes and charging concept. Evaluate mobility assessment and physical electricity balance separately.</p>
+<section id="rechenweg" class="level2">
+<h2 class="anchored" data-anchor-id="rechenweg">Calculation of attributed energy demand</h2>
+<p><strong>External data and project inputs determine travel and vehicle stock. The hourly simulation connects these to the energy system.</strong></p>
+<div class="mobility-figure"><object type="image/svg+xml" data="../illustrations/mobility/calculation-en.svg" aria-label="Calculation of mobility energy flows"><a href="../illustrations/mobility/calculation-en.svg">Calculation of mobility energy flows</a></object></div>
+<p><a href="../illustrations/mobility/calculation-en.svg">Open full-size SVG</a>. Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -669,26 +609,180 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Charging location alone does not determine causation-based allocation. Physical charging and assessment balances have different system boundaries. The tool’s documented allocation is decisive.</p>
+<p><strong>IN</strong> includes inputs and derived model quantities, <strong>SIM</strong> contains hourly quantities and <strong>OUT</strong> contains annual/results quantities. Colours indicate the functional role, not the table. Identifiers were checked against schema 1.13.3; cell locations can vary between tool versions.</p>
+<p>Statistical occupancy, regional travel distances, destination shares and location profiles form the data basis. <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Hourly e-mobility modelling methodology</a>.</p>
 </div>
 </div>
 </div>
-<p><a href="./mobility-analysis.html">Winter and summer mobility behaviour</a> · <a href="./results.html#kennzahlen">Results and indicators</a></p>
+</section>
+<section id="bilanzgrenzen" class="level2">
+<h2 class="anchored" data-anchor-id="bilanzgrenzen">Physical balance and causation-based assessment</h2>
+<p><strong>The physical balance describes energy flows. The assessment balance attributes mobility demand and the budget reference to the district.</strong></p>
+<div class="mobility-figure"><object type="image/svg+xml" data="../illustrations/mobility/balances-en.svg" aria-label="Mobility demand, physical balance and assessment"><a href="../illustrations/mobility/balances-en.svg">Mobility demand, physical balance and assessment</a></object></div>
+<p><a href="../illustrations/mobility/balances-en.svg">Open full-size SVG</a>. Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.</p>
+<p><strong>Off-site charging is not local electricity supply. The mobility context factor is an assessment contribution, not an energy source.</strong> Arrows show relationships; their widths do not represent energy quantities.</p>
+</section>
+<section id="vehicle-stock-and-charging-infrastructure" class="level2">
+<h2 class="anchored" data-anchor-id="vehicle-stock-and-charging-infrastructure">Vehicle stock and charging infrastructure</h2>
+<p><strong>Travel distance and vehicle count are determined separately. Mobility measures change travel demand; vehicle density and EV share help determine the electric vehicle stock.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/mobility/inputs-vehicles.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Mobility measures, vehicle densities, EV share and calculated vehicle groups."><img src="../illustrations/mobility/inputs-vehicles.svg" class="mobility-input-figure img-fluid figure-img" alt="Mobility measures, vehicle densities, EV share and calculated vehicle groups."></a></p>
+<figcaption>Mobility measures, vehicle densities, EV share and calculated vehicle groups.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Travel scaling:</strong> 100% retains the full statistical travel demand. Enter a substantiated mobility-measure factor here.</li>
+<li><strong>Vehicle density:</strong> Cars per 100 m² of use affect vehicle stock and storage capacity; this is not a travel-distance input.</li>
+<li><strong>EV share:</strong> The value shown is 70%. It affects the electric share of mobility and the EV groups.</li>
+<li><strong>Vehicle groups:</strong> Average simultaneous presence and the total number of distinct vehicles are different quantities. Presence varies hourly.</li>
+</ol>
+<div class="declaration-note">
+<p><strong>Declaration:</strong> The methodology shown assumes an average EV share of 70% over the assessment period. Exceeding this requires additional project-specific evidence. Mobility measures require evidence through the klimaaktiv mobility tool; the applicable methodology remains decisive.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/mobility/inputs-charging.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Charging infrastructure and technical vehicle battery parameters."><img src="../illustrations/mobility/inputs-charging.svg" class="mobility-input-figure img-fluid figure-img" alt="Charging infrastructure and technical vehicle battery parameters."></a></p>
+<figcaption>Charging infrastructure and technical vehicle battery parameters.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Charging-point density and count:</strong> Density is an input; the station count is calculated and rounded. The example uses 20 points per 100 EVs simultaneously present and yields one station.</li>
+<li><strong>Station power:</strong> The screenshot shows <strong>0 kW per station</strong>. On-site charging requires a positive station power.</li>
+<li><strong>Battery parameters:</strong> The values shown are 41 kWh per vehicle, 2% weekly self-discharge, 90% charging efficiency, a maximum of 50% battery capacity per hour and 0.17 kWh/km. At 41 kWh, the relative charging limit corresponds to 20.5 kW per vehicle; other constraints may reduce actual transfer power.</li>
+</ol>
+</section>
+<section id="anwesenheit" class="level2">
+<h2 class="anchored" data-anchor-id="anwesenheit">Hourly vehicle availability and states of charge</h2>
+<p><strong>A vehicle can only provide on-site charging or storage flexibility while it is available in the district.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/mobprofiles.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Weekly presence: housing at the bottom in orange, work in the middle in blue, shopping at the top in purple. Red: departures; green: arrivals."><img src="../illustrations/mobprofiles.png" class="manual-figure img-fluid figure-img" alt="Weekly presence: housing at the bottom in orange, work in the middle in blue, shopping at the top in purple. Red: departures; green: arrivals."></a></p>
+<figcaption>Weekly presence: housing at the bottom in orange, work in the middle in blue, shopping at the top in purple. Red: departures; green: arrivals.</figcaption>
+</figure>
+</div>
+<p>Departing vehicles are still present during the current hour. Arriving vehicles remain outside until the end of that hour.</p>
+<p><strong>These curves show expected group shares, not individual travel schedules.</strong></p>
+</section>
+<section id="verschiebepotenzial" class="level2">
+<h2 class="anchored" data-anchor-id="verschiebepotenzial">Charging flexibility and bidirectional operation</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Process</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Minimum charging</td>
+<td>Charge towards the specified threshold, within technical limits.</td>
+</tr>
+<tr class="even">
+<td>Flexible additional charging</td>
+<td>Use free battery capacity when PV or an enable signal permits it.</td>
+</tr>
+<tr class="odd">
+<td>Bidirectional discharging</td>
+<td>Supply district demand from stored energy while respecting the discharge threshold.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Usable storage capacity depends on vehicle presence, state of charge and minimum charge thresholds.</strong> Charging power and available time windows limit the energy transferred.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On-site charging, off-site charging and discharging have different minimum charge levels. In the inspected schema 1.13.3, bidirectional discharging is enabled for the residential group and disabled for work and retail. Check the tool version in use. Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.</p>
+</div>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/mobility/inputs-thresholds.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="On-site and off-site minimum charge levels, bidirectional use and simultaneity."><img src="../illustrations/mobility/inputs-thresholds.svg" class="mobility-input-figure img-fluid figure-img" alt="On-site and off-site minimum charge levels, bidirectional use and simultaneity."></a></p>
+<figcaption>On-site and off-site minimum charge levels, bidirectional use and simultaneity.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>On-site minimum charging:</strong> Housing is set to 60%; work and shopping to 50%. Grid electricity may also be used to charge towards these thresholds when necessary; technical limits still apply.</li>
+<li><strong>Off-site minimum charging:</strong> The 40% threshold applies to vehicles outside the district. Evaluate this charging separately from the local electricity balance.</li>
+<li><strong>Bidirectional use:</strong> The switch is off in the screenshot. When enabled, residential vehicles can supply district demand down to the shown discharge threshold of 50%. Charging and discharging thresholds are different parameters.</li>
+<li><strong>Simultaneity:</strong> Education, shopping and work factors affect the mapping of statistical uses to the physical vehicle group. They are not the hourly presence profiles.</li>
+</ol>
 </section>
 <section id="excel-mobilitaet" class="level2">
-<h2 class="anchored" data-anchor-id="excel-mobilitaet">Mobility in Excel</h2>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> <span class="excel-menu orange">🚗</span> <strong>Mobilität</strong>.</p>
-</div>
-<p>The training distinguishes <strong>actual potential use</strong> from <strong>causation-based responsibility</strong>. Storage and load-flow simulation considers EVs travelling in the district and their charging. The assessment allocates generated destination traffic, both electric and fossil.</p>
-<div class="excel-operation">
-<p>Select private motorised transport (MIV) modelling and calculation method. Check location, mobility measures, statistical MIV scaling, EV share and charging points. For actual charging, set capacities, efficiencies, internal/external minimum charge levels and, where applicable, bidirectional charging. After calculation, check mobility contributions on the <a href="./results.html">results sheet</a> and EV charge levels in the <a href="./excel-dashboard.html">dashboard</a>.</p>
-</div>
-<p>Location, parking spaces, alternative mobility services and charging infrastructure are different measures. Do not equate physical district charging with attributed mobility demand.</p>
-<p>Source: <a href="../downloads/schulung.pdf#page=19">Training, slides 17–20</a> (German).</p>
-
-
+<h2 class="anchored" data-anchor-id="excel-mobilitaet">Scenario comparison procedure</h2>
+<ol type="1">
+<li><strong>Save a reference:</strong> Document building, weather, PV, uses and mobility assumptions.</li>
+<li><strong>Change one setting:</strong> For example, the minimum discharge SoC with bidirectional use enabled.</li>
+<li><strong>Calculate and save:</strong> Give reference and intervention scenarios distinct names.</li>
+<li><strong>Compare the same period:</strong> Read charging flows, SoC, off-site charging and grid imports together.</li>
+</ol>
+<p>The evaluation covers daily profiles, annual balances, losses and equivalent EV full cycles.</p>
+<p><a href="./variants.html">Save scenarios</a> · <a href="./excel-dashboard.html">Use the dashboard</a> · <a href="./migration.html">Export project scenarios</a></p>
 </section>
+<section id="interpretation-of-results-and-model-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="interpretation-of-results-and-model-limitations">Interpretation of results and model limitations</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evaluation quantities</th>
+<th>Model limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Use mix, charging infrastructure and flexibility</td>
+<td>No optimisation of individual charging schedules</td>
+</tr>
+<tr class="even">
+<td>Average charge levels and hourly energy flows</td>
+<td>No vehicle-specific verification of required charge levels</td>
+</tr>
+<tr class="odd">
+<td>Annual imports and hourly grid exchange</td>
+<td>No resolution of quarter-hour or shorter power peaks</td>
+</tr>
+<tr class="even">
+<td>Battery throughput and equivalent full cycles</td>
+<td>No calculation of battery service life</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled" title="Attention">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Less on-site charging may mean more off-site charging. More flexible charging guarantees neither lower electricity demand nor lower emissions. Keep assessment boundaries and factors consistent.</p>
+</div>
+</div>
+<p><a href="./mobility-analysis.html">Winter/summer results and research</a> · <a href="./flexibility.html">Flexibility</a> · <a href="./results.html#kennzahlen">Indicators</a></p>
+</section>
+</div>
+
+
 
 </main> <!-- /main -->
 <script>
@@ -1157,7 +1251,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
   });
   </script>
-<nav class="page-navigation">
+<nav class="page-navigation column-page-right">
   <div class="nav-page nav-page-previous">
       <a href="./interfaces.html" class="pagination-link" aria-label="Data and interfaces">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Data and interfaces</span>

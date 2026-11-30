@@ -131,7 +131,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Nachschlagen</span></a>
+<span class="menu-text">Glossar</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -264,7 +264,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mobility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mobilität</span></a>
+ <span class="menu-text">Mobilität modellieren</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -393,13 +393,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Begriffe, Parameter und Kennzahlen</span></a>
+ <span class="menu-text">Glossar</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./preset-catalog.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preset-Katalog</span></a>
+  <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simulationsvariablen und Parameter</span></a>
   </div>
 </li>
       </ul>
@@ -621,7 +621,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong><a href="./preset-catalog.html#preset-declaration_type">Deklarationsumfang</a>:</strong> Wähle den vorgesehenen Nachweisumfang. Die hier gezeigte Wertebelegung allein bestätigt keine vollständige Erfüllung der Deklarationsanforderungen.</li>
+<li><strong><a href="./simulation-variables.html#preset-declaration_type">Deklarationsumfang</a>:</strong> Wähle den vorgesehenen Nachweisumfang. Die hier gezeigte Wertebelegung allein bestätigt keine vollständige Erfüllung der Deklarationsanforderungen.</li>
 </ul>
 <p>Prüfe die übernommenen Werte für dein Projekt. <a href="./presets.html">So wendest du Presets an</a>.</p>
 </div>
@@ -850,7 +850,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1184,8 +1184,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./glossary.html" class="pagination-link" aria-label="Begriffe, Parameter und Kennzahlen">
-        <span class="nav-page-text">Begriffe, Parameter und Kennzahlen</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./glossary.html" class="pagination-link" aria-label="Glossar">
+        <span class="nav-page-text">Glossar</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -1,5 +1,28 @@
 # Stufengrafik
 
+## Mobilität: zweisprachige Lehrgrafiken (30.11.2026)
+
+`mobility/calculation-de.svg`, `calculation-en.svg`, `balances-de.svg` und
+`balances-en.svg` sind editierbare SVG-Quellen. Grundlage sind die vom
+Projektverantwortlichen im Chat bereitgestellten Folien, unverändert archiviert
+als `mobility/source-calculation.png` und `source-balances.png`.
+Die Diagramme sind übersetzt und verdichtet; die räumliche Hierarchie der Originale bleibt erhalten: Datengrundlagen oben, Berechnung mittig, Projekteingaben unten und Bedarf/Deckung innerhalb abgegrenzter Bilanzbereiche rechts;
+sie beanspruchen keine pixelgetreue Wiedergabe oder vollständige Formelabbildung.
+Die Modellfolie enthält keine sichtbare Toolversionsnummer. Der 70-%-Ansatz wird gemäß den ergänzend gelieferten Bedienansichten als Deklarationsannahme beziehungsweise Grenze ohne zusätzlichen Nachweis erläutert.
+
+Nutzen der vier SVGs: skalierbarer Text, zwei Sprachen und Zusatzinformationen
+bei Hover/Tastaturfokus; die vorhandenen Rasterbilder leisten das nicht.
+Die SVGs werden direkt gepflegt und mit den bestehenden Quarto-Ressourcen kopiert.
+Keine zusätzliche Datenstruktur, öffentliche API, JavaScript-Abhängigkeit oder
+Build-Generierung. Bei fachlichen Änderungen beide Sprachpaare abgleichen,
+SVG-XML prüfen und Desktop-/schmale Ansicht sowie Tastaturfokus kontrollieren.
+Die `<object>`-Einbettung erhält SVG-Interaktion; Direktlinks bieten Großansicht
+und Download. Wichtige Aussagen stehen zusätzlich sichtbar im Seitentext.
+
+Der interne Materialplan mit Excel-Vorbereitung und Prüfschritten steht in
+`docs/development/mobility_teaching_preparation.md`.
+
+
 `peq-stufen.png` ist ein Ausschnitt aus Seite 4 von
 `docs/PEQ Nachweistool 2026-10-14.pdf`. Die bisherige GitHub-Bildreferenz der README
 war bei der visuellen Prüfung nicht erreichbar. Die Originaldarstellung aus der
@@ -87,3 +110,13 @@ Es sind unterschiedliche Beispielkonfigurationen; insbesondere ist die Heizungsa
 nicht das im Text erklärte Fernwärme-/Spitzenlastbeispiel. Die PV-Aufnahme zeigt einen
 manuell geänderten Dachflächenanteil, der von der sichtbaren Preset-Bezeichnung abweicht.
 Der PV-Import-Ausschnitt zeigt die Profilnamen und ersten Stunden, nicht alle 8.760 Werte.
+
+### Annotierte Mobilitätseingaben – Überarbeitung nach Freigabe
+
+`source-location.png`, `source-vehicles.png` und `source-charging.png` sind die am 30.11.2026 vom Projektverantwortlichen gelieferten Originalaufnahmen. Keine sichtbare bestätigte Versionsnummer. `inputs-location.svg`, `inputs-vehicles.svg`, `inputs-charging.svg` und `inputs-thresholds.svg` betten die unveränderten PNG-Bytes ein und ergänzen ausgeschnittene Ansichten mit nummerierten Rahmen. Keine Retusche oder Änderung von Excel-Werten. Bildtitel, Alternativtexte und nummerierte Erläuterungen werden auf beiden Sprachseiten gepflegt. Kein zusätzlicher Build-Schritt; bei Austausch einer Quelle die zugehörigen Overlays und beide Erläuterungen aktualisieren. SVG-Einbettung entspricht dem vorhandenen Muster der PV-Bediengrafiken.
+
+Die Farbsprache lautet: Blau/Eingabe, Violett gestrichelt/Annahme oder Datengrundlage, Gelb/Berechnung, Grün/Ergebnis. Die Kategorie wird zusätzlich ausgeschrieben. Die Tabellenzugehörigkeit IN ist kein Synonym für Benutzereingabe. Hover- und Fokustexte nennen geprüfte IN-/SIM-/OUT-Kennungen aus Schema 1.13.3; ohne gesicherte Toolversion keine Zelladressen. Bei Änderungen SVG-XML, Kennungen und Originaleinbettung prüfen. Herkunfts- und Bearbeitungsnotizen gehören ausschließlich in diese interne Dokumentation.
+
+## Benannte Bereiche: Navigation zu IN und OUT
+
+`named-ranges/name-box.png` und `developer-sheets.png` sind die am 30.11.2026 gelieferten Originalaufnahmen; eine genaue Toolversion ist nicht sichtbar. Die gleichnamigen SVGs betten die PNG-Bytes unverändert ein und markieren Namensfeld/Zielzelle beziehungsweise Entwicklerblätter-Schaltfläche. Nummerierte Bilder werden in DE und EN mit übersetzten Erläuterungen wiederverwendet. Die vorhandene Rasteransicht allein hebt die Bedienziele nicht hervor; die SVG-Overlays folgen dem bestehenden Muster und benötigen keine neue Build-Abhängigkeit. Bei Oberflächenänderungen Original und Overlay gemeinsam aktualisieren.
