@@ -568,7 +568,7 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </figure>
 </div>
 <ol type="1">
-<li><strong>Enable mobility and select the method:</strong> The screenshot shows mobility enabled and “Vereinfacht” (simplified) selected. A declaration including mobility must observe the requirements of the detailed method.</li>
+<li><strong>Enable mobility and select the method:</strong> The screenshot shows mobility enabled and “Vereinfacht” (simplified) selected. For the detailed method, mobility measures are entered in the <strong>klimaaktiv mobility tool</strong>. The resulting reduction factor for annual private-car travel is transferred to <strong>“Skalierung statistischer MIV”</strong> (<code>mob_pkm_factor</code>) in PEXL. <a href="https://www.klimaaktiv.at/publikationen/plus-energie-quartiere">Guide to the klimaaktiv positive-energy standard</a>.</li>
 <li><strong>Select the location:</strong> Check the municipality and mobility type or preset. The screenshot shows Vienna-Donaustadt and the available location types.</li>
 <li><strong>Derived indicators:</strong> Mobility region, annual private-car travel and the budget/context factor follow from the underlying assumptions. They are not measured project traffic data.</li>
 </ol>
@@ -597,30 +597,14 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <p><strong>External data and project inputs determine travel and vehicle stock. The hourly simulation connects these to the energy system.</strong></p>
 <div class="mobility-figure"><object type="image/svg+xml" data="../illustrations/mobility/calculation-en.svg" aria-label="Calculation of mobility energy flows"><a href="../illustrations/mobility/calculation-en.svg">Calculation of mobility energy flows</a></object></div>
 <p><a href="../illustrations/mobility/calculation-en.svg">Open full-size SVG</a>. Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Research / Expert
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>IN</strong> includes inputs and derived model quantities, <strong>SIM</strong> contains hourly quantities and <strong>OUT</strong> contains annual/results quantities. Colours indicate the functional role, not the table. Identifiers were checked against schema 1.13.3; cell locations can vary between tool versions.</p>
+<p>Variable names, units and recorded formulas are available under <a href="simulation-variables.html?version=1_14_1_dev#parameterkatalog">Simulation variables and parameters – schema 1.14.1_dev</a>. Diagram colours identify the functional role of each quantity.</p>
 <p>Statistical occupancy, regional travel distances, destination shares and location profiles form the data basis. <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Hourly e-mobility modelling methodology</a>.</p>
-</div>
-</div>
-</div>
 </section>
 <section id="bilanzgrenzen" class="level2">
 <h2 class="anchored" data-anchor-id="bilanzgrenzen">Physical balance and causation-based assessment</h2>
 <p><strong>The physical balance describes energy flows. The assessment balance attributes mobility demand and the budget reference to the district.</strong></p>
-<div class="mobility-figure"><object type="image/svg+xml" data="../illustrations/mobility/balances-en.svg" aria-label="Mobility demand, physical balance and assessment"><a href="../illustrations/mobility/balances-en.svg">Mobility demand, physical balance and assessment</a></object></div>
-<p><a href="../illustrations/mobility/balances-en.svg">Open full-size SVG</a>. Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.</p>
-<p><strong>Off-site charging is not local electricity supply. The mobility context factor is an assessment contribution, not an energy source.</strong> Arrows show relationships; their widths do not represent energy quantities.</p>
+<p><a href="../illustrations/mobility/balances-en.svg">Open the supplementary balance diagram</a>.</p>
+<p><strong>Off-site charging is not local electricity supply. The mobility context factor is an assessment contribution, not an energy source.</strong></p>
 </section>
 <section id="vehicle-stock-and-charging-infrastructure" class="level2">
 <h2 class="anchored" data-anchor-id="vehicle-stock-and-charging-infrastructure">Vehicle stock and charging infrastructure</h2>
@@ -694,7 +678,7 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </table>
 <p><strong>Usable storage capacity depends on vehicle presence, state of charge and minimum charge thresholds.</strong> Charging power and available time windows limit the energy transferred.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -703,9 +687,9 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>On-site charging, off-site charging and discharging have different minimum charge levels. In the inspected schema 1.13.3, bidirectional discharging is enabled for the residential group and disabled for work and retail. Check the tool version in use. Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.</p>
+<p>On-site charging, off-site charging and discharging have different minimum charge levels. In schema 1.14.1_dev, bidirectional discharging can be enabled for the residential group; it is disabled for work and retail. The formulas are available in the <a href="simulation-variables.html?version=1_14_1_dev#sim-Eev_Dflex_pot_res">SIM catalogue</a>. Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.</p>
 </div>
 </div>
 </div>

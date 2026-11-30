@@ -48,9 +48,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -566,23 +563,6 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <p>Key terms for modelling, simulation and assessment with PEXL. <a href="./simulation-variables.html">Look up variables, parameters and presets</a>.</p>
 <section id="begriffe" class="level2">
 <h2 class="anchored" data-anchor-id="begriffe">Terms</h2>
-<p>PEXL uses <strong>named ranges</strong> to assign important inputs and outputs unambiguously to their cells. Use a variable name from the catalogue to jump directly to its cell. <a href="https://support.microsoft.com/en-us/excel/get-started/define-and-use-names-in-formulas">Microsoft: Define and use names in formulas</a>.</p>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> First click <span class="excel-action">Entwicklerblätter</span> (developer sheets) in the <strong>Expertenmodus</strong> group at the far right of the ribbon to display <strong>IN</strong> (input) and <strong>OUT</strong> (output).</p>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/named-ranges/developer-sheets.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Display the input and output sheets using Entwicklerblätter (1)."><img src="../illustrations/named-ranges/developer-sheets.svg" class="img-fluid figure-img" width="330" alt="Display the input and output sheets using Entwicklerblätter (1)."></a></p>
-<figcaption>Display the input and output sheets using Entwicklerblätter (1).</figcaption>
-</figure>
-</div>
-<p>Paste the variable name, for example <code>NFA_total</code>, into the <strong>Name Box to the left of the formula bar (1)</strong> and press <strong>Enter</strong>. Excel selects the cell referenced by that name <strong>(2)</strong> on the input or output sheet, depending on the variable. The example selects <code>NFA_total</code> on <strong>IN</strong>. Enter only the name, without an <code>IN.</code> or <code>OUT.</code> prefix.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/named-ranges/name-box.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Name Box (1) and the cell selected through NFA_total on the input sheet (2)."><img src="../illustrations/named-ranges/name-box.svg" class="manual-figure img-fluid figure-img" alt="Name Box (1) and the cell selected through NFA_total on the input sheet (2)."></a></p>
-<figcaption>Name Box (1) and the cell selected through NFA_total on the input sheet (2).</figcaption>
-</figure>
-</div>
 <section id="areas-energy-and-boundaries" class="level3">
 <h3 class="anchored" data-anchor-id="areas-energy-and-boundaries">Areas, energy and boundaries</h3>
 <table class="caption-top table">
@@ -1387,38 +1367,6 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

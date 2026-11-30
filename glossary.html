@@ -48,9 +48,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -616,23 +613,6 @@ ul.task-list li input[type="checkbox"] {
 <p>Wichtige Begriffe für Modellierung, Simulation und Bewertung mit PEExcel. <a href="./simulation-variables.html">Variablen, Parameter und Presets nachschlagen</a>.</p>
 <section id="begriffe" class="level2">
 <h2 class="anchored" data-anchor-id="begriffe">Begriffe</h2>
-<p>PEExcel verwendet <strong>benannte Bereiche (Named Ranges)</strong>, um wichtige Eingaben und Ausgaben eindeutig ihren Zellen zuzuordnen. Über den Variablennamen aus dem Katalog kannst du direkt zur zugehörigen Zelle springen. <a href="https://support.microsoft.com/de-de/excel/get-started/define-and-use-names-in-formulas">Microsoft: Definieren und Verwenden von Namen in Excel</a>.</p>
-<div class="excel-operation">
-<p><strong>Wo im PEExcel?</strong> Zuerst im Menüband ganz rechts in der Gruppe <strong>Expertenmodus</strong> auf <span class="excel-action">Entwicklerblätter</span> klicken, um die Blätter <strong>IN</strong> (Input) und <strong>OUT</strong> (Output) anzuzeigen.</p>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="illustrations/named-ranges/developer-sheets.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Über „Entwicklerblätter“ (1) die Input- und Output-Blätter anzeigen."><img src="illustrations/named-ranges/developer-sheets.svg" class="img-fluid figure-img" width="330" alt="Über „Entwicklerblätter“ (1) die Input- und Output-Blätter anzeigen."></a></p>
-<figcaption>Über „Entwicklerblätter“ (1) die Input- und Output-Blätter anzeigen.</figcaption>
-</figure>
-</div>
-<p>Kopiere den Variablennamen, zum Beispiel <code>NFA_total</code>, in das <strong>Namensfeld links neben der Bearbeitungsleiste (1)</strong> und drücke <strong>Enter</strong>. Excel springt zur Zelle, auf die dieser Name verweist <strong>(2)</strong> – je nach Variable im Input- oder Output-Blatt. Im Beispiel wird <code>NFA_total</code> im Blatt <strong>IN</strong> ausgewählt. Gib nur den Namen ein, ohne <code>IN.</code> oder <code>OUT.</code> davor.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="illustrations/named-ranges/name-box.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Namensfeld (1) und die über NFA_total ausgewählte Zelle im Input-Blatt (2)."><img src="illustrations/named-ranges/name-box.svg" class="manual-figure img-fluid figure-img" alt="Namensfeld (1) und die über NFA_total ausgewählte Zelle im Input-Blatt (2)."></a></p>
-<figcaption>Namensfeld (1) und die über NFA_total ausgewählte Zelle im Input-Blatt (2).</figcaption>
-</figure>
-</div>
 <section id="flächen-energie-und-bilanzgrenzen" class="level3">
 <h3 class="anchored" data-anchor-id="flächen-energie-und-bilanzgrenzen">Flächen, Energie und Bilanzgrenzen</h3>
 <table class="caption-top table">
@@ -1444,38 +1424,6 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -515,8 +518,19 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#variablen-finden" id="toc-variablen-finden" class="nav-link active" data-scroll-target="#variablen-finden">Find variables in PEXL</a>
+  <ul class="collapse">
+  <li><a href="#in-and-out-named-ranges" id="toc-in-and-out-named-ranges" class="nav-link" data-scroll-target="#in-and-out-named-ranges">IN and OUT: named ranges</a></li>
+  <li><a href="#sim-simulation-table-column-names" id="toc-sim-simulation-table-column-names" class="nav-link" data-scroll-target="#sim-simulation-table-column-names">SIM: simulation table column names</a></li>
+  </ul></li>
+  <li><a href="#kataloge" id="toc-kataloge" class="nav-link" data-scroll-target="#kataloge">Catalogues and presets</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -548,8 +562,37 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 
 <p>The <strong>version selector applies jointly to IN, OUT, SIM and presets</strong>. Choose your PEXL tool version. Search and domain filters work independently within each section.</p>
 <p><a href="#parameterkatalog">IN: Inputs</a> · <a href="#kennzahlenkatalog">OUT: Results</a> · <a href="#simulationsvariablen">SIM: Time series</a> · <a href="#presetkatalog">Preset finder</a></p>
-<p><strong>IN</strong> contains inputs and derived input quantities, <strong>OUT</strong> results and auxiliary quantities. <strong>SIM</strong> documents time-resolved simulation variables and recorded formulas. SIM names identify time-series columns and are not automatically Excel named ranges. These are definitions, not calculated project values. A missing unit does not mean dimensionless. A definition does not guarantee that every export contains that variable.</p>
-<p><strong>Metadaten anzeigen</strong> (show metadata) reveals assignments, descriptions, formulas and cell references where recorded. Workbook labels and catalogue controls retain the original German wording. <a href="./glossary.html#begriffe">Find variables using the Excel Name Box</a>.</p>
+<p><strong>IN</strong> contains inputs and derived input quantities, <strong>OUT</strong> results and auxiliary quantities. <strong>SIM</strong> documents time-resolved simulation variables and recorded formulas. SIM identifiers are the column names of the Excel table <code>SIM</code>. These are definitions, not calculated project values. A missing unit does not mean dimensionless. A definition does not guarantee that every export contains that variable.</p>
+<p><strong>Metadaten anzeigen</strong> (show metadata) reveals assignments, descriptions, formulas and cell references where recorded. Workbook labels and catalogue controls retain the original German wording. <a href="#variablen-finden">Find variables using the Excel Name Box</a>.</p>
+<section id="variablen-finden" class="level2">
+<h2 class="anchored" data-anchor-id="variablen-finden">Find variables in PEXL</h2>
+<section id="in-and-out-named-ranges" class="level3">
+<h3 class="anchored" data-anchor-id="in-and-out-named-ranges">IN and OUT: named ranges</h3>
+<p>PEXL uses <strong>named ranges</strong> to assign important inputs and outputs unambiguously to their cells. Use a variable name from the catalogue to jump directly to its cell. <a href="https://support.microsoft.com/en-us/excel/get-started/define-and-use-names-in-formulas">Microsoft: Define and use names in formulas</a>.</p>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> First click <span class="excel-action">Entwicklerblätter</span> (developer sheets) in the <strong>Expertenmodus</strong> group at the far right of the ribbon to display <strong>IN</strong> (input) and <strong>OUT</strong> (output).</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/named-ranges/developer-sheets.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Display the input and output sheets using Entwicklerblätter (1)."><img src="../illustrations/named-ranges/developer-sheets.svg" class="img-fluid figure-img" width="330" alt="Display the input and output sheets using Entwicklerblätter (1)."></a></p>
+<figcaption>Display the input and output sheets using Entwicklerblätter (1).</figcaption>
+</figure>
+</div>
+<p>Paste the variable name, for example <code>NFA_total</code>, into the <strong>Name Box to the left of the formula bar (1)</strong> and press <strong>Enter</strong>. Excel selects the cell referenced by that name <strong>(2)</strong> on the input or output sheet, depending on the variable. The example selects <code>NFA_total</code> on <strong>IN</strong>. Enter only the name, without an <code>IN.</code> or <code>OUT.</code> prefix.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/named-ranges/name-box.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Name Box (1) and the cell selected through NFA_total on the input sheet (2)."><img src="../illustrations/named-ranges/name-box.svg" class="manual-figure img-fluid figure-img" alt="Name Box (1) and the cell selected through NFA_total on the input sheet (2)."></a></p>
+<figcaption>Name Box (1) and the cell selected through NFA_total on the input sheet (2).</figcaption>
+</figure>
+</div>
+</section>
+<section id="sim-simulation-table-column-names" class="level3">
+<h3 class="anchored" data-anchor-id="sim-simulation-table-column-names">SIM: simulation table column names</h3>
+<p>Variable names in the SIM catalogue are the <strong>column names of the Excel table <code>SIM</code></strong>. Each name appears in the table header, for example <code>EV_maxpower</code>. Formulas can refer to these columns through structured references such as <code>SIM[EV_maxpower]</code>. Column names are not standalone named ranges; the Name Box navigation described above applies to named IN/OUT ranges.</p>
+</section>
+</section>
+<section id="kataloge" class="level2">
+<h2 class="anchored" data-anchor-id="kataloge">Catalogues and presets</h2>
 <p>Presets set several inputs together. The catalogue opens with the current PEXL version. Select the version of your verification tool to look up its stored values. The <a href="./presets.html">guide</a> explains selection in the tool.</p>
 <p><strong>Reading the tables:</strong> Open an input group, then a preset’s values. Blank cells mean <strong>do not set</strong>; existing inputs remain. An explicit zero is applied. Numbers show stored values: a share of <code>0.3</code> means 30%, and an efficiency of <code>4.5</code> means 450%.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Caution">
@@ -95786,6 +95829,7 @@ Ja <span class="text-muted">[bool] · G4</span>
 <script src="../output-catalog.js?v=shared-reference-1"></script>
 
 
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -96291,6 +96335,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

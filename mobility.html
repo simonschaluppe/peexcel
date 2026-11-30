@@ -618,7 +618,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <ol type="1">
-<li><strong>MIV und Berechnungsverfahren:</strong> Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für einen Nachweis mit Mobilität sind die Anforderungen des detaillierten Verfahrens zu beachten.</li>
+<li><strong>MIV und Berechnungsverfahren:</strong> Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für das detaillierte Verfahren werden die Mobilitätsmaßnahmen im <strong>klimaaktiv Mobilitätstool</strong> erfasst. Der dort ermittelte Reduktionsfaktor der jährlichen MIV-Fahrleistung wird in PEExcel unter <strong>„Skalierung statistischer MIV“</strong> (<code>mob_pkm_factor</code>) übernommen. <a href="https://www.klimaaktiv.at/publikationen/plus-energie-quartiere">Leitfaden zum klimaaktiv Plus-Energie-Standard</a>.</li>
 <li><strong>Standortauswahl:</strong> Gemeinde und Mobilitätstyp beziehungsweise Vorauswahl prüfen. Der Ausschnitt zeigt Wien-Donaustadt und die verfügbaren Standorttypen.</li>
 <li><strong>Abgeleitete Kennwerte:</strong> Mobilitätsregion, jährliche MIV-Fahrleistung und Budget/Kontextfaktor werden aus den zugrunde liegenden Annahmen bestimmt. Sie sind keine gemessenen Verkehrsdaten des Projekts.</li>
 </ol>
@@ -647,30 +647,14 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Datengrundlagen und Projekteingaben bestimmen Fahrleistung und Fahrzeugbestand. Die stündliche Simulation verknüpft diese mit dem Energiesystem.</strong></p>
 <div class="mobility-figure"><object type="image/svg+xml" data="illustrations/mobility/calculation-de.svg" aria-label="Berechnung der Mobilitätsenergieflüsse"><a href="illustrations/mobility/calculation-de.svg">Berechnung der Mobilitätsenergieflüsse</a></object></div>
 <p><a href="illustrations/mobility/calculation-de.svg">SVG in Großansicht</a>. Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Forschung / Experte
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>IN</strong> umfasst Eingaben und abgeleitete Modellgrößen, <strong>SIM</strong> stündliche Größen und <strong>OUT</strong> Jahres- beziehungsweise Ergebnisgrößen. Die Farbe kennzeichnet die fachliche Funktion, nicht die Tabelle. Feldkennungen wurden mit Schema 1.13.3 abgeglichen; Zellpositionen können sich zwischen Toolversionen ändern.</p>
+<p>Variablennamen, Einheiten und hinterlegte Formeln stehen unter <a href="simulation-variables.html?version=1_14_1_dev#parameterkatalog">Simulationsvariablen und Parameter – Schema 1.14.1_dev</a>. Die Farben der Grafik kennzeichnen die fachliche Funktion der Größen.</p>
 <p>Statistische Belegung, regionale Fahrleistungen, Zielverkehrsanteile und Ortsprofile bilden die Datengrundlage. <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Methodische Vertiefung zur stündlichen E-Mobilitätsmodellierung</a>.</p>
-</div>
-</div>
-</div>
 </section>
 <section id="bilanzgrenzen" class="level2">
 <h2 class="anchored" data-anchor-id="bilanzgrenzen">Physische Bilanz und verursacherbezogene Bewertung</h2>
 <p><strong>Die physische Bilanz beschreibt Energieflüsse. Die Bewertungsbilanz ordnet Mobilitätsbedarf und Budgetbezug dem Quartier zu.</strong></p>
-<div class="mobility-figure"><object type="image/svg+xml" data="illustrations/mobility/balances-de.svg" aria-label="Mobilitätsbedarf, physische Bilanz und Bewertung"><a href="illustrations/mobility/balances-de.svg">Mobilitätsbedarf, physische Bilanz und Bewertung</a></object></div>
-<p><a href="illustrations/mobility/balances-de.svg">SVG in Großansicht</a>. Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.</p>
-<p><strong>Externe Ladung ist keine lokale Stromdeckung. Der Mobilitäts-Kontextfaktor ist ein Bewertungsbeitrag und keine Energiequelle.</strong> Die Pfeile zeigen Zusammenhänge; ihre Breite stellt keine Energiemenge dar.</p>
+<p><a href="illustrations/mobility/balances-de.svg">Ergänzende Bilanzgrafik öffnen</a>.</p>
+<p><strong>Externe Ladung ist keine lokale Stromdeckung. Der Mobilitäts-Kontextfaktor ist ein Bewertungsbeitrag und keine Energiequelle.</strong></p>
 </section>
 <section id="fahrzeugbestand-und-ladeinfrastruktur" class="level2">
 <h2 class="anchored" data-anchor-id="fahrzeugbestand-und-ladeinfrastruktur">Fahrzeugbestand und Ladeinfrastruktur</h2>
@@ -744,7 +728,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p><strong>Die nutzbare Speicherkapazität hängt von Fahrzeuganwesenheit, Ladezustand und Mindestladeständen ab.</strong> Ladeleistung und verfügbare Zeitfenster begrenzen die übertragbare Energie.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -753,9 +737,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. Im geprüften Schema 1.13.3 ist bidirektionale Entladung für die Wohngruppe aktiviert, für Arbeit und Handel deaktiviert. Die eingesetzte Toolversion prüfen. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.</p>
+<p>Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. In Schema 1.14.1_dev ist bidirektionale Entladung für die Wohngruppe schaltbar; für Arbeit und Handel ist sie deaktiviert. Die zugehörigen Formeln stehen im <a href="simulation-variables.html?version=1_14_1_dev#sim-Eev_Dflex_pot_res">SIM-Katalog</a>. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.</p>
 </div>
 </div>
 </div>

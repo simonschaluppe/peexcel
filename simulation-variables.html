@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -571,8 +574,19 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Auf dieser Seite</h2>
+   
+  <ul>
+  <li><a href="#variablen-finden" id="toc-variablen-finden" class="nav-link active" data-scroll-target="#variablen-finden">Variablen im PEExcel finden</a>
+  <ul class="collapse">
+  <li><a href="#in-und-out-benannte-bereiche" id="toc-in-und-out-benannte-bereiche" class="nav-link" data-scroll-target="#in-und-out-benannte-bereiche">IN und OUT: benannte Bereiche</a></li>
+  <li><a href="#sim-spaltennamen-der-simulationstabelle" id="toc-sim-spaltennamen-der-simulationstabelle" class="nav-link" data-scroll-target="#sim-spaltennamen-der-simulationstabelle">SIM: Spaltennamen der Simulationstabelle</a></li>
+  </ul></li>
+  <li><a href="#kataloge" id="toc-kataloge" class="nav-link" data-scroll-target="#kataloge">Kataloge und Presets</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -598,8 +612,37 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Die <strong>Versionsauswahl gilt gemeinsam für IN, OUT, SIM und Presets</strong>. Wähle die Version deines PEExcel-Tools. Die Suche und Domänenfilter lassen sich innerhalb jedes Bereichs unabhängig verwenden.</p>
 <p><a href="#parameterkatalog">IN: Eingaben</a> · <a href="#kennzahlenkatalog">OUT: Ergebnisse</a> · <a href="#simulationsvariablen">SIM: Zeitreihen</a> · <a href="#presetkatalog">Preset-Finder</a></p>
-<p><strong>IN</strong> enthält Eingaben und abgeleitete Eingangsgrößen, <strong>OUT</strong> Ergebnis- und Hilfsgrößen. <strong>SIM</strong> dokumentiert die zeitaufgelösten Simulationsvariablen einschließlich hinterlegter Formeln. SIM-Bezeichnungen sind Zeitreihen- bzw. Spaltennamen und nicht automatisch Excel-Named-Ranges. Die Kataloge enthalten Definitionen, keine berechneten Projektwerte. Fehlende Einheiten bedeuten nicht „dimensionslos“. Ein Schemaeintrag garantiert nicht, dass jeder Export diese Variable enthält.</p>
-<p>Unter <strong>Metadaten anzeigen</strong> stehen Zuordnungen, Beschreibungen sowie Formeln oder Zellreferenzen, soweit im Schema hinterlegt. <a href="./glossary.html#begriffe">Variablen über das Excel-Namensfeld finden</a>.</p>
+<p><strong>IN</strong> enthält Eingaben und abgeleitete Eingangsgrößen, <strong>OUT</strong> Ergebnis- und Hilfsgrößen. <strong>SIM</strong> dokumentiert die zeitaufgelösten Simulationsvariablen einschließlich hinterlegter Formeln. Die SIM-Bezeichnungen entsprechen den Spaltennamen der Excel-Tabelle <code>SIM</code>. Die Kataloge enthalten Definitionen, keine berechneten Projektwerte. Fehlende Einheiten bedeuten nicht „dimensionslos“. Ein Schemaeintrag garantiert nicht, dass jeder Export diese Variable enthält.</p>
+<p>Unter <strong>Metadaten anzeigen</strong> stehen Zuordnungen, Beschreibungen sowie Formeln oder Zellreferenzen, soweit im Schema hinterlegt. <a href="#variablen-finden">Variablen über das Excel-Namensfeld finden</a>.</p>
+<section id="variablen-finden" class="level2">
+<h2 class="anchored" data-anchor-id="variablen-finden">Variablen im PEExcel finden</h2>
+<section id="in-und-out-benannte-bereiche" class="level3">
+<h3 class="anchored" data-anchor-id="in-und-out-benannte-bereiche">IN und OUT: benannte Bereiche</h3>
+<p>PEExcel verwendet <strong>benannte Bereiche (Named Ranges)</strong>, um wichtige Eingaben und Ausgaben eindeutig ihren Zellen zuzuordnen. Über den Variablennamen aus dem Katalog kannst du direkt zur zugehörigen Zelle springen. <a href="https://support.microsoft.com/de-de/excel/get-started/define-and-use-names-in-formulas">Microsoft: Definieren und Verwenden von Namen in Excel</a>.</p>
+<div class="excel-operation">
+<p><strong>Wo im PEExcel?</strong> Zuerst im Menüband ganz rechts in der Gruppe <strong>Expertenmodus</strong> auf <span class="excel-action">Entwicklerblätter</span> klicken, um die Blätter <strong>IN</strong> (Input) und <strong>OUT</strong> (Output) anzuzeigen.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/named-ranges/developer-sheets.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Über „Entwicklerblätter“ (1) die Input- und Output-Blätter anzeigen."><img src="illustrations/named-ranges/developer-sheets.svg" class="img-fluid figure-img" width="330" alt="Über „Entwicklerblätter“ (1) die Input- und Output-Blätter anzeigen."></a></p>
+<figcaption>Über „Entwicklerblätter“ (1) die Input- und Output-Blätter anzeigen.</figcaption>
+</figure>
+</div>
+<p>Kopiere den Variablennamen, zum Beispiel <code>NFA_total</code>, in das <strong>Namensfeld links neben der Bearbeitungsleiste (1)</strong> und drücke <strong>Enter</strong>. Excel springt zur Zelle, auf die dieser Name verweist <strong>(2)</strong> – je nach Variable im Input- oder Output-Blatt. Im Beispiel wird <code>NFA_total</code> im Blatt <strong>IN</strong> ausgewählt. Gib nur den Namen ein, ohne <code>IN.</code> oder <code>OUT.</code> davor.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/named-ranges/name-box.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Namensfeld (1) und die über NFA_total ausgewählte Zelle im Input-Blatt (2)."><img src="illustrations/named-ranges/name-box.svg" class="manual-figure img-fluid figure-img" alt="Namensfeld (1) und die über NFA_total ausgewählte Zelle im Input-Blatt (2)."></a></p>
+<figcaption>Namensfeld (1) und die über NFA_total ausgewählte Zelle im Input-Blatt (2).</figcaption>
+</figure>
+</div>
+</section>
+<section id="sim-spaltennamen-der-simulationstabelle" class="level3">
+<h3 class="anchored" data-anchor-id="sim-spaltennamen-der-simulationstabelle">SIM: Spaltennamen der Simulationstabelle</h3>
+<p>Die Variablennamen im SIM-Katalog sind die <strong>Spaltennamen der Excel-Tabelle <code>SIM</code></strong>. Der jeweilige Name steht in der Kopfzeile der Tabelle, beispielsweise <code>EV_maxpower</code>. Formeln können diese Spalten über strukturierte Tabellenbezüge wie <code>SIM[EV_maxpower]</code> ansprechen. Die Spaltennamen sind keine eigenständigen benannten Bereiche; die oben beschriebene Navigation über das Namensfeld bezieht sich auf die benannten IN-/OUT-Bereiche.</p>
+</section>
+</section>
+<section id="kataloge" class="level2">
+<h2 class="anchored" data-anchor-id="kataloge">Kataloge und Presets</h2>
 <p>Presets setzen mehrere Eingaben gemeinsam. Der Katalog öffnet mit der aktuellen PEXL-Version. Wähle bei Bedarf die Version deines Nachweistools, um die dort hinterlegten Werte nachzuschlagen. Die <a href="./presets.html">Bedienanleitung</a> erklärt die Auswahl im Tool.</p>
 <p><strong>So liest du die Tabellen:</strong> Öffne eine Eingabegruppe und anschließend die Wertebelegung eines Presets. Leere Zellen bedeuten <strong>nicht setzen</strong>; bestehende Eingaben bleiben erhalten. Eine ausdrücklich eingetragene Null wird dagegen übernommen. Zahlen sind als gespeicherte Werte dargestellt: Ein Anteil von <code>0.3</code> entspricht 30 %, eine Effizienz von <code>4.5</code> entspricht 450 %.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Achtung">
@@ -95835,6 +95878,7 @@ Ja <span class="text-muted">[bool] · G4</span>
 <script src="output-catalog.js?v=shared-reference-1"></script>
 
 
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -96347,6 +96391,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
