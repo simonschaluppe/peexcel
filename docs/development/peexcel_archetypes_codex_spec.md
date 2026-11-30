@@ -150,7 +150,7 @@ Bestehende Datenstrukturen und Schnittstellen wiederverwenden und den zusätzlic
 - warum die vorhandenen Strukturen oder Schnittstellen dafür nicht ausreichen,
 - welchen zusätzlichen Pflegeaufwand sie verursacht, einschließlich Erzeugung, Aktualisierung, Kompatibilität und Tests.
 
-Diese Begründung gilt auch für automatisch generierte Artefakte wie `catalog.json` und `preset_options.json`; ihre Nennung in diesem Plan ersetzt die Begründung nicht. Jede Erweiterung des Arbeitsablaufs muss im ausführbaren How-to-Notebook nachvollziehbar sein. Das Notebook ist Teil der Abnahme, eine README allein genügt nicht.
+Diese Begründung gilt auch für automatisch generierte Artefakte wie `catalog.json` und `preset_options.json`; ihre Nennung in diesem Plan ersetzt die Begründung nicht.
 
 ## Nicht jetzt
 
