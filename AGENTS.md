@@ -14,10 +14,8 @@ Diese Leitlinien gelten für das gesamte Repository.
 - Bestehende Datenstrukturen und Schnittstellen wiederverwenden. Neue Strukturen sowie zusätzlichen Review- und Wartungsaufwand möglichst gering halten.
 - Jede neue persistierte Datenstruktur oder öffentliche Schnittstelle im Implementierungsvorschlag nachvollziehbar begründen: konkreter Nutzen, warum vorhandene Alternativen nicht ausreichen und zusätzlicher Pflegeaufwand einschließlich Erzeugung, Aktualisierung, Kompatibilität und Tests. Das gilt auch für automatisch generierte Artefakte.
 
-## Ausführbare How-to-Notebooks
+## Notebooks und Online-Tutorials
 
-- Für jeden neuen oder erweiterten Arbeitsablauf ein ausführbares `notebooks/howto_*.ipynb` erstellen oder ein passendes bestehendes Notebook aktualisieren.
-- Das Notebook erklärt den vollständigen betroffenen Arbeitsablauf und die Erweiterungen mit nachvollziehbaren Beispielen.
+- Neue How-to-Notebooks nur bei konkretem didaktischem Bedarf oder ausdrücklichem Auftrag erstellen; Änderungen erfordern nicht pauschal ein Notebook.
 - Dieselben Implementierungsfunktionen wie Anwendung, Skript oder CLI verwenden; keine zweite Implementierung im Notebook pflegen.
-- Das Notebook ist Teil der Abnahme. Eine README allein genügt nicht.
 - Online-Tutorials: reine Vorbereitungszellen (Imports, Repository-Suche, Pfadeinrichtung) standardmäßig einklappen; Beschriftung „Vorbereitung für lokale Ausführung“ bzw. „Setup for local execution“. Inhaltliche Codezellen standardmäßig sichtbar lassen (`code-fold: false` auf Dokumentebene, `#| code-fold: true` nur für Setup). Gemischte Zellen trennen, damit Datenimport, Beispielparameter, Analyse und Diagrammerzeugung sichtbar bleiben. Ausführbaren Code und gespeicherte Ergebnisse erhalten; dieselbe Darstellung gilt für neue und überarbeitete Tutorials und ihre Downloads.
