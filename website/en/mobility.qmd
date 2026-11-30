@@ -26,7 +26,7 @@ The **hourly simulation** complements this assessment: it calculates charging fl
 
 ![Calculation method, location selection and derived mobility indicators. Blue frames: input; green frames: result.](../illustrations/mobility/inputs-location.svg){.mobility-input-figure}
 
-1. **Enable mobility and select the method:** The screenshot shows mobility enabled and “Vereinfacht” (simplified) selected. A declaration including mobility must observe the requirements of the detailed method.
+1. **Enable mobility and select the method:** The screenshot shows mobility enabled and “Vereinfacht” (simplified) selected. For the detailed method, mobility measures are entered in the **klimaaktiv mobility tool**. The resulting reduction factor for annual private-car travel is transferred to **“Skalierung statistischer MIV”** (`mob_pkm_factor`) in PEXL. [Guide to the klimaaktiv positive-energy standard](https://www.klimaaktiv.at/publikationen/plus-energie-quartiere).
 2. **Select the location:** Check the municipality and mobility type or preset. The screenshot shows Vienna-Donaustadt and the available location types.
 3. **Derived indicators:** Mobility region, annual private-car travel and the budget/context factor follow from the underlying assumptions. They are not measured project traffic data.
 
@@ -42,23 +42,17 @@ The **hourly simulation** complements this assessment: it calculates charging fl
 
 [Open full-size SVG](../illustrations/mobility/calculation-en.svg). Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.
 
-::: {.callout-note collapse=true title="Research / Expert"}
-**IN** includes inputs and derived model quantities, **SIM** contains hourly quantities and **OUT** contains annual/results quantities. Colours indicate the functional role, not the table. Identifiers were checked against schema 1.13.3; cell locations can vary between tool versions.
+Variable names, units and recorded formulas are available under [Simulation variables and parameters – schema 1.14.1_dev](simulation-variables.html?version=1_14_1_dev#parameterkatalog). Diagram colours identify the functional role of each quantity.
 
 Statistical occupancy, regional travel distances, destination shares and location profiles form the data basis. [Hourly e-mobility modelling methodology](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
-:::
 
 ## Physical balance and causation-based assessment {#bilanzgrenzen}
 
 **The physical balance describes energy flows. The assessment balance attributes mobility demand and the budget reference to the district.**
 
-```{=html}
-<div class="mobility-figure"><object type="image/svg+xml" data="../illustrations/mobility/balances-en.svg" aria-label="Mobility demand, physical balance and assessment"><a href="../illustrations/mobility/balances-en.svg">Mobility demand, physical balance and assessment</a></object></div>
-```
+[Open the supplementary balance diagram](../illustrations/mobility/balances-en.svg).
 
-[Open full-size SVG](../illustrations/mobility/balances-en.svg). Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.
-
-**Off-site charging is not local electricity supply. The mobility context factor is an assessment contribution, not an energy source.** Arrows show relationships; their widths do not represent energy quantities.
+**Off-site charging is not local electricity supply. The mobility context factor is an assessment contribution, not an energy source.**
 
 ## Vehicle stock and charging infrastructure
 
@@ -102,7 +96,7 @@ Departing vehicles are still present during the current hour. Arriving vehicles 
 **Usable storage capacity depends on vehicle presence, state of charge and minimum charge thresholds.** Charging power and available time windows limit the energy transferred.
 
 ::: {.callout-note collapse=true title="Research / Expert"}
-On-site charging, off-site charging and discharging have different minimum charge levels. In the inspected schema 1.13.3, bidirectional discharging is enabled for the residential group and disabled for work and retail. Check the tool version in use. Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.
+On-site charging, off-site charging and discharging have different minimum charge levels. In schema 1.14.1_dev, bidirectional discharging can be enabled for the residential group; it is disabled for work and retail. The formulas are available in the [SIM catalogue](simulation-variables.html?version=1_14_1_dev#sim-Eev_Dflex_pot_res). Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.
 :::
 
 ![On-site and off-site minimum charge levels, bidirectional use and simultaneity.](../illustrations/mobility/inputs-thresholds.svg){.mobility-input-figure}

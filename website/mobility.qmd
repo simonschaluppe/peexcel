@@ -26,7 +26,7 @@ Die **stündliche Simulation** ergänzt diese Bewertung: Sie berechnet Ladeflüs
 
 ![Berechnungsverfahren, Standortauswahl und abgeleitete Mobilitätskennwerte. Blaue Rahmen: Eingabe; grüne Rahmen: Ergebnis.](illustrations/mobility/inputs-location.svg){.mobility-input-figure}
 
-1. **MIV und Berechnungsverfahren:** Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für einen Nachweis mit Mobilität sind die Anforderungen des detaillierten Verfahrens zu beachten.
+1. **MIV und Berechnungsverfahren:** Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für das detaillierte Verfahren werden die Mobilitätsmaßnahmen im **klimaaktiv Mobilitätstool** erfasst. Der dort ermittelte Reduktionsfaktor der jährlichen MIV-Fahrleistung wird in PEExcel unter **„Skalierung statistischer MIV“** (`mob_pkm_factor`) übernommen. [Leitfaden zum klimaaktiv Plus-Energie-Standard](https://www.klimaaktiv.at/publikationen/plus-energie-quartiere).
 2. **Standortauswahl:** Gemeinde und Mobilitätstyp beziehungsweise Vorauswahl prüfen. Der Ausschnitt zeigt Wien-Donaustadt und die verfügbaren Standorttypen.
 3. **Abgeleitete Kennwerte:** Mobilitätsregion, jährliche MIV-Fahrleistung und Budget/Kontextfaktor werden aus den zugrunde liegenden Annahmen bestimmt. Sie sind keine gemessenen Verkehrsdaten des Projekts.
 
@@ -42,23 +42,17 @@ Die **stündliche Simulation** ergänzt diese Bewertung: Sie berechnet Ladeflüs
 
 [SVG in Großansicht](illustrations/mobility/calculation-de.svg). Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.
 
-::: {.callout-note collapse=true title="Forschung / Experte"}
-**IN** umfasst Eingaben und abgeleitete Modellgrößen, **SIM** stündliche Größen und **OUT** Jahres- beziehungsweise Ergebnisgrößen. Die Farbe kennzeichnet die fachliche Funktion, nicht die Tabelle. Feldkennungen wurden mit Schema 1.13.3 abgeglichen; Zellpositionen können sich zwischen Toolversionen ändern.
+Variablennamen, Einheiten und hinterlegte Formeln stehen unter [Simulationsvariablen und Parameter – Schema 1.14.1_dev](simulation-variables.html?version=1_14_1_dev#parameterkatalog). Die Farben der Grafik kennzeichnen die fachliche Funktion der Größen.
 
 Statistische Belegung, regionale Fahrleistungen, Zielverkehrsanteile und Ortsprofile bilden die Datengrundlage. [Methodische Vertiefung zur stündlichen E-Mobilitätsmodellierung](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
-:::
 
 ## Physische Bilanz und verursacherbezogene Bewertung {#bilanzgrenzen}
 
 **Die physische Bilanz beschreibt Energieflüsse. Die Bewertungsbilanz ordnet Mobilitätsbedarf und Budgetbezug dem Quartier zu.**
 
-```{=html}
-<div class="mobility-figure"><object type="image/svg+xml" data="illustrations/mobility/balances-de.svg" aria-label="Mobilitätsbedarf, physische Bilanz und Bewertung"><a href="illustrations/mobility/balances-de.svg">Mobilitätsbedarf, physische Bilanz und Bewertung</a></object></div>
-```
+[Ergänzende Bilanzgrafik öffnen](illustrations/mobility/balances-de.svg).
 
-[SVG in Großansicht](illustrations/mobility/balances-de.svg). Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.
-
-**Externe Ladung ist keine lokale Stromdeckung. Der Mobilitäts-Kontextfaktor ist ein Bewertungsbeitrag und keine Energiequelle.** Die Pfeile zeigen Zusammenhänge; ihre Breite stellt keine Energiemenge dar.
+**Externe Ladung ist keine lokale Stromdeckung. Der Mobilitäts-Kontextfaktor ist ein Bewertungsbeitrag und keine Energiequelle.**
 
 ## Fahrzeugbestand und Ladeinfrastruktur
 
@@ -102,7 +96,7 @@ Abfahrende Fahrzeuge sind in der aktuellen Stunde noch anwesend. Ankommende Fahr
 **Die nutzbare Speicherkapazität hängt von Fahrzeuganwesenheit, Ladezustand und Mindestladeständen ab.** Ladeleistung und verfügbare Zeitfenster begrenzen die übertragbare Energie.
 
 ::: {.callout-note collapse=true title="Forschung / Experte"}
-Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. Im geprüften Schema 1.13.3 ist bidirektionale Entladung für die Wohngruppe aktiviert, für Arbeit und Handel deaktiviert. Die eingesetzte Toolversion prüfen. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.
+Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. In Schema 1.14.1_dev ist bidirektionale Entladung für die Wohngruppe schaltbar; für Arbeit und Handel ist sie deaktiviert. Die zugehörigen Formeln stehen im [SIM-Katalog](simulation-variables.html?version=1_14_1_dev#sim-Eev_Dflex_pot_res). Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.
 :::
 
 ![Lokale und externe Mindestladestände, bidirektionale Nutzung und Gleichzeitigkeit.](illustrations/mobility/inputs-thresholds.svg){.mobility-input-figure}

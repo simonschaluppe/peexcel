@@ -6,9 +6,31 @@ Die **Versionsauswahl gilt gemeinsam für IN, OUT, SIM und Presets**. Wähle die
 
 [IN: Eingaben](#parameterkatalog) · [OUT: Ergebnisse](#kennzahlenkatalog) · [SIM: Zeitreihen](#simulationsvariablen) · [Preset-Finder](#presetkatalog)
 
-**IN** enthält Eingaben und abgeleitete Eingangsgrößen, **OUT** Ergebnis- und Hilfsgrößen. **SIM** dokumentiert die zeitaufgelösten Simulationsvariablen einschließlich hinterlegter Formeln. SIM-Bezeichnungen sind Zeitreihen- bzw. Spaltennamen und nicht automatisch Excel-Named-Ranges. Die Kataloge enthalten Definitionen, keine berechneten Projektwerte. Fehlende Einheiten bedeuten nicht „dimensionslos“. Ein Schemaeintrag garantiert nicht, dass jeder Export diese Variable enthält.
+**IN** enthält Eingaben und abgeleitete Eingangsgrößen, **OUT** Ergebnis- und Hilfsgrößen. **SIM** dokumentiert die zeitaufgelösten Simulationsvariablen einschließlich hinterlegter Formeln. Die SIM-Bezeichnungen entsprechen den Spaltennamen der Excel-Tabelle `SIM`. Die Kataloge enthalten Definitionen, keine berechneten Projektwerte. Fehlende Einheiten bedeuten nicht „dimensionslos“. Ein Schemaeintrag garantiert nicht, dass jeder Export diese Variable enthält.
 
-Unter **Metadaten anzeigen** stehen Zuordnungen, Beschreibungen sowie Formeln oder Zellreferenzen, soweit im Schema hinterlegt. [Variablen über das Excel-Namensfeld finden](glossary.qmd#begriffe).
+Unter **Metadaten anzeigen** stehen Zuordnungen, Beschreibungen sowie Formeln oder Zellreferenzen, soweit im Schema hinterlegt. [Variablen über das Excel-Namensfeld finden](#variablen-finden).
+
+## Variablen im PEExcel finden {#variablen-finden}
+
+### IN und OUT: benannte Bereiche
+
+PEExcel verwendet **benannte Bereiche (Named Ranges)**, um wichtige Eingaben und Ausgaben eindeutig ihren Zellen zuzuordnen. Über den Variablennamen aus dem Katalog kannst du direkt zur zugehörigen Zelle springen. [Microsoft: Definieren und Verwenden von Namen in Excel](https://support.microsoft.com/de-de/excel/get-started/define-and-use-names-in-formulas).
+
+::: {.excel-operation}
+**Wo im PEExcel?** Zuerst im Menüband ganz rechts in der Gruppe **Expertenmodus** auf [Entwicklerblätter]{.excel-action} klicken, um die Blätter **IN** (Input) und **OUT** (Output) anzuzeigen.
+:::
+
+![Über „Entwicklerblätter“ (1) die Input- und Output-Blätter anzeigen.](illustrations/named-ranges/developer-sheets.svg){width=330px}
+
+Kopiere den Variablennamen, zum Beispiel `NFA_total`, in das **Namensfeld links neben der Bearbeitungsleiste (1)** und drücke **Enter**. Excel springt zur Zelle, auf die dieser Name verweist **(2)** – je nach Variable im Input- oder Output-Blatt. Im Beispiel wird `NFA_total` im Blatt **IN** ausgewählt. Gib nur den Namen ein, ohne `IN.` oder `OUT.` davor.
+
+![Namensfeld (1) und die über NFA_total ausgewählte Zelle im Input-Blatt (2).](illustrations/named-ranges/name-box.svg){.manual-figure}
+
+### SIM: Spaltennamen der Simulationstabelle
+
+Die Variablennamen im SIM-Katalog sind die **Spaltennamen der Excel-Tabelle `SIM`**. Der jeweilige Name steht in der Kopfzeile der Tabelle, beispielsweise `EV_maxpower`. Formeln können diese Spalten über strukturierte Tabellenbezüge wie `SIM[EV_maxpower]` ansprechen. Die Spaltennamen sind keine eigenständigen benannten Bereiche; die oben beschriebene Navigation über das Namensfeld bezieht sich auf die benannten IN-/OUT-Bereiche.
+
+## Kataloge und Presets {#kataloge}
 
 Presets setzen mehrere Eingaben gemeinsam. Der Katalog öffnet mit der aktuellen PEXL-Version. Wähle bei Bedarf die Version deines Nachweistools, um die dort hinterlegten Werte nachzuschlagen. Die [Bedienanleitung](presets.qmd) erklärt die Auswahl im Tool.
 
