@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,8 +91,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo light-content">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo light-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -520,9 +523,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#comparing-variants-deliberately" id="toc-comparing-variants-deliberately" class="nav-link active" data-scroll-target="#comparing-variants-deliberately">Comparing variants deliberately</a></li>
-  <li><a href="#creating-and-saving-a-variant" id="toc-creating-and-saving-a-variant" class="nav-link" data-scroll-target="#creating-and-saving-a-variant">Creating and saving a variant</a></li>
-  <li><a href="#loading-a-saved-variant" id="toc-loading-a-saved-variant" class="nav-link" data-scroll-target="#loading-a-saved-variant">Loading a saved variant</a></li>
+  <li><a href="#shared-data" id="toc-shared-data" class="nav-link active" data-scroll-target="#shared-data">Shared data and saved results</a></li>
+  <li><a href="#comparing-variants-deliberately" id="toc-comparing-variants-deliberately" class="nav-link" data-scroll-target="#comparing-variants-deliberately">Comparing variants deliberately</a></li>
+  <li><a href="#save-variant" id="toc-save-variant" class="nav-link" data-scroll-target="#save-variant">Creating and saving a variant</a></li>
+  <li><a href="#load-variant" id="toc-load-variant" class="nav-link" data-scroll-target="#load-variant">Loading a saved variant</a></li>
+  <li><a href="#import-variants" id="toc-import-variants" class="nav-link" data-scroll-target="#import-variants">Importing variants from a project file</a></li>
   <li><a href="#continuing-work" id="toc-continuing-work" class="nav-link" data-scroll-target="#continuing-work">Continuing work</a></li>
   </ul>
 </nav>
@@ -556,29 +561,81 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 
 
 <p>A project can contain multiple variants or scenarios. Variants store input configurations that can be loaded, edited and recalculated individually. The workflow is <strong>create/define → save/load → simulate → compare</strong>.</p>
-<div class="excel-path">
-<p><strong>Ribbon:</strong> klimaaktiv PEQ → Projekt-Varianten → <span class="excel-action">Aktuelle Eingabe speichern</span> / <span class="excel-action">Varianten</span></p>
-</div>
+<p>The ribbon excerpts below use the controls described on the <a href="./excel-navigation.html#menueband">orientation page</a>. Older versions use different command names; each step notes the corresponding labels.</p>
+<section id="shared-data" class="level2">
+<h2 class="anchored" data-anchor-id="shared-data">Shared data and saved results</h2>
+<p>Projects group variants within your <a href="./excel-overview.html">workbook</a>. Profiles and catalogue entries can be shared. A saved variant does not contain its own historical copy of these data.</p>
+<p>When you edit a shared entry, the changes take effect the next time a variant using it is calculated. Saved results retain the state of their last simulation. <strong>Recalculate affected variants yourself</strong> before comparing or reusing their results.</p>
+</section>
 <section id="comparing-variants-deliberately" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-variants-deliberately">Comparing variants deliberately</h2>
 <p>First save a traceable reference. Create variants changing individual parameters or related measures, such as PV sizing or heat supply. This helps identify which change causes a difference.</p>
 <p>Meaningful comparison requires aligned boundaries, reference areas, time bases and methods. Record tool version and calculation state. See <a href="./comparison.html">variant comparison</a> for evaluation.</p>
 </section>
-<section id="creating-and-saving-a-variant" class="level2">
-<h2 class="anchored" data-anchor-id="creating-and-saving-a-variant">Creating and saving a variant</h2>
+<section id="save-variant" class="level2">
+<h2 class="anchored" data-anchor-id="save-variant">Creating and saving a variant</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/ribbon/variants.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Ribbon: current variant and variant management. Controls 6 and 10 concern saving inputs."><img src="../illustrations/ribbon/variants.png" class="manual-figure img-fluid figure-img" alt="Ribbon: current variant and variant management. Controls 6 and 10 concern saving inputs."></a></p>
+<figcaption>Ribbon: current variant and variant management. Controls 6 and 10 concern saving inputs.</figcaption>
+</figure>
+</div>
 <div class="excel-operation">
 <p><strong>Where in PEXL?</strong></p>
 <ol type="1">
 <li>Set project and variant names, clearly distinguishing baseline and measure.</li>
 <li>Configure inputs on technical sheets and calculate.</li>
-<li>Invoke <strong>Aktuelle Eingabe speichern</strong> (save current inputs) and assign the intended project.</li>
+<li>Use the appropriate command: <strong>Änderungen speichern</strong> (save changes) for the current variant or <strong>Eingabe übernehmen</strong> (take over inputs) in variant management. Older versions use <strong>Aktuelle Eingabe speichern</strong>.</li>
 <li>Before confirming, check whether you are creating a new variant or overwriting an existing one.</li>
 </ol>
 </div>
+<p>Also save the Excel workbook to retain the working state on disk.</p>
+<p>When <strong>Neue Variante speichern</strong> (save new variant) appears, enter the project and variant names:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/variants/save.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Save a new variant: 1 project, 2 variant, 3 save."><img src="../illustrations/variants/save.svg" class="img-fluid figure-img" width="760" alt="Save a new variant: 1 project, 2 variant, 3 save."></a></p>
+<figcaption>Save a new variant: 1 project, 2 variant, 3 save.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Projekt</strong> (project): a shared name groups related variants, for example “Beispiel”.</li>
+<li><strong>Variante</strong> (variant): use a clear name such as “Baseline” or “Renovation with heat pump”.</li>
+<li><strong>Variante speichern</strong> (save variant): confirm the names. <strong>Abbrechen</strong> (cancel) closes the dialog without saving them.</li>
+</ol>
 </section>
-<section id="loading-a-saved-variant" class="level2">
-<h2 class="anchored" data-anchor-id="loading-a-saved-variant">Loading a saved variant</h2>
+<section id="load-variant" class="level2">
+<h2 class="anchored" data-anchor-id="load-variant">Loading a saved variant</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/ribbon/variants.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Select a variant with control 5; save changes with control 6."><img src="../illustrations/ribbon/variants.png" class="manual-figure img-fluid figure-img" alt="Select a variant with control 5; save changes with control 6."></a></p>
+<figcaption>Select a variant with control 5; save changes with control 6.</figcaption>
+</figure>
+</div>
 <p>Select the project and variant in the manager and load it. Check names and loaded inputs; recalculate after changes or if results are out of date. Save unsaved changes before switching variants.</p>
+</section>
+<section id="import-variants" class="level2">
+<h2 class="anchored" data-anchor-id="import-variants">Importing variants from a project file</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/ribbon/variants.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Import: control 13 in variant management."><img src="../illustrations/ribbon/variants.png" class="manual-figure img-fluid figure-img" alt="Import: control 13 in variant management."></a></p>
+<figcaption>Import: control 13 in variant management.</figcaption>
+</figure>
+</div>
+<p>Choose <strong>Importieren</strong> (13; import), called <strong>Projekt-Datei importieren</strong> in older versions, and select the project export file (<code>.xlsx</code>). In <strong>Projekt-Import: Varianten wählen</strong>, choose the entries to import.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/variants/project-import.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Project import: 1 checkboxes, 2 selection controls, 3 selection count, 4 OK."><img src="../illustrations/variants/project-import.svg" class="img-fluid figure-img" width="350" alt="Project import: 1 checkboxes, 2 selection controls, 3 selection count, 4 OK."></a></p>
+<figcaption>Project import: 1 checkboxes, 2 selection controls, 3 selection count, 4 OK.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Tick checkboxes:</strong> select the required entries. Highlighting a row alone does not select it.</li>
+<li><strong>Control selection:</strong> <strong>Alle</strong> selects all entries; <strong>Keine</strong> clears the selection. <strong>Auswahl umkehren</strong> reverses which entries are selected.</li>
+<li><strong>Check the count:</strong> the counter shows how many entries are selected.</li>
+<li><strong>OK:</strong> confirm your selection. <strong>Abbrechen</strong> cancels this dialog without confirming.</li>
+</ol>
+<p>If <strong>PV-Import: Varianten wählen</strong> appears next, select the required <strong>PV profiles</strong>. Despite the dialog title, these are not project variants. The selection controls work the same way. The <a href="./migration.html#select-import">migration guide</a> shows both dialogs and the subsequent simulation. Afterwards, check imported inputs and profile assignments.</p>
+<p>The dialog screenshots were supplied by the project team and show example names. Their exact tool version was not specified. Labels may differ between versions.</p>
 </section>
 <section id="continuing-work" class="level2">
 <h2 class="anchored" data-anchor-id="continuing-work">Continuing work</h2>
@@ -1092,6 +1149,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -100,8 +103,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -131,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -576,9 +579,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul>
-  <li><a href="#varianten-gezielt-vergleichen" id="toc-varianten-gezielt-vergleichen" class="nav-link active" data-scroll-target="#varianten-gezielt-vergleichen">Varianten gezielt vergleichen</a></li>
-  <li><a href="#variante-anlegen-und-speichern" id="toc-variante-anlegen-und-speichern" class="nav-link" data-scroll-target="#variante-anlegen-und-speichern">Variante anlegen und speichern</a></li>
-  <li><a href="#gespeicherte-variante-laden" id="toc-gespeicherte-variante-laden" class="nav-link" data-scroll-target="#gespeicherte-variante-laden">Gespeicherte Variante laden</a></li>
+  <li><a href="#gemeinsame-daten" id="toc-gemeinsame-daten" class="nav-link active" data-scroll-target="#gemeinsame-daten">Gemeinsam genutzte Daten und gespeicherte Ergebnisse</a></li>
+  <li><a href="#varianten-gezielt-vergleichen" id="toc-varianten-gezielt-vergleichen" class="nav-link" data-scroll-target="#varianten-gezielt-vergleichen">Varianten gezielt vergleichen</a></li>
+  <li><a href="#save-variant" id="toc-save-variant" class="nav-link" data-scroll-target="#save-variant">Variante anlegen und speichern</a></li>
+  <li><a href="#load-variant" id="toc-load-variant" class="nav-link" data-scroll-target="#load-variant">Gespeicherte Variante laden</a></li>
+  <li><a href="#import-variants" id="toc-import-variants" class="nav-link" data-scroll-target="#import-variants">Varianten aus einer Projektdatei importieren</a></li>
   <li><a href="#weiterbearbeitung" id="toc-weiterbearbeitung" class="nav-link" data-scroll-target="#weiterbearbeitung">Weiterbearbeitung</a></li>
   </ul>
 </nav>
@@ -606,28 +611,80 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Ein Projekt kann mehrere Varianten beziehungsweise Szenarien enthalten. Varianten speichern Eingabekonfigurationen, die einzeln geladen, bearbeitet und erneut berechnet werden. Der Ablauf ist <strong>Anlegen / Definieren → Speichern / Laden → Simulieren → Vergleichen</strong>.</p>
-<div class="excel-path">
-<p><strong>Menüband:</strong> klimaaktiv PEQ → Projekt-Varianten → <span class="excel-action">Aktuelle Eingabe speichern</span> / <span class="excel-action">Varianten</span></p>
-</div>
+<p>Die folgenden Ribbon-Ausschnitte zeigen die bereits auf der <a href="./excel-navigation.html#menueband">Orientierungsseite</a> eingeordneten Bedienelemente. In älteren Versionen heißen die Befehle teilweise anders; die Zuordnung steht jeweils beim Arbeitsschritt.</p>
+<section id="gemeinsame-daten" class="level2">
+<h2 class="anchored" data-anchor-id="gemeinsame-daten">Gemeinsam genutzte Daten und gespeicherte Ergebnisse</h2>
+<p>Projekte gruppieren Varianten innerhalb deiner <a href="./excel-overview.html">Arbeitsmappe</a>. Profile und Katalogeinträge können dabei gemeinsam genutzt werden. Eine gespeicherte Variante enthält keine eigene historische Kopie dieser Datengrundlagen.</p>
+<p>Änderst du einen gemeinsam verwendeten Eintrag, wirken die Änderungen bei der nächsten Berechnung der darauf zugreifenden Varianten. Bereits gespeicherte Ergebnisse bleiben auf dem Stand ihrer letzten Simulation. <strong>Berechne betroffene Varianten selbst erneut</strong>, bevor du ihre Ergebnisse vergleichst oder weiterverwendest.</p>
+</section>
 <section id="varianten-gezielt-vergleichen" class="level2">
 <h2 class="anchored" data-anchor-id="varianten-gezielt-vergleichen">Varianten gezielt vergleichen</h2>
 <p>Speichere zuerst einen nachvollziehbaren Referenzstand. Lege davon ausgehend Varianten an, in denen du einzelne Parameter oder zusammengehörige Maßnahmen veränderst, etwa die PV-Dimensionierung oder die Wärmeversorgung. So kannst du erkennen, welche Änderung einen Unterschied verursacht.</p>
 <p>Für einen aussagekräftigen Vergleich müssen Systemgrenze, Bezugsfläche, Zeitbasis und Bewertungsmethode zusammenpassen. Halte außerdem fest, mit welcher Toolversion und welchem Rechenstand du arbeitest. Unter <a href="./comparison.html">Variantenvergleich</a> findest du die passende Auswertung.</p>
 </section>
-<section id="variante-anlegen-und-speichern" class="level2">
-<h2 class="anchored" data-anchor-id="variante-anlegen-und-speichern">Variante anlegen und speichern</h2>
+<section id="save-variant" class="level2">
+<h2 class="anchored" data-anchor-id="save-variant">Variante anlegen und speichern</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/ribbon/variants.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Menüband: Aktuelle Variante und Variantenverwaltung. Die Befehle 6 und 10 betreffen das Speichern beziehungsweise Übernehmen von Eingaben."><img src="illustrations/ribbon/variants.png" class="manual-figure img-fluid figure-img" alt="Menüband: Aktuelle Variante und Variantenverwaltung. Die Befehle 6 und 10 betreffen das Speichern beziehungsweise Übernehmen von Eingaben."></a></p>
+<figcaption>Menüband: Aktuelle Variante und Variantenverwaltung. Die Befehle 6 und 10 betreffen das Speichern beziehungsweise Übernehmen von Eingaben.</figcaption>
+</figure>
+</div>
 <div class="excel-operation">
 <ol type="1">
 <li>Projektname und Variantenbezeichnung festlegen. Ausgangsstand und Maßnahmenvariante eindeutig unterscheiden.</li>
 <li>Die Eingaben auf den Fachblättern festlegen und berechnen.</li>
-<li><span class="excel-action">Aktuelle Eingabe speichern</span> aufrufen und dem vorgesehenen Projekt zuordnen.</li>
+<li>Den passenden Speicherbefehl aufrufen: <strong>Änderungen speichern</strong> für die aktuelle Variante beziehungsweise <strong>Eingabe übernehmen</strong> in der Variantenverwaltung. Ältere Versionen verwenden <strong>Aktuelle Eingabe speichern</strong>.</li>
 <li>Vor dem Bestätigen prüfen, ob eine neue Variante angelegt oder eine bestehende überschrieben wird.</li>
 </ol>
 </div>
+<p>Speichere anschließend auch die Excel-Arbeitsmappe, damit der Stand auf dem Datenträger gesichert ist.</p>
+<p>Wenn der Dialog <strong>Neue Variante speichern</strong> erscheint, vergib einen Projekt- und Variantennamen:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/variants/save.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Neue Variante speichern: 1 Projekt, 2 Variante, 3 Speichern."><img src="illustrations/variants/save.svg" class="img-fluid figure-img" width="760" alt="Neue Variante speichern: 1 Projekt, 2 Variante, 3 Speichern."></a></p>
+<figcaption>Neue Variante speichern: 1 Projekt, 2 Variante, 3 Speichern.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Projekt:</strong> Ein gemeinsamer Projektname gruppiert zusammengehörige Varianten, beispielsweise „Beispiel“.</li>
+<li><strong>Variante:</strong> Benenne den untersuchten Stand eindeutig, etwa „Referenz“ oder „Sanierung mit Wärmepumpe“.</li>
+<li><strong>Variante speichern:</strong> Bestätige die Namen. <strong>Abbrechen</strong> schließt den Dialog ohne diese Speicherung.</li>
+</ol>
 </section>
-<section id="gespeicherte-variante-laden" class="level2">
-<h2 class="anchored" data-anchor-id="gespeicherte-variante-laden">Gespeicherte Variante laden</h2>
+<section id="load-variant" class="level2">
+<h2 class="anchored" data-anchor-id="load-variant">Gespeicherte Variante laden</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/ribbon/variants.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Variante über die Auswahl 5 laden; Änderungen mit Befehl 6 speichern."><img src="illustrations/ribbon/variants.png" class="manual-figure img-fluid figure-img" alt="Variante über die Auswahl 5 laden; Änderungen mit Befehl 6 speichern."></a></p>
+<figcaption>Variante über die Auswahl 5 laden; Änderungen mit Befehl 6 speichern.</figcaption>
+</figure>
+</div>
 <p>Im Variantenmanager das Projekt und die gewünschte Variante auswählen und laden. Projekt-/Variantenname sowie die geladenen Eingaben kontrollieren; bei Änderungen oder nicht aktuellem Rechenstand neu berechnen. Noch nicht gespeicherte Änderungen vor einem Variantenwechsel sichern.</p>
+</section>
+<section id="import-variants" class="level2">
+<h2 class="anchored" data-anchor-id="import-variants">Varianten aus einer Projektdatei importieren</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/ribbon/variants.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Importieren: Befehl 13 in der Variantenverwaltung."><img src="illustrations/ribbon/variants.png" class="manual-figure img-fluid figure-img" alt="Importieren: Befehl 13 in der Variantenverwaltung."></a></p>
+<figcaption>Importieren: Befehl 13 in der Variantenverwaltung.</figcaption>
+</figure>
+</div>
+<p>Öffne <strong>Importieren</strong> (13), in älteren Versionen <strong>Projekt-Datei importieren</strong>, und wähle die Projekt-Exportdatei (<code>.xlsx</code>). Im Dialog <strong>Projekt-Import: Varianten wählen</strong> legst du fest, welche Einträge übernommen werden.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/variants/project-import.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Projektimport: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK."><img src="illustrations/variants/project-import.svg" class="img-fluid figure-img" width="350" alt="Projektimport: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK."></a></p>
+<figcaption>Projektimport: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Häkchen setzen:</strong> Wähle die gewünschten Einträge über ihre Kontrollkästchen. Eine hervorgehobene Zeile allein ist noch nicht ausgewählt.</li>
+<li><strong>Auswahl steuern:</strong> <strong>Alle</strong> setzt sämtliche Häkchen, <strong>Keine</strong> entfernt sie. <strong>Auswahl umkehren</strong> tauscht ausgewählte und nicht ausgewählte Einträge.</li>
+<li><strong>Anzahl prüfen:</strong> Der Zähler zeigt, wie viele Einträge du ausgewählt hast.</li>
+<li><strong>OK:</strong> Bestätige die Auswahl. <strong>Abbrechen</strong> beendet diesen Dialog ohne Bestätigung.</li>
+</ol>
+<p>Wenn anschließend <strong>PV-Import: Varianten wählen</strong> erscheint, wählst du dort die benötigten <strong>PV-Profile</strong>. Trotz des Fenstertitels sind das keine Projektvarianten. Die Auswahlknöpfe funktionieren genauso. Die <a href="./migration.html#select-import">Migrationsanleitung</a> zeigt beide Dialoge und die anschließende Simulation. Prüfe danach die geladenen Eingaben und die Zuordnung der Profile.</p>
+<p>Die Dialogbilder wurden vom Projektteam bereitgestellt; sie zeigen Beispielnamen. Ihre genaue Toolversion ist nicht angegeben. Beschriftungen können je nach Version abweichen.</p>
 </section>
 <section id="weiterbearbeitung" class="level2">
 <h2 class="anchored" data-anchor-id="weiterbearbeitung">Weiterbearbeitung</h2>
@@ -784,7 +841,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1148,6 +1205,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

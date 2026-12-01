@@ -103,8 +103,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -616,7 +616,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Das PEXL-Nachweistool ist nach Eingabegruppen, Berechnung und Auswertung gegliedert. Die wichtigsten Einstellungen werden über thematische Fachblätter vorgenommen; zusätzliche Blätter dienen der Speicherung von Varianten, der Simulation und der Ergebnisdarstellung.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/manual/tool-workflow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Toolübersicht: Eingabeblätter, Variantenspeicher IN, Simulation SIM2, Ergebnisse OUT und Ausgabeansichten. Schulungsfolie 25; die angegebenen Größenordnungen beschreiben den gezeigten Toolstand."><img src="media/manual/tool-workflow.png" class="manual-figure img-fluid figure-img" alt="Toolübersicht: Eingabeblätter, Variantenspeicher IN, Simulation SIM2, Ergebnisse OUT und Ausgabeansichten. Schulungsfolie 25; die angegebenen Größenordnungen beschreiben den gezeigten Toolstand."></a></p>
+<p><a href="illustrations/workflow/tool-workflow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Toolübersicht: Eingabeblätter, Variantenspeicher IN, Simulation SIM2, Ergebnisse OUT und Ausgabeansichten. Schulungsfolie 25; die angegebenen Größenordnungen beschreiben den gezeigten Toolstand."><img src="illustrations/workflow/tool-workflow.png" class="manual-figure img-fluid figure-img" alt="Toolübersicht: Eingabeblätter, Variantenspeicher IN, Simulation SIM2, Ergebnisse OUT und Ausgabeansichten. Schulungsfolie 25; die angegebenen Größenordnungen beschreiben den gezeigten Toolstand."></a></p>
 <figcaption>Toolübersicht: Eingabeblätter, Variantenspeicher IN, Simulation SIM2, Ergebnisse OUT und Ausgabeansichten. Schulungsfolie 25; die angegebenen Größenordnungen beschreiben den gezeigten Toolstand.</figcaption>
 </figure>
 </div>
@@ -741,13 +741,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: right;">5</td>
-<td>Variante auswählen</td>
+<td><a href="./variants.html#load-variant">Variante auswählen</a></td>
 <td>Über das Dropdown mit dem Variantennamen (im Bild „Basis“) eine gespeicherte Variante laden.</td>
 <td>In <a href="#ribbon-127">1.12.7</a> „Variante laden“.</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">6</td>
-<td>Änderungen speichern</td>
+<td><a href="./variants.html#save-variant">Änderungen speichern</a></td>
 <td>Die aktuellen Eingaben der Variante speichern.</td>
 <td>In <a href="#ribbon-127">1.12.7</a> „Aktuelle Eingabe speichern“.</td>
 </tr>
@@ -789,7 +789,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td style="text-align: right;">13</td>
-<td>Importieren</td>
+<td><a href="./variants.html#import-variants">Importieren</a></td>
 <td>Variantendaten aus einer Projektdatei einlesen.</td>
 <td>In <a href="#ribbon-127">1.12.7</a> „Projekt-Datei importieren“.</td>
 </tr>
@@ -1144,7 +1144,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

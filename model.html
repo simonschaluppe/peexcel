@@ -103,8 +103,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -685,7 +685,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Das Modell verbindet Quellen, Umwandlung, Speicher und Nutzungen innerhalb der Quartiersgrenze. Es betrachtet Raumwärme und -kälte, Warmwasser, Lüftung, Hilfsenergie und Nutzerstrom. Lokale PV-Erzeugung, Speicher und Flexibilitätsmaßnahmen verändern, wann Strom bezogen, genutzt oder eingespeist wird.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/manual/energy-model.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden."><img src="media/manual/energy-model.png" class="manual-figure img-fluid figure-img" alt="Schematische Darstellung des Energiemodells mit Netzbezug, PV, Batteriespeichern, Wärmeversorgung, Gebäudemasse, Warmwasserspeicher und Nutzungen."></a></p>
+<p><a href="illustrations/model/energiemodel_betrieb.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden."><img src="illustrations/model/energiemodel_betrieb.svg" class="manual-figure img-fluid figure-img" alt="Schematische Darstellung des Energiemodells mit Netzbezug, PV, Batteriespeichern, Wärmeversorgung, Gebäudemasse, Warmwasserspeicher und Nutzungen."></a></p>
 <figcaption>Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden.</figcaption>
 </figure>
 </div>
@@ -696,7 +696,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Eine Bewertung der Klimaneutralität muss neben dem Betrieb auch die grauen Emissionen berücksichtigen. PEXL ermöglicht eine vereinfachte Lebenszyklusbilanz aus Errichtung, Betrieb, Instandsetzung und berücksichtigter biogener Speicherung. Neubau und Sanierung unterscheiden sich hinsichtlich baulicher Eingriffe und verbleibender Einsparpotenziale: Der zusätzliche Materialaufwand ist gemeinsam mit den betrieblichen Einsparungen zu beurteilen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/manual/lifecycle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Lebenszyklusbetrachtung: Betriebsenergie, Errichtung, Instandsetzung und biogene Speicherung tragen zur zeitlichen Emissionsbilanz bei."><img src="media/manual/lifecycle.png" class="manual-figure img-fluid figure-img" alt="Schematische Lebenszyklusbilanz mit kumulativen Emissionen, betrieblichen Beiträgen und Beiträgen von Errichtung, Instandsetzung und biogener Speicherung."></a></p>
+<p><a href="illustrations/climate/lifecycle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Lebenszyklusbetrachtung: Betriebsenergie, Errichtung, Instandsetzung und biogene Speicherung tragen zur zeitlichen Emissionsbilanz bei."><img src="illustrations/climate/lifecycle.png" class="manual-figure img-fluid figure-img" alt="Schematische Lebenszyklusbilanz mit kumulativen Emissionen, betrieblichen Beiträgen und Beiträgen von Errichtung, Instandsetzung und biogener Speicherung."></a></p>
 <figcaption>Lebenszyklusbetrachtung: Betriebsenergie, Errichtung, Instandsetzung und biogene Speicherung tragen zur zeitlichen Emissionsbilanz bei.</figcaption>
 </figure>
 </div>
@@ -905,7 +905,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

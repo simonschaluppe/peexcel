@@ -91,8 +91,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo light-content">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo light-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -529,6 +529,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Entering LCA inputs</a></li>
   <li><a href="#project-workflow" id="toc-project-workflow" class="nav-link" data-scroll-target="#project-workflow">Project workflow</a></li>
   <li><a href="#eco2soft" id="toc-eco2soft" class="nav-link" data-scroll-target="#eco2soft">Connecting to Eco2soft</a></li>
+  <li><a href="#reading-an-example-ghg-balance" id="toc-reading-an-example-ghg-balance" class="nav-link" data-scroll-target="#reading-an-example-ghg-balance">Reading an example GHG balance</a></li>
   </ul>
 </nav>
     </div>
@@ -618,21 +619,21 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <h2 class="anchored" data-anchor-id="ghg-reduction-pathways-and-life-cycle">GHG reduction pathways and life cycle</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../media/manual/decarbonisation.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="GHG reduction pathways to 2050 for different energy carriers. Source: PEXL training."><img src="../media/manual/decarbonisation.png" class="manual-figure img-fluid figure-img" alt="GHG reduction pathways to 2050 for different energy carriers. Source: PEXL training."></a></p>
+<p><a href="../illustrations/climate/absenkpfade.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="GHG reduction pathways to 2050 for different energy carriers. Source: PEXL training."><img src="../illustrations/climate/absenkpfade.svg" class="manual-figure img-fluid figure-img" alt="GHG reduction pathways to 2050 for different energy carriers. Source: PEXL training."></a></p>
 <figcaption>GHG reduction pathways to 2050 for different energy carriers. Source: PEXL training.</figcaption>
 </figure>
 </div>
 <p>The method uses 2025–2075 and sectoral decarbonisation pathways to 2050. Decarbonised systems after 2050 are an assessment assumption. The training’s budget of 320 kg CO₂eq/m² gross floor area is a cumulative reference, not an annual emissions rate.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../media/manual/lifecycle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Cumulative emissions from construction, operation and refurbishment, and biogenic storage. Source: PEXL training."><img src="../media/manual/lifecycle.png" class="manual-figure img-fluid figure-img" alt="Cumulative emissions from construction, operation and refurbishment, and biogenic storage. Source: PEXL training."></a></p>
+<p><a href="../illustrations/climate/lifecycle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Cumulative emissions from construction, operation and refurbishment, and biogenic storage. Source: PEXL training."><img src="../illustrations/climate/lifecycle.png" class="manual-figure img-fluid figure-img" alt="Cumulative emissions from construction, operation and refurbishment, and biogenic storage. Source: PEXL training."></a></p>
 <figcaption>Cumulative emissions from construction, operation and refurbishment, and biogenic storage. Source: PEXL training.</figcaption>
 </figure>
 </div>
 <p>The timing of emissions, refurbishment and biogenic storage affects the life-cycle balance. Credits in the diagram are methodological assumptions, not universally transferable material properties.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../media/manual/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Operational-emissions boundary: imports, local PV use and feed-in. Original English figure from PEXL training, slides 22–23 and 31."><img src="../media/manual/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Operational-emissions boundary: imports, local PV use and feed-in. Original English figure from PEXL training, slides 22–23 and 31."></a></p>
+<p><a href="../illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Operational-emissions boundary: imports, local PV use and feed-in. Original English figure from PEXL training, slides 22–23 and 31."><img src="../illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Operational-emissions boundary: imports, local PV use and feed-in. Original English figure from PEXL training, slides 22–23 and 31."></a></p>
 <figcaption>Operational-emissions boundary: imports, local PV use and feed-in. Original English figure from PEXL training, slides 22–23 and 31.</figcaption>
 </figure>
 </div>
@@ -661,7 +662,7 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <p>Component assignment connects geometry, quantities and life-cycle balance. <strong>A geometric area alone is not a complete LCA assignment.</strong> Construction, boundary conditions and use must be traceable.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../media/components.png" class="full-figure img-fluid figure-img"></p>
+<p><img src="../illustrations/components/components.png" class="full-figure img-fluid figure-img"></p>
 <figcaption>Component types assigned in a building section.</figcaption>
 </figure>
 </div>
@@ -700,6 +701,16 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <p><strong>Where in PEXL?</strong> Create the appropriate assessment in Eco2soft and export CSV. Align system boundary, reference area, units, fossil/biogenic contributions and replacement assumptions before transfer. After importing, check which components or aggregate results were adopted and review existing inputs for double counting.</p>
 </div>
 <p>Check field mapping in the CSV import dialog. Different boundaries or already recorded components can otherwise cause missing contributions or double counting.</p>
+</section>
+<section id="reading-an-example-ghg-balance" class="level2">
+<h2 class="anchored" data-anchor-id="reading-an-example-ghg-balance">Reading an example GHG balance</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/balances/emissionsbilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Training example of a cumulative GHG balance for 2025–2075, showing contributions and budget. German source labels.</figcaption>
+</figure>
+</div>
+<p>The example illustrates how to read the chart: construction, refurbishment and operation are accumulated and compared with the budget. The figures are not recommended inputs. Use your project results and the accounting rules for the relevant tool version.</p>
 
 
 </section>

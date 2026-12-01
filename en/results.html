@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,8 +91,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo light-content">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo light-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -540,6 +543,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#are-economics-resilience-and-permitting-covered" id="toc-are-economics-resilience-and-permitting-covered" class="nav-link" data-scroll-target="#are-economics-resilience-and-permitting-covered">Are economics, resilience and permitting covered?</a></li>
   <li><a href="#what-data-does-a-use-case-need" id="toc-what-data-does-a-use-case-need" class="nav-link" data-scroll-target="#what-data-does-a-use-case-need">What data does a use case need?</a></li>
   </ul></li>
+  <li><a href="#reading-an-example-energy-balance" id="toc-reading-an-example-energy-balance" class="nav-link" data-scroll-target="#reading-an-example-energy-balance">Reading an example energy balance</a></li>
   </ul>
 </nav>
     </div>
@@ -733,9 +737,19 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <section id="what-data-does-a-use-case-need" class="level3">
 <h3 class="anchored" data-anchor-id="what-data-does-a-use-case-need">What data does a use case need?</h3>
 <p>Start with location, areas and uses, envelope properties, supply, PV, storage and mobility assumptions. <a href="./presets.html">Presets</a> support initial concepts; replace key assumptions with project-specific data afterwards. Comparison with operation benefits from time-aligned measurements of consumption, generation, grid exchange and, ideally, storage states. <a href="./interfaces.html#use-case-daten">Data interfaces</a> distinguish concept and validation data.</p>
-
-
 </section>
+</section>
+<section id="reading-an-example-energy-balance" class="level2">
+<h2 class="anchored" data-anchor-id="reading-an-example-energy-balance">Reading an example energy balance</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/balances/energiebilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Explained example balances for PED and PED with mobility. German source labels.</figcaption>
+</figure>
+</div>
+<p>The figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The <a href="./declaration.html#bilanzschema">balance diagram</a> relates energy flows to assessment.</p>
+
+
 </section>
 
 </main> <!-- /main -->
@@ -1242,6 +1256,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

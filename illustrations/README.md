@@ -1,3 +1,29 @@
+# Zentrale Bildbibliothek
+
+Aktive Website-Grafiken werden hier nach Themen gepflegt. Deutsche und englische
+Seiten verwenden dieselben Originalaufnahmen beziehungsweise sprachspezifische
+SVGs. `branding/` enthält Logos, `workflow/` Einstieg und Ablauf,
+`declaration/` Nachweis und Systemgrenzen, `balances/` Bilanzgrafiken.
+Weitere Themenordner entsprechen den Fachseiten.
+
+Keine zweite media-Kopie: Quarto übernimmt illustrations als Ressource;
+website_assets.py kopiert diese Bibliothek nur für abweichende Ausgabeordner.
+Nicht verwendete ältere Vorlagen liegen außerhalb der Website unter
+docs/website/archive. Originalbilder neben nummerierten SVGs bleiben erhalten.
+
+Das Bilanzschema ist in declaration.qmd und en/declaration.qmd eingebunden.
+Die kumulierte Budgetbeschriftung wurde auf 2025–2075 berichtigt; der
+Dekarbonisierungspfad bis 2050 bleibt erhalten. Das unveränderte Original
+liegt im Archiv. Nationale Bilanzmodelle stehen auf beiden Forschungsseiten.
+Die Zahlen aus Schulungsgrafiken werden im Begleittext als Beispiele bzw.
+versionsbezogene Referenzen gekennzeichnet.
+
+## Herkunft und bisherige Bearbeitung
+
+Die folgenden Notizen dokumentieren die Herkunft; ältere Pfade sind über die
+Inventur in docs/development/website_graphics_audit.md auf die neue Ablage
+zurückzuführen.
+
 # Stufengrafik
 
 ## Mobilität: zweisprachige Lehrgrafiken (30.11.2026)
@@ -120,3 +146,65 @@ Die Farbsprache lautet: Blau/Eingabe, Violett gestrichelt/Annahme oder Datengrun
 ## Benannte Bereiche: Navigation zu IN und OUT
 
 `named-ranges/name-box.png` und `developer-sheets.png` sind die am 30.11.2026 gelieferten Originalaufnahmen; eine genaue Toolversion ist nicht sichtbar. Die gleichnamigen SVGs betten die PNG-Bytes unverändert ein und markieren Namensfeld/Zielzelle beziehungsweise Entwicklerblätter-Schaltfläche. Nummerierte Bilder werden in DE und EN mit übersetzten Erläuterungen wiederverwendet. Die vorhandene Rasteransicht allein hebt die Bedienziele nicht hervor; die SVG-Overlays folgen dem bestehenden Muster und benötigen keine neue Build-Abhängigkeit. Bei Oberflächenänderungen Original und Overlay gemeinsam aktualisieren.
+
+## PEXL-Arbeitsdatei: Einführung (01.12.2026)
+
+`workbook/overview-de.svg` und `workbook/overview-en.svg` zeigen die im Chat
+freigegebene Übersicht zu Arbeitsmappe, Projekten, Varianten, gemeinsamen Daten
+und Import/Export. Grundlage sind die vom Projektverantwortlichen bestätigten
+Architekturprinzipien und der im Chat abgenommene Grafikentwurf, angeregt durch
+die bereitgestellte Schulungsfolie „Tool overview“. Keine Bedienansicht und
+keine Behauptung einer bestimmten Toolversion; eigene Daten sind ausdrücklich
+auf unterstützende Funktionen beschränkt.
+
+Die beiden SVGs ermöglichen skalierbare, übersetzte Beschriftungen; die
+Schulungsfolie allein bildet den Arbeitsmappenrahmen nicht entsprechend ab.
+Sie werden direkt gepflegt, ohne Generator oder neue Build-Abhängigkeit, und
+über die vorhandene Quarto-Bildverarbeitung eingebunden. Bei Änderungen beide
+Sprachfassungen abgleichen, XML und Bildverweise prüfen sowie die Darstellung
+in der Website-Vorschau kontrollieren. Die Texte auf den Seiten erläutern die
+Grafik zusätzlich; ein Direktlink öffnet sie in voller Größe.
+
+## Variantendialoge (01.12.2026)
+
+`variants/save.png`, `project-import.png` und `pv-import.png` sind die
+unveränderten, im Chat bereitgestellten Originalaufnahmen. Die gleichnamigen
+SVGs betten diese Bilder ein und ergänzen Rahmen und Nummern, ohne Inhalte der
+Bedienansichten zu verändern. Die genaue Toolversion ist nicht angegeben.
+Die vorhandenen Ribbon-Ausschnitte werden wiederverwendet; ihre Versionszuordnung
+steht auf der Orientierungsseite. Die deutschen Dialogbeschriftungen bleiben
+auch auf den englischen Seiten erhalten und werden im Begleittext erläutert.
+
+Die SVGs ermöglichen skalierbare Markierungen ohne weitere Bildkopien pro Sprache.
+Sie werden direkt gepflegt; kein Generator und keine zusätzliche Build-Abhängigkeit.
+Bei neuen Dialogversionen Original und Markierungen gemeinsam ersetzen, XML,
+Bildverweise und Beschriftungen in beiden Sprachen prüfen.
+
+## Nationales Bilanzmodell und Grafiken-Inventur (01.12.2026)
+
+Die vollständige Verwendungsliste und der Vorschlag zur Ablagebereinigung stehen
+in `docs/development/website_graphics_audit.md`. Keine Bestandsdateien wurden
+verschoben oder gelöscht; die bestehende Kopierlogik bleibt bestehen.
+
+`balances/nationales-bilanzmodell-de.svg` und `-en.svg` sind die bearbeitbare
+Neufassung des Allokationsteils aus `docs/website/nationales_bilanzmodell.svg`.
+Die Originalfolie enthält diesen Teil als eingebettetes PNG und bleibt erhalten.
+Keine neue Berechnung; die 60/40-Anteile sind ausdrücklich Angaben des gezeigten
+Szenarios. Die Farben stammen aus `bilanzschema.svg`: #950F53 Gebäude,
+#F59C00 Mobilität, #00B050 flexible Überschüsse und #3BACBE KN-PEQ-Grenze.
+Die Systemgrenzen sind zusätzlich beschriftet und verschachtelt.
+
+Die SVG-Fassungen ermöglichen gezielte Farb-/Textpflege und eine englische
+Beschriftung, die die eingebettete Rasterquelle nicht bietet. Direkt pflegen,
+kein Generator und keine neue Build-Abhängigkeit. Bei Änderungen DE/EN
+abgleichen, Quellenbezug und Bilanzgrenzen kontrollieren, XML und gerenderte
+Grafik prüfen. Einbindung in Seiten ist zunächst nur vorgeschlagen.
+
+## Abnahme dieser Bereinigung
+
+- Methoden-/Forschungsseiten: nationales Bilanzmodell und drei Säulen.
+- Deklaration: Systemgrenzen und Bilanzschema, mit Erklärung der Bezugszeiträume.
+- Ergebnisse: Energiebeispielbilanz; Ökobilanz: THG-Beispiel und SVG-Absenkpfade.
+- Modell: bearbeitbare Energieflussgrafik ersetzt die Rasterfassung.
+- Flexible Überschüsse im Bilanzschema ebenfalls grün (#00B050).
+- Historische und fachlich noch nicht zugeordnete Grafiken bleiben im Archiv.

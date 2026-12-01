@@ -102,8 +102,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -133,7 +133,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -615,7 +615,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Das Kompetenzteam KlimSta wurde von der <strong>Stadt Wien – Magistratsabteilung 23 (Wirtschaft, Arbeit und Statistik)</strong> im Rahmen der Ausschreibung „Stiftungsprofessuren und Kompetenzteams für Lehre“ (Call 35) gefördert.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/stadtwien.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Stadt Wien"><img src="illustrations/stadtwien.png" class="img-fluid figure-img" alt="Fördergeber Stadt Wien" width="180"></a></p>
+<p><a href="illustrations/branding/stadtwien.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Stadt Wien"><img src="illustrations/branding/stadtwien.png" class="img-fluid figure-img" alt="Fördergeber Stadt Wien" width="180"></a></p>
 <figcaption>Stadt Wien</figcaption>
 </figure>
 </div>
@@ -682,7 +682,7 @@ Forschungsgruppe Climate-fit Buildings and Districts</p>
 <p>Es gelten die im Repository angeführten Lizenz- und Nutzungshinweise. Bei Verwendung des Tools in Projekten, Publikationen oder Lehrveranstaltungen wird um entsprechende Quellenangabe gebeten.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/stadtwien.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Gefördert von der Stadt Wien im Rahmen des Programmes (MA23 Call 35 „Stiftungsprofessuren und Kompetenzteams für Lehre“)"><img src="illustrations/stadtwien.png" class="img-fluid figure-img" alt="Gefördert von der Stadt Wien im Rahmen des Programmes (MA23 Call 35 „Stiftungsprofessuren und Kompetenzteams für Lehre“)"></a></p>
+<p><a href="illustrations/branding/stadtwien.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Gefördert von der Stadt Wien im Rahmen des Programmes (MA23 Call 35 „Stiftungsprofessuren und Kompetenzteams für Lehre“)"><img src="illustrations/branding/stadtwien.png" class="img-fluid figure-img" alt="Gefördert von der Stadt Wien im Rahmen des Programmes (MA23 Call 35 „Stiftungsprofessuren und Kompetenzteams für Lehre“)"></a></p>
 <figcaption>Gefördert von der Stadt Wien im Rahmen des Programmes (MA23 Call 35 „Stiftungsprofessuren und Kompetenzteams für Lehre“)</figcaption>
 </figure>
 </div>
@@ -837,7 +837,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

@@ -103,8 +103,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -623,7 +623,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/manual/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."><img src="media/manual/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."></a></p>
+<p><a href="illustrations/examples/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."><img src="illustrations/examples/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."></a></p>
 <figcaption>Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website.</figcaption>
 </figure>
 </div>
@@ -790,7 +790,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

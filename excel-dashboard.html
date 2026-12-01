@@ -103,8 +103,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -632,7 +632,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/manual/excel-dashboard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Excel-Bedienung: Zeitraumauswahl und Aktualisieren oberhalb der dynamischen Diagramme. Die Abbildung zeigt Stundenzeitstempel im ausgewählten Januar-/Februarfenster sowie Strombedarf, Deckung und Speicherzustände."><img src="media/manual/excel-dashboard.png" class="manual-figure img-fluid figure-img" alt="Excel-Bedienung: Zeitraumauswahl und Aktualisieren oberhalb der dynamischen Diagramme. Die Abbildung zeigt Stundenzeitstempel im ausgewählten Januar-/Februarfenster sowie Strombedarf, Deckung und Speicherzustände."></a></p>
+<p><a href="illustrations/dashboard/excel-dashboard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Excel-Bedienung: Zeitraumauswahl und Aktualisieren oberhalb der dynamischen Diagramme. Die Abbildung zeigt Stundenzeitstempel im ausgewählten Januar-/Februarfenster sowie Strombedarf, Deckung und Speicherzustände."><img src="illustrations/dashboard/excel-dashboard.png" class="manual-figure img-fluid figure-img" alt="Excel-Bedienung: Zeitraumauswahl und Aktualisieren oberhalb der dynamischen Diagramme. Die Abbildung zeigt Stundenzeitstempel im ausgewählten Januar-/Februarfenster sowie Strombedarf, Deckung und Speicherzustände."></a></p>
 <figcaption>Excel-Bedienung: Zeitraumauswahl und Aktualisieren oberhalb der dynamischen Diagramme. Die Abbildung zeigt Stundenzeitstempel im ausgewählten Januar-/Februarfenster sowie Strombedarf, Deckung und Speicherzustände.</figcaption>
 </figure>
 </div>
@@ -662,7 +662,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Die Wärmegewinne und -verluste der beiden thermisch entkoppelten Zonen werden zusätzlich als Tagesmittel ausgewertet. Tagesmittel und Stundenleistung sind unterschiedliche Aggregationen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/manual/thermal-model.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Modell und Dashboard: thermisch entkoppelte Zonen, Wärmebilanz und Tagesmittel der Wärmeflüsse. Schulungsabbildung; die untere Darstellung zeigt ausdrücklich Tagesmittelwerte."><img src="media/manual/thermal-model.png" class="manual-figure img-fluid figure-img" alt="Modell und Dashboard: thermisch entkoppelte Zonen, Wärmebilanz und Tagesmittel der Wärmeflüsse. Schulungsabbildung; die untere Darstellung zeigt ausdrücklich Tagesmittelwerte."></a></p>
+<p><a href="illustrations/model/thermal-model.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Modell und Dashboard: thermisch entkoppelte Zonen, Wärmebilanz und Tagesmittel der Wärmeflüsse. Schulungsabbildung; die untere Darstellung zeigt ausdrücklich Tagesmittelwerte."><img src="illustrations/model/thermal-model.png" class="manual-figure img-fluid figure-img" alt="Modell und Dashboard: thermisch entkoppelte Zonen, Wärmebilanz und Tagesmittel der Wärmeflüsse. Schulungsabbildung; die untere Darstellung zeigt ausdrücklich Tagesmittelwerte."></a></p>
 <figcaption>Modell und Dashboard: thermisch entkoppelte Zonen, Wärmebilanz und Tagesmittel der Wärmeflüsse. Schulungsabbildung; die untere Darstellung zeigt ausdrücklich Tagesmittelwerte.</figcaption>
 </figure>
 </div>
@@ -820,7 +820,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

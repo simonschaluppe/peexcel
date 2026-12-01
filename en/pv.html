@@ -91,8 +91,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo light-content">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo light-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -525,6 +525,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#dachflaechen-skalierung" id="toc-dachflaechen-skalierung" class="nav-link active" data-scroll-target="#dachflaechen-skalierung">Simplified inputs: roof-area scaling</a></li>
   <li><a href="#profilimport" id="toc-profilimport" class="nav-link" data-scroll-target="#profilimport">Detailed inputs: hourly generation profile</a></li>
+  <li><a href="#importing-pv-profiles-from-a-project-file" id="toc-importing-pv-profiles-from-a-project-file" class="nav-link" data-scroll-target="#importing-pv-profiles-from-a-project-file">Importing PV profiles from a project file</a></li>
   </ul>
 </nav>
     </div>
@@ -620,6 +621,11 @@ Figure&nbsp;2: Entering profiles: 1 standard profiles, 2 user-profile columns, 3
 </ol>
 <p>Select the profile on the PV sheet and check scaling and loss factors. Do not apply losses already included in the external simulation again. Weather and PV series must align in time; resolve missing hours or different calendars before importing.</p>
 <p>Recalculate. Compare annual totals and typical daily profiles in the <a href="./excel-dashboard.html">Excel dashboard</a> with the external simulation to check magnitude and timing.</p>
+</section>
+<section id="importing-pv-profiles-from-a-project-file" class="level2">
+<h2 class="anchored" data-anchor-id="importing-pv-profiles-from-a-project-file">Importing PV profiles from a project file</h2>
+<p>When <a href="./variants.html#import-variants">importing a project file</a>, <strong>PV-Import: Varianten wählen</strong> may appear. Tick the required profiles and confirm with <strong>OK</strong>. The <a href="./migration.html#select-import">migration guide</a> shows the dialog and explains its selection controls.</p>
+<p>This step transfers previously exported profiles. Entering an externally simulated hourly series on the <strong>PV-Import</strong> sheet is described above under <a href="#profilimport">Detailed input</a>. After importing, check profile selection, scaling and loss factors, then recalculate affected variants.</p>
 <p>The screenshots come from a supplied development version and show example values. Click to enlarge.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <p><a href="./interfaces.html#wetter">Weather data</a> · <a href="./systems.html">Storage and flexibility</a> · <a href="./climate.html">PV LCA and assessment boundary</a></p>
 

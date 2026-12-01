@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -100,8 +103,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -131,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -578,6 +581,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#grundlagen-zum-standard" id="toc-grundlagen-zum-standard" class="nav-link active" data-scroll-target="#grundlagen-zum-standard">Grundlagen zum Standard</a></li>
   <li><a href="#publikationen" id="toc-publikationen" class="nav-link" data-scroll-target="#publikationen">Publikationen</a></li>
+  <li><a href="#nationales-bilanzmodell" id="toc-nationales-bilanzmodell" class="nav-link" data-scroll-target="#nationales-bilanzmodell">Vom nationalen Energiesystem zum Quartier</a></li>
   </ul>
 </nav>
     </div>
@@ -658,6 +662,24 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>Diese Arbeiten erläutern die Methodenentwicklung. Für konkrete Nachweise gelten die <a href="./download.html">Unterlagen zum verwendeten Toolstand</a>.</p>
+</section>
+<section id="nationales-bilanzmodell" class="level2">
+<h2 class="anchored" data-anchor-id="nationales-bilanzmodell">Vom nationalen Energiesystem zum Quartier</h2>
+<p>Das nationale Szenario ordnet erneuerbare Energie zunächst energieintensiven Nutzungen und dem öffentlichen Verkehr zu. Der verbleibende Anteil trägt zum Mobilitätsbudget bei; lokale erneuerbare Quellen und energieflexibler Bezug ergänzen die Versorgung im Quartier. Die 60/40-Anteile der Abbildung beschreiben das dargestellte Szenario, keine Vorgabe für einzelne Projekte.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/balances/nationales-bilanzmodell-de.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Nationales Bilanzmodell: Allokation und verschachtelte Grenzen für PEQ im Betrieb, PEQ+M und KN PEQ.</figcaption>
+</figure>
+</div>
+<p>Effizienz, lokale Erneuerbare und Flexibilität greifen dabei ineinander:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/declaration/peq_saeulen.svg" class="manual-figure img-fluid figure-img"></p>
+<figcaption>Drei Säulen des Plus-Energie-Ansatzes.</figcaption>
+</figure>
+</div>
+<p>Die Grafiken erläutern den Ansatz der bereitgestellten Schulungsunterlagen. Verbindliche Zielwerte und Zuteilungsregeln stehen im oben verlinkten Hintergrundbericht und in den Unterlagen zur verwendeten Toolversion.</p>
 
 
 </section>
@@ -809,7 +831,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1173,6 +1195,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,8 +91,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo light-content">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo light-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -524,6 +527,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#preparing-verification" id="toc-preparing-verification" class="nav-link" data-scroll-target="#preparing-verification">Preparing verification</a></li>
   <li><a href="#excel-nachweise" id="toc-excel-nachweise" class="nav-link" data-scroll-target="#excel-nachweise">Verification sheets</a></li>
   <li><a href="#qualitaetssicherung" id="toc-qualitaetssicherung" class="nav-link" data-scroll-target="#qualitaetssicherung">Quality assurance</a></li>
+  <li><a href="#bilanzschema" id="toc-bilanzschema" class="nav-link" data-scroll-target="#bilanzschema">Connecting system boundaries and balances</a></li>
   </ul>
 </nav>
     </div>
@@ -645,6 +649,23 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <p><strong>Where in PEXL?</strong> Save project/variant name, tool version and calculation state. Check data sources and boundaries; address AUDIT notices individually. Apply mandatory requirements or clarify deviations professionally. File results and export with verification documentation.</p>
 </div>
 <p>Source: <a href="../downloads/schulung.pdf#page=35">Training, slides 4 and 35</a> (German).</p>
+</section>
+<section id="bilanzschema" class="level2">
+<h2 class="anchored" data-anchor-id="bilanzschema">Connecting system boundaries and balances</h2>
+<p>The three levels extend the contributions assessed: <strong>PEQ in operation</strong> covers building operation and use, <strong>PEQ+M</strong> adds motorised private transport, and <strong>KN PEQ</strong> also includes embodied emissions. See <a href="./research.html#nationales-bilanzmodell">methodology and research</a> for the national allocation model.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/declaration/standard_systemgrenzen.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Boundaries of the three assessment levels, local energy sources and context factors. German source labels.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/balances/bilanzschema.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Balance diagram: energy imports, exports, context credits and primary-energy or GHG assessment. German source labels.</figcaption>
+</figure>
+</div>
+<p><strong>Reading guide:</strong> burgundy denotes building operation and grid supply, orange mobility, green eligible flexible renewable-surplus supply, and turquoise climate-neutral assessment. The zero factor applies to the eligible surplus supply, not to all grid electricity. The illustrated 320 kg CO₂eq/m² gross floor area is the training material’s cumulative reference budget for 2025–2075; the reduction pathway to 2050 is a separate concept. See <a href="./climate.html">periods and budget</a>.</p>
 
 
 </section>
@@ -1153,6 +1174,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

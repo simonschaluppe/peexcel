@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,8 +91,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo light-content">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo light-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -522,6 +525,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#foundations-of-the-standard" id="toc-foundations-of-the-standard" class="nav-link active" data-scroll-target="#foundations-of-the-standard">Foundations of the standard</a></li>
   <li><a href="#publications" id="toc-publications" class="nav-link" data-scroll-target="#publications">Publications</a></li>
+  <li><a href="#nationales-bilanzmodell" id="toc-nationales-bilanzmodell" class="nav-link" data-scroll-target="#nationales-bilanzmodell">From the national energy system to the district</a></li>
   </ul>
 </nav>
     </div>
@@ -609,6 +613,24 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </tbody>
 </table>
 <p>These papers explain methodological development. Specific verification uses the <a href="./download.html">documents for the tool version in use</a>.</p>
+</section>
+<section id="nationales-bilanzmodell" class="level2">
+<h2 class="anchored" data-anchor-id="nationales-bilanzmodell">From the national energy system to the district</h2>
+<p>The national scenario first allocates renewables to energy-intensive uses and public transport. The remaining share contributes to the mobility budget; local renewables and energy-flexible supply complement district supply. The illustrated 60/40 shares describe the scenario, not requirements for individual projects.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/balances/nationales-bilanzmodell-en.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>National energy balance: allocation and nested boundaries for operational PED, PED with mobility and climate-neutral PED.</figcaption>
+</figure>
+</div>
+<p>Efficiency, local renewables and flexibility work together:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/declaration/peq_saeulen.svg" class="manual-figure img-fluid figure-img"></p>
+<figcaption>The three pillars: efficiency, local renewables and flexibility. German source labels.</figcaption>
+</figure>
+</div>
+<p>These diagrams explain the approach in the supplied training materials. Applicable targets and allocation rules are documented in the background report and the documentation for the tool version used.</p>
 
 
 </section>
@@ -1117,6 +1139,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

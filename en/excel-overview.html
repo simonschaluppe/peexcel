@@ -90,8 +90,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo light-content">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo light-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -522,7 +522,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-workflow-at-a-glance" id="toc-the-workflow-at-a-glance" class="nav-link active" data-scroll-target="#the-workflow-at-a-glance">The workflow at a glance</a></li>
+  <li><a href="#your-working-file-projects-and-variants" id="toc-your-working-file-projects-and-variants" class="nav-link active" data-scroll-target="#your-working-file-projects-and-variants">Your working file, projects and variants</a></li>
+  <li><a href="#inputs-profiles-and-catalogues" id="toc-inputs-profiles-and-catalogues" class="nav-link" data-scroll-target="#inputs-profiles-and-catalogues">Inputs, profiles and catalogues</a></li>
+  <li><a href="#the-workflow-at-a-glance" id="toc-the-workflow-at-a-glance" class="nav-link" data-scroll-target="#the-workflow-at-a-glance">The workflow at a glance</a></li>
   <li><a href="#five-steps-to-your-first-evaluation" id="toc-five-steps-to-your-first-evaluation" class="nav-link" data-scroll-target="#five-steps-to-your-first-evaluation">Five steps to your first evaluation</a>
   <ul class="collapse">
   <li><a href="#download-and-open-the-excel-tool" id="toc-download-and-open-the-excel-tool" class="nav-link" data-scroll-target="#download-and-open-the-excel-tool">1. Download and open the Excel tool</a></li>
@@ -565,12 +567,32 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 
 <p>PEXL is the calculation and verification tool for the klimaaktiv standard for positive energy districts. It connects building operation, energy supply, motorised private mobility and life-cycle emissions in an hourly assessment model.</p>
 <p>Use Excel to investigate and calculate project variants, compare their energy and greenhouse gas balances, and prepare the evidence for a <a href="./projekte-nachweisen.html">declaration</a>.</p>
-<section id="the-workflow-at-a-glance" class="level2">
-<h2 class="anchored" data-anchor-id="the-workflow-at-a-glance">The workflow at a glance</h2>
-<p>Work follows a recurring sequence:</p>
+<section id="your-working-file-projects-and-variants" class="level2">
+<h2 class="anchored" data-anchor-id="your-working-file-projects-and-variants">Your working file, projects and variants</h2>
+<p>You work in a locally saved PEXL Excel file (<code>.xlsb</code>). It holds your working state, including project inputs, saved variants and calculation results. One workbook can contain several projects, each with several variants. Project names group related variants, such as a baseline and different renovation measures.</p>
+<p>Two save operations serve different purposes:</p>
+<ul>
+<li><strong>Save a variant</strong> records a named input configuration within the tool. Its associated results come from the last simulation.</li>
+<li><strong>Save the Excel file</strong> saves the entire working state to disk.</li>
+</ul>
+<p><strong>Import and export</strong> support exchanging variants, combining projects, <a href="./migration.html">moving to a new tool version</a> and <a href="./python.html">further processing with Python</a>. For everyday work, simply save your PEXL workbook regularly.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/schleife.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Model → calculate → evaluate → save variant"><img src="../illustrations/schleife.svg" class="manual-figure img-fluid figure-img" alt="Model → calculate → evaluate → save variant"></a></p>
+<p><img src="../illustrations/workbook/overview-en.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>The PEXL workbook contains inputs, projects, variants, shared data and results. Import and export transfer data between files.</figcaption>
+</figure>
+</div>
+</section>
+<section id="inputs-profiles-and-catalogues" class="level2">
+<h2 class="anchored" data-anchor-id="inputs-profiles-and-catalogues">Inputs, profiles and catalogues</h2>
+<p>Alongside individual input parameters, PEXL uses stored profiles and catalogue data, such as PV and weather profiles, construction assemblies and life-cycle assessment components. Your project inputs select which data the calculation uses.</p>
+<p>PEXL includes standard data. Where a function supports custom data, you can add your own profiles or catalogue entries. Several variants and projects in the same workbook can share these data. See <a href="./variants.html#shared-data">managing variants</a> for what happens when shared data change.</p>
+</section>
+<section id="the-workflow-at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="the-workflow-at-a-glance">The workflow at a glance</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/workflow/schleife.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Model → calculate → evaluate → save variant"><img src="../illustrations/workflow/schleife.svg" class="manual-figure img-fluid figure-img" alt="Model → calculate → evaluate → save variant"></a></p>
 <figcaption><strong>Model → calculate → evaluate → save variant</strong></figcaption>
 </figure>
 </div>
@@ -588,10 +610,9 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <p><strong>Where in PEXL?</strong> Sheet <span class="excel-menu darkred">▶</span> (<strong>Quick Start</strong>).</p>
 <p>Select the basic project and geometry parameters. Alternatively, <a href="./variants.html">load a saved variant</a>.</p>
 </div>
-<p><strong>Quick Start</strong> provides quick access to the main model settings.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../media/manual/quick-start.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements."><img src="../media/manual/quick-start.png" class="manual-figure img-fluid figure-img" alt="Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements."></a></p>
+<p><a href="../illustrations/workflow/quick-start.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements."><img src="../illustrations/workflow/quick-start.png" class="manual-figure img-fluid figure-img" alt="Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements."></a></p>
 <figcaption>Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements.</figcaption>
 </figure>
 </div>
@@ -599,7 +620,7 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <section id="set-the-configuration" class="level3">
 <h3 class="anchored" data-anchor-id="set-the-configuration">3. Set the configuration</h3>
 <p>The <a href="./excel-navigation.html#menueband">ribbon overview</a> shows where to choose presets, save variants and check verification results.</p>
-<p>Choose suitable <a href="./presets.html">presets</a> in the corresponding <strong>red drop-down fields</strong>, for example for the envelope, heating system or PV. The Quick Start screenshot above shows the selection fields.</p>
+<p>Choose suitable <a href="./presets.html">presets</a> in the corresponding <strong>red drop-down fields</strong>, for example for the envelope, heating system or PV.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">

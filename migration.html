@@ -103,8 +103,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -583,7 +583,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#die-gewünschten-varianten-exportieren" id="toc-die-gewünschten-varianten-exportieren" class="nav-link" data-scroll-target="#die-gewünschten-varianten-exportieren">2. Die gewünschten Varianten exportieren</a></li>
   <li><a href="#die-projektdatei-in-die-neue-version-importieren" id="toc-die-projektdatei-in-die-neue-version-importieren" class="nav-link" data-scroll-target="#die-projektdatei-in-die-neue-version-importieren">3. Die Projektdatei in die neue Version importieren</a>
   <ul class="collapse">
-  <li><a href="#projektvarianten-und-pv-profile-auswählen" id="toc-projektvarianten-und-pv-profile-auswählen" class="nav-link" data-scroll-target="#projektvarianten-und-pv-profile-auswählen">Projektvarianten und PV-Profile auswählen</a></li>
+  <li><a href="#select-import" id="toc-select-import" class="nav-link" data-scroll-target="#select-import">Projektvarianten und PV-Profile auswählen</a></li>
   <li><a href="#den-import-abschließen" id="toc-den-import-abschließen" class="nav-link" data-scroll-target="#den-import-abschließen">Den Import abschließen</a></li>
   <li><a href="#die-importierten-varianten-simulieren" id="toc-die-importierten-varianten-simulieren" class="nav-link" data-scroll-target="#die-importierten-varianten-simulieren">Die importierten Varianten simulieren</a></li>
   </ul></li>
@@ -614,8 +614,8 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Wenn du ein bestehendes Projekt mit einer neueren PEXL-Version weiterbearbeiten möchtest, überträgst du die gespeicherten Varianten über eine <strong>Projekt-Exportdatei</strong>. So kannst du deine bisherigen Eingaben weiterverwenden und von Verbesserungen und Fehlerkorrekturen der neuen Version profitieren. Ein Wechsel auf den aktuellen freigegebenen Stand ist deshalb oft sinnvoll, etwa bevor du eine neue Bearbeitungsphase beginnst. Auf der <a href="./download.html">Downloadseite</a> findest du die verfügbaren Versionen und ihre Versionshinweise.</p>
-<p>In dieser Anleitung exportierst du zunächst deine Varianten aus der bisherigen Arbeitsmappe und importierst sie anschließend in die neue Toolversion.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Bewahre die bisherige Arbeitsmappe auf: Sie enthält den bisherigen Bearbeitungs- und Rechenstand und hilft dir später beim Vergleich.</p>
+<p>Für den Wechsel auf eine neuere PEXL-Version exportierst du gespeicherte Varianten aus der bisherigen Arbeitsmappe und importierst sie in die neue Version.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Verfügbare Versionen und ihre Änderungen findest du auf der <a href="./download.html">Downloadseite</a>.</p>
+<p>Die <strong>Projekt-Exportdatei (<code>.xlsx</code>)</strong> dient der Übertragung. Dein laufender Arbeitsstand bleibt in der <strong>PEXL-Arbeitsmappe (<code>.xlsb</code>)</strong>, die du im Alltag direkt speicherst. Bewahre die bisherige Arbeitsmappe für den Vergleich der Eingaben und Ergebnisse auf.</p>
 <div class="excel-operation">
 <p><strong>Wo findest du die Funktionen?</strong> Diese Anleitung führt dich durch den Export und Import im PEXL-Menüband <strong>klimaaktiv PEQ</strong>, Gruppe <strong>Projekt-Varianten</strong>. Dort findest du <span class="excel-action">Aktuelle Eingabe speichern</span>, <span class="excel-action">Varianten</span> und <span class="excel-action">Projekt-Datei importieren</span>. Die folgenden Schritte zeigen dir, wann du welchen Befehl verwendest.</p>
 </div>
@@ -663,33 +663,25 @@ Abbildung&nbsp;3: In der neuen Arbeitsmappe startest du die Übernahme mit „Pr
 </figcaption>
 </figure>
 </div>
-<section id="projektvarianten-und-pv-profile-auswählen" class="level3">
-<h3 class="anchored" data-anchor-id="projektvarianten-und-pv-profile-auswählen">Projektvarianten und PV-Profile auswählen</h3>
-<p>Im Dialog <strong>Projekt-Import: Varianten Wählen</strong> entscheidest du, welche Varianten aus der Exportdatei übernommen werden sollen. Markiere die gewünschten Einträge und klicke auf <span class="excel-action">Nur ausgewählte Varianten importieren</span>. Möchtest du den gesamten Inhalt der Variantenliste übernehmen, wähle <span class="excel-action">Alle importieren</span>.</p>
-<p>Wenn der Dialog <strong>PV-Import: Varianten wählen</strong> erscheint, kannst du auch die angebotenen PV-Profile auswählen. Übernimm die Profile, die dein Projekt benötigt, oder verwende <span class="excel-action">Alle importieren</span>, wenn du die gesamte angebotene Auswahl mitnehmen möchtest. Prüfe nach dem Import die Zuordnung der Profile zu deinen Projektvarianten.</p>
+<section id="select-import" class="level3">
+<h3 class="anchored" data-anchor-id="select-import">Projektvarianten und PV-Profile auswählen</h3>
+<p>Setze im Dialog <strong>Projekt-Import: Varianten wählen</strong> Häkchen bei den gewünschten Varianten. <strong>Alle</strong> wählt sämtliche Einträge, <strong>Keine</strong> hebt die Auswahl auf; <strong>Auswahl umkehren</strong> tauscht ausgewählte und nicht ausgewählte Einträge. Prüfe den Auswahlzähler und bestätige mit <strong>OK</strong>. Die bloße Hervorhebung einer Zeile genügt nicht.</p>
+<p>Wenn <strong>PV-Import: Varianten wählen</strong> erscheint, wähle die benötigten <strong>PV-Profile</strong> auf dieselbe Weise und bestätige mit <strong>OK</strong>. Die Liste enthält Profile, auch wenn der Titel von Varianten spricht. Prüfe anschließend ihre Zuordnung zu den importierten Projektvarianten. <strong>Abbrechen</strong> beendet den jeweiligen Auswahldialog ohne Bestätigung.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-migration-import-auswahl" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dialog Projekt-Import mit einer Variantenliste, zwei markierten Einträgen und den Schaltflächen Alle importieren sowie Nur ausgewählte Varianten importieren.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-migration-import-auswahl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="illustrations/migration/import-auswahl.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Abbildung&nbsp;4: Projektvarianten auswählen: Die markierten Einträge werden mit „Nur ausgewählte Varianten importieren“ übernommen."><img src="illustrations/migration/import-auswahl.png" class="img-fluid figure-img" alt="Dialog Projekt-Import mit einer Variantenliste, zwei markierten Einträgen und den Schaltflächen Alle importieren sowie Nur ausgewählte Varianten importieren."></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-migration-import-auswahl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;4: Projektvarianten auswählen: Die markierten Einträge werden mit „Nur ausgewählte Varianten importieren“ übernommen.
-</figcaption>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/variants/project-import.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Projektvarianten: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK."><img src="illustrations/variants/project-import.svg" class="img-fluid figure-img" width="350" alt="Projektvarianten: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK."></a></p>
+<figcaption>Projektvarianten: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK.</figcaption>
 </figure>
 </div>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<div id="fig-migration-import-pv" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dialog PV-Import mit einer Liste von PV-Profilen und den Schaltflächen Alle importieren sowie Nur ausgewählte Varianten importieren.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-migration-import-pv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="illustrations/migration/import-pv.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Abbildung&nbsp;5: PV-Profile übernehmen: Wähle die benötigten Einträge oder importiere alle angebotenen Profile."><img src="illustrations/migration/import-pv.png" class="img-fluid figure-img" alt="Dialog PV-Import mit einer Liste von PV-Profilen und den Schaltflächen Alle importieren sowie Nur ausgewählte Varianten importieren."></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-migration-import-pv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;5: PV-Profile übernehmen: Wähle die benötigten Einträge oder importiere alle angebotenen Profile.
-</figcaption>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/variants/pv-import.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="PV-Profile: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK."><img src="illustrations/variants/pv-import.svg" class="img-fluid figure-img" width="350" alt="PV-Profile: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK."></a></p>
+<figcaption>PV-Profile: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK.</figcaption>
 </figure>
 </div>
 </div>
@@ -702,10 +694,10 @@ Abbildung&nbsp;5: PV-Profile übernehmen: Wähle die benötigten Einträge oder 
 <div id="fig-migration-import-fertig" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Meldung Import abgeschlossen mit der Frage, ob die Projektdatei ka_examples_v1.09.xlsx geschlossen werden soll, und den Schaltflächen Ja und Nein.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-migration-import-fertig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="illustrations/migration/import-fertig.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Abbildung&nbsp;6: Der Import ist abgeschlossen. Die Frage bezieht sich auf das Schließen der eingelesenen Projektdatei."><img src="illustrations/migration/import-fertig.png" class="img-fluid figure-img" alt="Meldung Import abgeschlossen mit der Frage, ob die Projektdatei ka_examples_v1.09.xlsx geschlossen werden soll, und den Schaltflächen Ja und Nein." width="550"></a>
+<a href="illustrations/migration/import-fertig.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Abbildung&nbsp;4: Der Import ist abgeschlossen. Die Frage bezieht sich auf das Schließen der eingelesenen Projektdatei."><img src="illustrations/migration/import-fertig.png" class="img-fluid figure-img" alt="Meldung Import abgeschlossen mit der Frage, ob die Projektdatei ka_examples_v1.09.xlsx geschlossen werden soll, und den Schaltflächen Ja und Nein." width="550"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-migration-import-fertig-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;6: Der Import ist abgeschlossen. Die Frage bezieht sich auf das Schließen der eingelesenen Projektdatei.
+Abbildung&nbsp;4: Der Import ist abgeschlossen. Die Frage bezieht sich auf das Schließen der eingelesenen Projektdatei.
 </figcaption>
 </figure>
 </div>
@@ -716,10 +708,10 @@ Abbildung&nbsp;6: Der Import ist abgeschlossen. Die Frage bezieht sich auf das S
 <div id="fig-migration-simulation" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dialog Import abgeschlossen: Sollen die importierten Varianten jetzt simuliert werden? Notwendig zur Ergebnisanzeige. Schaltflächen Ja und Nein.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-migration-simulation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="illustrations/migration/simulation.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Abbildung&nbsp;7: Nach dem Import kannst du die übernommenen Varianten sofort simulieren lassen. Für die Ergebnisanzeige ist diese Berechnung erforderlich."><img src="illustrations/migration/simulation.png" class="img-fluid figure-img" alt="Dialog Import abgeschlossen: Sollen die importierten Varianten jetzt simuliert werden? Notwendig zur Ergebnisanzeige. Schaltflächen Ja und Nein." width="580"></a>
+<a href="illustrations/migration/simulation.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Abbildung&nbsp;5: Nach dem Import kannst du die übernommenen Varianten sofort simulieren lassen. Für die Ergebnisanzeige ist diese Berechnung erforderlich."><img src="illustrations/migration/simulation.png" class="img-fluid figure-img" alt="Dialog Import abgeschlossen: Sollen die importierten Varianten jetzt simuliert werden? Notwendig zur Ergebnisanzeige. Schaltflächen Ja und Nein." width="580"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-migration-simulation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;7: Nach dem Import kannst du die übernommenen Varianten sofort simulieren lassen. Für die Ergebnisanzeige ist diese Berechnung erforderlich.
+Abbildung&nbsp;5: Nach dem Import kannst du die übernommenen Varianten sofort simulieren lassen. Für die Ergebnisanzeige ist diese Berechnung erforderlich.
 </figcaption>
 </figure>
 </div>
@@ -893,7 +885,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

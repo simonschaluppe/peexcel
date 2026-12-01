@@ -101,8 +101,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -132,7 +132,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -189,7 +189,7 @@ Gebäude, PV, Speicher und Mobilität in 8.760 Stunden verknüpfen. Energieflüs
 <a href="excel-overview.html">Mit Excel starten</a><a class="secondary" href="results.html">Ergebnisse verstehen</a>
 </div>
 </div>
-<img src="media/logo.png" alt="PEXL – Plus-Energie-Quartiere">
+<img src="illustrations/branding/logo.png" alt="PEXL – Plus-Energie-Quartiere">
 </div>
 <p>Für <strong>professionelle Kompetenzpartner:innen</strong>, Planende, Konsulent:innen, Forschende und Studierende: PEXL verbindet Excel mit stündlicher Simulation, nachvollziehbaren Bewertungsmethoden und einer Python-Schnittstelle. Entwickelt von der Forschungsgruppe <a href="https://www.technikum-wien.at/forschungsschwerpunkt-renewable-energy-systems/">Climate-fit Buildings and Districts</a> an der FH Technikum Wien.</p>
 <section id="was-du-untersuchen-kannst" class="level2">
@@ -238,7 +238,7 @@ Anwesenheit, Laden und Fahrbedarf nach Nutzung und Jahreszeit verstehen. <a href
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/peq-stufen.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Die drei Bewertungsstufen im Überblick"><img src="illustrations/peq-stufen.png" class="full-figure img-fluid figure-img" alt="Die drei Bewertungsstufen im Überblick"></a></p>
+<p><a href="illustrations/standard/peq-stufen.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Die drei Bewertungsstufen im Überblick"><img src="illustrations/standard/peq-stufen.png" class="full-figure img-fluid figure-img" alt="Die drei Bewertungsstufen im Überblick"></a></p>
 <figcaption>Die drei Bewertungsstufen im Überblick</figcaption>
 </figure>
 </div>
@@ -402,7 +402,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

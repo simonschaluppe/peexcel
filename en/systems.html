@@ -91,8 +91,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo light-content">
-    <img src="./../media/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo light-content">
+    <img src="./../illustrations/branding/logo.png" alt="PEXL logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -595,7 +595,7 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <h2 class="anchored" data-anchor-id="how-storage-options-work-together">How storage options work together</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/userflexmodel.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule."><img src="../illustrations/userflexmodel.svg" class="manual-figure img-fluid figure-img" alt="Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule."></a></p>
+<p><a href="../illustrations/systems/userflexmodel.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule."><img src="../illustrations/systems/userflexmodel.svg" class="manual-figure img-fluid figure-img" alt="Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule."></a></p>
 <figcaption>Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule.</figcaption>
 </figure>
 </div>
@@ -605,7 +605,7 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <li><strong>An external enable signal</strong> permits flexible operation based on an external time series. The signal supplied with the tool is based on wind-power surpluses in Austria. For your own investigations, external enable signals can also be derived from other sources, such as hourly CO₂ intensities.</li>
 </ul>
 <p>In practice, an enable signal may be derived from a control signal or a dynamic electricity price. A supplied time series represents that operating decision in the model; it is not a direct connection to a real controller. A low price does not automatically imply low CO₂ intensity or grid benefit. Document the signal source and decision criterion separately.</p>
-<p>The district’s <strong>flexibility potentials</strong> determine how an enable signal can be used. Actual energy uptake depends on available surplus or import, system capacity and storage state. <img src="../media/manual/dispatch.png" class="manual-figure img-fluid" alt="Electricity flows: dispatch order, minimum demands and flexible storage charging. Source: PEXL training; active paths depend on the configuration."> | Flexibility potential | What happens? | What limits use? | What shows the effect? | |—|—|—|—| | Thermal building mass | Heating or cooling temporarily increases | Effective thermal mass, comfort band and system capacity | Room temperature and subsequent heating/cooling demand | | Hot-water storage | Additional heating of the buffer/storage tank | Volume, upper temperature and charging capacity | Storage state, charging and losses | | Stationary battery | Electricity is stored and used later | Capacity, C-rate and efficiencies | SoC, charging, discharging and full cycles | | Electric vehicles | Flexible charging; district supply when enabled | Presence, charging points, power and minimum SoC | Charging flows and SoC by use |</p>
+<p>The district’s <strong>flexibility potentials</strong> determine how an enable signal can be used. Actual energy uptake depends on available surplus or import, system capacity and storage state. <img src="../illustrations/systems/dispatch.png" class="manual-figure img-fluid" alt="Electricity flows: dispatch order, minimum demands and flexible storage charging. Source: PEXL training; active paths depend on the configuration."> | Flexibility potential | What happens? | What limits use? | What shows the effect? | |—|—|—|—| | Thermal building mass | Heating or cooling temporarily increases | Effective thermal mass, comfort band and system capacity | Room temperature and subsequent heating/cooling demand | | Hot-water storage | Additional heating of the buffer/storage tank | Volume, upper temperature and charging capacity | Storage state, charging and losses | | Stationary battery | Electricity is stored and used later | Capacity, C-rate and efficiencies | SoC, charging, discharging and full cycles | | Electric vehicles | Flexible charging; district supply when enabled | Presence, charging points, power and minimum SoC | Charging flows and SoC by use |</p>
 <p>Minimum supply remains part of the simulation. Flexible charging uses additional available headroom. A high enabled-time share alone says little about the energy actually shifted.</p>
 </section>
 <section id="excel-flexibilitaet" class="level2">
@@ -703,7 +703,7 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <h2 class="anchored" data-anchor-id="dynamic-assessment">Dynamic assessment</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../media/manual/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."><img src="../media/manual/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."></a></p>
+<p><a href="../illustrations/systems/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."><img src="../illustrations/systems/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."></a></p>
 <figcaption>Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training.</figcaption>
 </figure>
 </div>

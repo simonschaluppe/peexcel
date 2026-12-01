@@ -103,8 +103,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -134,7 +134,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -581,6 +581,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#dachflaechen-skalierung" id="toc-dachflaechen-skalierung" class="nav-link active" data-scroll-target="#dachflaechen-skalierung">Vereinfachte Eingabe: Dachflächen-Skalierung</a></li>
   <li><a href="#profilimport" id="toc-profilimport" class="nav-link" data-scroll-target="#profilimport">Detaillierte Eingabe: stündliches Erzeugungsprofil</a></li>
+  <li><a href="#pv-profile-aus-einer-projektdatei-übernehmen" id="toc-pv-profile-aus-einer-projektdatei-übernehmen" class="nav-link" data-scroll-target="#pv-profile-aus-einer-projektdatei-übernehmen">PV-Profile aus einer Projektdatei übernehmen</a></li>
   </ul>
 </nav>
     </div>
@@ -669,6 +670,11 @@ Abbildung&nbsp;2: Eigene PV-Profile eintragen: 1 vorhandene Standardprofile, 2 S
 </ol>
 <p>Wähle das hinterlegte Profil anschließend im PV-Blatt aus und kontrolliere Skalierung und Verlustfaktoren. Verluste, die bereits in der externen Simulation berücksichtigt wurden, dürfen nicht erneut abgezogen werden. Wetter- und PV-Zeitreihe müssen zeitlich zusammenpassen; fehlende Stunden oder abweichende Kalender müssen vor der Übernahme geklärt werden.</p>
 <p>Berechne die Variante neu. Vergleiche die Jahressumme und typische Tagesverläufe im <a href="./excel-dashboard.html">Excel-Dashboard</a> mit der externen PV-Simulation. Damit prüfst du sowohl die Größenordnung als auch die zeitliche Zuordnung der Erzeugung.</p>
+</section>
+<section id="pv-profile-aus-einer-projektdatei-übernehmen" class="level2">
+<h2 class="anchored" data-anchor-id="pv-profile-aus-einer-projektdatei-übernehmen">PV-Profile aus einer Projektdatei übernehmen</h2>
+<p>Beim <a href="./variants.html#import-variants">Import einer Projektdatei</a> kann der Dialog <strong>PV-Import: Varianten wählen</strong> erscheinen. Wähle dort die benötigten Profile über die Häkchen und bestätige mit <strong>OK</strong>. Die <a href="./migration.html#select-import">Migrationsanleitung</a> zeigt den Dialog und erklärt die Auswahlknöpfe.</p>
+<p>Dieser Schritt übernimmt bereits exportierte Profile. Das Eintragen einer extern simulierten Stundenreihe im Blatt <strong>PV-Import</strong> ist oben unter <a href="#profilimport">Detaillierte Eingabe</a> beschrieben. Prüfe nach der Übernahme Profilauswahl, Skalierung und Verlustfaktoren und berechne die betroffenen Varianten neu.</p>
 <p>Die Bedienansichten stammen aus einer bereitgestellten Entwicklungsfassung und zeigen Beispielwerte. Zum Vergrößern kannst du die Bilder anklicken.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <p><a href="./interfaces.html#wetter">Wetterdaten</a> · <a href="./systems.html">Speicher und Flexibilität</a> · <a href="./climate.html">PV-LCA und Bewertungsgrenze</a></p>
 
@@ -828,7 +834,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

@@ -102,8 +102,8 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
-    <img src="./media/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo light-content">
+    <img src="./illustrations/branding/logo.png" alt="PEXL Logo" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">PEXL</span>
@@ -133,7 +133,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossar</span></a>
+<span class="menu-text">Nachschlagen</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -578,7 +578,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul>
-  <li><a href="#der-arbeitsablauf-im-überblick" id="toc-der-arbeitsablauf-im-überblick" class="nav-link active" data-scroll-target="#der-arbeitsablauf-im-überblick">Der Arbeitsablauf im Überblick</a></li>
+  <li><a href="#deine-arbeitsdatei-projekte-und-varianten" id="toc-deine-arbeitsdatei-projekte-und-varianten" class="nav-link active" data-scroll-target="#deine-arbeitsdatei-projekte-und-varianten">Deine Arbeitsdatei, Projekte und Varianten</a></li>
+  <li><a href="#eingaben-profile-und-kataloge" id="toc-eingaben-profile-und-kataloge" class="nav-link" data-scroll-target="#eingaben-profile-und-kataloge">Eingaben, Profile und Kataloge</a></li>
+  <li><a href="#der-arbeitsablauf-im-überblick" id="toc-der-arbeitsablauf-im-überblick" class="nav-link" data-scroll-target="#der-arbeitsablauf-im-überblick">Der Arbeitsablauf im Überblick</a></li>
   <li><a href="#in-fünf-schritten-zur-ersten-auswertung" id="toc-in-fünf-schritten-zur-ersten-auswertung" class="nav-link" data-scroll-target="#in-fünf-schritten-zur-ersten-auswertung">In fünf Schritten zur ersten Auswertung</a>
   <ul class="collapse">
   <li><a href="#excel-tool-herunterladen-und-öffnen" id="toc-excel-tool-herunterladen-und-öffnen" class="nav-link" data-scroll-target="#excel-tool-herunterladen-und-öffnen">1. Excel-Tool herunterladen und öffnen</a></li>
@@ -615,12 +617,32 @@ ul.task-list li input[type="checkbox"] {
 
 <p>PEXL ist das Berechnungs- und Nachweiswerkzeug für den klimaaktiv Standard für Plus-Energie-Quartiere. Es verbindet Gebäudebetrieb, Energieversorgung, motorisierte Individualmobilität und Lebenszyklusemissionen in einem stündlichen Bewertungsmodell.</p>
 <p>Mit dem Excel-Tool können Projektvarianten untersucht, berechnet und anhand ihrer Energie- und Treibhausgasbilanzen verglichen sowie die Nachweise für eine <a href="./projekte-nachweisen.html">Deklaration</a> erstellt werden.</p>
-<section id="der-arbeitsablauf-im-überblick" class="level2">
-<h2 class="anchored" data-anchor-id="der-arbeitsablauf-im-überblick">Der Arbeitsablauf im Überblick</h2>
-<p>Die Bearbeitung folgt einem wiederkehrenden Ablauf:</p>
+<section id="deine-arbeitsdatei-projekte-und-varianten" class="level2">
+<h2 class="anchored" data-anchor-id="deine-arbeitsdatei-projekte-und-varianten">Deine Arbeitsdatei, Projekte und Varianten</h2>
+<p>Du arbeitest in einer lokal gespeicherten PEXL-Exceldatei (<code>.xlsb</code>). Sie enthält deinen Arbeitsstand mit Projekteingaben, gespeicherten Varianten und Berechnungsergebnissen. Eine Arbeitsmappe kann mehrere Projekte mit jeweils mehreren Varianten enthalten. Der Projektname gruppiert zusammengehörige Varianten, etwa einen Referenzfall und unterschiedliche Sanierungsmaßnahmen.</p>
+<p>Zwei Speicherschritte haben unterschiedliche Aufgaben:</p>
+<ul>
+<li><strong>Variante speichern</strong> hält einen benannten Eingabestand innerhalb des Tools fest. Die zugehörigen Ergebnisse stammen aus der letzten Simulation.</li>
+<li><strong>Exceldatei speichern</strong> sichert den gesamten Arbeitsstand auf dem Datenträger.</li>
+</ul>
+<p><strong>Import und Export</strong> dienen dem Austausch von Varianten, dem Zusammenführen von Projekten, dem <a href="./migration.html">Wechsel auf eine neue Toolversion</a> und der <a href="./python.html">Weiterverarbeitung mit Python</a>. Für die tägliche Arbeit genügt das regelmäßige Speichern deiner PEXL-Arbeitsmappe.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/schleife.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Modellieren → Berechnen → Auswerten → Variante sichern"><img src="illustrations/schleife.svg" class="manual-figure img-fluid figure-img" alt="Modellieren → Berechnen → Auswerten → Variante sichern"></a></p>
+<p><img src="illustrations/workbook/overview-de.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Die PEXL-Arbeitsdatei umfasst Eingaben, Projekte, Varianten, gemeinsame Datengrundlagen und Ergebnisse. Import und Export dienen der Übertragung.</figcaption>
+</figure>
+</div>
+</section>
+<section id="eingaben-profile-und-kataloge" class="level2">
+<h2 class="anchored" data-anchor-id="eingaben-profile-und-kataloge">Eingaben, Profile und Kataloge</h2>
+<p>Neben einzelnen Eingabeparametern verwendet PEXL hinterlegte Profile und Katalogdaten, etwa PV- und Wetterprofile sowie Bauteil- und Ökobilanzdaten. In den Projekteingaben wählst du aus, welche Daten für die Berechnung verwendet werden.</p>
+<p>PEXL bringt Standarddaten mit. Dort, wo die jeweilige Funktion eigene Daten unterstützt, kannst du benutzerdefinierte Profile oder Katalogeinträge ergänzen. Diese können von mehreren Varianten und Projekten innerhalb derselben Arbeitsmappe verwendet werden. Was Änderungen an gemeinsam genutzten Daten bedeuten, erklärt <a href="./variants.html#gemeinsame-daten">Varianten verwalten</a>.</p>
+</section>
+<section id="der-arbeitsablauf-im-überblick" class="level2">
+<h2 class="anchored" data-anchor-id="der-arbeitsablauf-im-überblick">Der Arbeitsablauf im Überblick</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/workflow/schleife.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Modellieren → Berechnen → Auswerten → Variante sichern"><img src="illustrations/workflow/schleife.svg" class="manual-figure img-fluid figure-img" alt="Modellieren → Berechnen → Auswerten → Variante sichern"></a></p>
 <figcaption><strong>Modellieren → Berechnen → Auswerten → Variante sichern</strong></figcaption>
 </figure>
 </div>
@@ -636,13 +658,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="projekt-und-ausgangsvariante-festlegen" class="level3">
 <h3 class="anchored" data-anchor-id="projekt-und-ausgangsvariante-festlegen">2. Projekt und Ausgangsvariante festlegen</h3>
 <div class="excel-operation">
-<p><strong>Excel-Ort:</strong> Blatt <span class="excel-menu darkred">▶</span> (“Quick Start”)</p>
+<p><strong>Wo im PEXL?</strong> Blatt <span class="excel-menu darkred">▶</span> (“Quick Start”)</p>
 <p>Wähle die grundlegenden Projekt- und Geometrieparameter. Alternativ kannst du eine bereits <a href="./variants.html">gespeicherte Variante laden</a>.</p>
 </div>
-<p>Das Blatt <span class="excel-menu darkred">▶</span> (“Quick Start”) bietet einen schnellen Zugang zu den wichtigsten Modelleinstellungen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="media/manual/quick-start.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Excel-Bedienung: Quick Start mit thematischen Eingabeblättern und Schnellauswahl. Bereitgestellte Ansicht v1_12 vom 24.06.2026; Beispielwerte sind keine Projektvorgaben."><img src="media/manual/quick-start.png" class="manual-figure img-fluid figure-img" alt="Excel-Bedienung: Quick Start mit thematischen Eingabeblättern und Schnellauswahl. Bereitgestellte Ansicht v1_12 vom 24.06.2026; Beispielwerte sind keine Projektvorgaben."></a></p>
+<p><a href="illustrations/workflow/quick-start.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Excel-Bedienung: Quick Start mit thematischen Eingabeblättern und Schnellauswahl. Bereitgestellte Ansicht v1_12 vom 24.06.2026; Beispielwerte sind keine Projektvorgaben."><img src="illustrations/workflow/quick-start.png" class="manual-figure img-fluid figure-img" alt="Excel-Bedienung: Quick Start mit thematischen Eingabeblättern und Schnellauswahl. Bereitgestellte Ansicht v1_12 vom 24.06.2026; Beispielwerte sind keine Projektvorgaben."></a></p>
 <figcaption>Excel-Bedienung: Quick Start mit thematischen Eingabeblättern und Schnellauswahl. Bereitgestellte Ansicht v1_12 vom 24.06.2026; Beispielwerte sind keine Projektvorgaben.</figcaption>
 </figure>
 </div>
@@ -650,7 +671,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="konfiguration-festlegen" class="level3">
 <h3 class="anchored" data-anchor-id="konfiguration-festlegen">3. Konfiguration festlegen</h3>
 <p>Die <a href="./excel-navigation.html#menueband">Übersicht zum Menüband</a> zeigt, wo du Presets auswählst, Varianten speicherst und Nachweisergebnisse findest.</p>
-<p>Wähle in den entsprechenden <strong>roten Dropdownfeldern</strong> geeignete <a href="./presets.html">Presets</a>, beispielsweise für Gebäudehülle, Heizsystem oder Photovoltaik. Die Quick-Start-Ansicht oben zeigt die Schnellauswahl.</p>
+<p>Wähle in den entsprechenden <strong>roten Dropdownfeldern</strong> geeignete <a href="./presets.html">Presets</a>, beispielsweise für Gebäudehülle, Heizsystem oder Photovoltaik.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -672,7 +693,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="berechnen-und-ergebnisse-prüfen" class="level3">
 <h3 class="anchored" data-anchor-id="berechnen-und-ergebnisse-prüfen">4. Berechnen und Ergebnisse prüfen</h3>
 <div class="excel-operation">
-<p><strong>Im Excel-Tool:</strong></p>
+<p><strong>Wo im PEXL?</strong></p>
 <ol type="1">
 <li>Berechnung mit <kbd>F9</kbd> auslösen.</li>
 <li>Blatt <span class="excel-menu red">📊 Erg</span> (“Ergebnisse”) öffnen und die <a href="./results.html">Jahresbilanzen</a> prüfen.</li>
@@ -705,7 +726,6 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="wie-geht-es-weiter" class="level2">
 <h2 class="anchored" data-anchor-id="wie-geht-es-weiter">Wie geht es weiter?</h2>
-<p>Für die weitere Bearbeitung bieten sich drei Zugänge an:</p>
 <ul>
 <li><a href="./excel-navigation.html"><strong>Orientierung im Excel-Tool</strong></a>: Blätter, Farben und Eingabefelder verstehen.</li>
 <li><a href="./model.html"><strong>Modellieren</strong></a>: Projektparameter und technische Systeme im Detail bearbeiten.</li>
@@ -870,7 +890,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
