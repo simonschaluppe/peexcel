@@ -32,17 +32,21 @@ Driving energy and external charging explain the mobility balance but do not bel
 
 **School:** The model uses different simultaneity from offices and housing. Floor-area occupancy and statistically generated journeys must not be equated directly with a permanently present vehicle count.
 
-**Supermarket:** Short stays and frequent turnover limit transferable energy per vehicle. Many different vehicles may generate charging demand although only a small share is present simultaneously.
+**Supermarket:** Short stays and frequent vehicle turnover can increase total transferred charging energy compared with uses involving long parking periods. Stays of one to two hours often allow many vehicles to be charged substantially, provided sufficient renewable energy and charging power are available. Vehicles can thus carry PV electricity out of the district.
+
+::: {.callout-warning title="Caution"}
+For declaration purposes, the tool gives the same credit to electricity exported to the grid and energy exported in vehicle batteries. Vehicle charging additionally incurs charging losses.
+:::
 
 See the [mobility model](mobility.qmd#anwesenheit) for the separate presence profiles and their data basis.
 
 ## Research example: bidirectional charging
 
-In the paper's residential example, bidirectional charging down to an average minimum SoC of **60%** reduces annual grid demand for **heating and user electricity** from **29.3 to 21.3 kWh/m² net floor area**, about **28%**. Equivalent full cycles increase from **189 to 229**, about **20%**.
+In the residential example by [Schneider and Baptista (2025)](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136), bidirectional charging down to an average minimum SoC of **60%** reduces annual grid demand for **heating and user electricity** from **29.3 to 21.3 kWh/m² net floor area**, about **28%**. Equivalent full cycles increase from **189 to 229**, about **20%**.
 
-This illustrates a trade-off between avoided imports and increased battery use. It is neither a general saving in total mobility electricity demand nor a calculation of battery life. Values apply to the investigated configuration.
+This illustrates a trade-off between avoided imports and increased battery use.
 
-Source: Schneider and Baptista (2025), results, p. 5. Residential vehicles can supply the district in this model; discharge is not assumed for every use group.
+Energy discharged by residential vehicles is distributed within the district and can also meet demand from other uses. Source: [Schneider and Baptista (2025), results, p. 5](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
 
 ## Evaluating your own mobility variant
 
@@ -59,8 +63,8 @@ Source: Schneider and Baptista (2025), results, p. 5. Residential vehicles can s
 
 A further comparison of mobility measures may change distance travelled. In that case, the causation-based mobility balance matters alongside charging flows.
 
-## Scope and limitations
-
+::: {.callout-warning title="Caution – scope and limitations"}
 The model represents vehicle groups with average states of charge. It supports concept comparisons and investigations of the use mix. An adequate average SoC does not guarantee that every vehicle is sufficiently charged at departure. Individual charging schedules and short-term power peaks require more detailed data and models.
+:::
 
 [Publication: Annual Hourly E-Mobility Modelling and Assessment](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) · [Indicators](results.qmd#kennzahlen) · [Managing variants](variants.qmd)

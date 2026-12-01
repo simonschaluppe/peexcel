@@ -1,101 +1,105 @@
 ---
-title: "Ökobilanz"
+title: "Ökobilanz modellieren"
+body-classes: climate-document
 ---
+
+Die Ökobilanz führt die Emissionen aus Errichtung, Betrieb und nutzerinduzierter Mobilität zu einer kumulierten Quartiersbilanz zusammen. Für den Nachweis wird dieser Wert auf die Bruttogrundfläche (BGF) bezogen und dem THG-Budget gegenübergestellt.
+
+## So entsteht die Ökobilanz
+
+[![Lebenszyklusbilanz: Betrieb, Errichtung, Erneuerungen, biogene Speicherung und Dekarbonisierung](illustrations/climate/lifecycle.png){.full-figure}](illustrations/climate/lifecycle.png)
+
+Bauweisen geben die Typzuordnung je Kategorie vor. Projektmengen und Datensatzkennwerte bestimmen die baulichen Beiträge; Betrieb und Mobilität ergänzen zeitabhängige Beiträge. Berücksichtigte biogene Speicherung und Exportgutschriften reduzieren die Bilanz. [Ergebnisse interpretieren](climate-analysis.qmd).
+
+## Bauweise und Konstruktionen im THG-Blatt {#excel-thg}
+
+::: {.excel-operation}
+**Wo im PEXL?** Blatt [☁ THG]{.excel-menu .teal} → [Bauweise]{.excel-section}, [Konstruktion]{.excel-section} und [TGA]{.excel-section}.
+:::
 
 {{< include assets/preset-help-climate.qmd >}}
 
+[![THG-Blatt: 1 Bauweisenwahl, 2 Geometrieübernahme, 3 Kategorien, 4 Bezugsgrößen und Einheiten, 5 Konstruktionstypen.](illustrations/climate/thg-construction.svg){.manual-figure}](illustrations/climate/thg-construction.svg)
 
-**Excel-Ort:** Blatt [☁ THG]{.excel-menu .teal} ("Graue Emissionen, Ökobilanz"), im Handbuch auch „Global Warming Potential“.
+1. **Bauweise:** Die Schnellauswahl legt die Vorauswahl fest. Name, Beschreibung, Typ und Qualität dokumentieren die gewählte Bauweise.
+2. **Gebäudegeometrie:** „Aus aktueller Hülle abschätzen“ bietet einen Ausgangspunkt für die Mengen. Ergänzungen außerhalb der thermischen Hülle werden in den entsprechenden Kategorien erfasst.
+3. **Kategorie:** Außenwand, Fenster, Decken, Fundamente und weitere Positionen strukturieren die bauliche Bilanz.
+4. **Bezugsgröße und funktionelle Einheit:** Die Menge wird in der zur Position gehörenden Einheit angesetzt, beispielsweise m² Außenwand oder Stück Stützen.
+5. **Auswahl Typ:** Jeder Position wird ein konkreter Konstruktionstyp zugeordnet. Damit werden die projektspezifische Menge und die hinterlegte Datengrundlage miteinander verknüpft.
 
-Die klimaneutrale PEQ-Bewertung soll die kumulierten Emissionen eines Quartiers mit einem begrenzten verbleibenden Klimabudget verknüpfen. Deshalb werden graue und betriebliche Emissionen gemeinsam über den Betrachtungszeitraum bilanziert. Die [Budgetherleitung im Hintergrundbericht](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html) verwendet einen Klimabudgetansatz für **1,5 °C mit 66 % Wahrscheinlichkeit** und erläutert die nationale und sektorale Zuteilung. Das ist eine Grundlage des Bewertungsbudgets, keine Eintrittswahrscheinlichkeit für ein einzelnes Quartier.
+**Bauweisenwahl → Zuordnung je Kategorie → Menge und Konstruktionstyp → baulicher Emissionsbeitrag.** Eine Bauweisenbezeichnung allein beschreibt den Berechnungsstand nicht vollständig; maßgeblich sind die tatsächlich zugeordneten Positionen und Mengen.
 
-Bei Neubau und Sanierung sind die jeweils angesetzten baulichen Eingriffe und betrieblichen Einsparungen gemeinsam zu betrachten. Erhalt vorhandener Bauteile, zusätzliche Materialien und Erneuerungen beeinflussen die Bilanz; maßgeblich bleiben die [Bilanzregeln](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html) der verwendeten Methode.
+Die geometrische Abgrenzung der Kategorien erläutert [Bauteile richtig zuordnen](components.qmd). Eigene Kennwerte, Sammelmaßnahmen oder eine LCA-Gesamteingabe sind mit den bereits erfassten Positionen abzugleichen.
 
-## Drei Zeitbegriffe auseinanderhalten
+### Bauteilkategorien zuordnen
 
-| Begriff | Bedeutung |
-|---|---|
-| Betrachtungszeitraum | Zeitraum der Bilanz: 50 Jahre von 2025 bis 2075 |
-| Zieljahr | Politisches oder methodisches Klimaziel, etwa 2040 oder 2050; nicht mit dem Bilanzende gleichzusetzen |
-| Dekarbonisierungspfad | Entwicklung der Emissionsfaktoren im Energiesystem; beeinflusst zukünftige Betriebsenergie |
+[![Bauteilkategorien und thermische Hülle](illustrations/components/components.png){.full-figure}](illustrations/components/components.png)
 
-Eine kumulierte Darstellung integriert Beiträge über die Zeit. Sie ist weder eine einzelne Jahresbilanz noch automatisch ein Beleg für das Erreichen eines nationalen Klimaziels. Die hinterlegten Absenkpfade und Budgetregeln gehören zur verwendeten Methode.
+Die rosa Linie kennzeichnet die thermische Hülle. Innere Decken, Stützen und unbeheizte Gebäudeteile können ebenfalls zur Herstellungsbilanz beitragen. Der Schnitt erläutert geometrische Kategorien, nicht den Schichtenaufbau eines einzelnen Konstruktionstyps. Grenzfälle erläutert [Bauteile richtig zuordnen](components.qmd).
 
-## THG-Absenkpfade und Lebenszyklus
+## Technische Gebäudeausstattung {#tga}
 
-![Methodik: THG-Absenkpfade bis 2050 für unterschiedliche Energieträger, Quelle: PEXL-Schulung.](illustrations/climate/absenkpfade.svg){.manual-figure}
+[![TGA-Eingabe: 1 Grundausstattung, 2 zusätzliche Anlagen mit Bezugsgrößen und Einheiten, 3 zugeordnete Typen.](illustrations/climate/thg-services.svg){.manual-figure}](illustrations/climate/thg-services.svg)
 
-Die Methodik verwendet einen Betrachtungszeitraum 2025–2075 und sektorale Dekarbonisierungspfade bis 2050. Nach 2050 dekarbonisierte Systeme sind eine Bewertungsannahme. Das in der Schulung genannte Budget von 320 kg CO₂eq/m² BGF ist ein kumulierter Referenzwert, keine jährliche Emissionsrate.
+1. **TGA Basis:** Heizung/Kühlung/Warmwasser, Lüftung, Sanitär und Elektro werden mit den angezeigten Bezugsflächen und Datensätzen erfasst.
+2. **Wichtige Anlagen:** Zusätzliche Anlagen besitzen eigene Bezugsgrößen. Im Ausschnitt stehen beispielsweise Erdsonden in Stück und Batteriespeicher in kWh.
+3. **Auswahl Typ:** Der Datensatz muss zur Anlage und ihrer funktionellen Einheit passen. Grundausstattung und separat erfasste Anlagen sind hinsichtlich ihres Leistungsumfangs abzugleichen.
 
-![Methodik: kumulative Emissionen aus Errichtung, Betrieb und Instandsetzung sowie biogene Speicherung. Quelle: PEXL-Schulung.](illustrations/climate/lifecycle.png){.manual-figure}
+Nach Änderungen werden die Varianten neu berechnet. Das [Ergebnisblatt](results.qmd) und der [THG-Variantenvergleich](climate-analysis.qmd#variantenvergleich) zeigen die Auswirkungen auf die Quartiersbilanz.
 
-Die zeitliche Zuordnung von Emissionen, Instandsetzung und biogener Speicherung beeinflusst die Lebenszyklusbilanz. Die in der Darstellung genannten Anrechnungen sind methodische Annahmen und keine frei übertragbaren Materialkennwerte.
+## Systemgrenzen und berücksichtigte Beiträge {#systemgrenzen}
 
-![Bilanzgrenze betrieblicher Emissionen: Bezug, lokale PV-Nutzung und Einspeisung. Schulungsgrafik; englische Originalbeschriftung. 
-Quelle: [Schulung, Folien 22–23 und 31](downloads/schulung.pdf#page=31).](illustrations/climate/operational-emissions.png){.manual-figure}
+[![Systemgrenzen im THG-Blatt: 1 Lebenszyklusmodule, 2 PV-Herstellung, 3 Fahrzeugherstellung.](illustrations/climate/thg-boundaries.svg){width=500}](illustrations/climate/thg-boundaries.svg)
 
+1. **Lebenszyklusmodule:** Die Ansicht zeigt die Schalter für A1–A3, B und C1–C4. Im bereitgestellten Stand ist A1–A3 aktiviert, B und C1–C4 sind deaktiviert.
+2. **Errichtung PV-Anlage:** Die Berücksichtigung der PV-Herstellung ist separat ausgewiesen.
+3. **Herstellung MIV:** Auch die Fahrzeugherstellung wird separat berücksichtigt; sie ist im gezeigten Stand aktiviert.
 
-## Bauteile, Betrieb und Budget
+Die Schalter dokumentieren den gezeigten Eingabestand. Aus „B = FALSCH“ lässt sich ohne Zuordnung des Schalters zur Berechnung nicht ableiten, dass sämtliche betrieblichen Energieemissionen aus der Quartiersbilanz entfallen.
 
-Konstruktionen und Mengen sind nachvollziehbar zuzuordnen. Graue und betriebliche Beiträge werden gemeinsam mit Bewertungsgrenze, Zeitraum und Budget interpretiert. Der [Variantenvergleich](examples.qmd#thg-bilanz) zeigt die exportierten Lebenszyklusergebnisse einschließlich negativer Bewertungsbeiträge.
+Zur Projektbilanz gehören die berücksichtigten baulichen Beiträge, die betrieblichen Emissionen aus Wärme, Kälte und Strom sowie die zugerechnete motorisierte Individualmobilität (EMIM). Erneuerungen und weitere Lebenszyklusbeiträge richten sich nach dem gewählten Berechnungsumfang. ÖPNV, Fuß- und Radverkehr sowie anderen Gebieten zugeordnete Fahrten liegen außerhalb dieser Mobilitätsgrenze.
 
 ::: {.declaration-note}
-**Deklaration – PV-LCA:**
-Graue Emissionen der PV-Herstellung können im Tool modelliert werden. In der **klimaaktiv-Bewertungsmethode werden sie nicht berücksichtigt**. Ein Eingabefeld oder Ergebnis bedeutet nicht automatisch, dass der Beitrag in die Deklaration eingeht. Diese Aussage nicht pauschal auf andere Anlagen oder Bewertungsverfahren übertragen.
+**Deklaration – PV:** PV-Export wird als Netzsubstitution bilanziert. In der klimaaktiv-Bewertung wird die PV-Herstellung dem Energiesektor zugerechnet und nicht nochmals im Projekt erfasst. Die Modellierbarkeit im Tool und die Berücksichtigung im Nachweis sind daher zu unterscheiden.
 :::
 
-## Ökobilanz eingeben {#excel-thg}
+Die Zuordnung der Beiträge erläutert das [Bilanzschema](declaration.qmd#bilanzschema); die [Bilanzregeln des Hintergrundberichts](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html) beschreiben den methodischen Rahmen.
 
-**Ökobilanz:** Blatt [☁ THG]{.excel-menu .teal} ("Graue Emissionen, Ökobilanz") → [Baulich]{.excel-section}.
+## Biogene Beiträge {#biogene-beitraege}
 
-::: {.excel-operation}
-### Im Excel-Tool
-1. Unter [Baulich]{.excel-section} die Konstruktionen beziehungsweise das Preset auswählen und die Mengen prüfen.
-2. Sammelmaßnahmen oder eine LCA-Gesamteingabe ergänzen, ohne bereits erfasste Maßnahmen doppelt zu berücksichtigen.
-3. Fossile und biogene Beiträge sowie Lebensdauer bis zur Erneuerung nachvollziehbar zuordnen.
-4. Unter [Technische Gebäudeausstattung]{.excel-section} die relevanten Anlagen und Bezugsgrößen erfassen; Fahrzeugherstellung mit der Mobilitätskonfiguration abgleichen.
-5. Neu berechnen und im [Ergebnisblatt](results.qmd) bauliche und betriebliche Beiträge gemeinsam prüfen.
+Die vereinfachte Anrechnung unterscheidet Materialherkunft und Nachwuchszyklus:
+
+| Materialgruppe | Anrechenbarer Anteil des biogenen CO₂-Gehalts |
+|---|---:|
+| Schnell nachwachsende Pflanzen, etwa Stroh, Hanf und Flachs | 100 % |
+| Reguläres Holz aus bewirtschafteten Wäldern | 55 % |
+| Kalamitätsholz mit Herkunftsnachweis | 100 % |
+
+Die Faktoren betreffen den biogenen Anteil, nicht die gesamten Herstellungsemissionen. „Mehrjährige Pflanzen“ ist deshalb keine hinreichende Datensatzkategorie. Grundlage: [Schneider et al., Declaration-Ready Climate-Neutral PEDs, Abschnitt 2.5.2](https://doi.org/10.3390/designs9060123).
+
+## Bilanzzeitraum und Dekarbonisierung {#bilanzzeitraum}
+
+Der Nachweis verwendet den Referenzzeitraum **2025–2075**. Ab **2050 werden Emissionsfaktoren mit null angesetzt**, da vollständig dekarbonisierte Systeme unterstellt werden. Erneuerungsbeiträge werden nur vor 2050 und im gewählten Bilanzumfang berücksichtigt. Eine bis 2050 dargestellte Zeitreihe zeigt daher einen anderen Zeitausschnitt als der gesamte Referenzzeitraum. Die tatsächlichen Projekteinstellungen sind zu dokumentieren. [Methodische Grundlage](https://doi.org/10.3390/designs9060123).
+
+[![Absenkpfade der Emissionsfaktoren nach Energieträger.](illustrations/climate/absenkpfade.svg){.manual-figure}](illustrations/climate/absenkpfade.svg)
+
+Der betriebliche Beitrag ergibt sich aus den Energieflüssen und ihren zeitbezogenen Emissionsfaktoren. Dadurch beeinflussen Eigenverbrauch, Speicherbetrieb und Lastverschiebung die Bewertung zusätzlich zur jährlichen Energiemenge.
+
+::: {.callout-note collapse=true title="Forschung / Experte – Lebenszyklus und betriebliche Bilanz"}
+
+![Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung.](illustrations/climate/operational-emissions.png){.manual-figure}
+
+Die Abbildungen aus den [Projektunterlagen](downloads/schulung.pdf#page=31) ergänzen die zeitliche und sektorale Zuordnung.
 :::
 
+Die Herleitung des THG-Budgets ist im [Hintergrundbericht](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html) dokumentiert.
 
-Bauteilzuordnung verbindet Geometrie, Mengen und Lebenszyklusbilanz. **Eine geometrische Fläche ist noch keine vollständige LCA-Zuordnung.** Konstruktion, Randbedingung und Nutzung müssen nachvollziehbar sein.
+## Externe Ökobilanzdaten übernehmen {#eco2soft}
 
-[![Bauteiltypen: Zuordnung im Gebäudeschnitt](illustrations/components/components.png){.full-figure}](illustrations/components/components.png)
+Für die Übernahme aus Eco2soft sind Systemgrenze, Bezugsfläche, Einheiten, fossile und biogene Beiträge sowie Erneuerungsannahmen abzugleichen. Die Feldzuordnung im CSV-Import legt fest, welche Datensätze beziehungsweise Sammelergebnisse übernommen werden. Anschließend die Zuordnung zu den Konstruktionen und die Abdeckung bereits vorhandener Positionen prüfen.
 
-Die Originalgrafik ergänzt die reduzierten schematischen Schnitte um weitere Situationen. Vergrößern durch Anklicken. Quelle: `docs/ComponentTypes.png`; siehe auch [Schulung, Folien 13–14](downloads/schulung.pdf).
+Die Bedienansichten wurden vom Projektteam bereitgestellt und zeigen einen beispielhaften Projektstand; eine Toolversionsnummer ist darin nicht sichtbar. Die Nummern markieren die erläuterten Bereiche, die Originalwerte bleiben erhalten.
 
-## Vorgehen bei der Projektbearbeitung
+## Kumulierte THG-Ergebnisse {#kumulierte-bilanz}
 
-1. Flächen und Bauteile anhand der tatsächlichen Konstruktion zuordnen.
-2. Außenluft, Erdreich, beheizte und unbeheizte Nachbarräume unterscheiden.
-3. Mengen und Einheiten vor dem Import von LCA-Kennwerten prüfen.
-4. Nicht dargestellte Elemente, etwa Balkone, Stützen oder Fensterrahmen, separat dokumentieren.
-5. Übernommene Bauteilwerte und Bewertungsgrenze kontrollieren.
-
-<details><summary>Fachliche Einordnung</summary>Die Kellerdecke trennt im zweiten Referenzmodell beheizt von unbeheizt und gehört zur Wärmebilanzgrenze. Die innere Geschoßdecke ist ebenfalls ein bilanziertes Konstruktionsbauteil, bildet dort aber keine äußere thermische Grenze. Thermische und Lebenszyklusbilanz betrachten unterschiedliche Eigenschaften desselben Bauteils.</details>
-
-
-
-
-[Ökobilanz und Eco2soft-Import](climate.qmd#eco2soft)
-
-
-
-Eine interaktive Ansicht ist über den separaten Link unten verfügbar.
-
-[Bauteilkatalog separat öffnen](assets/components/index.html)
-
-## Verknüpfung mit Eco2soft {#eco2soft}
-
-
-::: {.excel-operation}
-Die passende Bilanz in Eco2soft erstellen und als CSV exportieren. Für die Übernahme ins Tool Systemgrenze, Bezugsfläche, Einheiten, fossile/biogene Beiträge und Erneuerungsannahmen abgleichen. Nach dem Import prüfen, welche Bauteile beziehungsweise Sammelergebnisse übernommen wurden, und bereits vorhandene Eingaben auf Doppelzählung kontrollieren.
-:::
-
-Für den CSV-Import die Feldzuordnung im Importdialog prüfen. Unterschiedliche Systemgrenzen oder bereits erfasste Bauteile können sonst zu fehlenden Beiträgen oder Doppelzählung führen.
-
-## Eine THG-Beispielbilanz lesen
-
-[![Schulungsbeispiel einer kumulierten THG-Bilanz 2025–2075 mit Emissionsbeiträgen und Budget.](illustrations/balances/emissionsbilanz_erklaert.svg){.full-figure}](illustrations/balances/emissionsbilanz_erklaert.svg)
-
-Die Beispielwerte veranschaulichen das Lesen der Grafik: Beiträge aus Errichtung, Instandsetzung und Betrieb werden kumuliert und dem Budget gegenübergestellt. Sie sind keine Eingabeempfehlung. Für dein Projekt sind die Ergebnisse der verwendeten Toolversion und die zugehörigen Bilanzregeln maßgeblich.
+[Budgetvergleich, Zeitverlauf und Variantenvergleich](climate-analysis.qmd) erläutern die Ergebnisdarstellung.

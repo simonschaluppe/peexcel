@@ -32,17 +32,21 @@ Die Fahrenergie und externe Ladung erklären die Mobilitätsbilanz, gehören abe
 
 **Schule:** Das Modell berücksichtigt eine andere Gleichzeitigkeit als bei Büro und Wohnen. Flächenbelegung und statistisch verursachte Fahrten dürfen nicht unmittelbar mit einer dauerhaft anwesenden Fahrzeugzahl gleichgesetzt werden.
 
-**Supermarkt:** Kurze Aufenthalte und häufiger Fahrzeugwechsel begrenzen die je Fahrzeug übertragbare Energie. Viele verschiedene Fahrzeuge können Ladebedarf erzeugen, obwohl nur ein kleiner Anteil gleichzeitig anwesend ist.
+**Supermarkt:** Kurze Aufenthalte und häufige Fahrzeugwechsel können die insgesamt übertragbare Ladeenergie gegenüber Nutzungen mit langen Standzeiten erhöhen. Aufenthalte von ein bis zwei Stunden eignen sich häufig, um viele Fahrzeuge weitgehend aufzuladen, sofern genügend erneuerbare Energie und Ladeleistung verfügbar sind. So können die Fahrzeuge PV-Strom aus dem Quartier mitnehmen.
+
+::: {.callout-warning title="Achtung"}
+Für die Deklaration wird im Tool nicht zwischen Netzeinspeisung und dem Export über Fahrzeugbatterien unterschieden: Beide werden gleich angerechnet. Beim Laden der Fahrzeuge fallen zusätzlich Ladeverluste an.
+:::
 
 Die getrennten Anwesenheitsprofile und ihre Datengrundlagen erläutert das [Mobilitätsmodell](mobility.qmd#anwesenheit).
 
 ## Forschungsbeispiel: bidirektionales Laden
 
-Im Wohnbeispiel des Papers reduziert bidirektionales Laden bis zu einem mittleren Mindest-SoC von **60 %** den jährlichen Netzbedarf für **Heizung und Nutzerstrom** von **29,3 auf 21,3 kWh/m² NGF**, also um rund **28 %**. Gleichzeitig steigen die äquivalenten Vollzyklen von **189 auf 229**, rund **20 %**.
+Im Wohnbeispiel von [Schneider und Baptista (2025)](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) reduziert bidirektionales Laden bis zu einem mittleren Mindest-SoC von **60 %** den jährlichen Netzbedarf für **Heizung und Nutzerstrom** von **29,3 auf 21,3 kWh/m² NGF**, also um rund **28 %**. Gleichzeitig steigen die äquivalenten Vollzyklen von **189 auf 229**, rund **20 %**.
 
-Das Beispiel zeigt einen Zielkonflikt zwischen vermiedenem Netzbezug und zusätzlicher Batterienutzung. Es beschreibt weder eine pauschale Einsparung des gesamten Mobilitätsstrombedarfs noch eine berechnete Batterielebensdauer. Die Werte gelten für die untersuchte Konfiguration.
+Das Beispiel zeigt einen Zielkonflikt zwischen vermiedenem Netzbezug und zusätzlicher Batterienutzung.
 
-Quelle: Schneider und Baptista (2025), Ergebnisteil, S. 5. Die Wohnfahrzeuge können im untersuchten Modell das Quartier versorgen; die Rückspeisung wird nicht pauschal auf alle Nutzungsgruppen übertragen.
+Die Rückspeisung der Wohnfahrzeuge wird im Quartier verteilt und kann dadurch auch den Bedarf anderer Nutzungen decken. Quelle: [Schneider und Baptista (2025), Ergebnisteil, S. 5](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
 
 ## Eine eigene Mobilitätsvariante auswerten
 
@@ -58,8 +62,8 @@ Quelle: Schneider und Baptista (2025), Ergebnisteil, S. 5. Die Wohnfahrzeuge kö
 
 Ein zusätzlicher Vergleich von Mobilitätsmaßnahmen kann die Fahrleistung verändern. Dann ist neben den Ladeflüssen auch die verursacherbezogene Mobilitätsbilanz relevant.
 
-## Aussagekraft und Grenzen
-
+::: {.callout-warning title="Achtung – Aussagekraft und Grenzen"}
 Das Modell bildet Fahrzeuggruppen mit durchschnittlichen Ladezuständen ab. Es eignet sich für Konzeptvergleiche und die Untersuchung des Nutzungsmixes. Ein durchschnittlich ausreichender SoC garantiert nicht, dass jedes einzelne Fahrzeug zu seiner Abfahrt ausreichend geladen ist. Individuelle Ladeplanung und kurzzeitige Leistungsspitzen benötigen detailliertere Daten und Modelle.
+:::
 
 [Publikation: Annual Hourly E-Mobility Modelling and Assessment](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) · [Kennzahlen](results.qmd#kennzahlen) · [Varianten verwalten](variants.qmd)

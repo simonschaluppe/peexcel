@@ -1,0 +1,51 @@
+---
+title: "Analysing life-cycle assessment"
+body-classes: climate-document
+---
+
+Three views answer complementary questions: **How far is the result from the budget? When do emissions accumulate? Which contributions distinguish variants?** Results are expressed per gross floor area (GFA).
+
+## Budget comparison {#budgetvergleich}
+
+[![GHG contributions and budget: 1 emissions, 2 excess, 3 budget](../illustrations/climate/thg-budget.svg){.full-figure}](../illustrations/climate/thg-budget.svg)
+
+1. **Emission contributions:** Building construction, building systems, vehicle manufacturing, building operation and mobility add up to approximately **422.6 kg CO₂eq/m² GFA**. Displayed rounded components sum to 422.5.
+2. **Budget excess:** The red **102.6** is the difference from the budget, not an additional emission contribution.
+3. **Budget:** The hatched column marks **320 kg CO₂eq/m² GFA**. A value below the budget indicates remaining headroom; it does not by itself establish a complete declaration.
+
+[![Additional example: composition of the GHG balance](../illustrations/balances/emissionsbilanz_erklaert.svg){.full-figure}](../illustrations/balances/emissionsbilanz_erklaert.svg)
+
+This existing SVG shows a separate example with different values and contribution categories. Do not combine its numbers with the screenshot above.
+
+## Cumulative GHG balance {#kumulierte-bilanz}
+
+[![Cumulative emissions: initial embodied contributions, ongoing contributions and credits, and comparison with the GHG budget. Supplied result view through 2050.](../illustrations/climate/thg-cumulative.svg){.full-figure}](../illustrations/climate/thg-cumulative.svg)
+
+1. **Construction:** Initial contributions from buildings, technical building systems and included vehicle manufacturing establish the starting value.
+2. **Ongoing contributions and credits:** Operation and mobility change the balance over time. Negative contributions, such as grid feed-in credits, reduce the total.
+3. **Cumulative total:** The red line combines the included contributions and shows how the available budget is used over time.
+4. **Budget comparison:** The dashed turquoise line marks the GHG budget. This result view runs through 2050; [the time basis and decarbonisation assumptions](climate.qmd#bilanzzeitraum) are described on the modelling page.
+
+GHG results are expressed in **kg CO₂eq/m² GFA**. Annual primary energy uses **kWh PE/(m² NFA·year)**. Reference areas therefore form part of every documented comparison.
+
+## Variant comparison on sheet ☁️🔍 {#variantenvergleich}
+
+[![Stepped GHG comparison of three examples](../illustrations/climate/thg-comparison.svg){.full-figure}](../illustrations/climate/thg-comparison.svg)
+
+1. **Budget reference:** The light blue area marks the budget of 320 kg CO₂eq/m² GFA.
+2. **EE — embodied emissions:** Construction contributions from the building, building systems and included vehicle manufacturing form the starting balance.
+3. **EE Offsets — biogenic storage:** Credited biogenic storage reduces embodied emissions. The turquoise marker identifies the resulting construction balance.
+4. **OE — operational emissions:** Building operation and fossil/electric everyday mobility add to that balance.
+5. **OE Offsets — export credits:** PV export and exported electric-car mileage reduce the total. The yellow-green marker identifies the life-cycle balance.
+
+The numbered stages are marked in the middle variant; the same reading order applies to all groups. Bars start at the preceding subtotal, so their absolute upper edge is not the contribution itself. The final balances are **202.1**, **192.4** and **320.3 kg CO₂eq/m² GFA**. The third is slightly above the shown budget; numerical output is needed for a precise check.
+
+A low initial construction contribution does not necessarily produce the lowest life-cycle result. These examples represent different buildings and measure combinations, so they do not isolate the effect of an individual measure. The turquoise construction markers and yellow-green life-cycle markers are subtotals, not additional contributions.
+
+## Comparing results consistently
+
+Use the same reference area, study period, system boundaries and calculation state. **EE** denotes embodied and **OE** operational contributions. Biogenic storage and substitution credits are accounting contributions, not avoided physical energy flows within the building. For the allocation of exported mobility, see [mobility analysis](mobility-analysis.qmd).
+
+[Model inputs and methodology](climate.qmd) · [Export-based worked examples](examples.qmd#thg-bilanz) · [Variant comparison workflow](comparison.qmd)
+
+The original screenshots retain their German interface labels and values. The examples on this page show different project states and must not be added together. The supplied screenshots show no tool version.

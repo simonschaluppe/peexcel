@@ -1,0 +1,51 @@
+---
+title: "Ökobilanz analysieren"
+body-classes: climate-document
+---
+
+Drei Ansichten beantworten unterschiedliche Fragen: **Wie weit liegt das Ergebnis vom Budget entfernt? Wann entstehen die Emissionen? Welche Beiträge unterscheiden die Varianten?** Die Ergebnisse beziehen sich auf die Bruttogrundfläche (BGF).
+
+## Budgetvergleich {#budgetvergleich}
+
+[![THG-Beiträge und Budget: 1 Emissionen, 2 Überschreitung, 3 Budget](illustrations/climate/thg-budget.svg){.full-figure}](illustrations/climate/thg-budget.svg)
+
+1. **Emissionsbeiträge:** Errichtung von Gebäude, TGA und Fahrzeugen sowie Gebäude- und Mobilitätsbetrieb ergeben rund **422,6 kg CO₂eq/m² BGF**. Die gerundeten Einzelwerte summieren sich zu 422,5.
+2. **Budgetüberschreitung:** Die roten **102,6** sind die Differenz zum Budget, kein zusätzlicher Emissionsbeitrag.
+3. **Budget:** Die schraffierte Säule kennzeichnet **320 kg CO₂eq/m² BGF**. Eine Unterschreitung zeigt verbleibenden Spielraum; sie allein bestätigt noch keine vollständige Deklaration.
+
+[![Weiteres Beispiel: Zusammensetzung der THG-Bilanz](illustrations/balances/emissionsbilanz_erklaert.svg){.full-figure}](illustrations/balances/emissionsbilanz_erklaert.svg)
+
+Die vorhandene SVG zeigt ein eigenständiges Beispiel mit anderen Werten und Beitragskategorien. Die Zahlen sind nicht mit dem oberen Screenshot zu kombinieren.
+
+## Kumulierte THG-Bilanz {#kumulierte-bilanz}
+
+[![Kumulierter Emissionsverlauf: Errichtungsbeiträge, laufende Beiträge und Gutschriften sowie Vergleich mit dem THG-Budget. Bereitgestellte Ergebnisansicht bis 2050.](illustrations/climate/thg-cumulative.svg){.full-figure}](illustrations/climate/thg-cumulative.svg)
+
+1. **Errichtung:** Die anfänglichen Beiträge aus Gebäude, technischer Gebäudeausstattung (TGA) und berücksichtigter Fahrzeugherstellung bilden den Ausgangswert.
+2. **Laufende Beiträge und Gutschriften:** Betrieb und Mobilität verändern die Bilanz über die Jahre. Negative Beiträge, etwa aus Netzeinspeisung, reduzieren den Saldo.
+3. **Kumulierter Saldo:** Die rote Linie führt die berücksichtigten Beiträge zusammen. Ihr Verlauf zeigt, wann das verfügbare Budget beansprucht wird.
+4. **Budgetvergleich:** Die gestrichelte türkisfarbene Linie stellt das THG-Budget dar. Die Ergebnisansicht zeigt den Verlauf bis 2050; Zeitrahmen und Dekarbonisierungsannahmen sind [bei der Modellierung erläutert](climate.qmd#bilanzzeitraum).
+
+Die THG-Bilanz wird in **kg CO₂eq/m² BGF** ausgewiesen. Die jährliche Primärenergiebilanz verwendet dagegen **kWh PE/(m² NGF·a)**. Die Bezugsflächen gehören deshalb zur Dokumentation jedes Ergebnisvergleichs.
+
+## Variantenvergleich im Blatt ☁️🔍 {#variantenvergleich}
+
+[![Stufenweiser THG-Vergleich dreier Beispiele](illustrations/climate/thg-comparison.svg){.full-figure}](illustrations/climate/thg-comparison.svg)
+
+1. **Budgetreferenz:** Die hellblaue Fläche kennzeichnet das Budget von 320 kg CO₂eq/m² BGF.
+2. **EE — graue Emissionen:** Errichtung von Gebäude, Haustechnik und berücksichtigte Fahrzeugherstellung bilden den Ausgangswert.
+3. **EE Offsets — biogene Speicherung:** Die angerechnete biogene Speicherung reduziert den Errichtungsbeitrag. Die türkise Markierung zeigt den verbleibenden Errichtungssaldo.
+4. **OE — betriebliche Emissionen:** Gebäudebetrieb sowie fossile und elektrische Alltagsmobilität ergänzen die Bilanz.
+5. **OE Offsets — Exportgutschriften:** PV-Export und exportierte E-Car-Fahrleistung reduzieren den Saldo. Die gelbgrüne Markierung bezeichnet die Lebenszyklusbilanz.
+
+Die nummerierten Schritte sind an der mittleren Variante markiert; dieselbe Leserichtung gilt für alle Gruppen. Säulen setzen auf dem vorherigen Zwischensaldo auf: Ihre absolute Oberkante entspricht deshalb nicht dem jeweiligen Einzelbeitrag. Die Endwerte betragen **202,1**, **192,4** und **320,3 kg CO₂eq/m² BGF**. Das dritte Beispiel liegt geringfügig über dem dargestellten Budget; für eine genaue Prüfung sind die numerischen Ergebnisse maßgeblich.
+
+Ein geringer Errichtungsbeitrag führt nicht automatisch zum niedrigsten Lebenszyklusergebnis. Die Beispiele zeigen unterschiedliche Gebäude und Maßnahmenkombinationen; einzelne Maßnahmeneffekte lassen sich daraus nicht isolieren. Türkise Errichtungs- und gelbgrüne Lebenszyklusmarkierungen sind Zwischensalden, keine zusätzlich zu summierenden Beiträge.
+
+## Ergebnisse konsistent vergleichen
+
+Bezugsfläche, Bilanzzeitraum, Systemgrenzen und Berechnungsstand müssen übereinstimmen. **EE** bezeichnet graue, **OE** betriebliche Beiträge. Biogene Speicherung und Substitutionsgutschriften sind Bilanzbeiträge, keine vermiedenen physischen Energieflüsse innerhalb des Gebäudes. Die Zuordnung exportierter Mobilität erläutert [Mobilitätsverhalten analysieren](mobility-analysis.qmd).
+
+[Eingaben und Methodik](climate.qmd) · [Durchgerechnete Exportbeispiele](examples.qmd#thg-bilanz) · [Arbeitsablauf Variantenvergleich](comparison.qmd)
+
+Die Originalansichten behalten ihre Werte und Beschriftungen. Die Beispiele auf dieser Seite zeigen unterschiedliche Projektstände und dürfen nicht miteinander verrechnet werden. Eine Toolversion ist in den bereitgestellten Screenshots nicht sichtbar.
