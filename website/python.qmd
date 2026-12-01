@@ -8,9 +8,6 @@ Datenquelle und Arbeitsschritte und enthält einen Notebook-Download mit den
 gespeicherten Ergebnissen. Du kannst sie auf der Website lesen oder im geklonten
 Repository selbst ausführen.
 
-Die deutschen Tutorials sind redaktionelle Reinschriften. Die ursprünglichen
-[How-to-Arbeitsnotebooks](https://github.com/simonschaluppe/peexcel/tree/master/notebooks)
-bleiben erhalten, zum Teil auf Englisch und mit weiterführenden Versuchen.
 
 ## Übersicht und Einstieg
 
@@ -20,7 +17,7 @@ Die Bedienung des Tools und die fachlichen Modellgrundlagen findest du unter
 und [Deklarieren](projekte-nachweisen.qmd).
 [Begriffe, Parameter und Kennzahlen](glossary.qmd) erklärt die Fachbegriffe und erschließt den vollständigen OUT-Bestand.
 
-## Python vorbereiten
+## Python vorbereiten {#setup}
 
 Im geklonten Repository einmalig installieren:
 
@@ -34,7 +31,7 @@ Excel. Die Website zeigt gespeicherte Ausgaben und führt selbst keine Simulatio
 
 ## Einstieg und Daten
 
-| Tutorial | Das lernst du | Voraussetzung |
+| Tutorial | Anwendung | Voraussetzung |
 |---|---|---|
 | [Excel-Projekte bearbeiten](tutorial_excel.ipynb) | Laden, Variablen und Szenarien auswählen, Eingaben ändern und exportieren | Mitgeliefertes Entwicklungsbeispiel |
 | [Zeitreihenexporte verbinden](tutorial_zeitreihen.ipynb) | Einzeldateien zusammenführen und Stundenbestand prüfen | Mitgelieferter F7-Export; eigene Dateien optional |
@@ -42,7 +39,7 @@ Excel. Die Website zeigt gespeicherte Ausgaben und führt selbst keine Simulatio
 
 ## Simulieren und analysieren
 
-| Tutorial | Das lernst du | Voraussetzung |
+| Tutorial | Anwendung | Voraussetzung |
 |---|---|---|
 | [Batchsimulation mit Python](tutorial_batch.ipynb) | Excel-Szenarien berechnen und Exporte prüfen | Windows, Excel/VBA, pywin32; lokal auszuführen |
 | [Primärenergie und THG bewerten](tutorial_bewertung.ipynb) | Varianten vergleichen und einen Bewertungs-Explorer erzeugen | Mitgelieferter Projektexport |
@@ -50,13 +47,13 @@ Excel. Die Website zeigt gespeicherte Ausgaben und führt selbst keine Simulatio
 | [Netzbezug und PV-Einspeisung](tutorial_netzlast.ipynb) | Spitzen, Zeitmuster und Dauerlinien vergleichen | Mitgelieferter F7-Export |
 | [Sankey-Diagramme](tutorial_sankey.ipynb) | Warmwasser-, Heizungs- und Kühlungspfade lesen | Mitgeliefertes Entwicklungsbeispiel |
 
-Zum fachlichen Einstieg ohne Programmierung: [Quick-Check öffnen](assessment-explained.qmd).
+Zum fachlichen Einstieg ohne Programmierung: [Typologien-Explorer öffnen](assessment-explained.qmd).
 
 ## Visualisieren und weitergeben
 
-| Tutorial | Das lernst du | Voraussetzung |
+| Tutorial | Anwendung | Voraussetzung |
 |---|---|---|
-| [Gebäudeschnitte und Lehransichten](tutorial_gebaeudeschnitt.ipynb) | Schematische Geometrie und Overlays erklären | Mitgeliefertes Entwicklungsbeispiel |
+| [Gebäudeschnitte visualisieren](tutorial_gebaeudeschnitt.ipynb) | Schematische Geometrie und Overlays erklären | Mitgeliefertes Entwicklungsbeispiel |
 | [Grafiken exportieren](tutorial_grafikexport.ipynb) | Berichte mit Datenherkunft als HTML, optional SVG/PNG ausgeben | Für SVG/PNG zusätzlich Chrome/Kaleido |
 
 Der [lokale Szenarioexplorer](dashboard.qmd) ergänzt die Tutorials als Anwendung
@@ -64,7 +61,7 @@ für wiederkehrende Auswertungen.
 
 ## Entwicklung und Dokumentation
 
-| Tutorial | Das lernst du | Voraussetzung |
+| Tutorial | Anwendung | Voraussetzung |
 |---|---|---|
 | [Schema prüfen](tutorial_schema.ipynb) | Bindings isoliert erzeugen und Versionsunterschiede untersuchen | Mitgelieferte Schemaexporte |
 | [Tutorials und Website pflegen](tutorial_website.ipynb) | Notebook aufnehmen, Quarto bauen, Vorschau prüfen | Quarto CLI; Build als bewusster separater Schritt |

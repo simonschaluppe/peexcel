@@ -6,18 +6,6 @@ A project can contain multiple variants or scenarios. Variants store input confi
 
 The ribbon excerpts below use the controls described on the [orientation page](excel-navigation.qmd#menueband). Older versions use different command names; each step notes the corresponding labels.
 
-## Shared data and saved results {#shared-data}
-
-Projects group variants within your [workbook](excel-overview.qmd). Profiles and catalogue entries can be shared. A saved variant does not contain its own historical copy of these data.
-
-When you edit a shared entry, the changes take effect the next time a variant using it is calculated. Saved results retain the state of their last simulation. **Recalculate affected variants yourself** before comparing or reusing their results.
-
-## Comparing variants deliberately
-
-First save a traceable reference. Create variants changing individual parameters or related measures, such as PV sizing or heat supply. This helps identify which change causes a difference.
-
-Meaningful comparison requires aligned boundaries, reference areas, time bases and methods. Record tool version and calculation state. See [variant comparison](comparison.qmd) for evaluation.
-
 ## Creating and saving a variant {#save-variant}
 
 ![Ribbon: current variant and variant management. Controls 6 and 10 concern saving inputs.](../illustrations/ribbon/variants.png){.manual-figure}
@@ -44,14 +32,12 @@ When **Neue Variante speichern** (save new variant) appears, enter the project a
 
 ## Loading a saved variant {#load-variant}
 
-![Select a variant with control 5; save changes with control 6.](../illustrations/ribbon/variants.png){.manual-figure}
 
 Select the project and variant in the manager and load it. Check names and loaded inputs; recalculate after changes or if results are out of date. Save unsaved changes before switching variants.
 
 
 ## Importing variants from a project file {#import-variants}
 
-![Import: control 13 in variant management.](../illustrations/ribbon/variants.png){.manual-figure}
 
 Choose **Importieren** (13; import), called **Projekt-Datei importieren** in older versions, and select the project export file (`.xlsx`). In **Projekt-Import: Varianten wählen**, choose the entries to import.
 
@@ -66,8 +52,41 @@ If **PV-Import: Varianten wählen** appears next, select the required **PV profi
 
 The dialog screenshots were supplied by the project team and show example names. Their exact tool version was not specified. Labels may differ between versions.
 
+## Shared data and saved results {#shared-data}
+
+Projects group variants within your [workbook](excel-overview.qmd). Profiles and catalogue entries can be shared. A saved variant does not contain its own historical copy of these data.
+
+When you edit a shared entry, the changes take effect the next time a variant using it is calculated. Saved results retain the state of their last simulation. **Recalculate affected variants yourself** before comparing or reusing their results.
+
+## Comparing variants deliberately
+
+First save a traceable reference. Create variants changing individual parameters or related measures, such as PV sizing or heat supply. This helps identify which change causes a difference.
+
+Meaningful comparison requires aligned boundaries, reference areas, time bases and methods. Record tool version and calculation state. See [variant comparison](comparison.qmd) for evaluation.
+
+## Calculating multiple variants {#batch}
+
+**Where in PEXL?** Sheet **Scen**. Prepare the required variants, then calculate them together.
+
+### Workflow
+
+1. [Create and save variants](variants.qmd) with clear names and documented questions.
+2. Assemble the batch variants on **Scen**.
+3. Invoke [Simulieren]{.excel-action}. The tool checks selections and estimates calculation time.
+4. Confirm successful checks and start, or cancel.
+5. Review calculation status and errors; associate results with variants.
+6. Evaluate calculated variants in [comparison](comparison.qmd) or [Python](python.qmd).
+
+Document inputs, tool version and calculation status together.
+
+Source: [Training, slide 33: batch simulation](../downloads/schulung.pdf#page=33) (German).
+
+### Automating with Python
+
+[Batch simulation with Python (German)](../batch-python.html) demonstrates `pexl.batch.run_batch`: select scenarios from SCEN or a CSV/Excel list, save annual results, resume jobs and optionally export hourly values.
+
 ## Continuing work
 
-[Presets](presets.qmd) help configure inputs. [Migration](migration.qmd) transfers projects to new versions. Use [comparison](comparison.qmd) for analysis and [batch simulation](batch.qmd) for many variants.
+[Presets](presets.qmd) help configure inputs. [Migration](migration.qmd) transfers projects to new versions. Use [comparison](comparison.qmd) for analysis and [batch simulation](variants.qmd#batch) for many variants.
 
 Source: [Training, slides 28 and 33](../downloads/schulung.pdf#page=33) (German).

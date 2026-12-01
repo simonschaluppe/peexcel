@@ -2,40 +2,10 @@
 title: "Das Quartier modellieren"
 ---
 
-{{< include assets/preset-help-model.qmd >}}
-
 
 PEXL verbindet die physische Simulation eines Quartiers mit der Bewertung seiner Energie- und Klimawirkung. Du beschreibst Gebäude, Nutzungen und Versorgung, berechnest ihre Wechselwirkungen und vergleichst anschließend die Ergebnisse. PV-Dimensionierung, Wärmeversorgung und Nutzung verändern den zeitlichen Netzstrombezug. Zusammen mit den angesetzten Konversionsfaktoren beeinflusst dies die Primärenergie- und Treibhausgasbilanz des Betriebs.
 
-## Eingaben → Simulation → Analyse
-
-Die folgende Übersicht zeigt dir, wo du im Excel-Tool beginnst und wo du die fachlichen Zusammenhänge nachlesen kannst.
-
-| Schritt | Leitfrage | Blätter im Excel-Tool | Einstieg |
-|---|---|---|---|
-| Gebäude und Nutzungen | Welche Flächen, Hüllqualitäten und Nutzungsprofile gehören zum Projekt? | [🏙]{.excel-menu .darkred} Quartier · [🧱]{.excel-menu .darkred} Bauphysik · [👤]{.excel-menu .darkred} Nutzung | [Thermische Hülle](envelope.qmd) |
-| Bauteile | Welche Konstruktionen und Mengen gehören zur Lebenszyklusbetrachtung? | [LCA_Komponenten]{.excel-menu .teal} · [☁ THG]{.excel-menu .teal} | [Bauteilzuordnung](components.qmd) |
-| Versorgung | Wie werden Wärme, Kälte und Strom bereitgestellt? | [🔥H]{.excel-menu .darkred} · [❄K]{.excel-menu .darkred} · [💧WW]{.excel-menu .darkred} · [💨L]{.excel-menu .darkred} · [🌞 PV]{.excel-menu .darkred} | [Haustechnik](hvac.qmd) · [Energieflüsse](systems.qmd) |
-| Standort und Mobilität | Welche Fahrten werden verursacht, welche Ladung findet vor Ort statt? | [🏙]{.excel-menu .darkred} Quartier · [🚗]{.excel-menu .orange} Mobilität | [Mobilität](mobility.qmd) |
-| Bewertung | Welche Systemgrenzen und Budgets gelten? | [PEQ]{.excel-menu .darkred} · [PEQ+M]{.excel-menu .orange} · [KN PEQ]{.excel-menu .teal} | [Deklaration](declaration.qmd) |
-
-## Was die Simulation zusammenführt
-
-### Energiemodell Betrieb {#simulationsmodell}
-
-Das Modell verbindet Quellen, Umwandlung, Speicher und Nutzungen innerhalb der Quartiersgrenze. Es betrachtet Raumwärme und -kälte, Warmwasser, Lüftung, Hilfsenergie und Nutzerstrom. Lokale PV-Erzeugung, Speicher und Flexibilitätsmaßnahmen verändern, wann Strom bezogen, genutzt oder eingespeist wird.[^modell]
-
-![Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden.](illustrations/model/energiemodel_betrieb.svg){.manual-figure fig-alt="Schematische Darstellung des Energiemodells mit Netzbezug, PV, Batteriespeichern, Wärmeversorgung, Gebäudemasse, Warmwasserspeicher und Nutzungen."}
-
-Eine Wärmepumpe koppelt Wärmeversorgung und Strombedarf; [PV-Erzeugung](pv.qmd), Speicher und [Elektromobilität](mobility.qmd) verändern die verbleibenden Netzflüsse. Über [externe Freigabesignale](systems.qmd#excel-flexibilitaet) lässt sich modellieren, wann flexible Anwendungen zusätzliche Energie aufnehmen dürfen. Der Variantenvergleich zeigt die Auswirkungen auf Netzbezug, Primärenergie und Treibhausgasemissionen unter den gewählten Bewertungsannahmen.
-
-### Ökobilanz über den Lebenszyklus
-
-Eine Bewertung der Klimaneutralität muss neben dem Betrieb auch die grauen Emissionen berücksichtigen. PEXL ermöglicht eine vereinfachte Lebenszyklusbilanz aus Errichtung, Betrieb, Instandsetzung und berücksichtigter biogener Speicherung. Neubau und Sanierung unterscheiden sich hinsichtlich baulicher Eingriffe und verbleibender Einsparpotenziale: Der zusätzliche Materialaufwand ist gemeinsam mit den betrieblichen Einsparungen zu beurteilen.
-
-![Lebenszyklusbetrachtung: Betriebsenergie, Errichtung, Instandsetzung und biogene Speicherung tragen zur zeitlichen Emissionsbilanz bei.](illustrations/climate/lifecycle.png){.manual-figure fig-alt="Schematische Lebenszyklusbilanz mit kumulativen Emissionen, betrieblichen Beiträgen und Beiträgen von Errichtung, Instandsetzung und biogener Speicherung."}
-
-Die Beiträge werden über den Betrachtungszeitraum **kumuliert**, nicht als jährliche Kennzahl in kg CO₂e/m²/a bewertet. Änderungen der Emissionsfaktoren im Zeitverlauf beeinflussen die Summe. Das Budget wird aus einem verbleibenden Klimabudget abgeleitet; die [Herleitung im Hintergrundbericht](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html) erläutert Klimaziel und Zuteilungsannahmen. Die [Ökobilanz-Seite](climate.qmd) ordnet Zeitraum, Dekarbonisierung sowie die für Neubau und Sanierung anzuwendenden Bilanzregeln ein.
+{{< include assets/preset-help-model.qmd >}}
 
 ## Quartier eingeben {#quartier-eingeben}
 
@@ -55,5 +25,58 @@ Die Beiträge werden über den Betrachtungszeitraum **kumuliert**, nicht als jä
 Aus deinen Flächen- und Höhenangaben ermittelt das Tool unter anderem Nettogrundflächen, Volumina und die Geschoßflächenzahl. Diese Größen bilden die Grundlage für die weitere Modellierung. Anschließend beschreibst du die [thermische Hülle](envelope.qmd) und die [Versorgungsanlagen](hvac.qmd).
 
 Wenn du verschiedene Maßnahmen untersuchen möchtest, speichere die Konfigurationen als [Varianten](variants.qmd). Für eine spätere Deklaration findest du den Abgleich mit Projektunterlagen unter [Qualitätssicherung](declaration.qmd#qualitaetssicherung).
+
+
+## Eingaben → Simulation → Analyse
+
+Die folgende Übersicht zeigt dir, wo du im Excel-Tool beginnst und wo du die fachlichen Zusammenhänge nachlesen kannst.
+
+| Schritt | Leitfrage | Blätter im Excel-Tool | Einstieg |
+|---|---|---|---|
+| Gebäude und Nutzungen | Welche Flächen, Hüllqualitäten und Nutzungsprofile gehören zum Projekt? | [🏙]{.excel-menu .darkred} Quartier · [🧱]{.excel-menu .darkred} Bauphysik · [👤]{.excel-menu .darkred} Nutzung | [Thermische Hülle](envelope.qmd) |
+| Bauteile | Welche Konstruktionen und Mengen gehören zur Lebenszyklusbetrachtung? | [LCA_Komponenten]{.excel-menu .teal} · [☁ THG]{.excel-menu .teal} | [Bauteilzuordnung](climate.qmd#bauteilzuordnung) |
+| Versorgung | Wie werden Wärme, Kälte und Strom bereitgestellt? | [🔥H]{.excel-menu .darkred} · [❄K]{.excel-menu .darkred} · [💧WW]{.excel-menu .darkred} · [💨L]{.excel-menu .darkred} · [🌞 PV]{.excel-menu .darkred} | [Haustechnik](hvac.qmd) · [Energieflüsse](systems.qmd) |
+| Standort und Mobilität | Welche Fahrten werden verursacht, welche Ladung findet vor Ort statt? | [🏙]{.excel-menu .darkred} Quartier · [🚗]{.excel-menu .orange} Mobilität | [Mobilität](mobility.qmd) |
+| Bewertung | Welche Systemgrenzen und Budgets gelten? | [PEQ]{.excel-menu .darkred} · [PEQ+M]{.excel-menu .orange} · [KN PEQ]{.excel-menu .teal} | [Deklaration](declaration.qmd) |
+
+## Was die Simulation zusammenführt
+
+### Energiemodell Betrieb {#simulationsmodell}
+
+Das Modell verbindet Quellen, Umwandlung, Speicher und Nutzungen innerhalb der Quartiersgrenze. Es betrachtet Raumwärme und -kälte, Warmwasser, Lüftung, Hilfsenergie und Nutzerstrom. Lokale PV-Erzeugung, Speicher und Flexibilitätsmaßnahmen verändern, wann Strom bezogen, genutzt oder eingespeist wird.[^modell]
+
+![Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden.](illustrations/model/energiemodel_betrieb.svg){.manual-figure fig-alt="Schematische Darstellung des Energiemodells mit Netzbezug, PV, Batteriespeichern, Wärmeversorgung, Gebäudemasse, Warmwasserspeicher und Nutzungen."}
+
+Eine Wärmepumpe koppelt Wärmeversorgung und Strombedarf; [PV-Erzeugung](pv.qmd), Speicher und [Elektromobilität](mobility.qmd) verändern die verbleibenden Netzflüsse. Über [externe Freigabesignale](systems.qmd#excel-flexibilitaet) lässt sich modellieren, wann flexible Anwendungen zusätzliche Energie aufnehmen dürfen. Der Variantenvergleich zeigt die Auswirkungen auf Netzbezug, Primärenergie und Treibhausgasemissionen unter den gewählten Bewertungsannahmen.
+
+### Ökobilanz über den Lebenszyklus
+
+Errichtung, Betrieb und angerechnete biogene Speicherung tragen zur kumulierten THG-Bilanz bei. Die [Ökobilanz-Anleitung](climate.qmd) erklärt die Originalgrafik und die zugehörigen Eingaben.
+
+## Modellumfang und Einsatzmöglichkeiten {#konzeptplanung}
+
+### Funktionieren Variantenvergleich und Sensitivitäten bereits?
+
+Ja. Eingaben können als Varianten gespeichert, einzeln oder per [Batch](variants.qmd#batch) berechnet und im [Variantenvergleich](comparison.qmd) ausgewertet werden. So lassen sich beispielsweise Speichergrößen und C-Raten bei gleichem Gebäude und gleicher PV-Anlage vergleichen. Die Varianten werden gezielt vorgegeben; eine automatische Optimierung ist damit nicht verbunden.
+
+### Welche zeitliche Auflösung steht zur Verfügung?
+
+Die Jahressimulation arbeitet mit **8.760 Stunden**. Tages-, Monats- und Jahresauswertungen fassen diese Ergebnisse zusammen. Ein 15-Minuten-Modell würde angepasste Eingangsdaten und Rechenverfahren benötigen; das Aufteilen eines Stundenwerts auf vier gleiche Intervalle liefert keine zusätzliche zeitliche Information.
+
+### Kann eine Netzentlastung beurteilt werden?
+
+Stündliche Bezugs- und Einspeiseverläufe sowie die Einspeisespitze unterstützen den Vergleich des Quartiersaustauschs. Für Aussagen zu Trafobelastung, Spannungsband oder einzelnen Netzausläufern ist ein ergänzendes Netzmodell erforderlich. Ein geringerer Jahresbezug allein belegt keine Entlastung zur kritischen Netzstunde.
+
+### Wie werden CO₂-Einsparungen bestimmt?
+
+Eine Referenz und eine Maßnahmenvariante mit gleicher Bewertungsgrenze vergleichen. Betriebs- und Lebenszyklusbilanz getrennt benennen; dieselben Faktoren, Zeiträume und Flächen verwenden. Werden Faktoren oder Signale verändert, deren Einfluss ausdrücklich mit ausweisen, wie im [Flexibilitätsbeispiel](flexibility.qmd).
+
+### Sind Wirtschaftlichkeit, Resilienz und Genehmigungsfähigkeit abgedeckt?
+
+Die Ergebnisstruktur enthält Kostenfelder für Netzbezug, flexiblen Bezug und Einspeisung. Daraus folgt noch keine vollständige Investitions- oder Lebenszykluskostenrechnung. Tarifansätze und Vollständigkeit der Ausgabe sind für eine wirtschaftliche Auswertung zu prüfen. Resilienz bei Netzausfall, Brandschutz und Genehmigungsbedingungen brauchen zusätzliche Kriterien und Untersuchungen.
+
+### Welche Daten benötigt ein Use Case?
+
+Für den Einstieg werden Standort, Flächen und Nutzungen, Hüllkennwerte, Versorgung, PV, Speicher und Mobilitätsannahmen benötigt. [Presets](presets.qmd) erleichtern erste Konzepte; die wichtigsten Annahmen werden danach projektspezifisch ersetzt. Für einen Abgleich mit dem Betrieb sind zeitlich abgestimmte Messreihen zu Verbrauch, Erzeugung, Netzaustausch und möglichst Speicherzuständen hilfreich. Die [Datenschnittstellen](interfaces.qmd#use-case-daten) unterscheiden Konzeptdaten und Validierungsdaten.
 
 [^modell]: Grafiken des Projektteams; ergänzende Unterlagen: [PEXL-Schulung, Folien 7–16 und 30](downloads/schulung.pdf). Hinweise zur Datenübernahme unter [Daten vorbereiten](interfaces.qmd).

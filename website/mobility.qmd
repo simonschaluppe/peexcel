@@ -8,7 +8,7 @@ toc: false
 
 ## Ziel und Bilanzierungsansatz
 
-PEExcel übersetzt **Standort, Nutzungsmischung und statistisches Mobilitätsverhalten** eines Quartiers in einen Energiebedarf. Dem Quartier wird ein Anteil des österreichischen motorisierten Individualverkehrs (MIV) als **Zielverkehr** zugerechnet.
+PEXL übersetzt **Standort, Nutzungsmischung und statistisches Mobilitätsverhalten** eines Quartiers in einen Energiebedarf. Dem Quartier wird ein Anteil des österreichischen motorisierten Individualverkehrs (MIV) als **Zielverkehr** zugerechnet.
 
 Ein national einheitlicher **Budgetansatz je Nutzung** stellt den Bezug zum österreichischen Gesamtsystem her. Aus der Nutzungsmischung ergibt sich der Mobilitäts-Kontextfaktor des Quartiers. Die Zuordnung schafft einen konsistenten Bewertungsrahmen; sie bedeutet keine automatische physische Deckung des Mobilitätsbedarfs.
 
@@ -17,7 +17,7 @@ Die **stündliche Simulation** ergänzt diese Bewertung: Sie berechnet Ladeflüs
 [English](en/mobility.html) · [Standort](#standort) · [Berechnung](#rechenweg) · [Bilanzgrenzen](#bilanzgrenzen) · [Ladeflexibilität](#verschiebepotenzial)
 
 ::: {.excel-operation}
-**Wo im PEExcel?** Blatt [🚗]{.excel-menu .orange} **Mobilität**. Jahresergebnisse im Blatt [📊 Erg]{.excel-menu .red}, Stundenverläufe im [📈 Dashboard](excel-dashboard.qmd).
+**Wo im PEXL?** Blatt [🚗]{.excel-menu .orange} **Mobilität**. Jahresergebnisse im Blatt [📊 Erg]{.excel-menu .red}, Stundenverläufe im [📈 Dashboard](excel-dashboard.qmd).
 :::
 
 ## Standort und statistischer Mobilitätsbedarf {#standort}
@@ -26,7 +26,7 @@ Die **stündliche Simulation** ergänzt diese Bewertung: Sie berechnet Ladeflüs
 
 ![Berechnungsverfahren, Standortauswahl und abgeleitete Mobilitätskennwerte. Blaue Rahmen: Eingabe; grüne Rahmen: Ergebnis.](illustrations/mobility/inputs-location.svg){.mobility-input-figure}
 
-1. **MIV und Berechnungsverfahren:** Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für das detaillierte Verfahren werden die Mobilitätsmaßnahmen im **klimaaktiv Mobilitätstool** erfasst. Der dort ermittelte Reduktionsfaktor der jährlichen MIV-Fahrleistung wird in PEExcel unter **„Skalierung statistischer MIV“** (`mob_pkm_factor`) übernommen. [Leitfaden zum klimaaktiv Plus-Energie-Standard](https://www.klimaaktiv.at/publikationen/plus-energie-quartiere).
+1. **MIV und Berechnungsverfahren:** Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für das detaillierte Verfahren werden die Mobilitätsmaßnahmen im **klimaaktiv Mobilitätstool** erfasst. Der dort ermittelte Reduktionsfaktor der jährlichen MIV-Fahrleistung wird in PEXL unter **„Skalierung statistischer MIV“** (`mob_pkm_factor`) übernommen. [Leitfaden zum klimaaktiv Plus-Energie-Standard](https://www.klimaaktiv.at/publikationen/plus-energie-quartiere).
 2. **Standortauswahl:** Gemeinde und Mobilitätstyp beziehungsweise Vorauswahl prüfen. Der Ausschnitt zeigt Wien-Donaustadt und die verfügbaren Standorttypen.
 3. **Abgeleitete Kennwerte:** Mobilitätsregion, jährliche MIV-Fahrleistung und Budget/Kontextfaktor werden aus den zugrunde liegenden Annahmen bestimmt. Sie sind keine gemessenen Verkehrsdaten des Projekts.
 

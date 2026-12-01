@@ -8,17 +8,8 @@ title: "Analysing flexibility"
 
 ## Setting up a comparison
 
-::: {.excel-operation}
-**Where in PEXL?**
+Use the [variant-comparison workflow](comparison.qmd). Change one flexibility parameter at a time: temperature band, battery capacity, C-rate or bidirectional EV use. Compare annual balances and the same winter and summer periods, including temperatures and states of charge.
 
-1. Save a reference variant with documented storage and flexibility settings.
-2. On [🔋]{.excel-menu .darkred} **Flexibilität und Speicher**, initially change **one** measure: temperature band, battery capacity or C-rate. EV settings are on [🚗]{.excel-menu .orange} **Mobilität**.
-3. Recalculate and save the measure variant. Keep weather, areas, PV and uses unchanged to isolate the measure.
-4. Compare annual balances on [🔎 var]{.excel-menu .red} **Variantenvergleich**.
-5. On [📈]{.excel-menu .red} **Dashboard**, compare the same winter and summer weeks: read demand, supply, temperatures and states of charge together.
-:::
-
-For multiple parameter levels, such as three storage sizes and two C-rates, calculate prepared variants by [batch](batch.qmd). This evaluates selected combinations; it does not automatically search for a global optimum.
 
 ## Research example: using hours with lower emissions
 

@@ -6,18 +6,6 @@ Ein Projekt kann mehrere Varianten beziehungsweise Szenarien enthalten. Variante
 
 Die folgenden Ribbon-Ausschnitte zeigen die bereits auf der [Orientierungsseite](excel-navigation.qmd#menueband) eingeordneten Bedienelemente. In älteren Versionen heißen die Befehle teilweise anders; die Zuordnung steht jeweils beim Arbeitsschritt.
 
-## Gemeinsam genutzte Daten und gespeicherte Ergebnisse {#gemeinsame-daten}
-
-Projekte gruppieren Varianten innerhalb deiner [Arbeitsmappe](excel-overview.qmd). Profile und Katalogeinträge können dabei gemeinsam genutzt werden. Eine gespeicherte Variante enthält keine eigene historische Kopie dieser Datengrundlagen.
-
-Änderst du einen gemeinsam verwendeten Eintrag, wirken die Änderungen bei der nächsten Berechnung der darauf zugreifenden Varianten. Bereits gespeicherte Ergebnisse bleiben auf dem Stand ihrer letzten Simulation. **Berechne betroffene Varianten selbst erneut**, bevor du ihre Ergebnisse vergleichst oder weiterverwendest.
-
-## Varianten gezielt vergleichen
-
-Speichere zuerst einen nachvollziehbaren Referenzstand. Lege davon ausgehend Varianten an, in denen du einzelne Parameter oder zusammengehörige Maßnahmen veränderst, etwa die PV-Dimensionierung oder die Wärmeversorgung. So kannst du erkennen, welche Änderung einen Unterschied verursacht.
-
-Für einen aussagekräftigen Vergleich müssen Systemgrenze, Bezugsfläche, Zeitbasis und Bewertungsmethode zusammenpassen. Halte außerdem fest, mit welcher Toolversion und welchem Rechenstand du arbeitest. Unter [Variantenvergleich](comparison.qmd) findest du die passende Auswertung.
-
 ## Variante anlegen und speichern {#save-variant}
 
 ![Menüband: Aktuelle Variante und Variantenverwaltung. Die Befehle 6 und 10 betreffen das Speichern beziehungsweise Übernehmen von Eingaben.](illustrations/ribbon/variants.png){.manual-figure}
@@ -42,14 +30,12 @@ Wenn der Dialog **Neue Variante speichern** erscheint, vergib einen Projekt- und
 
 ## Gespeicherte Variante laden {#load-variant}
 
-![Variante über die Auswahl 5 laden; Änderungen mit Befehl 6 speichern.](illustrations/ribbon/variants.png){.manual-figure}
 
 Im Variantenmanager das Projekt und die gewünschte Variante auswählen und laden. Projekt-/Variantenname sowie die geladenen Eingaben kontrollieren; bei Änderungen oder nicht aktuellem Rechenstand neu berechnen. Noch nicht gespeicherte Änderungen vor einem Variantenwechsel sichern.
 
 
 ## Varianten aus einer Projektdatei importieren {#import-variants}
 
-![Importieren: Befehl 13 in der Variantenverwaltung.](illustrations/ribbon/variants.png){.manual-figure}
 
 Öffne **Importieren** (13), in älteren Versionen **Projekt-Datei importieren**, und wähle die Projekt-Exportdatei (`.xlsx`). Im Dialog **Projekt-Import: Varianten wählen** legst du fest, welche Einträge übernommen werden.
 
@@ -64,8 +50,41 @@ Wenn anschließend **PV-Import: Varianten wählen** erscheint, wählst du dort d
 
 Die Dialogbilder wurden vom Projektteam bereitgestellt; sie zeigen Beispielnamen. Ihre genaue Toolversion ist nicht angegeben. Beschriftungen können je nach Version abweichen.
 
+## Gemeinsam genutzte Daten und gespeicherte Ergebnisse {#gemeinsame-daten}
+
+Projekte gruppieren Varianten innerhalb deiner [Arbeitsmappe](excel-overview.qmd). Profile und Katalogeinträge können dabei gemeinsam genutzt werden. Eine gespeicherte Variante enthält keine eigene historische Kopie dieser Datengrundlagen.
+
+Änderst du einen gemeinsam verwendeten Eintrag, wirken die Änderungen bei der nächsten Berechnung der darauf zugreifenden Varianten. Bereits gespeicherte Ergebnisse bleiben auf dem Stand ihrer letzten Simulation. **Berechne betroffene Varianten selbst erneut**, bevor du ihre Ergebnisse vergleichst oder weiterverwendest.
+
+## Varianten gezielt vergleichen
+
+Speichere zuerst einen nachvollziehbaren Referenzstand. Lege davon ausgehend Varianten an, in denen du einzelne Parameter oder zusammengehörige Maßnahmen veränderst, etwa die PV-Dimensionierung oder die Wärmeversorgung. So kannst du erkennen, welche Änderung einen Unterschied verursacht.
+
+Für einen aussagekräftigen Vergleich müssen Systemgrenze, Bezugsfläche, Zeitbasis und Bewertungsmethode zusammenpassen. Halte außerdem fest, mit welcher Toolversion und welchem Rechenstand du arbeitest. Unter [Variantenvergleich](comparison.qmd) findest du die passende Auswertung.
+
+## Mehrere Varianten berechnen {#batch}
+
+**Wo im PEXL?** Blatt **Scen**. Stelle die benötigten Varianten zusammen und berechne sie gemeinsam.
+
+### Arbeitsablauf
+
+1. Varianten [anlegen und speichern](variants.qmd), mit eindeutigen Namen und dokumentierter Fragestellung.
+2. Die für den Batch vorgesehenen Varianten im Blatt [Scen]{.excel-menu .red} ("Batch-Simulation") zusammenstellen.
+3. Befehl [Simulieren]{.excel-action} aufrufen. Auswahlen werden geprüft und Rechenzeit ermittelt.
+4. Erfolgreiche Prüfung bestätigen und Simulation starten oder abbrechen.
+5. Rechenstatus und etwaige Fehler prüfen; Ergebnisse den Varianten zuordnen.
+6. Berechnete Varianten im [Variantenvergleich](comparison.qmd) oder in [Python](python.qmd) auswerten.
+
+Eingabestand, Toolversion und Rechenstatus gemeinsam dokumentieren.
+
+Quelle: [Schulung, Folie 33: Simulieren (Batch)](downloads/schulung.pdf#page=33); Batch-Ablauf mit gespeicherten Varianten.
+
+### Mit Python automatisieren
+
+[Batchsimulation mit Python](tutorial_batch.ipynb) zeigt `pexl.batch.run_batch`: Szenarien aus SCEN oder einer CSV-/Excel-Liste auswählen, Jahresergebnisse sichern, Aufträge fortsetzen und optional Stundenwerte exportieren.
+
 ## Weiterbearbeitung
 
-[Presets](presets.qmd) erleichtern die Parametrisierung. [Migration](migration.qmd) überträgt Projekte auf neue Toolversionen. Die Auswertung erfolgt im [Variantenvergleich](comparison.qmd); viele Varianten werden über die [Batch-Simulation](batch.qmd) bearbeitet.
+[Presets](presets.qmd) erleichtern die Parametrisierung. [Migration](migration.qmd) überträgt Projekte auf neue Toolversionen. Die Auswertung erfolgt im [Variantenvergleich](comparison.qmd); viele Varianten werden über die [Batch-Simulation](variants.qmd#batch) bearbeitet.
 
 Quelle: [Schulung, Folien 28 und 33](downloads/schulung.pdf#page=33).

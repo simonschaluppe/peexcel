@@ -1,23 +1,25 @@
 ---
-title: "Quick-Check"
+title: "Typologien-Explorer"
 toc: false
 page-layout: full
 ---
 
-5.400 simulierte Gebäudetypologien nach Geometrie, Hülle, PV-Anteil, Flexibilität und Heizsystem filtern und ohne feste Auswahlgrenze vergleichen. Alle Filter und Diagramme laufen direkt im Browser, ohne Python-Backend.
+Vergleiche **5.400 vorberechnete Gebäudetypologien** nach Geometrie, Hülle, PV-Anteil, Flexibilität und Heizsystem. Der Explorer unterstützt die erste Orientierung und den Vergleich vorhandener Szenarien. Er berechnet kein eigenes Projekt und ersetzt nicht den programmbezogenen PEQ-Quick-Check zur Deklaration.
 
-BGF, Grundstücksfläche und der nutzflächengewichtete Sanierungsanteil passen die Kontextbewertung an. Die ursprünglichen Energieflüsse und THG-Ergebnisse bleiben erhalten. Original und angepasste Bewertung werden getrennt ausgewiesen. Der Quick-Check ist ein POC für Variantenvergleiche; er ersetzt keine Nachweisführung.
+1. Passende Typologien filtern.
+2. Szenarien auswählen und Energie- und THG-Bilanzen vergleichen.
+3. Unter **Bestand untersuchen** die Verteilung der Ergebnisse im ausgewählten Gebäudebestand betrachten.
+
+BGF, Grundstücksfläche und Sanierungsanteil passen die Kontextbewertung an. Ursprüngliche Energieflüsse und THG-Ergebnisse bleiben erhalten; originale und angepasste Bewertung werden getrennt gezeigt.
 
 [Explorer in voller Breite öffnen](assets/assessment-explained/index.html){.btn .btn-primary target="_blank"}
-[Gebäudesektor-Notebook mit Diagrammen lesen](tutorials/building_sector_results.html){.btn .btn-outline-primary}
-[Gebäudesektor-Notebook herunterladen](downloads/howto_building_sector_results.ipynb){.btn .btn-outline-primary}
-[Technisches Bewertungs-Tutorial](tutorial_bewertung.ipynb){.btn .btn-outline-primary}
-
-Für die Einbettung in andere Quarto-Projekte kann dieselbe erzeugte HTML-Datei übernommen werden. Sie enthält Daten und Plotly vollständig; eine zweite Berechnungsimplementierung ist nicht erforderlich.
-
-Im Bereich **Bestand untersuchen** stehen PE-Bedarf versus PE-Deckung, Heizwärme- und Kühlbedarfsverteilungen sowie Primärenergie- und Endenergiesaldo gegenüber der GFZ bereit. Die Analyse zeigt wahlweise alle Filtertreffer oder die ausgewählten Szenarien. Darunter bleiben die PE- und THG-Vergleiche erhalten. Oberhalb von 100 ausgewählten Szenarien werden deren einzelne Beiträge als kompakte WebGL-Linien dargestellt; die Detailtabelle ist seitenweise zugänglich.
 
 <iframe src="assets/assessment-explained/index.html"
         title="Bewertungssystem und Projekt-Varianten-Explorer"
         style="width:100%;height:1400px;border:0;"
         loading="lazy"></iframe>
+
+
+## Daten und weiterführende Auswertung
+
+[Zugrunde liegendes Notebook lesen](tutorials/building_sector_results.html) · [Notebook-Download](downloads/howto_building_sector_results.ipynb) · [Python](tutorial_bewertung.ipynb)

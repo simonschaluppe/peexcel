@@ -18,7 +18,7 @@ The overview below locates settings and links to their explanations. Original wo
 
 Use the ribbon to choose presets, manage variants and check results. The numbers below refer to the command table. German labels match the workbook.
 
-### Official release 1.13.3 {#ribbon-133}
+### Core commands {#ribbon-133}
 
 From left to right, the ribbon provides **Start** and **Schnellauswahl** (home and presets, 1–2), **Neues Projekt** (new project, 3–4), **Aktuelle Variante** (current variant, 5–7), **Variantenverwaltung** (variant management, 8–13) and **Nachweis** (verification, 14–15). The current variant group also displays the project name, creation date and tool version.
 
@@ -29,24 +29,6 @@ The following sections are taken from 1.14.1_dev and show the controls shared wi
 ![Current variant and variant management (5–13).](../illustrations/ribbon/variants.png){.manual-figure}
 
 ![Verification status and declaration deviations (14–15).](../illustrations/ribbon/verification.png){.manual-figure}
-
-### Other versions
-
-::: {.callout-note collapse="true" #ribbon-dev}
-## 1.14.1_dev – diagnostics and expert mode
-
-![Diagnostics and expert mode (16–21).](../illustrations/ribbon/development.png){.manual-figure}
-
-Two additional groups appear to the right of **Nachweis** in this development version. **Diagnose** contains the error tracing and model checks (16–17). **Expertenmodus** provides access to developer worksheets, batch simulation, the log and greenhouse gas components (18–21).
-:::
-
-::: {.callout-note collapse="true" #ribbon-127}
-## 1.12.7 – project variants
-
-![Ribbon in 1.12.7. No variant is loaded, so the project and variant names are blank.](../illustrations/ribbon/legacy.png){.manual-figure}
-
-After **Start** and **Schnellauswahl** (1–2), the **Projekt-Varianten** group contains **Varianten** (22), **Variante laden** (5), **Aktuelle Eingabe speichern** (6) and **Projekt-Datei importieren** (13). The project and variant names depend on the loaded variant.
-:::
 
 ### Ribbon commands and indicators
 
@@ -70,7 +52,7 @@ After **Start** and **Schnellauswahl** (1–2), the **Projekt-Varianten** group 
 | 16 | Fehler zurückverfolgen | Trace a model error to its source. | [1.14.1_dev](#ribbon-dev) only. |
 | 17 | Modell prüfen | Run the model check. | [1.14.1_dev](#ribbon-dev) only. |
 | 18 | Entwicklerblätter | Open the worksheets used for model development. | [1.14.1_dev](#ribbon-dev) only. |
-| 19 | Batchsimulation | Open [batch simulation](batch.qmd) to run multiple variants. | [1.14.1_dev](#ribbon-dev) only. |
+| 19 | Batchsimulation | Open [batch simulation](variants.qmd#batch) to run multiple variants. | [1.14.1_dev](#ribbon-dev) only. |
 | 20 | Protokoll | View the log. | [1.14.1_dev](#ribbon-dev) only. |
 | 21 | THG-Komponenten | Open the greenhouse gas components. | [1.14.1_dev](#ribbon-dev) only. |
 | 22 | Varianten | Open the variant overview. | Appears in [1.12.7](#ribbon-127). |
@@ -96,7 +78,7 @@ After **Start** and **Schnellauswahl** (1–2), the **Projekt-Varianten** group 
 | [📊 Erg]{.excel-menu .red} **Ergebnisse** | [Results and indicators](results.qmd) |
 | [📈]{.excel-menu .red} **Dashboard** | [Hourly charts](excel-dashboard.qmd) |
 | [🔎 var]{.excel-menu .red} **Variantenvergleich** | [Variant comparison](comparison.qmd) |
-| [Scen]{.excel-menu .red} | [Batch simulation](batch.qmd) |
+| [Scen]{.excel-menu .red} | [Batch simulation](variants.qmd#batch) |
 | [PEQ]{.excel-menu .darkred} | [Verify operational balance](declaration.qmd#excel-nachweise) |
 | [PEQ+M]{.excel-menu .orange} | [Include mobility](declaration.qmd#excel-nachweise) |
 | [KN PEQ]{.excel-menu .teal} | [Assess life cycle](declaration.qmd#excel-nachweise) |
@@ -119,3 +101,23 @@ The website uses consistent notation for Excel locations, fields and actions.
 Operating instructions are highlighted as **Where in PEXL?** Start with [getting started](excel-overview.qmd), then build a typical configuration using [presets](presets.qmd).
 
 Source: [PEXL training, slides 25, 28 and 30](../downloads/schulung.pdf#page=25) (German).
+
+## Other interface versions
+
+::: {.callout-note collapse="true" #ribbon-dev}
+
+### 1.14.1_dev – diagnostics and expert mode
+
+![Diagnostics and expert mode (16–21).](../illustrations/ribbon/development.png){.manual-figure}
+
+Two additional groups appear to the right of **Nachweis** in this development version. **Diagnose** contains the error tracing and model checks (16–17). **Expertenmodus** provides access to developer worksheets, batch simulation, the log and greenhouse gas components (18–21).
+:::
+
+::: {.callout-note collapse="true" #ribbon-127}
+
+### 1.12.7 – project variants
+
+![Ribbon in 1.12.7. No variant is loaded, so the project and variant names are blank.](../illustrations/ribbon/legacy.png){.manual-figure}
+
+After **Start** and **Schnellauswahl** (1–2), the **Projekt-Varianten** group contains **Varianten** (22), **Variante laden** (5), **Aktuelle Eingabe speichern** (6) and **Projekt-Datei importieren** (13). The project and variant names depend on the loaded variant.
+:::

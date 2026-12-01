@@ -20,7 +20,7 @@ Die folgende Übersicht zeigt, wo die jeweiligen Einstellungen zu finden sind un
 
 Über das Menüband wählst du Voreinstellungen, speicherst Varianten und rufst Ergebnisse auf. Die Nummern verweisen auf die Funktionstabelle.
 
-### Offizielle Version 1.13.3 {#ribbon-133}
+### Grundlegende Befehle {#ribbon-133}
 
 Von links nach rechts findest du **Start und Schnellauswahl** (1–2), **Neues Projekt** (3–4), **Aktuelle Variante** (5–7), **Variantenverwaltung** (8–13) und **Nachweis** (14–15). In der Gruppe *Aktuelle Variante* siehst du auch den Projektnamen, das Erstellungsdatum und die Tool-Version.
 
@@ -31,24 +31,6 @@ Die Ausschnitte stammen aus 1.14.1_dev und zeigen die mit der offiziellen Versio
 ![Aktuelle Variante und Variantenverwaltung (5–13).](illustrations/ribbon/variants.png){.manual-figure}
 
 ![Nachweisstatus und Deklarationsabweichungen (14–15).](illustrations/ribbon/verification.png){.manual-figure}
-
-### Weitere Versionsansichten
-
-::: {.callout-note collapse="true" #ribbon-dev}
-## 1.14.1_dev – Diagnose und Expertenmodus
-
-![Diagnose und Expertenmodus (16–21).](illustrations/ribbon/development.png){.manual-figure}
-
-Rechts neben **Nachweis** schließen in diesem Entwicklungsstand die Gruppen **Diagnose** (16–17) und **Expertenmodus** (18–21) an.
-:::
-
-::: {.callout-note collapse="true" #ribbon-127}
-## 1.12.7 – Projekt-Varianten
-
-![Menüband in 1.12.7. Da keine Variante geladen ist, sind Projekt- und Variantenname leer.](illustrations/ribbon/legacy.png){.manual-figure}
-
-Auf **Start und Schnellauswahl** (1–2) folgt die Gruppe **Projekt-Varianten**. Hier findest du **Varianten** (22), **Variante laden** (5), **Aktuelle Eingabe speichern** (6) und **Projekt-Datei importieren** (13). Projekt- und Variantenname hängen von der geladenen Variante ab.
-:::
 
 ### Funktionen im Menüband
 
@@ -72,7 +54,7 @@ Auf **Start und Schnellauswahl** (1–2) folgt die Gruppe **Projekt-Varianten**.
 | 16 | Fehler zurückverfolgen | Die Ursache eines Modellfehlers nachverfolgen. | Nur in [1.14.1_dev](#ribbon-dev). |
 | 17 | Modell prüfen | Die Modellprüfung starten. | Nur in [1.14.1_dev](#ribbon-dev). |
 | 18 | Entwicklerblätter | Die Arbeitsblätter für die Modellentwicklung aufrufen. | Nur in [1.14.1_dev](#ribbon-dev). |
-| 19 | Batchsimulation | Die [Simulation mehrerer Varianten](batch.qmd) aufrufen. | Nur in [1.14.1_dev](#ribbon-dev). |
+| 19 | Batchsimulation | Die [Simulation mehrerer Varianten](variants.qmd#batch) aufrufen. | Nur in [1.14.1_dev](#ribbon-dev). |
 | 20 | Protokoll | Das Protokoll einsehen. | Nur in [1.14.1_dev](#ribbon-dev). |
 | 21 | THG-Komponenten | Die THG-Komponenten aufrufen. | Nur in [1.14.1_dev](#ribbon-dev). |
 | 22 | Varianten | Die Variantenübersicht aufrufen. | Im Menüband von [1.12.7](#ribbon-127). |
@@ -98,7 +80,7 @@ Auf **Start und Schnellauswahl** (1–2) folgt die Gruppe **Projekt-Varianten**.
 | Blatt [📊 Erg]{.excel-menu .red} ("Ergebnisse") | [Ergebnisse und Kennzahlen](results.qmd) |
 | Blatt [📈]{.excel-menu .red} ("Dashboard") | [Stündliche Diagramme](excel-dashboard.qmd) |
 | Blatt [🔎 var]{.excel-menu .red} ("Variantenvergleich") | [Variantenvergleich](comparison.qmd) |
-| Blatt [Scen]{.excel-menu .red} ("Batch-Simulation") | [Batch-Simulation](batch.qmd) |
+| Blatt [Scen]{.excel-menu .red} ("Batch-Simulation") | [Batch-Simulation](variants.qmd#batch) |
 | Blatt [PEQ]{.excel-menu .darkred} ("Plus-Energie-Quartier") | [Betriebsbilanz nachweisen](declaration.qmd#excel-nachweise) |
 | Blatt [PEQ+M]{.excel-menu .orange} ("Plus-Energie-Quartier mit Mobilität") | [Mobilität einbeziehen](declaration.qmd#excel-nachweise) |
 | Blatt [KN PEQ]{.excel-menu .teal} ("Klimaneutrales Plus-Energie-Quartier") | [Lebenszyklus bewerten](declaration.qmd#excel-nachweise) |
@@ -123,3 +105,23 @@ Bedienanweisungen sind zusätzlich als **„Im Excel-Tool“** hervorgehoben.
 Für die erste praktische Anwendung empfiehlt sich der [Schnellstart](excel-overview.qmd). Eine typische Konfiguration lässt sich anschließend mit [Presets](presets.qmd) aufbauen.
 
 Quelle: [PEXL-Schulung, Folien 25, 28 und 30](downloads/schulung.pdf#page=25).
+
+## Weitere Bedienoberflächen
+
+::: {.callout-note collapse="true" #ribbon-dev}
+
+### 1.14.1_dev – Diagnose und Expertenmodus
+
+![Diagnose und Expertenmodus (16–21).](illustrations/ribbon/development.png){.manual-figure}
+
+Rechts neben **Nachweis** schließen in diesem Entwicklungsstand die Gruppen **Diagnose** (16–17) und **Expertenmodus** (18–21) an.
+:::
+
+::: {.callout-note collapse="true" #ribbon-127}
+
+### 1.12.7 – Projekt-Varianten
+
+![Menüband in 1.12.7. Da keine Variante geladen ist, sind Projekt- und Variantenname leer.](illustrations/ribbon/legacy.png){.manual-figure}
+
+Auf **Start und Schnellauswahl** (1–2) folgt die Gruppe **Projekt-Varianten**. Hier findest du **Varianten** (22), **Variante laden** (5), **Aktuelle Eingabe speichern** (6) und **Projekt-Datei importieren** (13). Projekt- und Variantenname hängen von der geladenen Variante ab.
+:::

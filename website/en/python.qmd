@@ -5,13 +5,12 @@ description: "Python tutorials for data import, automation, analysis and visuali
 
 Choose a tutorial for your task. Each guide explains requirements, data sources and steps, and includes a notebook download with saved results. Read it online or run it in a cloned repository.
 
-The German tutorials are edited versions. The original [working how-to notebooks](https://github.com/simonschaluppe/peexcel/tree/master/notebooks) remain available, partly in English and with further experiments. **Tutorial links below open the existing German pages; their saved outputs are reused.**
 
 ## Overview and getting started
 
 These tutorials add programmatic workflows to Excel. For operation and technical foundations, see [getting started](excel-overview.qmd), [modelling](model.qmd), [analysis](results.qmd) and [declaration](projekte-nachweisen.qmd). [Terms, parameters and indicators](glossary.qmd) explains terminology and the complete OUT catalogue.
 
-## Preparing Python
+## Preparing Python {#setup}
 
 Install once in the cloned repository:
 
@@ -23,7 +22,7 @@ Tutorials use existing `pexl` functions. Python reads and analyses saved exports
 
 ## Getting started and data
 
-| Tutorial | What you learn | Requirements |
+| Tutorial | Application | Requirements |
 |---|---|---|
 | [Working with Excel projects](../tutorial_excel.html) | Load, select variables/scenarios, change inputs and export | Supplied development example |
 | [Combining time-series exports](../tutorial_zeitreihen.html) | Merge files and check hourly coverage | Supplied F7 export; own files optional |
@@ -31,7 +30,7 @@ Tutorials use existing `pexl` functions. Python reads and analyses saved exports
 
 ## Simulation and analysis
 
-| Tutorial | What you learn | Requirements |
+| Tutorial | Application | Requirements |
 |---|---|---|
 | [Batch simulation with Python](../batch-python.html) | Calculate Excel scenarios and check exports | Windows, Excel/VBA, pywin32; run locally |
 | [Assessing primary energy and GHG](../assessment.html) | Compare variants and create an assessment explorer | Supplied project export |
@@ -39,20 +38,20 @@ Tutorials use existing `pexl` functions. Python reads and analyses saved exports
 | [Grid import and PV feed-in](../tutorial_netzlast.html) | Compare peaks, patterns and duration curves | Supplied F7 export |
 | [Sankey diagrams](../tutorial_sankey.html) | Read hot-water, heating and cooling paths | Supplied development example |
 
-For a technical introduction without programming, open the [Quick Check](assessment-explained.qmd).
+For a technical introduction without programming, open the [typology explorer](assessment-explained.qmd).
 
 ## Visualisation and sharing
 
-| Tutorial | What you learn | Requirements |
+| Tutorial | Application | Requirements |
 |---|---|---|
-| [Building sections and teaching views](../tutorial_gebaeudeschnitt.html) | Explain schematic geometry and overlays | Supplied development example |
+| [Visualising building sections](../tutorial_gebaeudeschnitt.html) | Explain schematic geometry and overlays | Supplied development example |
 | [Exporting figures](../tutorial_grafikexport.html) | Produce reports with provenance as HTML, optionally SVG/PNG | Chrome/Kaleido for SVG/PNG |
 
 The [local scenario explorer](dashboard.qmd) complements the tutorials for recurring evaluations.
 
 ## Development and documentation
 
-| Tutorial | What you learn | Requirements |
+| Tutorial | Application | Requirements |
 |---|---|---|
 | [Checking the schema](../tutorial_schema.html) | Generate bindings in isolation and investigate version differences | Supplied schema exports |
 | [Maintaining tutorials and the website](../tutorial_website.html) | Add notebooks, build Quarto and check previews | Quarto CLI; build is a deliberate separate step |

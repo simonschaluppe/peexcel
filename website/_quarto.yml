@@ -33,7 +33,6 @@ website:
       - {href: projekte-nachweisen.qmd, text: Deklarieren}
       - {href: glossary.qmd, text: Nachschlagen}
       - {href: python.qmd, text: Python}
-      - {href: assessment-explained.qmd, text: Quick-Check}
     right:
       - {href: download.qmd, text: Download, icon: download}
       - {href: en/index.html, text: English}
@@ -52,7 +51,13 @@ website:
           - text: "Schnellauswahl mit Presets"
             href: presets.qmd
       - section: Modellieren
-        contents: [model.qmd, envelope.qmd, hvac.qmd, pv.qmd, systems.qmd, usage.qmd, interfaces.qmd, mobility.qmd, climate.qmd,components.qmd,  variants.qmd, migration.qmd]
+        contents:
+          - section: Projekt und Gebäude
+            contents: [model.qmd, usage.qmd, envelope.qmd, interfaces.qmd]
+          - section: Versorgung und Bewertung
+            contents: [hvac.qmd, pv.qmd, systems.qmd, mobility.qmd, climate.qmd]
+          - section: Projekte und Varianten
+            contents: [variants.qmd, migration.qmd]
       - section: Analysieren
         contents:
           - results.qmd
@@ -61,9 +66,8 @@ website:
           - {href: mobility-analysis.qmd, text: Mobilitätsverhalten}
           - {href: climate-analysis.qmd, text: Ökobilanz}
           - comparison.qmd
-          - batch.qmd
           - examples.qmd
-          - assessment-explained.qmd
+          - {href: assessment-explained.qmd, text: Typologien-Explorer}
       - section: Deklarieren
         contents: [projekte-nachweisen.qmd, checklist.qmd,  declaration.qmd]
       - section: "Nachschlagen"

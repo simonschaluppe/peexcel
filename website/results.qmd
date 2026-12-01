@@ -19,30 +19,16 @@ Hier stehen die Tabellen und Diagramme der aktuell berechneten Variante. Die Sch
 | Was bewirken Temperaturband, Signale und Speicher? | [Flexibilität analysieren](flexibility.qmd) |
 | Wie beeinflussen Standzeiten und Nutzung das Laden? | [Mobilitätsverhalten](mobility-analysis.qmd) |
 | Welche Maßnahmenkombination ist günstiger? | [Variantenvergleich](comparison.qmd) |
+| Wie liegt die Lebenszyklusbilanz zum THG-Budget? | [Ökobilanz analysieren](climate-analysis.qmd) |
 
-## Vorhandene Kennzahlen {#kennzahlen}
 
-[Alle OUT-Variablen durchsuchen](simulation-variables.qmd#kennzahlenkatalog): Einheiten, Labels und Zuordnungen aus dem aktiven Schema – einschließlich Kosten, Flexibilität und Speicher.
+## Jahresbilanzen lesen
 
-Die Jahresauswertung ergänzt die stündlichen Diagramme. Kennzahl, Bezugsfläche und Bilanzgrenze müssen beim Vergleich gleich bleiben.
+[![Erläuterte Beispielbilanz für PEQ und PEQ mit Mobilität.](illustrations/balances/energiebilanz_erklaert.svg){.full-figure}](illustrations/balances/energiebilanz_erklaert.svg)
 
-| Bereich | Kennzahlen | Interpretation |
-|---|---|---|
-| Gebäude | Heizwärme- und Kühlbedarf, Wärmegewinne und -verluste | Jahresenergie von Leistung und Temperatur unterscheiden |
-| Strom | Bedarf, Netzbezug, PV-Nutzung und Einspeisung | Lokale Versorgung und externe Mobilitätsladung getrennt lesen |
-| PV-Eigenverbrauch | Direkter, flexibler und gesamter Eigenverbrauchsanteil | Anteil der PV-Erzeugung, der den entsprechenden lokalen Nutzungen zugeordnet wird |
-| Energie-Autonomie | Lokale direkte und flexible PV-Nutzung bezogen auf den elektrischen Bedarf | PV-bezogene Kennzahl; nicht mit Versorgungssicherheit oder Inselbetriebsfähigkeit gleichsetzen |
-| Netzeinspeisung | PV-Spitzeneinspeisung in kW und zugehöriger Zeitpunkt | Maximum auf der stündlichen Zeitbasis; keine Aussage über kürzere Spitzen oder Netzspannungen |
-| Stationäre Batterie | Jährliche Beladung und Entladung, Lade-/Entladeverluste, Round-Trip-Effizienz, äquivalente Vollzyklen | Nutzung und Verluste gemeinsam beurteilen; Vollzyklen allein bestimmen keine Lebensdauer |
-| Flexibilität | Freigabeanteil im Jahr sowie Sommer/Winter, flexible Netz- und PV-Nutzung | Freigabe ist eine Gelegenheit; die tatsächliche Nutzung hängt von Bedarf und Speicherzustand ab |
-| Mobilität | Fahrleistung, elektrischer und fossiler Zielverkehrsbedarf, EV-Ladung und EV-Vollzyklen | Verursachter Verkehr und physische Ladung haben unterschiedliche Bilanzgrenzen |
-| Bewertung | Primärenergie, betriebliche und graue THG-Beiträge, Gesamtbilanz und Budgetabstand | Bewertete Größen ergänzen die physischen Energieflüsse |
+Die Zahlen sind ein Schulungsbeispiel, keine Zielwerte für dein Projekt. Lies zuerst die Bilanzgrenze und vergleiche dann Bedarf, Deckung und Saldo. Die Erweiterung um Mobilität verändert die einbezogenen Beiträge. Das [Bilanzschema](declaration.qmd#bilanzschema) ordnet Energieflüsse und Bewertung ein.
 
-### Eigenverbrauch und Energie-Autonomie
-
-Der **PV-Eigenverbrauchsanteil** setzt die Summe aus direkter und flexibler lokaler PV-Nutzung ins Verhältnis zur PV-Erzeugung. Die **Energie-Autonomie** verwendet dieselbe lokale PV-Nutzung im Zähler, aber den elektrischen Gesamtbedarf als Nenner. Ein größerer PV-Ertrag kann diese beiden Anteile unterschiedlich verändern.
-
-Bei Vergleichen mit anderen Tools die Definitionen einschließlich Mobilität und Speicherladung abgleichen. Ein identischer Begriff wie „Autarkie“ garantiert keine identische Bilanzgrenze.
+[THG-Budget, Zeitverlauf und Vergleich im Blatt ☁️🔍 interpretieren](climate-analysis.qmd).
 
 ## Projektkennwerte
 
@@ -70,38 +56,32 @@ Bauliche und betriebliche Beiträge einschließlich Mobilität werden kumuliert 
 
 [Variantenvergleich](comparison.qmd) · [Excel-Dashboard](excel-dashboard.qmd) · [Reale Website-Beispiele](examples.qmd)
 
-Quelle: [Schulung, Folien 21–25](downloads/schulung.pdf#page=25); Bediengliederung gemäß Handbuch S. 74–82.
 
-## Häufige Fragen zur Konzeptplanung {#konzeptplanung}
+## Vorhandene Kennzahlen {#kennzahlen}
 
-### Funktionieren Variantenvergleich und Sensitivitäten bereits?
+[Alle OUT-Variablen durchsuchen](simulation-variables.qmd#kennzahlenkatalog): Einheiten, Labels und Zuordnungen aus dem aktiven Schema – einschließlich Kosten, Flexibilität und Speicher.
 
-Ja. Eingaben können als Varianten gespeichert, einzeln oder per [Batch](batch.qmd) berechnet und im [Variantenvergleich](comparison.qmd) ausgewertet werden. So lassen sich beispielsweise Speichergrößen und C-Raten bei gleichem Gebäude und gleicher PV-Anlage vergleichen. Die Varianten werden gezielt vorgegeben; eine automatische Optimierung ist damit nicht verbunden.
+Die Jahresauswertung ergänzt die stündlichen Diagramme. Kennzahl, Bezugsfläche und Bilanzgrenze müssen beim Vergleich gleich bleiben.
 
-### Welche zeitliche Auflösung steht zur Verfügung?
+| Bereich | Kennzahlen | Interpretation |
+|---|---|---|
+| Gebäude | Heizwärme- und Kühlbedarf, Wärmegewinne und -verluste | Jahresenergie von Leistung und Temperatur unterscheiden |
+| Strom | Bedarf, Netzbezug, PV-Nutzung und Einspeisung | Lokale Versorgung und externe Mobilitätsladung getrennt lesen |
+| PV-Eigenverbrauch | Direkter, flexibler und gesamter Eigenverbrauchsanteil | Anteil der PV-Erzeugung, der den entsprechenden lokalen Nutzungen zugeordnet wird |
+| Energie-Autonomie | Lokale direkte und flexible PV-Nutzung bezogen auf den elektrischen Bedarf | PV-bezogene Kennzahl; nicht mit Versorgungssicherheit oder Inselbetriebsfähigkeit gleichsetzen |
+| Netzeinspeisung | PV-Spitzeneinspeisung in kW und zugehöriger Zeitpunkt | Maximum auf der stündlichen Zeitbasis; keine Aussage über kürzere Spitzen oder Netzspannungen |
+| Stationäre Batterie | Jährliche Beladung und Entladung, Lade-/Entladeverluste, Round-Trip-Effizienz, äquivalente Vollzyklen | Nutzung und Verluste gemeinsam beurteilen; Vollzyklen allein bestimmen keine Lebensdauer |
+| Flexibilität | Freigabeanteil im Jahr sowie Sommer/Winter, flexible Netz- und PV-Nutzung | Freigabe ist eine Gelegenheit; die tatsächliche Nutzung hängt von Bedarf und Speicherzustand ab |
+| Mobilität | Fahrleistung, elektrischer und fossiler Zielverkehrsbedarf, EV-Ladung und EV-Vollzyklen | Verursachter Verkehr und physische Ladung haben unterschiedliche Bilanzgrenzen |
+| Bewertung | Primärenergie, betriebliche und graue THG-Beiträge, Gesamtbilanz und Budgetabstand | Bewertete Größen ergänzen die physischen Energieflüsse |
 
-Die Jahressimulation arbeitet mit **8.760 Stunden**. Tages-, Monats- und Jahresauswertungen fassen diese Ergebnisse zusammen. Ein 15-Minuten-Modell würde angepasste Eingangsdaten und Rechenverfahren benötigen; das Aufteilen eines Stundenwerts auf vier gleiche Intervalle liefert keine zusätzliche zeitliche Information.
+### Eigenverbrauch und Energie-Autonomie
 
-### Kann eine Netzentlastung beurteilt werden?
+Der **PV-Eigenverbrauchsanteil** setzt die Summe aus direkter und flexibler lokaler PV-Nutzung ins Verhältnis zur PV-Erzeugung. Die **Energie-Autonomie** verwendet dieselbe lokale PV-Nutzung im Zähler, aber den elektrischen Gesamtbedarf als Nenner. Ein größerer PV-Ertrag kann diese beiden Anteile unterschiedlich verändern.
 
-Stündliche Bezugs- und Einspeiseverläufe sowie die Einspeisespitze unterstützen den Vergleich des Quartiersaustauschs. Für Aussagen zu Trafobelastung, Spannungsband oder einzelnen Netzausläufern ist ein ergänzendes Netzmodell erforderlich. Ein geringerer Jahresbezug allein belegt keine Entlastung zur kritischen Netzstunde.
+Bei Vergleichen mit anderen Tools die Definitionen einschließlich Mobilität und Speicherladung abgleichen. Ein identischer Begriff wie „Autarkie“ garantiert keine identische Bilanzgrenze.
 
-### Wie werden CO₂-Einsparungen bestimmt?
 
-Eine Referenz und eine Maßnahmenvariante mit gleicher Bewertungsgrenze vergleichen. Betriebs- und Lebenszyklusbilanz getrennt benennen; dieselben Faktoren, Zeiträume und Flächen verwenden. Werden Faktoren oder Signale verändert, deren Einfluss ausdrücklich mit ausweisen, wie im [Flexibilitätsbeispiel](flexibility.qmd).
+## Modellumfang {#konzeptplanung}
 
-### Sind Wirtschaftlichkeit, Resilienz und Genehmigungsfähigkeit abgedeckt?
-
-Die Ergebnisstruktur enthält Kostenfelder für Netzbezug, flexiblen Bezug und Einspeisung. Daraus folgt noch keine vollständige Investitions- oder Lebenszykluskostenrechnung. Tarifansätze und Vollständigkeit der Ausgabe sind für eine wirtschaftliche Auswertung zu prüfen. Resilienz bei Netzausfall, Brandschutz und Genehmigungsbedingungen brauchen zusätzliche Kriterien und Untersuchungen.
-
-### Welche Daten benötigt ein Use Case?
-
-Für den Einstieg werden Standort, Flächen und Nutzungen, Hüllkennwerte, Versorgung, PV, Speicher und Mobilitätsannahmen benötigt. [Presets](presets.qmd) erleichtern erste Konzepte; die wichtigsten Annahmen werden danach projektspezifisch ersetzt. Für einen Abgleich mit dem Betrieb sind zeitlich abgestimmte Messreihen zu Verbrauch, Erzeugung, Netzaustausch und möglichst Speicherzuständen hilfreich. Die [Datenschnittstellen](interfaces.qmd#use-case-daten) unterscheiden Konzeptdaten und Validierungsdaten.
-
-## Eine Energiebeispielbilanz lesen
-
-[![Erläuterte Beispielbilanz für PEQ und PEQ mit Mobilität.](illustrations/balances/energiebilanz_erklaert.svg){.full-figure}](illustrations/balances/energiebilanz_erklaert.svg)
-
-Die Zahlen sind ein Schulungsbeispiel, keine Zielwerte für dein Projekt. Lies zuerst die Bilanzgrenze und vergleiche dann Bedarf, Deckung und Saldo. Die Erweiterung um Mobilität verändert die einbezogenen Beiträge. Das [Bilanzschema](declaration.qmd#bilanzschema) ordnet Energieflüsse und Bewertung ein.
-
-[THG-Budget, Zeitverlauf und Vergleich im Blatt ☁️🔍 interpretieren](climate-analysis.qmd).
+[Möglichkeiten, zeitliche Auflösung und ergänzende Untersuchungen](model.qmd#konzeptplanung).

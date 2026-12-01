@@ -6,31 +6,6 @@ PEXL is the calculation and verification tool for the klimaaktiv standard for po
 
 Use Excel to investigate and calculate project variants, compare their energy and greenhouse gas balances, and prepare the evidence for a [declaration](projekte-nachweisen.qmd).
 
-## Your working file, projects and variants
-
-You work in a locally saved PEXL Excel file (`.xlsb`). It holds your working state, including project inputs, saved variants and calculation results. One workbook can contain several projects, each with several variants. Project names group related variants, such as a baseline and different renovation measures.
-
-Two save operations serve different purposes:
-
-- **Save a variant** records a named input configuration within the tool. Its associated results come from the last simulation.
-- **Save the Excel file** saves the entire working state to disk.
-
-**Import and export** support exchanging variants, combining projects, [moving to a new tool version](migration.qmd) and [further processing with Python](python.qmd). For everyday work, simply save your PEXL workbook regularly.
-
-[![The PEXL workbook contains inputs, projects, variants, shared data and results. Import and export transfer data between files.](../illustrations/workbook/overview-en.svg){.full-figure}](../illustrations/workbook/overview-en.svg)
-
-## Inputs, profiles and catalogues
-
-Alongside individual input parameters, PEXL uses stored profiles and catalogue data, such as PV and weather profiles, construction assemblies and life-cycle assessment components. Your project inputs select which data the calculation uses.
-
-PEXL includes standard data. Where a function supports custom data, you can add your own profiles or catalogue entries. Several variants and projects in the same workbook can share these data. See [managing variants](variants.qmd#shared-data) for what happens when shared data change.
-
-## The workflow at a glance
-
-![**Model → calculate → evaluate → save variant**](../illustrations/workflow/schleife.svg){.manual-figure}
-
-Starting from a project description, define inputs and measures, calculate and check results. Then adjust variants and compare them.
-
 ## Five steps to your first evaluation
 
 ### 1. Download and open the Excel tool
@@ -77,6 +52,32 @@ Make project-specific changes on the relevant technical sheets.
 ### 5. Save and compare the variant
 
 Save the project state as a clearly named [variant](variants.qmd). Change individual measures, recalculate and compare results in the [variant comparison](comparison.qmd).
+
+
+Two save operations serve different purposes:
+
+- **Save a variant** records a named input configuration within the tool. Its associated results come from the last simulation.
+- **Save the Excel file** saves the entire working state to disk.
+
+## The workflow at a glance
+
+![**Model → calculate → evaluate → save variant**](../illustrations/workflow/schleife.svg){.manual-figure}
+
+Starting from a project description, define inputs and measures, calculate and check results. Then adjust variants and compare them.
+
+## Your working file, projects and variants
+
+You work in a locally saved PEXL Excel file (`.xlsb`). It holds your working state, including project inputs, saved variants and calculation results. One workbook can contain several projects, each with several variants. Project names group related variants, such as a baseline and different renovation measures.
+
+**Import and export** support exchanging variants, combining projects, [moving to a new tool version](migration.qmd) and [further processing with Python](python.qmd). For everyday work, simply save your PEXL workbook regularly.
+
+[![The PEXL workbook contains inputs, projects, variants, shared data and results. Import and export transfer data between files.](../illustrations/workbook/overview-en.svg){.full-figure}](../illustrations/workbook/overview-en.svg)
+
+## Inputs, profiles and catalogues
+
+Alongside individual input parameters, PEXL uses stored profiles and catalogue data, such as PV and weather profiles, construction assemblies and life-cycle assessment components. Your project inputs select which data the calculation uses.
+
+PEXL includes standard data. Where a function supports custom data, you can add your own profiles or catalogue entries. Several variants and projects in the same workbook can share these data. See [managing variants](variants.qmd#shared-data) for what happens when shared data change.
 
 ## Where next?
 

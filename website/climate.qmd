@@ -29,13 +29,17 @@ Bauweisen geben die Typzuordnung je Kategorie vor. Projektmengen und Datensatzke
 
 **Bauweisenwahl → Zuordnung je Kategorie → Menge und Konstruktionstyp → baulicher Emissionsbeitrag.** Eine Bauweisenbezeichnung allein beschreibt den Berechnungsstand nicht vollständig; maßgeblich sind die tatsächlich zugeordneten Positionen und Mengen.
 
-Die geometrische Abgrenzung der Kategorien erläutert [Bauteile richtig zuordnen](components.qmd). Eigene Kennwerte, Sammelmaßnahmen oder eine LCA-Gesamteingabe sind mit den bereits erfassten Positionen abzugleichen.
 
-### Bauteilkategorien zuordnen
+### Bauteilkategorien zuordnen {#bauteilzuordnung}
 
 [![Bauteilkategorien und thermische Hülle](illustrations/components/components.png){.full-figure}](illustrations/components/components.png)
 
-Die rosa Linie kennzeichnet die thermische Hülle. Innere Decken, Stützen und unbeheizte Gebäudeteile können ebenfalls zur Herstellungsbilanz beitragen. Der Schnitt erläutert geometrische Kategorien, nicht den Schichtenaufbau eines einzelnen Konstruktionstyps. Grenzfälle erläutert [Bauteile richtig zuordnen](components.qmd).
+Die rosa Linie kennzeichnet die thermische Hülle. Innere Decken, Stützen und unbeheizte Gebäudeteile können ebenfalls zur Herstellungsbilanz beitragen. Der Schnitt erläutert geometrische Kategorien, nicht den Schichtenaufbau eines einzelnen Konstruktionstyps.
+
+
+Ordne jede Menge der tatsächlichen Konstruktion und Randbedingung zu: Außenluft, Erdreich, beheizter oder unbeheizter Nachbarraum. Eine Kellerdecke über einem unbeheizten Keller gehört zur thermischen Grenze; eine innere Geschoßdecke kann zur Herstellungsbilanz beitragen, ohne thermische Außenbegrenzung zu sein. Mengen und funktionelle Einheiten prüfen und Sammelmaßnahmen oder LCA-Gesamteingaben nicht nochmals als Einzelpositionen erfassen.
+
+[Interaktiven Bauteilkatalog öffnen](assets/components/index.html). Der Beispielschnitt zeigt zwei beheizte Obergeschosse und einen unbeheizten Keller. Kategorien, die dort nicht vorkommen, bleiben in der Liste, werden aber nicht anderen Bauteilen zugeordnet.
 
 ## Technische Gebäudeausstattung {#tga}
 
@@ -100,6 +104,6 @@ Für die Übernahme aus Eco2soft sind Systemgrenze, Bezugsfläche, Einheiten, fo
 
 Die Bedienansichten wurden vom Projektteam bereitgestellt und zeigen einen beispielhaften Projektstand; eine Toolversionsnummer ist darin nicht sichtbar. Die Nummern markieren die erläuterten Bereiche, die Originalwerte bleiben erhalten.
 
-## Kumulierte THG-Ergebnisse {#kumulierte-bilanz}
+[]{#kumulierte-bilanz}
 
 [Budgetvergleich, Zeitverlauf und Variantenvergleich](climate-analysis.qmd) erläutern die Ergebnisdarstellung.

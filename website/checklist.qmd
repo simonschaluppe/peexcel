@@ -1,45 +1,27 @@
 ---
-title: "Checkliste zur Nachweisvorbereitung"
+title: "Checkliste vor der Einreichung"
 ---
 
-Technische Dokumentation zur Modellierung, Ergebnisanalyse und Vorbereitung der klimaaktiv-Deklaration. Die Arbeitsabläufe richten sich an Kompetenzpartner:innen und Anwender:innen des Deklarationsstandards, Energie-, Gebäude- und HKLS-Fachplaner:innen sowie an Anwender:innen in Forschung und Hochschullehre.
+Prüfe diese Punkte vor der Einreichung. Jeder erledigte Punkt sollte anhand der gespeicherten Arbeitsmappe und der Projektunterlagen nachvollziehbar sein.
 
-## Modellaufbau und Datengrundlagen
+## Projekt und Eingaben
 
-1. [Projektstruktur und Systemgrenze](model.qmd) festlegen.
-2. [Eingangsdaten und Schnittstellen](interfaces.qmd) prüfen.
-3. [Thermische Bilanzgrenze](envelope.qmd) und [Bauteilzuordnung](components.qmd) dokumentieren.
-4. [Energieversorgung und Betriebsführung](systems.qmd) parametrisieren.
-5. [Berechnung und Variantenverwaltung](excel-overview.qmd) durchführen.
+- [ ] Projektgrenze, Nutzungen, Bezugsflächen und angestrebte Qualitätsstufe sind dokumentiert.
+- [ ] Quellen und Datenstände sind vermerkt; Annahmen und belegte Angaben sind unterscheidbar.
+- [ ] Wetter- und PV-Profile sind richtig zugeordnet; eigene Daten liegen in der Arbeitsmappe vor.
+- [ ] Bauteilmengen, Einheiten und Systemgrenzen sind auf Lücken und Doppelzählung geprüft.
 
-## Ergebnisanalyse und Nachweisvorbereitung
+## Berechnung und Kontrolle
 
-- [Wärme-, Endenergie-, Primärenergie- und THG-Bilanz](examples.qmd) im Variantenvergleich.
-- [Aspern F7: elektrische Flussprofile](examples.qmd#aspern-f7) mit saisonalen Tagesprofilen und chronologischen Stundenwerten.
-- [Mobilitätsbilanz](mobility.qmd) und [Lebenszyklusbetrachtung](climate.qmd).
-- [Deklarationswerte, AUDIT und Nachweisunterlagen](declaration.qmd).
+- [ ] Die eingereichte Variante ist nach der letzten Eingabeänderung neu berechnet.
+- [ ] Ergebnisblatt und Dashboard beziehen sich auf denselben Rechenstand.
+- [ ] Energiebilanzen und THG-Budgetvergleich sind geprüft.
+- [ ] Abweichungen von Deklarationswerten und AUDIT-Hinweise sind bearbeitet oder zur fachlichen Klärung dokumentiert.
 
-## Reproduzierbare Auswertungen
+## Einreichunterlagen
 
-Die [Python-Dokumentation](python.qmd) enthält ausführbare Notebooks für Import, Auswertung, Visualisierung und Publikation. Website und Notebooks verwenden dieselben Implementierungsfunktionen.
+- [ ] Projekt- und Variantenname, Toolversion und Deklarationsphase sind erkennbar.
+- [ ] Arbeitsmappe, Ergebnisse und erforderliche Belege sind zusammen gesichert.
+- [ ] Bei stufenweiser Umsetzung liegen Zeitplan, Zuständigkeiten und Voraussetzungen vor.
 
-## Referenzunterlagen
-
-| Thema | Folien der Schulungsunterlage | Technisches Kapitel |
-|---|---|---|
-| Einordnung und Modellstruktur | 1–8 | [Projektmodell](model.qmd) |
-| Energie- und Wärmeflüsse | 9–12, 15–16 | [Versorgung](systems.qmd), [Thermische Hülle](envelope.qmd) |
-| Bauteile | 13–14 | [Bauteilzuordnung](components.qmd) |
-| Mobilität | 17–20 | [Mobilität](mobility.qmd) |
-| Flexibilität | 21 | [Versorgung](systems.qmd) |
-| THG und Klimaziele | 22–23 | [Lebenszyklus](climate.qmd) |
-| Bedienung und Schnittstellen | 24–35 | [Arbeitsablauf](excel-overview.qmd), [Schnittstellen](interfaces.qmd), [Deklaration](declaration.qmd) |
-| Kontakt | 36 | [Kontakt](about.qmd) |
-
-[Schulungsunterlage als PDF](downloads/schulung.pdf) · [Begriffe](glossary.qmd)
-
-## Excel-Bedienung nach Aufgaben
-
-[Blattnavigator und Formatierung](excel-navigation.qmd) · [Presets](presets.qmd) · [Migration](migration.qmd) · [Varianten verwalten](variants.qmd) · [Ergebnisblatt](results.qmd) · [Excel-Dashboard](excel-dashboard.qmd) · [Variantenvergleich](comparison.qmd) · [Batch-Simulation](batch.qmd)
-
-Die Bedienabbildungen und fachlichen Begriffe folgen der PEXL-Schulung. Ergänzende Forschungsbeispiele sind auf den jeweiligen Seiten mit ihrer Quelle gekennzeichnet.
+[Nachweis im Tool vorbereiten](declaration.qmd) · [Deklarationsablauf](projekte-nachweisen.qmd) · [Referenzunterlagen](download.qmd)

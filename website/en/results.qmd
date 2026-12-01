@@ -21,30 +21,16 @@ This sheet contains tables and charts for the currently calculated variant. It i
 | What do temperature bands, signals and storage change? | [Flexibility analysis](flexibility.qmd) |
 | How do parking periods and use affect charging? | [Mobility behaviour](mobility-analysis.qmd) |
 | Which combination of measures performs better? | [Variant comparison](comparison.qmd) |
+| How does the life-cycle balance compare with the GHG budget? | [LCA analysis](climate-analysis.qmd) |
 
-## Available indicators {#kennzahlen}
 
-[Browse all OUT variables](simulation-variables.qmd#kennzahlenkatalog): units, labels and assignments from the active schema, including costs, flexibility and storage.
+## Reading annual balances
 
-Annual results complement hourly charts. Keep indicator, reference area and balance boundary consistent when comparing.
+[![Explained example balances for PED and PED with mobility. German source labels.](../illustrations/balances/energiebilanz_erklaert.svg){.full-figure}](../illustrations/balances/energiebilanz_erklaert.svg)
 
-| Area | Indicators | Interpretation |
-|---|---|---|
-| Buildings | Heating/cooling demand, heat gains and losses | Distinguish annual energy from power and temperature |
-| Electricity | Demand, grid import, PV use and feed-in | Read local supply separately from external mobility charging |
-| PV self-consumption | Direct, flexible and total shares | Share of PV generation assigned to the respective local uses |
-| Energy autonomy | Local direct and flexible PV use relative to electricity demand | A PV-related indicator, not supply security or islanding capability |
-| Grid feed-in | Peak PV export in kW and its timestamp | Maximum on an hourly basis; no statement about shorter peaks or grid voltages |
-| Stationary battery | Annual charge/discharge, losses, round-trip efficiency, equivalent full cycles | Assess use and losses together; full cycles alone do not determine service life |
-| Flexibility | Annual and summer/winter enabled-time shares, flexible grid and PV use | Enablement is an opportunity; actual use depends on demand and storage state |
-| Mobility | Distance travelled, electric/fossil destination-traffic demand, EV charging and full cycles | Generated traffic and physical charging have different boundaries |
-| Assessment | Primary energy, operational/embodied GHG contributions, total balance and distance to budget | Assessed quantities complement physical flows |
+The figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The [balance diagram](declaration.qmd#bilanzschema) relates energy flows to assessment.
 
-### Self-consumption and energy autonomy
-
-The **PV self-consumption share** divides direct plus flexible local PV use by PV generation. **Energy autonomy** uses the same numerator but total electricity demand as denominator. Higher PV yield can affect these two shares differently.
-
-When comparing tools, align definitions, including mobility and storage charging. The same term, such as “self-sufficiency”, does not guarantee the same boundary.
+[Interpret GHG budgets, time series and the comparison on sheet ☁️🔍](climate-analysis.qmd).
 
 ## Project indicators
 
@@ -74,36 +60,31 @@ Construction and operational contributions, including mobility, are shown cumula
 
 Source: [Training, slides 21–25](../downloads/schulung.pdf#page=25); interface structure follows manual pp. 74–82 (German).
 
-## Common concept-design questions {#konzeptplanung}
+## Available indicators {#kennzahlen}
 
-### Are variant comparison and sensitivity studies already available?
+[Browse all OUT variables](simulation-variables.qmd#kennzahlenkatalog): units, labels and assignments from the active schema, including costs, flexibility and storage.
 
-Yes. Save inputs as variants, calculate individually or by [batch](batch.qmd), and evaluate in [variant comparison](comparison.qmd). For example, compare storage sizes and C-rates with the same building and PV system. Variants are deliberately specified; this is not automatic optimisation.
+Annual results complement hourly charts. Keep indicator, reference area and balance boundary consistent when comparing.
 
-### What time resolution is available?
+| Area | Indicators | Interpretation |
+|---|---|---|
+| Buildings | Heating/cooling demand, heat gains and losses | Distinguish annual energy from power and temperature |
+| Electricity | Demand, grid import, PV use and feed-in | Read local supply separately from external mobility charging |
+| PV self-consumption | Direct, flexible and total shares | Share of PV generation assigned to the respective local uses |
+| Energy autonomy | Local direct and flexible PV use relative to electricity demand | A PV-related indicator, not supply security or islanding capability |
+| Grid feed-in | Peak PV export in kW and its timestamp | Maximum on an hourly basis; no statement about shorter peaks or grid voltages |
+| Stationary battery | Annual charge/discharge, losses, round-trip efficiency, equivalent full cycles | Assess use and losses together; full cycles alone do not determine service life |
+| Flexibility | Annual and summer/winter enabled-time shares, flexible grid and PV use | Enablement is an opportunity; actual use depends on demand and storage state |
+| Mobility | Distance travelled, electric/fossil destination-traffic demand, EV charging and full cycles | Generated traffic and physical charging have different boundaries |
+| Assessment | Primary energy, operational/embodied GHG contributions, total balance and distance to budget | Assessed quantities complement physical flows |
 
-The annual simulation uses **8,760 hours**. Daily, monthly and annual evaluations aggregate these results. A 15-minute model would require adapted input data and calculation methods; splitting an hourly value into four equal intervals adds no temporal information.
+### Self-consumption and energy autonomy
 
-### Can grid relief be assessed?
+The **PV self-consumption share** divides direct plus flexible local PV use by PV generation. **Energy autonomy** uses the same numerator but total electricity demand as denominator. Higher PV yield can affect these two shares differently.
 
-Hourly import/export profiles and peak feed-in support comparison of district exchange. Transformer loading, voltage limits and individual feeders require an additional grid model. Lower annual imports alone do not demonstrate relief at the critical grid hour.
+When comparing tools, align definitions, including mobility and storage charging. The same term, such as “self-sufficiency”, does not guarantee the same boundary.
 
-### How are CO₂ savings determined?
 
-Compare a reference and a measure variant with the same assessment boundary. Distinguish operational and life-cycle balances, using the same factors, periods and areas. If factors or signals change, report their effects explicitly, as in the [flexibility example](flexibility.qmd).
+## Model scope {#konzeptplanung}
 
-### Are economics, resilience and permitting covered?
-
-The results structure contains cost fields for grid import, flexible import and feed-in. This does not establish a complete investment or life-cycle cost analysis. Check tariff assumptions and output completeness for economic evaluation. Grid-outage resilience, fire safety and permitting require additional criteria and studies.
-
-### What data does a use case need?
-
-Start with location, areas and uses, envelope properties, supply, PV, storage and mobility assumptions. [Presets](presets.qmd) support initial concepts; replace key assumptions with project-specific data afterwards. Comparison with operation benefits from time-aligned measurements of consumption, generation, grid exchange and, ideally, storage states. [Data interfaces](interfaces.qmd#use-case-daten) distinguish concept and validation data.
-
-## Reading an example energy balance
-
-[![Explained example balances for PED and PED with mobility. German source labels.](../illustrations/balances/energiebilanz_erklaert.svg){.full-figure}](../illustrations/balances/energiebilanz_erklaert.svg)
-
-The figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The [balance diagram](declaration.qmd#bilanzschema) relates energy flows to assessment.
-
-[Interpret GHG budgets, time series and the comparison on sheet ☁️🔍](climate-analysis.qmd).
+[Capabilities, resolution and additional investigations](model.qmd#konzeptplanung).

@@ -23,7 +23,6 @@ website:
       - {href: projekte-nachweisen.qmd, text: Declaration}
       - {href: glossary.qmd, text: Glossary}
       - {href: python.qmd, text: Python}
-      - {href: assessment-explained.qmd, text: Quick Check}
     right:
       - {href: download.qmd, text: Downloads, icon: download}
       - {href: ../index.html, text: Deutsch}
@@ -34,11 +33,17 @@ website:
       - section: Getting started
         contents: [excel-overview.qmd, download.qmd, excel-navigation.qmd, presets.qmd]
       - section: Modelling
-        contents: [model.qmd, envelope.qmd, hvac.qmd, pv.qmd, systems.qmd, usage.qmd, interfaces.qmd, mobility.qmd, climate.qmd, components.qmd, variants.qmd, migration.qmd]
+        contents:
+          - section: Project and building
+            contents: [model.qmd, usage.qmd, envelope.qmd, interfaces.qmd]
+          - section: Supply and assessment
+            contents: [hvac.qmd, pv.qmd, systems.qmd, mobility.qmd, climate.qmd]
+          - section: Projects and variants
+            contents: [variants.qmd, migration.qmd]
       - section: Analysis
-        contents: [results.qmd, excel-dashboard.qmd, flexibility.qmd, mobility-analysis.qmd, climate-analysis.qmd, comparison.qmd, batch.qmd, examples.qmd, assessment-explained.qmd]
+        contents: [results.qmd, excel-dashboard.qmd, flexibility.qmd, mobility-analysis.qmd, climate-analysis.qmd, comparison.qmd, examples.qmd, {href: assessment-explained.qmd, text: Typology explorer}]
       - section: Declaration
-        contents: [projekte-nachweisen.qmd, checklist.qmd, declaration.qmd]
+        contents: [projekte-nachweisen.qmd, declaration.qmd, checklist.qmd]
       - section: Reference
         contents: [glossary.qmd, simulation-variables.qmd]
       - section: Python and automation

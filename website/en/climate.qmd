@@ -31,13 +31,16 @@ Construction presets assign types by category. Project quantities and dataset va
 
 **Preset selection → assignment by category → quantity and construction type → embodied contribution.** The preset name alone does not fully describe the calculation state; the actual assignments and quantities determine it.
 
-See [component assignment](components.qmd) for geometric boundaries. Align custom values, grouped measures and overall LCA inputs with entries already included.
 
-### Assigning component categories
+### Assigning component categories {#bauteilzuordnung}
 
 [![Component categories and thermal envelope](../illustrations/components/components.png){.full-figure}](../illustrations/components/components.png)
 
-The pink outline identifies the thermal envelope. Internal floors, columns and unheated parts can also contribute to embodied emissions. The section explains geometric categories, not the layer build-up of an individual construction. See [component assignment](components.qmd) for boundary cases.
+The pink outline identifies the thermal envelope. Internal floors, columns and unheated parts can also contribute to embodied emissions. The section explains geometric categories, not the layer build-up of an individual construction.
+
+Assign each quantity to its actual construction and boundary condition: outdoor air, ground, heated or unheated adjacent space. A basement ceiling above an unheated basement is part of the thermal boundary; an internal floor slab can contribute to embodied emissions without being an external thermal boundary. Check quantities and functional units, and avoid counting grouped measures or overall LCA inputs again as individual entries.
+
+[Open the interactive component catalogue](../assets/components/index.html). Its example section has two heated upper storeys and an unheated basement. Categories absent from that geometry remain listed but are not assigned to other components.
 
 ## Technical building systems {#tga}
 
@@ -102,6 +105,6 @@ For Eco2soft data transfer, align system boundaries, reference areas, units, fos
 
 The screenshots were supplied by the project team and show an example project state; no tool version is visible. Numbered overlays identify the areas explained above and preserve the original values.
 
-## Cumulative GHG results {#kumulierte-bilanz}
+[]{#kumulierte-bilanz}
 
 [Budget comparison, time series and variant comparison](climate-analysis.qmd) explain how to read the results.

@@ -2,39 +2,10 @@
 title: "Modelling the district"
 ---
 
-{{< include _includes/preset-help-model.qmd >}}
 
 PEXL connects the physical simulation of a district with assessment of its energy and climate impacts. Describe buildings, uses and supply, calculate their interactions and compare results. PV sizing, heat supply and use affect the timing of grid electricity imports. Together with the conversion factors applied, this changes operational primary-energy and greenhouse gas balances.
 
-## Inputs → simulation → analysis
-
-This overview shows where to start in Excel and where to read about the technical relationships.
-
-| Step | Key question | Excel sheets | Starting point |
-|---|---|---|---|
-| Buildings and uses | Which areas, envelope properties and use profiles belong to the project? | [🏙]{.excel-menu .darkred} Quartier · [🧱]{.excel-menu .darkred} Bauphysik · [👤]{.excel-menu .darkred} use parameters | [Thermal envelope](envelope.qmd) |
-| Components | Which constructions and quantities belong in LCA? | [LCA_Komponenten]{.excel-menu .teal} · [☁ THG]{.excel-menu .teal} | [Component assignment](components.qmd) |
-| Supply | How are heat, cooling and electricity supplied? | [🔥H]{.excel-menu .darkred} · [❄K]{.excel-menu .darkred} · [💧WW]{.excel-menu .darkred} · [💨L]{.excel-menu .darkred} · [🌞 PV]{.excel-menu .darkred} | [Building services](hvac.qmd) · [Energy flows](systems.qmd) |
-| Location and mobility | Which journeys are generated, and which charging takes place on site? | [🏙]{.excel-menu .darkred} Quartier · [🚗]{.excel-menu .orange} mobility | [Mobility](mobility.qmd) |
-| Assessment | Which boundaries and budgets apply? | [PEQ]{.excel-menu .darkred} · [PEQ+M]{.excel-menu .orange} · [KN PEQ]{.excel-menu .teal} | [Declaration](declaration.qmd) |
-
-## What the simulation brings together
-
-### Operational energy model {#simulationsmodell}
-
-The model connects sources, conversion, storage and uses within the district boundary. It covers space heating and cooling, domestic hot water, ventilation, auxiliary energy and user electricity. Local PV generation, storage and flexibility measures change when electricity is imported, used or exported.[^modell]
-
-![District energy model: sources, supply systems, storage and uses connected by energy flows.](../illustrations/model/energiemodel_betrieb.svg){.manual-figure fig-alt="Energy model with grid import, PV, batteries, heat supply, building mass, hot-water storage and uses."}
-
-A heat pump couples heat supply and electricity demand; [PV generation](pv.qmd), storage and [electric mobility](mobility.qmd) change the remaining grid flows. [External enable signals](systems.qmd#excel-flexibilitaet) model when flexible applications may take up additional energy. Variant comparisons show the effects on grid imports, primary energy and greenhouse gas emissions under the selected assessment assumptions.
-
-### Life-cycle assessment
-
-Assessing climate neutrality requires embodied emissions as well as operation. PEXL provides a simplified life-cycle balance covering construction, operation, refurbishment and the biogenic storage considered. New construction and refurbishment differ in the interventions required and remaining energy-saving potential: assess additional material-related emissions together with operational savings.
-
-![Life-cycle assessment: operational energy, construction, refurbishment and biogenic storage contribute to emissions over time.](../illustrations/climate/lifecycle.png){.manual-figure fig-alt="Cumulative emissions with operational, construction, refurbishment and biogenic-storage contributions."}
-
-Contributions are **accumulated over the study period**, rather than assessed as an annual indicator in kg CO₂e/m²/year. Changing emission factors affect the total. The budget is derived from a remaining climate budget; the [background report (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html) explains the climate target and allocation assumptions. The [LCA page](climate.qmd) explains the period, decarbonisation and accounting rules applicable to new construction and refurbishment.
+{{< include _includes/preset-help-model.qmd >}}
 
 ## Entering the district {#quartier-eingeben}
 
@@ -54,5 +25,58 @@ Contributions are **accumulated over the study period**, rather than assessed as
 From area and height inputs, the tool derives net floor areas, volumes and floor-area ratio, among other quantities. These provide the basis for further modelling. Then describe the [thermal envelope](envelope.qmd) and [supply systems](hvac.qmd).
 
 Save configurations as [variants](variants.qmd) to investigate different measures. For a later declaration, see [quality assurance](declaration.qmd#qualitaetssicherung) for comparison with project documents.
+
+
+## Inputs → simulation → analysis
+
+This overview shows where to start in Excel and where to read about the technical relationships.
+
+| Step | Key question | Excel sheets | Starting point |
+|---|---|---|---|
+| Buildings and uses | Which areas, envelope properties and use profiles belong to the project? | [🏙]{.excel-menu .darkred} Quartier · [🧱]{.excel-menu .darkred} Bauphysik · [👤]{.excel-menu .darkred} use parameters | [Thermal envelope](envelope.qmd) |
+| Components | Which constructions and quantities belong in LCA? | [LCA_Komponenten]{.excel-menu .teal} · [☁ THG]{.excel-menu .teal} | [Component assignment](climate.qmd#bauteilzuordnung) |
+| Supply | How are heat, cooling and electricity supplied? | [🔥H]{.excel-menu .darkred} · [❄K]{.excel-menu .darkred} · [💧WW]{.excel-menu .darkred} · [💨L]{.excel-menu .darkred} · [🌞 PV]{.excel-menu .darkred} | [Building services](hvac.qmd) · [Energy flows](systems.qmd) |
+| Location and mobility | Which journeys are generated, and which charging takes place on site? | [🏙]{.excel-menu .darkred} Quartier · [🚗]{.excel-menu .orange} mobility | [Mobility](mobility.qmd) |
+| Assessment | Which boundaries and budgets apply? | [PEQ]{.excel-menu .darkred} · [PEQ+M]{.excel-menu .orange} · [KN PEQ]{.excel-menu .teal} | [Declaration](declaration.qmd) |
+
+## What the simulation brings together
+
+### Operational energy model {#simulationsmodell}
+
+The model connects sources, conversion, storage and uses within the district boundary. It covers space heating and cooling, domestic hot water, ventilation, auxiliary energy and user electricity. Local PV generation, storage and flexibility measures change when electricity is imported, used or exported.[^modell]
+
+![District energy model: sources, supply systems, storage and uses connected by energy flows.](../illustrations/model/energiemodel_betrieb.svg){.manual-figure fig-alt="Energy model with grid import, PV, batteries, heat supply, building mass, hot-water storage and uses."}
+
+A heat pump couples heat supply and electricity demand; [PV generation](pv.qmd), storage and [electric mobility](mobility.qmd) change the remaining grid flows. [External enable signals](systems.qmd#excel-flexibilitaet) model when flexible applications may take up additional energy. Variant comparisons show the effects on grid imports, primary energy and greenhouse gas emissions under the selected assessment assumptions.
+
+### Life-cycle assessment
+
+Construction, operation and credited biogenic storage contribute to the cumulative GHG balance. The [LCA guide](climate.qmd) explains the original life-cycle diagram and the corresponding inputs.
+
+## Model scope and applications {#konzeptplanung}
+
+### Are variant comparison and sensitivity studies already available?
+
+Yes. Save inputs as variants, calculate individually or by [batch](variants.qmd#batch), and evaluate in [variant comparison](comparison.qmd). For example, compare storage sizes and C-rates with the same building and PV system. Variants are deliberately specified; this is not automatic optimisation.
+
+### What time resolution is available?
+
+The annual simulation uses **8,760 hours**. Daily, monthly and annual evaluations aggregate these results. A 15-minute model would require adapted input data and calculation methods; splitting an hourly value into four equal intervals adds no temporal information.
+
+### Can grid relief be assessed?
+
+Hourly import/export profiles and peak feed-in support comparison of district exchange. Transformer loading, voltage limits and individual feeders require an additional grid model. Lower annual imports alone do not demonstrate relief at the critical grid hour.
+
+### How are CO₂ savings determined?
+
+Compare a reference and a measure variant with the same assessment boundary. Distinguish operational and life-cycle balances, using the same factors, periods and areas. If factors or signals change, report their effects explicitly, as in the [flexibility example](flexibility.qmd).
+
+### Are economics, resilience and permitting covered?
+
+The results structure contains cost fields for grid import, flexible import and feed-in. This does not establish a complete investment or life-cycle cost analysis. Check tariff assumptions and output completeness for economic evaluation. Grid-outage resilience, fire safety and permitting require additional criteria and studies.
+
+### What data does a use case need?
+
+Start with location, areas and uses, envelope properties, supply, PV, storage and mobility assumptions. [Presets](presets.qmd) support initial concepts; replace key assumptions with project-specific data afterwards. Comparison with operation benefits from time-aligned measurements of consumption, generation, grid exchange and, ideally, storage states. [Data interfaces](interfaces.qmd#use-case-daten) distinguish concept and validation data.
 
 [^modell]: Figures by the project team; [PEXL training, slides 7–16 and 30](../downloads/schulung.pdf) (German). See [preparing data](interfaces.qmd) for data transfer.
