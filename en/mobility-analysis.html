@@ -527,7 +527,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#what-the-four-uses-show" id="toc-what-the-four-uses-show" class="nav-link" data-scroll-target="#what-the-four-uses-show">What the four uses show</a></li>
   <li><a href="#research-example-bidirectional-charging" id="toc-research-example-bidirectional-charging" class="nav-link" data-scroll-target="#research-example-bidirectional-charging">Research example: bidirectional charging</a></li>
   <li><a href="#evaluating-your-own-mobility-variant" id="toc-evaluating-your-own-mobility-variant" class="nav-link" data-scroll-target="#evaluating-your-own-mobility-variant">Evaluating your own mobility variant</a></li>
-  <li><a href="#scope-and-limitations" id="toc-scope-and-limitations" class="nav-link" data-scroll-target="#scope-and-limitations">Scope and limitations</a></li>
   </ul>
 </nav>
     </div>
@@ -619,14 +618,27 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 <p><strong>Housing:</strong> Many vehicles are available in the evening and at night. In summer, PV-charged vehicles can later supply user electricity and systems, provided bidirectional use is enabled and minimum SoC is respected.</p>
 <p><strong>Offices:</strong> Daytime presence can coincide with PV generation. The effect depends on working days, parking periods and available charging power.</p>
 <p><strong>School:</strong> The model uses different simultaneity from offices and housing. Floor-area occupancy and statistically generated journeys must not be equated directly with a permanently present vehicle count.</p>
-<p><strong>Supermarket:</strong> Short stays and frequent turnover limit transferable energy per vehicle. Many different vehicles may generate charging demand although only a small share is present simultaneously.</p>
+<p><strong>Supermarket:</strong> Short stays and frequent vehicle turnover can increase total transferred charging energy compared with uses involving long parking periods. Stays of one to two hours often allow many vehicles to be charged substantially, provided sufficient renewable energy and charging power are available. Vehicles can thus carry PV electricity out of the district.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For declaration purposes, the tool gives the same credit to electricity exported to the grid and energy exported in vehicle batteries. Vehicle charging additionally incurs charging losses.</p>
+</div>
+</div>
 <p>See the <a href="./mobility.html#anwesenheit">mobility model</a> for the separate presence profiles and their data basis.</p>
 </section>
 <section id="research-example-bidirectional-charging" class="level2">
 <h2 class="anchored" data-anchor-id="research-example-bidirectional-charging">Research example: bidirectional charging</h2>
-<p>In the paper’s residential example, bidirectional charging down to an average minimum SoC of <strong>60%</strong> reduces annual grid demand for <strong>heating and user electricity</strong> from <strong>29.3 to 21.3 kWh/m² net floor area</strong>, about <strong>28%</strong>. Equivalent full cycles increase from <strong>189 to 229</strong>, about <strong>20%</strong>.</p>
-<p>This illustrates a trade-off between avoided imports and increased battery use. It is neither a general saving in total mobility electricity demand nor a calculation of battery life. Values apply to the investigated configuration.</p>
-<p>Source: Schneider and Baptista (2025), results, p.&nbsp;5. Residential vehicles can supply the district in this model; discharge is not assumed for every use group.</p>
+<p>In the residential example by <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Schneider and Baptista (2025)</a>, bidirectional charging down to an average minimum SoC of <strong>60%</strong> reduces annual grid demand for <strong>heating and user electricity</strong> from <strong>29.3 to 21.3 kWh/m² net floor area</strong>, about <strong>28%</strong>. Equivalent full cycles increase from <strong>189 to 229</strong>, about <strong>20%</strong>.</p>
+<p>This illustrates a trade-off between avoided imports and increased battery use.</p>
+<p>Energy discharged by residential vehicles is distributed within the district and can also meet demand from other uses. Source: <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Schneider and Baptista (2025), results, p.&nbsp;5</a>.</p>
 </section>
 <section id="evaluating-your-own-mobility-variant" class="level2">
 <h2 class="anchored" data-anchor-id="evaluating-your-own-mobility-variant">Evaluating your own mobility variant</h2>
@@ -642,10 +654,19 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </ol>
 </div>
 <p>A further comparison of mobility measures may change distance travelled. In that case, the causation-based mobility balance matters alongside charging flows.</p>
-</section>
-<section id="scope-and-limitations" class="level2">
-<h2 class="anchored" data-anchor-id="scope-and-limitations">Scope and limitations</h2>
+<div class="callout callout-style-default callout-warning callout-titled" title="Caution – scope and limitations">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Caution – scope and limitations
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>The model represents vehicle groups with average states of charge. It supports concept comparisons and investigations of the use mix. An adequate average SoC does not guarantee that every vehicle is sufficiently charged at departure. Individual charging schedules and short-term power peaks require more detailed data and models.</p>
+</div>
+</div>
 <p><a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Publication: Annual Hourly E-Mobility Modelling and Assessment</a> · <a href="./results.html#kennzahlen">Indicators</a> · <a href="./variants.html">Managing variants</a></p>
 
 

@@ -208,3 +208,14 @@ Grafik prüfen. Einbindung in Seiten ist zunächst nur vorgeschlagen.
 - Modell: bearbeitbare Energieflussgrafik ersetzt die Rasterfassung.
 - Flexible Überschüsse im Bilanzschema ebenfalls grün (#00B050).
 - Historische und fachlich noch nicht zugeordnete Grafiken bleiben im Archiv.
+
+## THG-Blatt: Eingaben und kumulierter Verlauf (01.12.2026)
+
+climate/thg-construction, thg-services, thg-boundaries und thg-cumulative:
+Die *-source.png sind unveränderte, vom Nutzer bereitgestellte Screenshots.
+Die SVGs betten jeweils das Original ein und ergänzen Rahmen und Nummern.
+Keine Toolversion sichtbar. Die kumulierte Ergebnisansicht reicht bis 2050.
+DE/EN verwenden dieselben Originale mit übersetzten Erläuterungen im Seitentext.
+Keine berechneten Werte oder Beschriftungen in den Originalen verändert.
+Bei Erneuerung die SVG-Markierungen an das neue Bild anpassen und beide
+Sprachfassungen sowie die Darstellung kontrollieren.

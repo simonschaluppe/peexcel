@@ -523,13 +523,13 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#distinguishing-three-time-concepts" id="toc-distinguishing-three-time-concepts" class="nav-link active" data-scroll-target="#distinguishing-three-time-concepts">Distinguishing three time concepts</a></li>
-  <li><a href="#ghg-reduction-pathways-and-life-cycle" id="toc-ghg-reduction-pathways-and-life-cycle" class="nav-link" data-scroll-target="#ghg-reduction-pathways-and-life-cycle">GHG reduction pathways and life cycle</a></li>
-  <li><a href="#components-operation-and-budget" id="toc-components-operation-and-budget" class="nav-link" data-scroll-target="#components-operation-and-budget">Components, operation and budget</a></li>
-  <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Entering LCA inputs</a></li>
-  <li><a href="#project-workflow" id="toc-project-workflow" class="nav-link" data-scroll-target="#project-workflow">Project workflow</a></li>
-  <li><a href="#eco2soft" id="toc-eco2soft" class="nav-link" data-scroll-target="#eco2soft">Connecting to Eco2soft</a></li>
-  <li><a href="#reading-an-example-ghg-balance" id="toc-reading-an-example-ghg-balance" class="nav-link" data-scroll-target="#reading-an-example-ghg-balance">Reading an example GHG balance</a></li>
+  <li><a href="#kumulierte-bilanz" id="toc-kumulierte-bilanz" class="nav-link active" data-scroll-target="#kumulierte-bilanz">Cumulative GHG balance</a></li>
+  <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Construction selection on the THG sheet</a></li>
+  <li><a href="#tga" id="toc-tga" class="nav-link" data-scroll-target="#tga">Technical building systems</a></li>
+  <li><a href="#systemgrenzen" id="toc-systemgrenzen" class="nav-link" data-scroll-target="#systemgrenzen">System boundaries and included contributions</a></li>
+  <li><a href="#biogene-beitraege" id="toc-biogene-beitraege" class="nav-link" data-scroll-target="#biogene-beitraege">Biogenic contributions</a></li>
+  <li><a href="#bilanzzeitraum" id="toc-bilanzzeitraum" class="nav-link" data-scroll-target="#bilanzzeitraum">Study period and decarbonisation</a></li>
+  <li><a href="#eco2soft" id="toc-eco2soft" class="nav-link" data-scroll-target="#eco2soft">Transferring external LCA data</a></li>
   </ul>
 </nav>
     </div>
@@ -561,8 +561,52 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
+<p>Life-cycle assessment combines construction, operation and user-induced mobility into a cumulative district GHG balance. For verification, the result is expressed per gross floor area (GFA) and compared with the GHG budget.</p>
+<section id="kumulierte-bilanz" class="level2">
+<h2 class="anchored" data-anchor-id="kumulierte-bilanz">Cumulative GHG balance</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/climate/thg-cumulative.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Cumulative emissions: initial embodied contributions, ongoing contributions and credits, and comparison with the GHG budget. Supplied result view through 2050.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Construction:</strong> Initial contributions from buildings, technical building systems and included vehicle manufacturing establish the starting value.</li>
+<li><strong>Ongoing contributions and credits:</strong> Operation and mobility change the balance over time. Negative contributions, such as grid feed-in credits, reduce the total.</li>
+<li><strong>Cumulative total:</strong> The red line combines the included contributions and shows how the available budget is used over time.</li>
+<li><strong>Budget comparison:</strong> The dashed turquoise line marks the GHG budget. This result view runs through 2050; <a href="#bilanzzeitraum">the time basis and decarbonisation assumptions</a> are described below.</li>
+</ol>
+<p>GHG results are expressed in <strong>kg CO₂eq/m² GFA</strong>. Annual primary energy uses <strong>kWh PE/(m² NFA·year)</strong>. Reference areas therefore form part of every documented comparison.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Composition of the cumulative balance">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Composition of the cumulative balance
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/balances/emissionsbilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Contributions to an example cumulative GHG balance and its budget. German source labels.</figcaption>
+</figure>
+</div>
+<p>The existing SVG complements the time series by showing the composition of the balance. The two figures show different examples.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="excel-thg" class="level2">
+<h2 class="anchored" data-anchor-id="excel-thg">Construction selection on the THG sheet</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> <span class="excel-menu teal">☁ THG</span> → <span class="excel-section">Bauweise</span> (construction preset), <span class="excel-section">Konstruktion</span> (constructions) and <span class="excel-section">TGA</span> (technical building systems).</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -571,7 +615,7 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong><a href="./simulation-variables.html#preset-construction_type">Construction and materials</a>:</strong> New-construction and refurbishment cases provide an initial material assignment. The table also contains test columns; check your selection.</li>
@@ -580,137 +624,128 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </div>
 </div>
 </div>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> <span class="excel-menu teal">☁ THG</span> (<strong>Graue Emissionen, Ökobilanz</strong>), also called “Global Warming Potential” in the manual.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/climate/thg-construction.svg" class="manual-figure img-fluid figure-img"></p>
+<figcaption>THG sheet: 1 construction preset, 2 geometry transfer, 3 categories, 4 quantities and units, 5 construction types. German interface labels.</figcaption>
+</figure>
 </div>
-<p>Climate-neutral PED assessment links cumulative district emissions to a limited remaining climate budget. Embodied and operational emissions are therefore assessed together over the study period. The <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">budget derivation in the background report (German)</a> uses a climate-budget approach for <strong>1.5 °C with a 66% probability</strong> and explains national and sectoral allocation. This underpins the assessment budget; it is not a probability assigned to an individual district.</p>
-<p>For new construction and refurbishment, assess construction interventions together with operational savings. Retaining components, adding materials and replacing components affect the balance; apply the <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">accounting rules (German)</a> of the selected method.</p>
-<section id="distinguishing-three-time-concepts" class="level2">
-<h2 class="anchored" data-anchor-id="distinguishing-three-time-concepts">Distinguishing three time concepts</h2>
+<ol type="1">
+<li><strong>Bauweise:</strong> The quick selection establishes a preset. Name, description, type and quality identify the selected construction approach.</li>
+<li><strong>Building geometry:</strong> “Aus aktueller Hülle abschätzen” (estimate from the current envelope) provides an initial quantity basis. Additional elements outside the thermal envelope are entered in their respective categories.</li>
+<li><strong>Category:</strong> External walls, windows, floors, foundations and other entries structure the construction balance.</li>
+<li><strong>Quantity and functional unit:</strong> Each quantity uses its relevant unit, such as m² of external wall or number of columns.</li>
+<li><strong>Auswahl Typ:</strong> A specific construction type is assigned to each entry, connecting project quantities to the underlying data.</li>
+</ol>
+<p><strong>Preset selection → assignment by category → quantity and construction type → embodied contribution.</strong> The preset name alone does not fully describe the calculation state; the actual assignments and quantities determine it.</p>
+<p>See <a href="./components.html">component assignment</a> for geometric boundaries. Align custom values, grouped measures and overall LCA inputs with entries already included.</p>
+</section>
+<section id="tga" class="level2">
+<h2 class="anchored" data-anchor-id="tga">Technical building systems</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/climate/thg-services.svg" class="manual-figure img-fluid figure-img"></p>
+<figcaption>Building systems: 1 basic equipment, 2 additional systems with quantities and units, 3 assigned types. German interface labels.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>TGA Basis:</strong> Heating/cooling/hot water, ventilation, sanitary installations and electrical systems use the displayed reference areas and datasets.</li>
+<li><strong>Wichtige Anlagen:</strong> Additional systems have their own reference quantities. The example uses numbers of ground probes and kWh of battery capacity.</li>
+<li><strong>Auswahl Typ:</strong> Match the dataset to the system and functional unit. Check the coverage of basic equipment against separately entered systems.</li>
+</ol>
+<p>Recalculate changed variants. The <a href="./results.html">results sheet</a> and <a href="./examples.html#thg-bilanz">GHG comparison</a> show the effects on the district balance.</p>
+</section>
+<section id="systemgrenzen" class="level2">
+<h2 class="anchored" data-anchor-id="systemgrenzen">System boundaries and included contributions</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/climate/thg-boundaries.svg" class="img-fluid figure-img" width="500"></p>
+<figcaption>THG boundary controls: 1 life-cycle modules, 2 PV manufacturing, 3 vehicle manufacturing. German interface labels.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Life-cycle modules:</strong> Controls are shown for A1–A3, B and C1–C4. A1–A3 is enabled in the supplied view; B and C1–C4 are disabled.</li>
+<li><strong>PV manufacturing:</strong> Its inclusion is indicated separately.</li>
+<li><strong>Vehicle manufacturing:</strong> This contribution is also controlled separately and is enabled in the example.</li>
+</ol>
+<p>These switches document the displayed input state. “B = FALSCH” alone does not establish that all operational energy emissions are excluded from the district balance; the switch must be traced to its calculation scope.</p>
+<p>The project balance covers included construction contributions, emissions from heating, cooling and electricity, and attributed everyday motorised individual mobility (EMIM). Replacements and other life-cycle contributions follow the selected calculation scope. Public transport, walking, cycling and journeys attributed to other districts lie outside this mobility boundary.</p>
+<div class="declaration-note">
+<p><strong>Declaration — PV:</strong> PV exports receive grid-substitution credit. In klimaaktiv assessment, PV manufacturing is assigned to the energy sector rather than counted again within the project. Tool modelling options and declaration scope are therefore distinct.</p>
+</div>
+<p>The <a href="./declaration.html#bilanzschema">balance diagram</a> explains the allocation of contributions; the <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">background report’s accounting rules</a> provide the methodological context.</p>
+</section>
+<section id="biogene-beitraege" class="level2">
+<h2 class="anchored" data-anchor-id="biogene-beitraege">Biogenic contributions</h2>
+<p>Simplified crediting distinguishes material origin and regrowth cycle:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Term</th>
-<th>Meaning</th>
+<th>Material group</th>
+<th style="text-align: right;">Credited share of biogenic CO₂ content</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Study period</td>
-<td>Balance period: 50 years, 2025–2075</td>
+<td>Fast-growing plants, such as straw, hemp and flax</td>
+<td style="text-align: right;">100%</td>
 </tr>
 <tr class="even">
-<td>Target year</td>
-<td>Policy or methodological climate target, such as 2040 or 2050; not the balance end date</td>
+<td>Standard timber from managed forests</td>
+<td style="text-align: right;">55%</td>
 </tr>
 <tr class="odd">
-<td>Decarbonisation pathway</td>
-<td>Evolution of energy-system emission factors, affecting future operational energy</td>
+<td>Calamity timber with verified origin</td>
+<td style="text-align: right;">100%</td>
 </tr>
 </tbody>
 </table>
-<p>A cumulative presentation integrates contributions over time. It is neither a single annual balance nor automatic proof of achieving a national climate target. Reduction pathways and budget rules belong to the assessment method.</p>
+<p>These factors apply to the biogenic portion, not total manufacturing emissions. “Perennial plants” is therefore insufficient as a dataset category. Source: <a href="https://doi.org/10.3390/designs9060123">Schneider et al., Declaration-Ready Climate-Neutral PEDs, Section 2.5.2</a>.</p>
 </section>
-<section id="ghg-reduction-pathways-and-life-cycle" class="level2">
-<h2 class="anchored" data-anchor-id="ghg-reduction-pathways-and-life-cycle">GHG reduction pathways and life cycle</h2>
+<section id="bilanzzeitraum" class="level2">
+<h2 class="anchored" data-anchor-id="bilanzzeitraum">Study period and decarbonisation</h2>
+<p>The paper uses <strong>2025–2075</strong> as its reference period and emission factors reaching zero by <strong>2050</strong> in the decarbonisation scenario. Distinguish the displayed result through 2050 from that reference period. A project assessment must document its actual time settings and factors. <a href="https://doi.org/10.3390/designs9060123">Methodological source</a>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/climate/absenkpfade.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="GHG reduction pathways to 2050 for different energy carriers. Source: PEXL training."><img src="../illustrations/climate/absenkpfade.svg" class="manual-figure img-fluid figure-img" alt="GHG reduction pathways to 2050 for different energy carriers. Source: PEXL training."></a></p>
-<figcaption>GHG reduction pathways to 2050 for different energy carriers. Source: PEXL training.</figcaption>
+<p><img src="../illustrations/climate/absenkpfade.svg" class="manual-figure img-fluid figure-img"></p>
+<figcaption>Emission-factor reduction pathways by energy carrier.</figcaption>
 </figure>
 </div>
-<p>The method uses 2025–2075 and sectoral decarbonisation pathways to 2050. Decarbonised systems after 2050 are an assessment assumption. The training’s budget of 320 kg CO₂eq/m² gross floor area is a cumulative reference, not an annual emissions rate.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/climate/lifecycle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Cumulative emissions from construction, operation and refurbishment, and biogenic storage. Source: PEXL training."><img src="../illustrations/climate/lifecycle.png" class="manual-figure img-fluid figure-img" alt="Cumulative emissions from construction, operation and refurbishment, and biogenic storage. Source: PEXL training."></a></p>
-<figcaption>Cumulative emissions from construction, operation and refurbishment, and biogenic storage. Source: PEXL training.</figcaption>
-</figure>
-</div>
-<p>The timing of emissions, refurbishment and biogenic storage affects the life-cycle balance. Credits in the diagram are methodological assumptions, not universally transferable material properties.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Operational-emissions boundary: imports, local PV use and feed-in. Original English figure from PEXL training, slides 22–23 and 31."><img src="../illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Operational-emissions boundary: imports, local PV use and feed-in. Original English figure from PEXL training, slides 22–23 and 31."></a></p>
-<figcaption>Operational-emissions boundary: imports, local PV use and feed-in. Original English figure from PEXL training, slides 22–23 and 31.</figcaption>
-</figure>
-</div>
-<p><a href="../downloads/schulung.pdf#page=31">Training source</a> (German).</p>
-</section>
-<section id="components-operation-and-budget" class="level2">
-<h2 class="anchored" data-anchor-id="components-operation-and-budget">Components, operation and budget</h2>
-<p>Assign constructions and quantities transparently. Interpret embodied and operational contributions together with boundary, period and budget. The <a href="./examples.html#thg-bilanz">variant comparison</a> shows exported life-cycle results, including negative assessment contributions.</p>
-<div class="declaration-note">
-<p><strong>Declaration — PV LCA:</strong> Embodied PV manufacturing emissions can be modelled, but <strong>the klimaaktiv assessment method does not include them</strong>. An input or result does not automatically mean a contribution enters the declaration. Do not generalise this to other systems or methods.</p>
-</div>
-</section>
-<section id="excel-thg" class="level2">
-<h2 class="anchored" data-anchor-id="excel-thg">Entering LCA inputs</h2>
-<p><strong>Location:</strong> <span class="excel-menu teal">☁ THG</span> → <span class="excel-section">Baulich</span> (construction).</p>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong></p>
-<ol type="1">
-<li>Under <strong>Baulich</strong>, select constructions or a preset and check quantities.</li>
-<li>Add grouped measures or an overall LCA input without counting existing measures twice.</li>
-<li>Assign fossil and biogenic contributions and service life until replacement transparently.</li>
-<li>Under <strong>Technische Gebäudeausstattung</strong> (building services), enter relevant systems and reference quantities; align vehicle manufacturing with mobility settings.</li>
-<li>Recalculate and check construction and operational contributions together on the <a href="./results.html">results sheet</a>.</li>
-</ol>
-</div>
-<p>Component assignment connects geometry, quantities and life-cycle balance. <strong>A geometric area alone is not a complete LCA assignment.</strong> Construction, boundary conditions and use must be traceable.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../illustrations/components/components.png" class="full-figure img-fluid figure-img"></p>
-<figcaption>Component types assigned in a building section.</figcaption>
-</figure>
-</div>
-<p>The original figure adds situations beyond the simplified schematic sections. Click to enlarge. Source: <code>docs/ComponentTypes.png</code>; see <a href="../downloads/schulung.pdf">training, slides 13–14</a>.</p>
-</section>
-<section id="project-workflow" class="level2">
-<h2 class="anchored" data-anchor-id="project-workflow">Project workflow</h2>
-<ol type="1">
-<li>Assign areas and components according to actual construction.</li>
-<li>Distinguish outdoor air, ground, heated and unheated adjacent spaces.</li>
-<li>Check quantities and units before importing LCA properties.</li>
-<li>Document unshown elements such as balconies, columns and window frames separately.</li>
-<li>Check adopted component values and assessment boundary.</li>
-</ol>
-<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<p>Operational contributions combine energy flows with time-dependent emission factors. Self-consumption, storage and load shifting therefore affect assessment alongside annual energy quantities.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert — life cycle and operational balance">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Research / Expert
+<span class="screen-reader-only">Note</span>Research / Expert — life cycle and operational balance
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>In the second reference model, the basement ceiling separates heated from unheated space and forms the thermal boundary. The internal floor slab is also an assessed construction component but is not an external thermal boundary there. Thermal and life-cycle balances examine different properties of the same component.</p>
-</div>
-</div>
-</div>
-<p><a href="../assets/components/index.html">Open the interactive component catalogue (German)</a></p>
-</section>
-<section id="eco2soft" class="level2">
-<h2 class="anchored" data-anchor-id="eco2soft">Connecting to Eco2soft</h2>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Create the appropriate assessment in Eco2soft and export CSV. Align system boundary, reference area, units, fossil/biogenic contributions and replacement assumptions before transfer. After importing, check which components or aggregate results were adopted and review existing inputs for double counting.</p>
-</div>
-<p>Check field mapping in the CSV import dialog. Different boundaries or already recorded components can otherwise cause missing contributions or double counting.</p>
-</section>
-<section id="reading-an-example-ghg-balance" class="level2">
-<h2 class="anchored" data-anchor-id="reading-an-example-ghg-balance">Reading an example GHG balance</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../illustrations/balances/emissionsbilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>Training example of a cumulative GHG balance for 2025–2075, showing contributions and budget. German source labels.</figcaption>
+<p><a href="../illustrations/climate/lifecycle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Life-cycle view of construction, operation, refurbishment and biogenic contributions."><img src="../illustrations/climate/lifecycle.png" class="manual-figure img-fluid figure-img" alt="Life-cycle view of construction, operation, refurbishment and biogenic contributions."></a></p>
+<figcaption>Life-cycle view of construction, operation, refurbishment and biogenic contributions.</figcaption>
 </figure>
 </div>
-<p>The example illustrates how to read the chart: construction, refurbishment and operation are accumulated and compared with the budget. The figures are not recommended inputs. Use your project results and the accounting rules for the relevant tool version.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Operational boundary: energy imports, local PV use and exports."><img src="../illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Operational boundary: energy imports, local PV use and exports."></a></p>
+<figcaption>Operational boundary: energy imports, local PV use and exports.</figcaption>
+</figure>
+</div>
+<p>These figures from the <a href="../downloads/schulung.pdf#page=31">project documentation</a> expand on temporal and sectoral allocation.</p>
+</div>
+</div>
+</div>
+<p>The <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">background report</a> documents budget derivation.</p>
+</section>
+<section id="eco2soft" class="level2">
+<h2 class="anchored" data-anchor-id="eco2soft">Transferring external LCA data</h2>
+<p>For Eco2soft data transfer, align system boundaries, reference areas, units, fossil and biogenic contributions and replacement assumptions. CSV field mapping determines which datasets or aggregate results are transferred. Afterwards, check their assignment to constructions and coverage of existing entries.</p>
+<p>The screenshots were supplied by the project team and show an example project state; no tool version is visible. Numbered overlays identify the areas explained above and preserve the original values.</p>
 
 
 </section>

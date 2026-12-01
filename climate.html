@@ -579,16 +579,13 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul>
-  <li><a href="#drei-zeitbegriffe-auseinanderhalten" id="toc-drei-zeitbegriffe-auseinanderhalten" class="nav-link active" data-scroll-target="#drei-zeitbegriffe-auseinanderhalten">Drei Zeitbegriffe auseinanderhalten</a></li>
-  <li><a href="#thg-absenkpfade-und-lebenszyklus" id="toc-thg-absenkpfade-und-lebenszyklus" class="nav-link" data-scroll-target="#thg-absenkpfade-und-lebenszyklus">THG-Absenkpfade und Lebenszyklus</a></li>
-  <li><a href="#bauteile-betrieb-und-budget" id="toc-bauteile-betrieb-und-budget" class="nav-link" data-scroll-target="#bauteile-betrieb-und-budget">Bauteile, Betrieb und Budget</a></li>
-  <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Ökobilanz eingeben</a>
-  <ul class="collapse">
-  <li><a href="#im-excel-tool" id="toc-im-excel-tool" class="nav-link" data-scroll-target="#im-excel-tool">Im Excel-Tool</a></li>
-  </ul></li>
-  <li><a href="#vorgehen-bei-der-projektbearbeitung" id="toc-vorgehen-bei-der-projektbearbeitung" class="nav-link" data-scroll-target="#vorgehen-bei-der-projektbearbeitung">Vorgehen bei der Projektbearbeitung</a></li>
-  <li><a href="#eco2soft" id="toc-eco2soft" class="nav-link" data-scroll-target="#eco2soft">Verknüpfung mit Eco2soft</a></li>
-  <li><a href="#eine-thg-beispielbilanz-lesen" id="toc-eine-thg-beispielbilanz-lesen" class="nav-link" data-scroll-target="#eine-thg-beispielbilanz-lesen">Eine THG-Beispielbilanz lesen</a></li>
+  <li><a href="#kumulierte-bilanz" id="toc-kumulierte-bilanz" class="nav-link active" data-scroll-target="#kumulierte-bilanz">Kumulierte THG-Bilanz</a></li>
+  <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Bauweise und Konstruktionen im THG-Blatt</a></li>
+  <li><a href="#tga" id="toc-tga" class="nav-link" data-scroll-target="#tga">Technische Gebäudeausstattung</a></li>
+  <li><a href="#systemgrenzen" id="toc-systemgrenzen" class="nav-link" data-scroll-target="#systemgrenzen">Systemgrenzen und berücksichtigte Beiträge</a></li>
+  <li><a href="#biogene-beitraege" id="toc-biogene-beitraege" class="nav-link" data-scroll-target="#biogene-beitraege">Biogene Beiträge</a></li>
+  <li><a href="#bilanzzeitraum" id="toc-bilanzzeitraum" class="nav-link" data-scroll-target="#bilanzzeitraum">Bilanzzeitraum und Dekarbonisierung</a></li>
+  <li><a href="#eco2soft" id="toc-eco2soft" class="nav-link" data-scroll-target="#eco2soft">Externe Ökobilanzdaten übernehmen</a></li>
   </ul>
 </nav>
     </div>
@@ -614,8 +611,52 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled" title="Noch keine eigenen Werte? Standardfälle nutzen">
+<p>Die Ökobilanz führt die Emissionen aus Errichtung, Betrieb und nutzerinduzierter Mobilität zu einer kumulierten Quartiersbilanz zusammen. Für den Nachweis wird dieser Wert auf die Bruttogrundfläche (BGF) bezogen und dem THG-Budget gegenübergestellt.</p>
+<section id="kumulierte-bilanz" class="level2">
+<h2 class="anchored" data-anchor-id="kumulierte-bilanz">Kumulierte THG-Bilanz</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/climate/thg-cumulative.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Kumulierter Emissionsverlauf: Errichtungsbeiträge, laufende Beiträge und Gutschriften sowie Vergleich mit dem THG-Budget. Bereitgestellte Ergebnisansicht bis 2050.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Errichtung:</strong> Die anfänglichen Beiträge aus Gebäude, technischer Gebäudeausstattung (TGA) und berücksichtigter Fahrzeugherstellung bilden den Ausgangswert.</li>
+<li><strong>Laufende Beiträge und Gutschriften:</strong> Betrieb und Mobilität verändern die Bilanz über die Jahre. Negative Beiträge, etwa aus Netzeinspeisung, reduzieren den Saldo.</li>
+<li><strong>Kumulierter Saldo:</strong> Die rote Linie führt die berücksichtigten Beiträge zusammen. Ihr Verlauf zeigt, wann das verfügbare Budget beansprucht wird.</li>
+<li><strong>Budgetvergleich:</strong> Die gestrichelte türkisfarbene Linie stellt das THG-Budget dar. Die Ergebnisansicht zeigt den Verlauf bis 2050; Zeitrahmen und Dekarbonisierungsannahmen sind <a href="#bilanzzeitraum">unten erläutert</a>.</li>
+</ol>
+<p>Die THG-Bilanz wird in <strong>kg CO₂eq/m² BGF</strong> ausgewiesen. Die jährliche Primärenergiebilanz verwendet dagegen <strong>kWh PE/(m² NGF·a)</strong>. Die Bezugsflächen gehören deshalb zur Dokumentation jedes Ergebnisvergleichs.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Zusammensetzung der kumulierten Bilanz">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Zusammensetzung der kumulierten Bilanz
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/balances/emissionsbilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
+<figcaption>Aufteilung einer kumulierten THG-Beispielbilanz in Emissionsbeiträge und Budget.</figcaption>
+</figure>
+</div>
+<p>Die vorhandene SVG-Darstellung ergänzt den zeitlichen Verlauf um die Zusammensetzung der Bilanz. Beide Abbildungen zeigen unterschiedliche Beispiele.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="excel-thg" class="level2">
+<h2 class="anchored" data-anchor-id="excel-thg">Bauweise und Konstruktionen im THG-Blatt</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Blatt <span class="excel-menu teal">☁ THG</span> → <span class="excel-section">Bauweise</span>, <span class="excel-section">Konstruktion</span> und <span class="excel-section">TGA</span>.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Noch keine eigenen Werte? Standardfälle nutzen">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -624,7 +665,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong><a href="./simulation-variables.html#preset-construction_type">Konstruktion und Materialien</a>:</strong> Für eine erste Materialbelegung stehen Neubau- und Sanierungsfälle bereit. Die Tabelle enthält auch Testspalten; prüfe die konkrete Auswahl.</li>
@@ -633,126 +674,128 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p><strong>Excel-Ort:</strong> Blatt <span class="excel-menu teal">☁ THG</span> (“Graue Emissionen, Ökobilanz”), im Handbuch auch „Global Warming Potential“.</p>
-<p>Die klimaneutrale PEQ-Bewertung soll die kumulierten Emissionen eines Quartiers mit einem begrenzten verbleibenden Klimabudget verknüpfen. Deshalb werden graue und betriebliche Emissionen gemeinsam über den Betrachtungszeitraum bilanziert. Die <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">Budgetherleitung im Hintergrundbericht</a> verwendet einen Klimabudgetansatz für <strong>1,5 °C mit 66 % Wahrscheinlichkeit</strong> und erläutert die nationale und sektorale Zuteilung. Das ist eine Grundlage des Bewertungsbudgets, keine Eintrittswahrscheinlichkeit für ein einzelnes Quartier.</p>
-<p>Bei Neubau und Sanierung sind die jeweils angesetzten baulichen Eingriffe und betrieblichen Einsparungen gemeinsam zu betrachten. Erhalt vorhandener Bauteile, zusätzliche Materialien und Erneuerungen beeinflussen die Bilanz; maßgeblich bleiben die <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">Bilanzregeln</a> der verwendeten Methode.</p>
-<section id="drei-zeitbegriffe-auseinanderhalten" class="level2">
-<h2 class="anchored" data-anchor-id="drei-zeitbegriffe-auseinanderhalten">Drei Zeitbegriffe auseinanderhalten</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/climate/thg-construction.svg" class="manual-figure img-fluid figure-img"></p>
+<figcaption>THG-Blatt: 1 Bauweisenwahl, 2 Geometrieübernahme, 3 Kategorien, 4 Bezugsgrößen und Einheiten, 5 Konstruktionstypen.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Bauweise:</strong> Die Schnellauswahl legt die Vorauswahl fest. Name, Beschreibung, Typ und Qualität dokumentieren die gewählte Bauweise.</li>
+<li><strong>Gebäudegeometrie:</strong> „Aus aktueller Hülle abschätzen“ bietet einen Ausgangspunkt für die Mengen. Ergänzungen außerhalb der thermischen Hülle werden in den entsprechenden Kategorien erfasst.</li>
+<li><strong>Kategorie:</strong> Außenwand, Fenster, Decken, Fundamente und weitere Positionen strukturieren die bauliche Bilanz.</li>
+<li><strong>Bezugsgröße und funktionelle Einheit:</strong> Die Menge wird in der zur Position gehörenden Einheit angesetzt, beispielsweise m² Außenwand oder Stück Stützen.</li>
+<li><strong>Auswahl Typ:</strong> Jeder Position wird ein konkreter Konstruktionstyp zugeordnet. Damit werden die projektspezifische Menge und die hinterlegte Datengrundlage miteinander verknüpft.</li>
+</ol>
+<p><strong>Bauweisenwahl → Zuordnung je Kategorie → Menge und Konstruktionstyp → baulicher Emissionsbeitrag.</strong> Eine Bauweisenbezeichnung allein beschreibt den Berechnungsstand nicht vollständig; maßgeblich sind die tatsächlich zugeordneten Positionen und Mengen.</p>
+<p>Die geometrische Abgrenzung der Kategorien erläutert <a href="./components.html">Bauteile richtig zuordnen</a>. Eigene Kennwerte, Sammelmaßnahmen oder eine LCA-Gesamteingabe sind mit den bereits erfassten Positionen abzugleichen.</p>
+</section>
+<section id="tga" class="level2">
+<h2 class="anchored" data-anchor-id="tga">Technische Gebäudeausstattung</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/climate/thg-services.svg" class="manual-figure img-fluid figure-img"></p>
+<figcaption>TGA-Eingabe: 1 Grundausstattung, 2 zusätzliche Anlagen mit Bezugsgrößen und Einheiten, 3 zugeordnete Typen.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>TGA Basis:</strong> Heizung/Kühlung/Warmwasser, Lüftung, Sanitär und Elektro werden mit den angezeigten Bezugsflächen und Datensätzen erfasst.</li>
+<li><strong>Wichtige Anlagen:</strong> Zusätzliche Anlagen besitzen eigene Bezugsgrößen. Im Ausschnitt stehen beispielsweise Erdsonden in Stück und Batteriespeicher in kWh.</li>
+<li><strong>Auswahl Typ:</strong> Der Datensatz muss zur Anlage und ihrer funktionellen Einheit passen. Grundausstattung und separat erfasste Anlagen sind hinsichtlich ihres Leistungsumfangs abzugleichen.</li>
+</ol>
+<p>Nach Änderungen werden die Varianten neu berechnet. Das <a href="./results.html">Ergebnisblatt</a> und der <a href="./examples.html#thg-bilanz">THG-Variantenvergleich</a> zeigen die Auswirkungen auf die Quartiersbilanz.</p>
+</section>
+<section id="systemgrenzen" class="level2">
+<h2 class="anchored" data-anchor-id="systemgrenzen">Systemgrenzen und berücksichtigte Beiträge</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/climate/thg-boundaries.svg" class="img-fluid figure-img" width="500"></p>
+<figcaption>Systemgrenzen im THG-Blatt: 1 Lebenszyklusmodule, 2 PV-Herstellung, 3 Fahrzeugherstellung.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Lebenszyklusmodule:</strong> Die Ansicht zeigt die Schalter für A1–A3, B und C1–C4. Im bereitgestellten Stand ist A1–A3 aktiviert, B und C1–C4 sind deaktiviert.</li>
+<li><strong>Errichtung PV-Anlage:</strong> Die Berücksichtigung der PV-Herstellung ist separat ausgewiesen.</li>
+<li><strong>Herstellung MIV:</strong> Auch die Fahrzeugherstellung wird separat berücksichtigt; sie ist im gezeigten Stand aktiviert.</li>
+</ol>
+<p>Die Schalter dokumentieren den gezeigten Eingabestand. Aus „B = FALSCH“ lässt sich ohne Zuordnung des Schalters zur Berechnung nicht ableiten, dass sämtliche betrieblichen Energieemissionen aus der Quartiersbilanz entfallen.</p>
+<p>Zur Projektbilanz gehören die berücksichtigten baulichen Beiträge, die betrieblichen Emissionen aus Wärme, Kälte und Strom sowie die zugerechnete motorisierte Individualmobilität (EMIM). Erneuerungen und weitere Lebenszyklusbeiträge richten sich nach dem gewählten Berechnungsumfang. ÖPNV, Fuß- und Radverkehr sowie anderen Gebieten zugeordnete Fahrten liegen außerhalb dieser Mobilitätsgrenze.</p>
+<div class="declaration-note">
+<p><strong>Deklaration – PV:</strong> PV-Export wird als Netzsubstitution bilanziert. In der klimaaktiv-Bewertung wird die PV-Herstellung dem Energiesektor zugerechnet und nicht nochmals im Projekt erfasst. Die Modellierbarkeit im Tool und die Berücksichtigung im Nachweis sind daher zu unterscheiden.</p>
+</div>
+<p>Die Zuordnung der Beiträge erläutert das <a href="./declaration.html#bilanzschema">Bilanzschema</a>; die <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">Bilanzregeln des Hintergrundberichts</a> beschreiben den methodischen Rahmen.</p>
+</section>
+<section id="biogene-beitraege" class="level2">
+<h2 class="anchored" data-anchor-id="biogene-beitraege">Biogene Beiträge</h2>
+<p>Die vereinfachte Anrechnung unterscheidet Materialherkunft und Nachwuchszyklus:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Begriff</th>
-<th>Bedeutung</th>
+<th>Materialgruppe</th>
+<th style="text-align: right;">Anrechenbarer Anteil des biogenen CO₂-Gehalts</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Betrachtungszeitraum</td>
-<td>Zeitraum der Bilanz: 50 Jahre von 2025 bis 2075</td>
+<td>Schnell nachwachsende Pflanzen, etwa Stroh, Hanf und Flachs</td>
+<td style="text-align: right;">100 %</td>
 </tr>
 <tr class="even">
-<td>Zieljahr</td>
-<td>Politisches oder methodisches Klimaziel, etwa 2040 oder 2050; nicht mit dem Bilanzende gleichzusetzen</td>
+<td>Reguläres Holz aus bewirtschafteten Wäldern</td>
+<td style="text-align: right;">55 %</td>
 </tr>
 <tr class="odd">
-<td>Dekarbonisierungspfad</td>
-<td>Entwicklung der Emissionsfaktoren im Energiesystem; beeinflusst zukünftige Betriebsenergie</td>
+<td>Kalamitätsholz mit Herkunftsnachweis</td>
+<td style="text-align: right;">100 %</td>
 </tr>
 </tbody>
 </table>
-<p>Eine kumulierte Darstellung integriert Beiträge über die Zeit. Sie ist weder eine einzelne Jahresbilanz noch automatisch ein Beleg für das Erreichen eines nationalen Klimaziels. Die hinterlegten Absenkpfade und Budgetregeln gehören zur verwendeten Methode.</p>
+<p>Die Faktoren betreffen den biogenen Anteil, nicht die gesamten Herstellungsemissionen. „Mehrjährige Pflanzen“ ist deshalb keine hinreichende Datensatzkategorie. Grundlage: <a href="https://doi.org/10.3390/designs9060123">Schneider et al., Declaration-Ready Climate-Neutral PEDs, Abschnitt 2.5.2</a>.</p>
 </section>
-<section id="thg-absenkpfade-und-lebenszyklus" class="level2">
-<h2 class="anchored" data-anchor-id="thg-absenkpfade-und-lebenszyklus">THG-Absenkpfade und Lebenszyklus</h2>
+<section id="bilanzzeitraum" class="level2">
+<h2 class="anchored" data-anchor-id="bilanzzeitraum">Bilanzzeitraum und Dekarbonisierung</h2>
+<p>Das Paper verwendet den Referenzrahmen <strong>2025–2075</strong> und Emissionsfaktoren, die im Dekarbonisierungsszenario bis <strong>2050</strong> auf null sinken. Der gezeigte Ergebnisverlauf bis 2050 und der Referenzrahmen sind entsprechend getrennt zu dokumentieren. Maßgeblich für eine konkrete Auswertung sind die im Projekt eingestellte Zeitbasis und die verwendeten Faktoren. <a href="https://doi.org/10.3390/designs9060123">Methodische Grundlage</a>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/climate/absenkpfade.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Methodik: THG-Absenkpfade bis 2050 für unterschiedliche Energieträger, Quelle: PEXL-Schulung."><img src="illustrations/climate/absenkpfade.svg" class="manual-figure img-fluid figure-img" alt="Methodik: THG-Absenkpfade bis 2050 für unterschiedliche Energieträger, Quelle: PEXL-Schulung."></a></p>
-<figcaption>Methodik: THG-Absenkpfade bis 2050 für unterschiedliche Energieträger, Quelle: PEXL-Schulung.</figcaption>
+<p><img src="illustrations/climate/absenkpfade.svg" class="manual-figure img-fluid figure-img"></p>
+<figcaption>Absenkpfade der Emissionsfaktoren nach Energieträger.</figcaption>
 </figure>
 </div>
-<p>Die Methodik verwendet einen Betrachtungszeitraum 2025–2075 und sektorale Dekarbonisierungspfade bis 2050. Nach 2050 dekarbonisierte Systeme sind eine Bewertungsannahme. Das in der Schulung genannte Budget von 320 kg CO₂eq/m² BGF ist ein kumulierter Referenzwert, keine jährliche Emissionsrate.</p>
+<p>Der betriebliche Beitrag ergibt sich aus den Energieflüssen und ihren zeitbezogenen Emissionsfaktoren. Dadurch beeinflussen Eigenverbrauch, Speicherbetrieb und Lastverschiebung die Bewertung zusätzlich zur jährlichen Energiemenge.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte – Lebenszyklus und betriebliche Bilanz">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte – Lebenszyklus und betriebliche Bilanz
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/climate/lifecycle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Methodik: kumulative Emissionen aus Errichtung, Betrieb und Instandsetzung sowie biogene Speicherung. Quelle: PEXL-Schulung."><img src="illustrations/climate/lifecycle.png" class="manual-figure img-fluid figure-img" alt="Methodik: kumulative Emissionen aus Errichtung, Betrieb und Instandsetzung sowie biogene Speicherung. Quelle: PEXL-Schulung."></a></p>
-<figcaption>Methodik: kumulative Emissionen aus Errichtung, Betrieb und Instandsetzung sowie biogene Speicherung. Quelle: PEXL-Schulung.</figcaption>
+<p><a href="illustrations/climate/lifecycle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Lebenszyklusdarstellung mit Errichtung, Betrieb, Instandsetzung und biogenen Beiträgen."><img src="illustrations/climate/lifecycle.png" class="manual-figure img-fluid figure-img" alt="Lebenszyklusdarstellung mit Errichtung, Betrieb, Instandsetzung und biogenen Beiträgen."></a></p>
+<figcaption>Lebenszyklusdarstellung mit Errichtung, Betrieb, Instandsetzung und biogenen Beiträgen.</figcaption>
 </figure>
 </div>
-<p>Die zeitliche Zuordnung von Emissionen, Instandsetzung und biogener Speicherung beeinflusst die Lebenszyklusbilanz. Die in der Darstellung genannten Anrechnungen sind methodische Annahmen und keine frei übertragbaren Materialkennwerte.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Bilanzgrenze betrieblicher Emissionen: Bezug, lokale PV-Nutzung und Einspeisung. Schulungsgrafik; englische Originalbeschriftung. Quelle: Schulung, Folien 22–23 und 31."><img src="illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Bilanzgrenze betrieblicher Emissionen: Bezug, lokale PV-Nutzung und Einspeisung. Schulungsgrafik; englische Originalbeschriftung. Quelle: Schulung, Folien 22–23 und 31."></a></p>
-<figcaption>Bilanzgrenze betrieblicher Emissionen: Bezug, lokale PV-Nutzung und Einspeisung. Schulungsgrafik; englische Originalbeschriftung. Quelle: <a href="downloads/schulung.pdf#page=31">Schulung, Folien 22–23 und 31</a>.</figcaption>
+<p><a href="illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."><img src="illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."></a></p>
+<figcaption>Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung.</figcaption>
 </figure>
 </div>
-</section>
-<section id="bauteile-betrieb-und-budget" class="level2">
-<h2 class="anchored" data-anchor-id="bauteile-betrieb-und-budget">Bauteile, Betrieb und Budget</h2>
-<p>Konstruktionen und Mengen sind nachvollziehbar zuzuordnen. Graue und betriebliche Beiträge werden gemeinsam mit Bewertungsgrenze, Zeitraum und Budget interpretiert. Der <a href="./examples.html#thg-bilanz">Variantenvergleich</a> zeigt die exportierten Lebenszyklusergebnisse einschließlich negativer Bewertungsbeiträge.</p>
-<div class="declaration-note">
-<p><strong>Deklaration – PV-LCA:</strong> Graue Emissionen der PV-Herstellung können im Tool modelliert werden. In der <strong>klimaaktiv-Bewertungsmethode werden sie nicht berücksichtigt</strong>. Ein Eingabefeld oder Ergebnis bedeutet nicht automatisch, dass der Beitrag in die Deklaration eingeht. Diese Aussage nicht pauschal auf andere Anlagen oder Bewertungsverfahren übertragen.</p>
+<p>Die Abbildungen aus den <a href="downloads/schulung.pdf#page=31">Projektunterlagen</a> ergänzen die zeitliche und sektorale Zuordnung.</p>
 </div>
-</section>
-<section id="excel-thg" class="level2">
-<h2 class="anchored" data-anchor-id="excel-thg">Ökobilanz eingeben</h2>
-<p><strong>Ökobilanz:</strong> Blatt <span class="excel-menu teal">☁ THG</span> (“Graue Emissionen, Ökobilanz”) → <span class="excel-section">Baulich</span>.</p>
-<section id="im-excel-tool" class="level3 excel-operation">
-<h3 class="anchored" data-anchor-id="im-excel-tool">Im Excel-Tool</h3>
-<ol type="1">
-<li>Unter <span class="excel-section">Baulich</span> die Konstruktionen beziehungsweise das Preset auswählen und die Mengen prüfen.</li>
-<li>Sammelmaßnahmen oder eine LCA-Gesamteingabe ergänzen, ohne bereits erfasste Maßnahmen doppelt zu berücksichtigen.</li>
-<li>Fossile und biogene Beiträge sowie Lebensdauer bis zur Erneuerung nachvollziehbar zuordnen.</li>
-<li>Unter <span class="excel-section">Technische Gebäudeausstattung</span> die relevanten Anlagen und Bezugsgrößen erfassen; Fahrzeugherstellung mit der Mobilitätskonfiguration abgleichen.</li>
-<li>Neu berechnen und im <a href="./results.html">Ergebnisblatt</a> bauliche und betriebliche Beiträge gemeinsam prüfen.</li>
-</ol>
-</section>
-<p>Bauteilzuordnung verbindet Geometrie, Mengen und Lebenszyklusbilanz. <strong>Eine geometrische Fläche ist noch keine vollständige LCA-Zuordnung.</strong> Konstruktion, Randbedingung und Nutzung müssen nachvollziehbar sein.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="illustrations/components/components.png" class="full-figure img-fluid figure-img"></p>
-<figcaption>Bauteiltypen: Zuordnung im Gebäudeschnitt</figcaption>
-</figure>
 </div>
-<p>Die Originalgrafik ergänzt die reduzierten schematischen Schnitte um weitere Situationen. Vergrößern durch Anklicken. Quelle: <code>docs/ComponentTypes.png</code>; siehe auch <a href="downloads/schulung.pdf">Schulung, Folien 13–14</a>.</p>
-</section>
-<section id="vorgehen-bei-der-projektbearbeitung" class="level2">
-<h2 class="anchored" data-anchor-id="vorgehen-bei-der-projektbearbeitung">Vorgehen bei der Projektbearbeitung</h2>
-<ol type="1">
-<li>Flächen und Bauteile anhand der tatsächlichen Konstruktion zuordnen.</li>
-<li>Außenluft, Erdreich, beheizte und unbeheizte Nachbarräume unterscheiden.</li>
-<li>Mengen und Einheiten vor dem Import von LCA-Kennwerten prüfen.</li>
-<li>Nicht dargestellte Elemente, etwa Balkone, Stützen oder Fensterrahmen, separat dokumentieren.</li>
-<li>Übernommene Bauteilwerte und Bewertungsgrenze kontrollieren.</li>
-</ol>
-<details>
-<summary>
-Fachliche Einordnung
-</summary>
-Die Kellerdecke trennt im zweiten Referenzmodell beheizt von unbeheizt und gehört zur Wärmebilanzgrenze. Die innere Geschoßdecke ist ebenfalls ein bilanziertes Konstruktionsbauteil, bildet dort aber keine äußere thermische Grenze. Thermische und Lebenszyklusbilanz betrachten unterschiedliche Eigenschaften desselben Bauteils.
-</details>
-<p><a href="./climate.html#eco2soft">Ökobilanz und Eco2soft-Import</a></p>
-<p>Eine interaktive Ansicht ist über den separaten Link unten verfügbar.</p>
-<p><a href="assets/components/index.html">Bauteilkatalog separat öffnen</a></p>
+</div>
+<p>Die Herleitung des THG-Budgets ist im <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">Hintergrundbericht</a> dokumentiert.</p>
 </section>
 <section id="eco2soft" class="level2">
-<h2 class="anchored" data-anchor-id="eco2soft">Verknüpfung mit Eco2soft</h2>
-<div class="excel-operation">
-<p>Die passende Bilanz in Eco2soft erstellen und als CSV exportieren. Für die Übernahme ins Tool Systemgrenze, Bezugsfläche, Einheiten, fossile/biogene Beiträge und Erneuerungsannahmen abgleichen. Nach dem Import prüfen, welche Bauteile beziehungsweise Sammelergebnisse übernommen wurden, und bereits vorhandene Eingaben auf Doppelzählung kontrollieren.</p>
-</div>
-<p>Für den CSV-Import die Feldzuordnung im Importdialog prüfen. Unterschiedliche Systemgrenzen oder bereits erfasste Bauteile können sonst zu fehlenden Beiträgen oder Doppelzählung führen.</p>
-</section>
-<section id="eine-thg-beispielbilanz-lesen" class="level2">
-<h2 class="anchored" data-anchor-id="eine-thg-beispielbilanz-lesen">Eine THG-Beispielbilanz lesen</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="illustrations/balances/emissionsbilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>Schulungsbeispiel einer kumulierten THG-Bilanz 2025–2075 mit Emissionsbeiträgen und Budget.</figcaption>
-</figure>
-</div>
-<p>Die Beispielwerte veranschaulichen das Lesen der Grafik: Beiträge aus Errichtung, Instandsetzung und Betrieb werden kumuliert und dem Budget gegenübergestellt. Sie sind keine Eingabeempfehlung. Für dein Projekt sind die Ergebnisse der verwendeten Toolversion und die zugehörigen Bilanzregeln maßgeblich.</p>
+<h2 class="anchored" data-anchor-id="eco2soft">Externe Ökobilanzdaten übernehmen</h2>
+<p>Für die Übernahme aus Eco2soft sind Systemgrenze, Bezugsfläche, Einheiten, fossile und biogene Beiträge sowie Erneuerungsannahmen abzugleichen. Die Feldzuordnung im CSV-Import legt fest, welche Datensätze beziehungsweise Sammelergebnisse übernommen werden. Anschließend die Zuordnung zu den Konstruktionen und die Abdeckung bereits vorhandener Positionen prüfen.</p>
+<p>Die Bedienansichten wurden vom Projektteam bereitgestellt und zeigen einen beispielhaften Projektstand; eine Toolversionsnummer ist darin nicht sichtbar. Die Nummern markieren die erläuterten Bereiche, die Originalwerte bleiben erhalten.</p>
 
 
 </section>
