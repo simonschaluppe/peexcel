@@ -1,5 +1,9 @@
-# Abbildungen der Tool-Dokumentation
+# Archiv der Website-Vorlagen
 
-Die 14 PNG-Dateien wurden vom Projektverantwortlichen am 16.10.2026 für die Website bereitgestellt. Originaldateien unverändert; kein Ausschnitt aus dem veralteten Handbuch. `quick-start.png` zeigt ausdrücklich Tool v1_12 (24.06.2026); Screenshots sind Bedienorientierung, keine Zusicherung identischer Werte in anderen Versionen.
+Die aktive Bildbibliothek liegt ausschließlich unter `website/illustrations/`,
+nach Themen gegliedert. `archive/` bewahrt nicht eingebundene ältere Vorlagen,
+Alternativen und Originalfassungen. Diese Dateien werden nicht durch Quarto
+veröffentlicht. Das Build-Skript erzeugt keine zweite media-Bibliothek mehr.
 
-`website_assets.build` kopiert diese explizit ausgewählten Quellen nach `website/media/manual/`. Keine Bildgenerierung oder zusätzliche persistierte Metadatenstruktur. Bei Austausch bleiben die sprechenden Dateinamen bestehen; Bildunterschriften und Versionsangaben in QMD prüfen. Die Schulung vom 14.10.2026 liefert die fachlichen Begriffe.
+Die Pfadzuordnung und fachlichen Prüfhinweise stehen in
+`docs/development/website_graphics_audit.md`.

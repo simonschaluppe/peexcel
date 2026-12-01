@@ -23,12 +23,7 @@ DOCUMENTS = {
 }
 NOTEBOOKS = ("howto_excel", "howto_publication", "howto_section_teaching_preview",
              "howto_website", "howto_analyze_electricity_balance", "howto_visualize_project")
-MANUAL_FIGURES = (
-    "excel-overview", "quick-start", "energy-model", "thermal-model", "dispatch",
-    "mobility-boundary", "decarbonisation", "operational-emissions",
-    "dynamic-assessment", "lifecycle", "tool-workflow", "excel-dashboard",
-    "variant-comparison", "presets",
-)
+
 
 
 def prepare_assessment(output):
@@ -43,6 +38,13 @@ def prepare_assessment(output):
     return source
 
 
+def _copy_illustrations(output):
+    """Reuse the canonical library; never copy it onto itself."""
+    illustrations = ROOT / "website/illustrations"
+    if (Path(output) / "illustrations").resolve() != illustrations.resolve():
+        shutil.copytree(illustrations, Path(output) / "illustrations", dirs_exist_ok=True)
+
+
 def build(output=None):
     """Copy an explicit public allowlist and render notebooks without execution.
 
@@ -51,21 +53,14 @@ def build(output=None):
     outputs for compatibility, including the English site. No code is executed.
     """
     output = Path(output) if output is not None else ROOT / "website"
-    for folder in ("downloads", "media", "tutorials"):
+    for folder in ("downloads", "tutorials"):
         (output / folder).mkdir(parents=True, exist_ok=True)
     for source, target in DOCUMENTS.items():
         src, dst = ROOT / "docs" / source, output / "downloads" / target
         # Keep identical downloads intact, including PDFs open in a local viewer.
         if not dst.exists() or not filecmp.cmp(src, dst, shallow=False):
             shutil.copyfile(src, dst)
-    for source, target in (("ComponentTypes.png", "components.png"), ("mobilität.png", "mobility.png")):
-        shutil.copyfile(ROOT / "docs" / source, output / "media" / target)
-    shutil.copyfile(ROOT / "docs/website/logo.png", output / "media/logo.png")
-    manual = output / "media/manual"
-    manual.mkdir(parents=True, exist_ok=True)
-    for name in MANUAL_FIGURES:
-        source = ROOT / "docs/website" / f"{name}.png"
-        shutil.copyfile(source, manual / source.name)
+    _copy_illustrations(output)
     build_preview(output / "assets/teaching")
     build_catalog(output / "assets/components")
     from output_catalog import build_catalogs

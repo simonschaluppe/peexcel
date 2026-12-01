@@ -25,7 +25,7 @@ Die folgende Übersicht zeigt dir, wo du im Excel-Tool beginnst und wo du die fa
 
 Das Modell verbindet Quellen, Umwandlung, Speicher und Nutzungen innerhalb der Quartiersgrenze. Es betrachtet Raumwärme und -kälte, Warmwasser, Lüftung, Hilfsenergie und Nutzerstrom. Lokale PV-Erzeugung, Speicher und Flexibilitätsmaßnahmen verändern, wann Strom bezogen, genutzt oder eingespeist wird.[^modell]
 
-![Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden.](media/manual/energy-model.png){.manual-figure fig-alt="Schematische Darstellung des Energiemodells mit Netzbezug, PV, Batteriespeichern, Wärmeversorgung, Gebäudemasse, Warmwasserspeicher und Nutzungen."}
+![Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden.](illustrations/model/energiemodel_betrieb.svg){.manual-figure fig-alt="Schematische Darstellung des Energiemodells mit Netzbezug, PV, Batteriespeichern, Wärmeversorgung, Gebäudemasse, Warmwasserspeicher und Nutzungen."}
 
 Eine Wärmepumpe koppelt Wärmeversorgung und Strombedarf; [PV-Erzeugung](pv.qmd), Speicher und [Elektromobilität](mobility.qmd) verändern die verbleibenden Netzflüsse. Über [externe Freigabesignale](systems.qmd#excel-flexibilitaet) lässt sich modellieren, wann flexible Anwendungen zusätzliche Energie aufnehmen dürfen. Der Variantenvergleich zeigt die Auswirkungen auf Netzbezug, Primärenergie und Treibhausgasemissionen unter den gewählten Bewertungsannahmen.
 
@@ -33,7 +33,7 @@ Eine Wärmepumpe koppelt Wärmeversorgung und Strombedarf; [PV-Erzeugung](pv.qmd
 
 Eine Bewertung der Klimaneutralität muss neben dem Betrieb auch die grauen Emissionen berücksichtigen. PEXL ermöglicht eine vereinfachte Lebenszyklusbilanz aus Errichtung, Betrieb, Instandsetzung und berücksichtigter biogener Speicherung. Neubau und Sanierung unterscheiden sich hinsichtlich baulicher Eingriffe und verbleibender Einsparpotenziale: Der zusätzliche Materialaufwand ist gemeinsam mit den betrieblichen Einsparungen zu beurteilen.
 
-![Lebenszyklusbetrachtung: Betriebsenergie, Errichtung, Instandsetzung und biogene Speicherung tragen zur zeitlichen Emissionsbilanz bei.](media/manual/lifecycle.png){.manual-figure fig-alt="Schematische Lebenszyklusbilanz mit kumulativen Emissionen, betrieblichen Beiträgen und Beiträgen von Errichtung, Instandsetzung und biogener Speicherung."}
+![Lebenszyklusbetrachtung: Betriebsenergie, Errichtung, Instandsetzung und biogene Speicherung tragen zur zeitlichen Emissionsbilanz bei.](illustrations/climate/lifecycle.png){.manual-figure fig-alt="Schematische Lebenszyklusbilanz mit kumulativen Emissionen, betrieblichen Beiträgen und Beiträgen von Errichtung, Instandsetzung und biogener Speicherung."}
 
 Die Beiträge werden über den Betrachtungszeitraum **kumuliert**, nicht als jährliche Kennzahl in kg CO₂e/m²/a bewertet. Änderungen der Emissionsfaktoren im Zeitverlauf beeinflussen die Summe. Das Budget wird aus einem verbleibenden Klimabudget abgeleitet; die [Herleitung im Hintergrundbericht](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html) erläutert Klimaziel und Zuteilungsannahmen. Die [Ökobilanz-Seite](climate.qmd) ordnet Zeitraum, Dekarbonisierung sowie die für Neubau und Sanierung anzuwendenden Bilanzregeln ein.
 

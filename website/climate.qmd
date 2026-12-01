@@ -23,16 +23,16 @@ Eine kumulierte Darstellung integriert Beiträge über die Zeit. Sie ist weder e
 
 ## THG-Absenkpfade und Lebenszyklus
 
-![Methodik: THG-Absenkpfade bis 2050 für unterschiedliche Energieträger, Quelle: PEXL-Schulung.](media/manual/decarbonisation.png){.manual-figure}
+![Methodik: THG-Absenkpfade bis 2050 für unterschiedliche Energieträger, Quelle: PEXL-Schulung.](illustrations/climate/absenkpfade.svg){.manual-figure}
 
 Die Methodik verwendet einen Betrachtungszeitraum 2025–2075 und sektorale Dekarbonisierungspfade bis 2050. Nach 2050 dekarbonisierte Systeme sind eine Bewertungsannahme. Das in der Schulung genannte Budget von 320 kg CO₂eq/m² BGF ist ein kumulierter Referenzwert, keine jährliche Emissionsrate.
 
-![Methodik: kumulative Emissionen aus Errichtung, Betrieb und Instandsetzung sowie biogene Speicherung. Quelle: PEXL-Schulung.](media/manual/lifecycle.png){.manual-figure}
+![Methodik: kumulative Emissionen aus Errichtung, Betrieb und Instandsetzung sowie biogene Speicherung. Quelle: PEXL-Schulung.](illustrations/climate/lifecycle.png){.manual-figure}
 
 Die zeitliche Zuordnung von Emissionen, Instandsetzung und biogener Speicherung beeinflusst die Lebenszyklusbilanz. Die in der Darstellung genannten Anrechnungen sind methodische Annahmen und keine frei übertragbaren Materialkennwerte.
 
 ![Bilanzgrenze betrieblicher Emissionen: Bezug, lokale PV-Nutzung und Einspeisung. Schulungsgrafik; englische Originalbeschriftung. 
-Quelle: [Schulung, Folien 22–23 und 31](downloads/schulung.pdf#page=31).](media/manual/operational-emissions.png){.manual-figure}
+Quelle: [Schulung, Folien 22–23 und 31](downloads/schulung.pdf#page=31).](illustrations/climate/operational-emissions.png){.manual-figure}
 
 
 ## Bauteile, Betrieb und Budget
@@ -60,7 +60,7 @@ Graue Emissionen der PV-Herstellung können im Tool modelliert werden. In der **
 
 Bauteilzuordnung verbindet Geometrie, Mengen und Lebenszyklusbilanz. **Eine geometrische Fläche ist noch keine vollständige LCA-Zuordnung.** Konstruktion, Randbedingung und Nutzung müssen nachvollziehbar sein.
 
-[![Bauteiltypen: Zuordnung im Gebäudeschnitt](media/components.png){.full-figure}](media/components.png)
+[![Bauteiltypen: Zuordnung im Gebäudeschnitt](illustrations/components/components.png){.full-figure}](illustrations/components/components.png)
 
 Die Originalgrafik ergänzt die reduzierten schematischen Schnitte um weitere Situationen. Vergrößern durch Anklicken. Quelle: `docs/ComponentTypes.png`; siehe auch [Schulung, Folien 13–14](downloads/schulung.pdf).
 
@@ -93,3 +93,9 @@ Die passende Bilanz in Eco2soft erstellen und als CSV exportieren. Für die Übe
 :::
 
 Für den CSV-Import die Feldzuordnung im Importdialog prüfen. Unterschiedliche Systemgrenzen oder bereits erfasste Bauteile können sonst zu fehlenden Beiträgen oder Doppelzählung führen.
+
+## Eine THG-Beispielbilanz lesen
+
+[![Schulungsbeispiel einer kumulierten THG-Bilanz 2025–2075 mit Emissionsbeiträgen und Budget.](illustrations/balances/emissionsbilanz_erklaert.svg){.full-figure}](illustrations/balances/emissionsbilanz_erklaert.svg)
+
+Die Beispielwerte veranschaulichen das Lesen der Grafik: Beiträge aus Errichtung, Instandsetzung und Betrieb werden kumuliert und dem Budget gegenübergestellt. Sie sind keine Eingabeempfehlung. Für dein Projekt sind die Ergebnisse der verwendeten Toolversion und die zugehörigen Bilanzregeln maßgeblich.

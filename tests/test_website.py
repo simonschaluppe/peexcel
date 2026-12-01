@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from component_teaching import categories, cellar_svg
-from website_assets import build, prepare_assessment, NOTEBOOKS, MANUAL_FIGURES
+from website_assets import build, prepare_assessment, NOTEBOOKS
 from pexl.model.scenario import Scenario
 from pexl.spatial import render_svg, section_layout_from_scenario
 
@@ -60,11 +60,14 @@ def test_build_publishes_only_clean_notebook_copies(tmp_path):
     assert not (tmp_path / "assets/primary_energy_balance.html").exists()
     assert (tmp_path / "assets/components/index.html").exists()
     assert (tmp_path / "assets/assessment-explained/index.html").is_file()
-    assert (tmp_path / "media/logo.png").read_bytes() == (ROOT / "docs/website/logo.png").read_bytes()
+    assert (tmp_path / "illustrations/branding/logo.png").read_bytes() == (ROOT / "website/illustrations/branding/logo.png").read_bytes()
     explained = nbformat.read(tmp_path / "downloads/howto_assessment_explained.ipynb", as_version=4)
     assert all(not c.outputs and c.execution_count is None for c in explained.cells if c.cell_type == "code")
-    for name in MANUAL_FIGURES:
-        assert (tmp_path / "media/manual" / f"{name}.png").read_bytes() == (ROOT / "docs/website" / f"{name}.png").read_bytes()
+    for source in (ROOT / "website/illustrations").rglob("*"):
+        if source.is_file():
+            assert (tmp_path / "illustrations" / source.relative_to(ROOT / "website/illustrations")).read_bytes() == source.read_bytes()
+    assert not (tmp_path / "media").exists()
+
 
 
 def test_assessment_compatibility_helper_returns_direct_tutorial(tmp_path):
@@ -93,3 +96,15 @@ def test_explorer_uses_explicit_project_export(tmp_path):
     import re
     payload = json.loads(re.search(r'id="assessment-data">(.*?)</script>', html, re.S).group(1))
     assert payload['defaults'] == [0, 1, 2]
+
+def test_canonical_illustrations_copy_and_in_place_build(tmp_path):
+    from website_assets import _copy_illustrations
+
+    source = ROOT / "website/illustrations"
+    before = {p.relative_to(source): p.read_bytes() for p in source.rglob("*") if p.is_file()}
+    _copy_illustrations(ROOT / "website")
+    _copy_illustrations(tmp_path)
+    assert not (tmp_path / "media").exists()
+    for relative, content in before.items():
+        assert (source / relative).read_bytes() == content
+        assert (tmp_path / "illustrations" / relative).read_bytes() == content

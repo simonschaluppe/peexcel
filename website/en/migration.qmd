@@ -2,9 +2,9 @@
 title: "Migrating to a new tool version"
 ---
 
-To continue an existing project in a newer PEXL version, transfer saved variants through a **project export file**. This preserves your inputs while allowing you to benefit from improvements and fixes. Moving to the current released version is often useful before a new work phase. The [download page](download.qmd) lists versions and release notes.
+To move to a newer PEXL version, export saved variants from the old workbook and import them into the new version.[^migration] The [download page](download.qmd) lists available versions and release notes.
 
-This guide first exports variants from the old workbook, then imports them into the new version.[^migration] Keep the old workbook: it retains the previous editing and calculation state for comparison.
+The **project export file (`.xlsx`)** transfers data. Your ongoing working state remains in the **PEXL workbook (`.xlsb`)**, which you save directly during everyday work. Keep the old workbook to compare inputs and results.
 
 ::: {.excel-operation}
 **Where in PEXL?** Use the **klimaaktiv PEQ** ribbon, **Projekt-Varianten** group: [Aktuelle Eingabe speichern]{.excel-action} (save current inputs), [Varianten]{.excel-action} (variants) and [Projekt-Datei importieren]{.excel-action} (import project file).
@@ -34,16 +34,17 @@ In the new workbook, click **Projekt-Datei importieren** in **Projekt-Varianten*
 
 ![Start the transfer in the new workbook with “Projekt-Datei importieren”.](../illustrations/migration/import.png){#fig-migration-import fig-alt="Ribbon with Import project file highlighted."}
 
-### Select project variants and PV profiles
 
-In **Projekt-Import: Varianten Wählen**, select the variants to import and click [Nur ausgewählte Varianten importieren]{.excel-action} (import selected variants only). Use [Alle importieren]{.excel-action} (import all) for the full list.
+### Select project variants and PV profiles {#select-import}
 
-If **PV-Import: Varianten wählen** appears, select the offered PV profiles your project needs, or import all offered profiles. Check their assignment to project variants afterwards.
+In **Projekt-Import: Varianten wählen**, tick the variants you need. **Alle** selects all entries; **Keine** clears the selection; **Auswahl umkehren** reverses it. Check the selection count and confirm with **OK**. Highlighting a row alone is not enough.
+
+If **PV-Import: Varianten wählen** appears, select the required **PV profiles** in the same way and confirm with **OK**. This list contains profiles even though the title mentions variants. Afterwards, check their assignment to the imported project variants. **Abbrechen** cancels the respective selection dialog without confirming.
 
 ::: {layout-ncol=2}
-![Select project variants and import the selected entries.](../illustrations/migration/import-auswahl.png){#fig-migration-import-auswahl fig-alt="Project import dialog with two selected entries and buttons for all or selected variants."}
+![Project variants: 1 checkboxes, 2 selection controls, 3 count, 4 OK.](../illustrations/variants/project-import.svg){width=350}
 
-![Select the PV profiles needed, or import all offered profiles.](../illustrations/migration/import-pv.png){#fig-migration-import-pv fig-alt="PV import dialog with profile list and buttons for all or selected entries."}
+![PV profiles: 1 checkboxes, 2 selection controls, 3 count, 4 OK.](../illustrations/variants/pv-import.svg){width=350}
 :::
 
 ### Complete the import

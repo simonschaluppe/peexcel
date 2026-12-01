@@ -24,7 +24,7 @@ This overview shows where to start in Excel and where to read about the technica
 
 The model connects sources, conversion, storage and uses within the district boundary. It covers space heating and cooling, domestic hot water, ventilation, auxiliary energy and user electricity. Local PV generation, storage and flexibility measures change when electricity is imported, used or exported.[^modell]
 
-![District energy model: sources, supply systems, storage and uses connected by energy flows.](../media/manual/energy-model.png){.manual-figure fig-alt="Energy model with grid import, PV, batteries, heat supply, building mass, hot-water storage and uses."}
+![District energy model: sources, supply systems, storage and uses connected by energy flows.](../illustrations/model/energiemodel_betrieb.svg){.manual-figure fig-alt="Energy model with grid import, PV, batteries, heat supply, building mass, hot-water storage and uses."}
 
 A heat pump couples heat supply and electricity demand; [PV generation](pv.qmd), storage and [electric mobility](mobility.qmd) change the remaining grid flows. [External enable signals](systems.qmd#excel-flexibilitaet) model when flexible applications may take up additional energy. Variant comparisons show the effects on grid imports, primary energy and greenhouse gas emissions under the selected assessment assumptions.
 
@@ -32,7 +32,7 @@ A heat pump couples heat supply and electricity demand; [PV generation](pv.qmd),
 
 Assessing climate neutrality requires embodied emissions as well as operation. PEXL provides a simplified life-cycle balance covering construction, operation, refurbishment and the biogenic storage considered. New construction and refurbishment differ in the interventions required and remaining energy-saving potential: assess additional material-related emissions together with operational savings.
 
-![Life-cycle assessment: operational energy, construction, refurbishment and biogenic storage contribute to emissions over time.](../media/manual/lifecycle.png){.manual-figure fig-alt="Cumulative emissions with operational, construction, refurbishment and biogenic-storage contributions."}
+![Life-cycle assessment: operational energy, construction, refurbishment and biogenic storage contribute to emissions over time.](../illustrations/climate/lifecycle.png){.manual-figure fig-alt="Cumulative emissions with operational, construction, refurbishment and biogenic-storage contributions."}
 
 Contributions are **accumulated over the study period**, rather than assessed as an annual indicator in kg CO₂e/m²/year. Changing emission factors affect the total. The budget is derived from a remaining climate budget; the [background report (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html) explains the climate target and allocation assumptions. The [LCA page](climate.qmd) explains the period, decarbonisation and accounting rules applicable to new construction and refurbishment.
 

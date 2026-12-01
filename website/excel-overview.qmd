@@ -6,11 +6,28 @@ PEXL ist das Berechnungs- und Nachweiswerkzeug für den klimaaktiv Standard für
 
 Mit dem Excel-Tool können Projektvarianten untersucht, berechnet und anhand ihrer Energie- und Treibhausgasbilanzen verglichen sowie die Nachweise für eine [Deklaration](projekte-nachweisen.qmd) erstellt werden.
 
-## Der Arbeitsablauf im Überblick 
+## Deine Arbeitsdatei, Projekte und Varianten
 
-Die Bearbeitung folgt einem wiederkehrenden Ablauf:
+Du arbeitest in einer lokal gespeicherten PEXL-Exceldatei (`.xlsb`). Sie enthält deinen Arbeitsstand mit Projekteingaben, gespeicherten Varianten und Berechnungsergebnissen. Eine Arbeitsmappe kann mehrere Projekte mit jeweils mehreren Varianten enthalten. Der Projektname gruppiert zusammengehörige Varianten, etwa einen Referenzfall und unterschiedliche Sanierungsmaßnahmen.
 
-![**Modellieren → Berechnen → Auswerten → Variante sichern**](illustrations/schleife.svg){.manual-figure}
+Zwei Speicherschritte haben unterschiedliche Aufgaben:
+
+- **Variante speichern** hält einen benannten Eingabestand innerhalb des Tools fest. Die zugehörigen Ergebnisse stammen aus der letzten Simulation.
+- **Exceldatei speichern** sichert den gesamten Arbeitsstand auf dem Datenträger.
+
+**Import und Export** dienen dem Austausch von Varianten, dem Zusammenführen von Projekten, dem [Wechsel auf eine neue Toolversion](migration.qmd) und der [Weiterverarbeitung mit Python](python.qmd). Für die tägliche Arbeit genügt das regelmäßige Speichern deiner PEXL-Arbeitsmappe.
+
+[![Die PEXL-Arbeitsdatei umfasst Eingaben, Projekte, Varianten, gemeinsame Datengrundlagen und Ergebnisse. Import und Export dienen der Übertragung.](illustrations/workbook/overview-de.svg){.full-figure}](illustrations/workbook/overview-de.svg)
+
+## Eingaben, Profile und Kataloge
+
+Neben einzelnen Eingabeparametern verwendet PEXL hinterlegte Profile und Katalogdaten, etwa PV- und Wetterprofile sowie Bauteil- und Ökobilanzdaten. In den Projekteingaben wählst du aus, welche Daten für die Berechnung verwendet werden.
+
+PEXL bringt Standarddaten mit. Dort, wo die jeweilige Funktion eigene Daten unterstützt, kannst du benutzerdefinierte Profile oder Katalogeinträge ergänzen. Diese können von mehreren Varianten und Projekten innerhalb derselben Arbeitsmappe verwendet werden. Was Änderungen an gemeinsam genutzten Daten bedeuten, erklärt [Varianten verwalten](variants.qmd#gemeinsame-daten).
+
+## Der Arbeitsablauf im Überblick
+
+![**Modellieren → Berechnen → Auswerten → Variante sichern**](illustrations/workflow/schleife.svg){.manual-figure}
 
 Ausgehend von einer Projektbeschreibung werden Eingabeparameter und Maßnahmen festgelegt, die Berechnung durchgeführt und die Ergebnisse geprüft. Anschließend können Varianten angepasst und miteinander verglichen werden.
 
@@ -25,20 +42,18 @@ Bewahre für eigene Projekte eine unveränderte Ausgangsdatei auf.
 ### 2. Projekt und Ausgangsvariante festlegen
 
 ::: {.excel-operation}
-**Excel-Ort:** Blatt [▶]{.excel-menu .darkred} ("Quick Start")
+**Wo im PEXL?** Blatt [▶]{.excel-menu .darkred} ("Quick Start")
 
 Wähle die grundlegenden Projekt- und Geometrieparameter. Alternativ kannst du eine bereits [gespeicherte Variante laden](variants.qmd).
 :::
 
-Das Blatt [▶]{.excel-menu .darkred} ("Quick Start") bietet einen schnellen Zugang zu den wichtigsten Modelleinstellungen.
-
-![Excel-Bedienung: Quick Start mit thematischen Eingabeblättern und Schnellauswahl. Bereitgestellte Ansicht v1_12 vom 24.06.2026; Beispielwerte sind keine Projektvorgaben.](media/manual/quick-start.png){.manual-figure}
+![Excel-Bedienung: Quick Start mit thematischen Eingabeblättern und Schnellauswahl. Bereitgestellte Ansicht v1_12 vom 24.06.2026; Beispielwerte sind keine Projektvorgaben.](illustrations/workflow/quick-start.png){.manual-figure}
 
 ### 3. Konfiguration festlegen
 
 Die [Übersicht zum Menüband](excel-navigation.qmd#menueband) zeigt, wo du Presets auswählst, Varianten speicherst und Nachweisergebnisse findest.
 
-Wähle in den entsprechenden **roten Dropdownfeldern** geeignete [Presets](presets.qmd), beispielsweise für Gebäudehülle, Heizsystem oder Photovoltaik. Die Quick-Start-Ansicht oben zeigt die Schnellauswahl.
+Wähle in den entsprechenden **roten Dropdownfeldern** geeignete [Presets](presets.qmd), beispielsweise für Gebäudehülle, Heizsystem oder Photovoltaik.
 
 ::: {.callout-note collapse=true title="Forschung / Experte"}
 Presets übernehmen mehrere zusammengehörige Parameter. Die resultierenden Eingaben müssen anschließend auf ihre Eignung für das untersuchte Projekt geprüft werden.
@@ -49,7 +64,7 @@ Projektspezifische Änderungen erfolgen in den jeweiligen Fachblättern.
 ### 4. Berechnen und Ergebnisse prüfen
 
 ::: {.excel-operation}
-**Im Excel-Tool:**
+**Wo im PEXL?**
 
 1. Berechnung mit <kbd>F9</kbd> auslösen.
 2. Blatt [📊 Erg]{.excel-menu .red} ("Ergebnisse") öffnen und die [Jahresbilanzen](results.qmd) prüfen.
@@ -68,8 +83,6 @@ Speichere den bearbeiteten Projektstand als eindeutig benannte [Variante](varian
 Anschließend kannst du einzelne Maßnahmen ändern, neu berechnen und die Ergebnisse im [Variantenvergleich](comparison.qmd) gegenüberstellen.
 
 ## Wie geht es weiter?
-
-Für die weitere Bearbeitung bieten sich drei Zugänge an:
 
 - [**Orientierung im Excel-Tool**](excel-navigation.qmd): Blätter, Farben und Eingabefelder verstehen.
 - [**Modellieren**](model.qmd): Projektparameter und technische Systeme im Detail bearbeiten.

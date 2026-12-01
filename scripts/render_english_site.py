@@ -18,7 +18,7 @@ def build():
     website = ROOT / "website"
     required = ["assets/in-catalog.qmd", "assets/out-catalog.qmd",
                 "assets/preset-catalog.qmd", "assets/assessment-explained/index.html",
-                "media/logo.png"]
+                "illustrations/branding/logo.png"]
     missing = [name for name in required if not (website / name).is_file()]
     if missing:
         raise FileNotFoundError(
@@ -30,7 +30,7 @@ def build():
     # Reuse the same public resource locations as the German project. Copy only
     # changed bytes: large self-contained interactive HTML is not recomputed.
     output = website / "_site"
-    for name in ("assets", "illustrations", "media", "downloads", "tutorials"):
+    for name in ("assets", "illustrations", "downloads", "tutorials"):
         for source in (website / name).rglob("*"):
             if not source.is_file():
                 continue

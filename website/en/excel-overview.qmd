@@ -6,11 +6,28 @@ PEXL is the calculation and verification tool for the klimaaktiv standard for po
 
 Use Excel to investigate and calculate project variants, compare their energy and greenhouse gas balances, and prepare the evidence for a [declaration](projekte-nachweisen.qmd).
 
+## Your working file, projects and variants
+
+You work in a locally saved PEXL Excel file (`.xlsb`). It holds your working state, including project inputs, saved variants and calculation results. One workbook can contain several projects, each with several variants. Project names group related variants, such as a baseline and different renovation measures.
+
+Two save operations serve different purposes:
+
+- **Save a variant** records a named input configuration within the tool. Its associated results come from the last simulation.
+- **Save the Excel file** saves the entire working state to disk.
+
+**Import and export** support exchanging variants, combining projects, [moving to a new tool version](migration.qmd) and [further processing with Python](python.qmd). For everyday work, simply save your PEXL workbook regularly.
+
+[![The PEXL workbook contains inputs, projects, variants, shared data and results. Import and export transfer data between files.](../illustrations/workbook/overview-en.svg){.full-figure}](../illustrations/workbook/overview-en.svg)
+
+## Inputs, profiles and catalogues
+
+Alongside individual input parameters, PEXL uses stored profiles and catalogue data, such as PV and weather profiles, construction assemblies and life-cycle assessment components. Your project inputs select which data the calculation uses.
+
+PEXL includes standard data. Where a function supports custom data, you can add your own profiles or catalogue entries. Several variants and projects in the same workbook can share these data. See [managing variants](variants.qmd#shared-data) for what happens when shared data change.
+
 ## The workflow at a glance
 
-Work follows a recurring sequence:
-
-![**Model → calculate → evaluate → save variant**](../illustrations/schleife.svg){.manual-figure}
+![**Model → calculate → evaluate → save variant**](../illustrations/workflow/schleife.svg){.manual-figure}
 
 Starting from a project description, define inputs and measures, calculate and check results. Then adjust variants and compare them.
 
@@ -28,15 +45,13 @@ Download the current [Excel tool](download.qmd), save it locally and open it in 
 Select the basic project and geometry parameters. Alternatively, [load a saved variant](variants.qmd).
 :::
 
-**Quick Start** provides quick access to the main model settings.
-
-![Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements.](../media/manual/quick-start.png){.manual-figure}
+![Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements.](../illustrations/workflow/quick-start.png){.manual-figure}
 
 ### 3. Set the configuration
 
 The [ribbon overview](excel-navigation.qmd#menueband) shows where to choose presets, save variants and check verification results.
 
-Choose suitable [presets](presets.qmd) in the corresponding **red drop-down fields**, for example for the envelope, heating system or PV. The Quick Start screenshot above shows the selection fields.
+Choose suitable [presets](presets.qmd) in the corresponding **red drop-down fields**, for example for the envelope, heating system or PV.
 
 ::: {.callout-note collapse=true title="Research / Expert"}
 Presets apply several related parameters together. Check whether the resulting inputs suit your project.

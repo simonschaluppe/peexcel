@@ -4,9 +4,13 @@ title: "Managing variants"
 
 A project can contain multiple variants or scenarios. Variants store input configurations that can be loaded, edited and recalculated individually. The workflow is **create/define → save/load → simulate → compare**.
 
-::: {.excel-path}
-**Ribbon:** klimaaktiv PEQ → Projekt-Varianten → [Aktuelle Eingabe speichern]{.excel-action} / [Varianten]{.excel-action}
-:::
+The ribbon excerpts below use the controls described on the [orientation page](excel-navigation.qmd#menueband). Older versions use different command names; each step notes the corresponding labels.
+
+## Shared data and saved results {#shared-data}
+
+Projects group variants within your [workbook](excel-overview.qmd). Profiles and catalogue entries can be shared. A saved variant does not contain its own historical copy of these data.
+
+When you edit a shared entry, the changes take effect the next time a variant using it is calculated. Saved results retain the state of their last simulation. **Recalculate affected variants yourself** before comparing or reusing their results.
 
 ## Comparing variants deliberately
 
@@ -14,20 +18,53 @@ First save a traceable reference. Create variants changing individual parameters
 
 Meaningful comparison requires aligned boundaries, reference areas, time bases and methods. Record tool version and calculation state. See [variant comparison](comparison.qmd) for evaluation.
 
-## Creating and saving a variant
+## Creating and saving a variant {#save-variant}
+
+![Ribbon: current variant and variant management. Controls 6 and 10 concern saving inputs.](../illustrations/ribbon/variants.png){.manual-figure}
 
 ::: {.excel-operation}
 **Where in PEXL?**
 
 1. Set project and variant names, clearly distinguishing baseline and measure.
 2. Configure inputs on technical sheets and calculate.
-3. Invoke **Aktuelle Eingabe speichern** (save current inputs) and assign the intended project.
+3. Use the appropriate command: **Änderungen speichern** (save changes) for the current variant or **Eingabe übernehmen** (take over inputs) in variant management. Older versions use **Aktuelle Eingabe speichern**.
 4. Before confirming, check whether you are creating a new variant or overwriting an existing one.
 :::
 
-## Loading a saved variant
+Also save the Excel workbook to retain the working state on disk.
+
+
+When **Neue Variante speichern** (save new variant) appears, enter the project and variant names:
+
+![Save a new variant: 1 project, 2 variant, 3 save.](../illustrations/variants/save.svg){width=760}
+
+1. **Projekt** (project): a shared name groups related variants, for example “Beispiel”.
+2. **Variante** (variant): use a clear name such as “Baseline” or “Renovation with heat pump”.
+3. **Variante speichern** (save variant): confirm the names. **Abbrechen** (cancel) closes the dialog without saving them.
+
+## Loading a saved variant {#load-variant}
+
+![Select a variant with control 5; save changes with control 6.](../illustrations/ribbon/variants.png){.manual-figure}
 
 Select the project and variant in the manager and load it. Check names and loaded inputs; recalculate after changes or if results are out of date. Save unsaved changes before switching variants.
+
+
+## Importing variants from a project file {#import-variants}
+
+![Import: control 13 in variant management.](../illustrations/ribbon/variants.png){.manual-figure}
+
+Choose **Importieren** (13; import), called **Projekt-Datei importieren** in older versions, and select the project export file (`.xlsx`). In **Projekt-Import: Varianten wählen**, choose the entries to import.
+
+![Project import: 1 checkboxes, 2 selection controls, 3 selection count, 4 OK.](../illustrations/variants/project-import.svg){width=350}
+
+1. **Tick checkboxes:** select the required entries. Highlighting a row alone does not select it.
+2. **Control selection:** **Alle** selects all entries; **Keine** clears the selection. **Auswahl umkehren** reverses which entries are selected.
+3. **Check the count:** the counter shows how many entries are selected.
+4. **OK:** confirm your selection. **Abbrechen** cancels this dialog without confirming.
+
+If **PV-Import: Varianten wählen** appears next, select the required **PV profiles**. Despite the dialog title, these are not project variants. The selection controls work the same way. The [migration guide](migration.qmd#select-import) shows both dialogs and the subsequent simulation. Afterwards, check imported inputs and profile assignments.
+
+The dialog screenshots were supplied by the project team and show example names. Their exact tool version was not specified. Labels may differ between versions.
 
 ## Continuing work
 

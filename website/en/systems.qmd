@@ -16,7 +16,7 @@ Flexible conditioning can shift energy uptake to hours with renewable surpluses 
 
 ## How storage options work together
 
-![Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule.](../illustrations/userflexmodel.svg){.manual-figure}
+![Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule.](../illustrations/systems/userflexmodel.svg){.manual-figure}
 
 The model distinguishes two signal types for flexible operation:
 
@@ -26,7 +26,7 @@ The model distinguishes two signal types for flexible operation:
 In practice, an enable signal may be derived from a control signal or a dynamic electricity price. A supplied time series represents that operating decision in the model; it is not a direct connection to a real controller. A low price does not automatically imply low CO₂ intensity or grid benefit. Document the signal source and decision criterion separately.
 
 The district’s **flexibility potentials** determine how an enable signal can be used. Actual energy uptake depends on available surplus or import, system capacity and storage state.
-![Electricity flows: dispatch order, minimum demands and flexible storage charging. Source: PEXL training; active paths depend on the configuration.](../media/manual/dispatch.png){.manual-figure}
+![Electricity flows: dispatch order, minimum demands and flexible storage charging. Source: PEXL training; active paths depend on the configuration.](../illustrations/systems/dispatch.png){.manual-figure}
 | Flexibility potential | What happens? | What limits use? | What shows the effect? |
 |---|---|---|---|
 | Thermal building mass | Heating or cooling temporarily increases | Effective thermal mass, comfort band and system capacity | Room temperature and subsequent heating/cooling demand |
@@ -82,7 +82,7 @@ Flexible charging and bidirectional use depend on parking periods, charging powe
 
 ## Dynamic assessment
 
-![Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training.](../media/manual/dynamic-assessment.png){.manual-figure}
+![Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training.](../illustrations/systems/dynamic-assessment.png){.manual-figure}
 
 Hourly conversion factors assess energy use over time. Report physical savings, temporal shifts and improvements in an assessed balance separately.
 

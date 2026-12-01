@@ -1,14 +1,70 @@
-
+# Editor, OS and temporary files
 *~*
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
+~$*.xls*
+ka_project_backup*
+*credentials*
+/.codex-remote-attachments/
+/.audit-tmp/
 
-# Ignore PNG images
+# Python environments, packaging and caches
+.venv/
+venv/
+env/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.mypy_cache/
+.pyright/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+**/.ipynb_checkpoints/
+
+# Local project data and exports
+docs/Meetings/
+data/exports/typologies/
+data/Excel Files/
+data/sankey/
+!data/sankey/*sankey*
+excel/development/
+!excel/development/ka_PEQ_Nachweistool_dev.xlsb
+Excel Files/PEExcel Archive/
+notebooks/local_exports/
+notebooks/teaching/ndk/output/
+**/Intern/
+**/report/
+
+# Generated Quarto resources and render intermediates
+**/.quarto/
+**/*.quarto_ipynb
+website/assets/
+website/_site/
+website/en/_site/
+website/media/
+website/downloads/
+website/tutorials/
+website/site_libs/
+website/en/site_libs/
+website/*_files/
+website/en/*_files/
+website/*.html
+!website/_*.html
+website/en/*.html
+website/assessment.ipynb
+website/batch-python.ipynb
+
+# Binary documents and images: explicitly retain maintained source assets below
 *.png
-
-# Ignore JPG and JPEG
 *.jpg
 *.jpeg
-
-# Ignore other image formats
 *.gif
 *.bmp
 *.tiff
@@ -16,97 +72,22 @@
 *.svg
 *.docx
 *.pptx
-
-ka_project_backup*
-
-
-*credentials*
-
-#  folders
-.idea
-.vscode
-docs/Meetings/
-data/exports/typologies/
-data/Excel Files/
-data/sankey
-!data/sankey/*sankey*
-excel/development/
-!excel/development/ka_PEQ_Nachweistool_dev.xlsb
-Excel Files/PEExcel Archive/
-notebooks/local_exports/
-notebooks/teaching/ndk/output/
 **/ribbon/
-**/Intern/
-**/__pycache__/
-**/.ipynb_checkpoints/
 
-env/
-.idea/
-.venv/
-__pycache__/
-*.pyc
-~$*.xls*
-*.egg-info/
-/build/
-.DS_Store
-.ipynb_checkpoints/
-
-# keep
-
-# Reproducible publication outputs
-website/assets/
-website/_site/
-website/.quarto/
-website/media/
-website/downloads/
-website/tutorials/
-website/assessment.ipynb
-
-# User-provided source figures for the Quarto manual
-!docs/website/*.png
-
-# Required source assets for reproducible website builds
+# Required source documents
+!src/pexl/reporting/assets/audit-reference.docx
 !docs/ComponentTypes.png
 !docs/mobilität.png
 !docs/PEQ Nachweistool 2026-10-14.pptx
-!website/illustrations/peq-stufen.png
 
-# Referenced source illustrations for the German manual
-!website/illustrations/mobprofiles.png
-!website/illustrations/userflexmodel.svg
-!website/illustrations/schleife.svg
-!website/illustrations/flexibility-study.png
-!website/illustrations/mobility-results.png
-!website/illustrations/deklarationen.svg
-!website/illustrations/ihr_weg_zum_peq.svg
-!website/illustrations/programmteam.svg
-
-/.quarto/
-/.audit-tmp/
-**/report/
-!src/pexl/reporting/assets/audit-reference.docx
-**/*.quarto_ipynb
-
-website/batch-python.ipynb
-
-# Temporary HTML files produced while Quarto renders the English subproject
-website/en/*.html
-# User-provided screenshots for the migration tutorial
-!website/illustrations/migration/*.png
-# Editorial source screenshots and reproducible SVG callouts
-!website/illustrations/pv/*.png
-!website/illustrations/pv/*.svg
-!website/illustrations/hvac/*.png
-!website/illustrations/hvac/*.svg
+# Canonical image sources (including the ribbon directory) and retained archive
 !website/illustrations/ribbon/
-!website/illustrations/ribbon/*.png
-!website/illustrations/ribbon1.12.7.png
-!website/illustrations/ribbon1.14.1_dev.png
-
-# Bilingual mobility teaching diagrams and their supplied source slides
-!website/illustrations/mobility/*.svg
-!website/illustrations/mobility/source-*.png
-
-# Named-range navigation screenshots and overlays
-!website/illustrations/named-ranges/*.png
-!website/illustrations/named-ranges/*.svg
+!website/illustrations/**/*.svg
+!website/illustrations/**/*.png
+!website/illustrations/**/*.jpg
+!website/illustrations/**/*.jpeg
+!website/illustrations/**/*.gif
+!website/illustrations/**/*.webp
+!docs/website/archive/*.svg
+!docs/website/archive/*.png
+!docs/website/archive/*.gif

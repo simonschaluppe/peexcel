@@ -2,9 +2,9 @@
 title: "Migration auf eine neue Toolversion"
 ---
 
-Wenn du ein bestehendes Projekt mit einer neueren PEXL-Version weiterbearbeiten möchtest, überträgst du die gespeicherten Varianten über eine **Projekt-Exportdatei**. So kannst du deine bisherigen Eingaben weiterverwenden und von Verbesserungen und Fehlerkorrekturen der neuen Version profitieren. Ein Wechsel auf den aktuellen freigegebenen Stand ist deshalb oft sinnvoll, etwa bevor du eine neue Bearbeitungsphase beginnst. Auf der [Downloadseite](download.qmd) findest du die verfügbaren Versionen und ihre Versionshinweise.
+Für den Wechsel auf eine neuere PEXL-Version exportierst du gespeicherte Varianten aus der bisherigen Arbeitsmappe und importierst sie in die neue Version.[^migration] Verfügbare Versionen und ihre Änderungen findest du auf der [Downloadseite](download.qmd).
 
-In dieser Anleitung exportierst du zunächst deine Varianten aus der bisherigen Arbeitsmappe und importierst sie anschließend in die neue Toolversion.[^migration] Bewahre die bisherige Arbeitsmappe auf: Sie enthält den bisherigen Bearbeitungs- und Rechenstand und hilft dir später beim Vergleich.
+Die **Projekt-Exportdatei (`.xlsx`)** dient der Übertragung. Dein laufender Arbeitsstand bleibt in der **PEXL-Arbeitsmappe (`.xlsb`)**, die du im Alltag direkt speicherst. Bewahre die bisherige Arbeitsmappe für den Vergleich der Eingaben und Ergebnisse auf.
 
 ::: {.excel-operation}
 **Wo findest du die Funktionen?** Diese Anleitung führt dich durch den Export und Import im PEXL-Menüband **klimaaktiv PEQ**, Gruppe **Projekt-Varianten**. Dort findest du [Aktuelle Eingabe speichern]{.excel-action}, [Varianten]{.excel-action} und [Projekt-Datei importieren]{.excel-action}. Die folgenden Schritte zeigen dir, wann du welchen Befehl verwendest.
@@ -34,16 +34,17 @@ Klicke in der neuen Arbeitsmappe in der Gruppe **Projekt-Varianten** auf [Projek
 
 ![In der neuen Arbeitsmappe startest du die Übernahme mit „Projekt-Datei importieren“.](illustrations/migration/import.png){#fig-migration-import fig-alt="Excel-Menüband mit hervorgehobener Schaltfläche Projekt-Datei importieren in der Gruppe Projekt-Varianten."}
 
-### Projektvarianten und PV-Profile auswählen
 
-Im Dialog **Projekt-Import: Varianten Wählen** entscheidest du, welche Varianten aus der Exportdatei übernommen werden sollen. Markiere die gewünschten Einträge und klicke auf [Nur ausgewählte Varianten importieren]{.excel-action}. Möchtest du den gesamten Inhalt der Variantenliste übernehmen, wähle [Alle importieren]{.excel-action}.
+### Projektvarianten und PV-Profile auswählen {#select-import}
 
-Wenn der Dialog **PV-Import: Varianten wählen** erscheint, kannst du auch die angebotenen PV-Profile auswählen. Übernimm die Profile, die dein Projekt benötigt, oder verwende [Alle importieren]{.excel-action}, wenn du die gesamte angebotene Auswahl mitnehmen möchtest. Prüfe nach dem Import die Zuordnung der Profile zu deinen Projektvarianten.
+Setze im Dialog **Projekt-Import: Varianten wählen** Häkchen bei den gewünschten Varianten. **Alle** wählt sämtliche Einträge, **Keine** hebt die Auswahl auf; **Auswahl umkehren** tauscht ausgewählte und nicht ausgewählte Einträge. Prüfe den Auswahlzähler und bestätige mit **OK**. Die bloße Hervorhebung einer Zeile genügt nicht.
+
+Wenn **PV-Import: Varianten wählen** erscheint, wähle die benötigten **PV-Profile** auf dieselbe Weise und bestätige mit **OK**. Die Liste enthält Profile, auch wenn der Titel von Varianten spricht. Prüfe anschließend ihre Zuordnung zu den importierten Projektvarianten. **Abbrechen** beendet den jeweiligen Auswahldialog ohne Bestätigung.
 
 ::: {layout-ncol=2}
-![Projektvarianten auswählen: Die markierten Einträge werden mit „Nur ausgewählte Varianten importieren“ übernommen.](illustrations/migration/import-auswahl.png){#fig-migration-import-auswahl fig-alt="Dialog Projekt-Import mit einer Variantenliste, zwei markierten Einträgen und den Schaltflächen Alle importieren sowie Nur ausgewählte Varianten importieren."}
+![Projektvarianten: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK.](illustrations/variants/project-import.svg){width=350}
 
-![PV-Profile übernehmen: Wähle die benötigten Einträge oder importiere alle angebotenen Profile.](illustrations/migration/import-pv.png){#fig-migration-import-pv fig-alt="Dialog PV-Import mit einer Liste von PV-Profilen und den Schaltflächen Alle importieren sowie Nur ausgewählte Varianten importieren."}
+![PV-Profile: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK.](illustrations/variants/pv-import.svg){width=350}
 :::
 
 ### Den Import abschließen

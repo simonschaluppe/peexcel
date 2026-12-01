@@ -4,9 +4,13 @@ title: "Varianten verwalten"
 
 Ein Projekt kann mehrere Varianten beziehungsweise Szenarien enthalten. Varianten speichern Eingabekonfigurationen, die einzeln geladen, bearbeitet und erneut berechnet werden. Der Ablauf ist **Anlegen / Definieren → Speichern / Laden → Simulieren → Vergleichen**.
 
-::: {.excel-path}
-**Menüband:** klimaaktiv PEQ → Projekt-Varianten → [Aktuelle Eingabe speichern]{.excel-action} / [Varianten]{.excel-action}
-:::
+Die folgenden Ribbon-Ausschnitte zeigen die bereits auf der [Orientierungsseite](excel-navigation.qmd#menueband) eingeordneten Bedienelemente. In älteren Versionen heißen die Befehle teilweise anders; die Zuordnung steht jeweils beim Arbeitsschritt.
+
+## Gemeinsam genutzte Daten und gespeicherte Ergebnisse {#gemeinsame-daten}
+
+Projekte gruppieren Varianten innerhalb deiner [Arbeitsmappe](excel-overview.qmd). Profile und Katalogeinträge können dabei gemeinsam genutzt werden. Eine gespeicherte Variante enthält keine eigene historische Kopie dieser Datengrundlagen.
+
+Änderst du einen gemeinsam verwendeten Eintrag, wirken die Änderungen bei der nächsten Berechnung der darauf zugreifenden Varianten. Bereits gespeicherte Ergebnisse bleiben auf dem Stand ihrer letzten Simulation. **Berechne betroffene Varianten selbst erneut**, bevor du ihre Ergebnisse vergleichst oder weiterverwendest.
 
 ## Varianten gezielt vergleichen
 
@@ -14,18 +18,51 @@ Speichere zuerst einen nachvollziehbaren Referenzstand. Lege davon ausgehend Var
 
 Für einen aussagekräftigen Vergleich müssen Systemgrenze, Bezugsfläche, Zeitbasis und Bewertungsmethode zusammenpassen. Halte außerdem fest, mit welcher Toolversion und welchem Rechenstand du arbeitest. Unter [Variantenvergleich](comparison.qmd) findest du die passende Auswertung.
 
-## Variante anlegen und speichern
+## Variante anlegen und speichern {#save-variant}
+
+![Menüband: Aktuelle Variante und Variantenverwaltung. Die Befehle 6 und 10 betreffen das Speichern beziehungsweise Übernehmen von Eingaben.](illustrations/ribbon/variants.png){.manual-figure}
 
 ::: {.excel-operation}
 1. Projektname und Variantenbezeichnung festlegen. Ausgangsstand und Maßnahmenvariante eindeutig unterscheiden.
 2. Die Eingaben auf den Fachblättern festlegen und berechnen.
-3. [Aktuelle Eingabe speichern]{.excel-action} aufrufen und dem vorgesehenen Projekt zuordnen.
+3. Den passenden Speicherbefehl aufrufen: **Änderungen speichern** für die aktuelle Variante beziehungsweise **Eingabe übernehmen** in der Variantenverwaltung. Ältere Versionen verwenden **Aktuelle Eingabe speichern**.
 4. Vor dem Bestätigen prüfen, ob eine neue Variante angelegt oder eine bestehende überschrieben wird.
 :::
 
-## Gespeicherte Variante laden
+Speichere anschließend auch die Excel-Arbeitsmappe, damit der Stand auf dem Datenträger gesichert ist.
+
+
+Wenn der Dialog **Neue Variante speichern** erscheint, vergib einen Projekt- und Variantennamen:
+
+![Neue Variante speichern: 1 Projekt, 2 Variante, 3 Speichern.](illustrations/variants/save.svg){width=760}
+
+1. **Projekt:** Ein gemeinsamer Projektname gruppiert zusammengehörige Varianten, beispielsweise „Beispiel“.
+2. **Variante:** Benenne den untersuchten Stand eindeutig, etwa „Referenz“ oder „Sanierung mit Wärmepumpe“.
+3. **Variante speichern:** Bestätige die Namen. **Abbrechen** schließt den Dialog ohne diese Speicherung.
+
+## Gespeicherte Variante laden {#load-variant}
+
+![Variante über die Auswahl 5 laden; Änderungen mit Befehl 6 speichern.](illustrations/ribbon/variants.png){.manual-figure}
 
 Im Variantenmanager das Projekt und die gewünschte Variante auswählen und laden. Projekt-/Variantenname sowie die geladenen Eingaben kontrollieren; bei Änderungen oder nicht aktuellem Rechenstand neu berechnen. Noch nicht gespeicherte Änderungen vor einem Variantenwechsel sichern.
+
+
+## Varianten aus einer Projektdatei importieren {#import-variants}
+
+![Importieren: Befehl 13 in der Variantenverwaltung.](illustrations/ribbon/variants.png){.manual-figure}
+
+Öffne **Importieren** (13), in älteren Versionen **Projekt-Datei importieren**, und wähle die Projekt-Exportdatei (`.xlsx`). Im Dialog **Projekt-Import: Varianten wählen** legst du fest, welche Einträge übernommen werden.
+
+![Projektimport: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK.](illustrations/variants/project-import.svg){width=350}
+
+1. **Häkchen setzen:** Wähle die gewünschten Einträge über ihre Kontrollkästchen. Eine hervorgehobene Zeile allein ist noch nicht ausgewählt.
+2. **Auswahl steuern:** **Alle** setzt sämtliche Häkchen, **Keine** entfernt sie. **Auswahl umkehren** tauscht ausgewählte und nicht ausgewählte Einträge.
+3. **Anzahl prüfen:** Der Zähler zeigt, wie viele Einträge du ausgewählt hast.
+4. **OK:** Bestätige die Auswahl. **Abbrechen** beendet diesen Dialog ohne Bestätigung.
+
+Wenn anschließend **PV-Import: Varianten wählen** erscheint, wählst du dort die benötigten **PV-Profile**. Trotz des Fenstertitels sind das keine Projektvarianten. Die Auswahlknöpfe funktionieren genauso. Die [Migrationsanleitung](migration.qmd#select-import) zeigt beide Dialoge und die anschließende Simulation. Prüfe danach die geladenen Eingaben und die Zuordnung der Profile.
+
+Die Dialogbilder wurden vom Projektteam bereitgestellt; sie zeigen Beispielnamen. Ihre genaue Toolversion ist nicht angegeben. Beschriftungen können je nach Version abweichen.
 
 ## Weiterbearbeitung
 
