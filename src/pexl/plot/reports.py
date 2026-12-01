@@ -73,6 +73,13 @@ def render(
     else:
         raise ValueError(f"Unsupported Plotly chart type {chart_type!r} for chart {name!r}")
 
+    # Keep the legend scoped to contributions present in the selected variants.
+    for trace in fig.data:
+        if trace.y is not None and not any(
+            value is not None and math.isfinite(value) and value != 0 for value in trace.y
+        ):
+            trace.showlegend = False
+
     fig.update_layout(
         title=report.get("title") or name,
         legend=_LEGENDS[legend_position],
