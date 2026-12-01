@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Project verification – PEXL</title>
+<title>Declaration process – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./checklist.html" rel="next">
+<link href="./declaration.html" rel="next">
 <link href="./assessment-explained.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -128,10 +128,6 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./python.html"> 
 <span class="menu-text">Python</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./assessment-explained.html"> 
-<span class="menu-text">Quick Check</span></a>
-  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
@@ -154,7 +150,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./projekte-nachweisen.html">Declaration</a></li><li class="breadcrumb-item"><a href="./projekte-nachweisen.html">Project verification</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./projekte-nachweisen.html">Declaration</a></li><li class="breadcrumb-item"><a href="./projekte-nachweisen.html">Declaration process</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -210,6 +206,15 @@ ul.task-list li input[type="checkbox"] {
           </a> 
       </div>
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Project and building</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./model.html" class="sidebar-item-text sidebar-link">
@@ -218,10 +223,33 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./usage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Use parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Supply and assessment</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./hvac.html" class="sidebar-item-text sidebar-link">
@@ -242,18 +270,6 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./usage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Use parameters</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./mobility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Modelling mobility</span></a>
   </div>
@@ -264,12 +280,17 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Modelling life-cycle assessment</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./components.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Assigning components correctly</span></a>
-  </div>
-</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Projects and variants</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./variants.html" class="sidebar-item-text sidebar-link">
@@ -284,15 +305,17 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+      </ul>
+  </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
  <span class="menu-text">Analysis</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./results.html" class="sidebar-item-text sidebar-link">
@@ -331,12 +354,6 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./batch.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Automatic batch simulation</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./examples.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Examples</span></a>
   </div>
@@ -344,49 +361,49 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./assessment-explained.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick Check</span></a>
+ <span class="menu-text">Typology explorer</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true">
  <span class="menu-text">Declaration</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./projekte-nachweisen.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Project verification</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Verification preparation checklist</span></a>
+ <span class="menu-text">Declaration process</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./declaration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Verification and declaration</span></a>
+ <span class="menu-text">Preparing verification in the tool</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Verification checklist</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
  <span class="menu-text">Reference</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./glossary.html" class="sidebar-item-text sidebar-link">
@@ -403,13 +420,13 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
  <span class="menu-text">Python and automation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./python.html" class="sidebar-item-text sidebar-link">
@@ -498,13 +515,13 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
  <span class="menu-text">About the project</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./research.html" class="sidebar-item-text sidebar-link">
@@ -529,21 +546,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#three-declaration-phases" id="toc-three-declaration-phases" class="nav-link active" data-scroll-target="#three-declaration-phases">Three declaration phases</a>
-  <ul class="collapse">
-  <li><a href="#design-declaration-demonstrating-potential-and-variants" id="toc-design-declaration-demonstrating-potential-and-variants" class="nav-link" data-scroll-target="#design-declaration-demonstrating-potential-and-variants">📐 Design declaration — demonstrating potential and variants</a></li>
-  <li><a href="#completion-declaration-checking-implementation" id="toc-completion-declaration-checking-implementation" class="nav-link" data-scroll-target="#completion-declaration-checking-implementation">🏗️ Completion declaration — checking implementation</a></li>
-  <li><a href="#operational-or-monitoring-declaration-demonstrating-performance-in-use" id="toc-operational-or-monitoring-declaration-demonstrating-performance-in-use" class="nav-link" data-scroll-target="#operational-or-monitoring-declaration-demonstrating-performance-in-use">🔍 Operational or monitoring declaration — demonstrating performance in use</a></li>
-  </ul></li>
-  <li><a href="#on-the-way-reaching-the-target-in-stages" id="toc-on-the-way-reaching-the-target-in-stages" class="nav-link" data-scroll-target="#on-the-way-reaching-the-target-in-stages">🧭 “On the way” — reaching the target in stages</a></li>
-  <li><a href="#verification-process" id="toc-verification-process" class="nav-link" data-scroll-target="#verification-process">Verification process</a>
-  <ul class="collapse">
-  <li><a href="#step-1-check-minimum-requirements-and-prospects" id="toc-step-1-check-minimum-requirements-and-prospects" class="nav-link" data-scroll-target="#step-1-check-minimum-requirements-and-prospects">Step 1 — check minimum requirements and prospects</a></li>
-  <li><a href="#step-2-select-a-competence-partner" id="toc-step-2-select-a-competence-partner" class="nav-link" data-scroll-target="#step-2-select-a-competence-partner">Step 2 — select a competence partner</a></li>
-  <li><a href="#step-3-submission-and-quality-assurance" id="toc-step-3-submission-and-quality-assurance" class="nav-link" data-scroll-target="#step-3-submission-and-quality-assurance">Step 3 — submission and quality assurance</a></li>
-  </ul></li>
-  <li><a href="#participants-and-responsibilities" id="toc-participants-and-responsibilities" class="nav-link" data-scroll-target="#participants-and-responsibilities">Participants and responsibilities</a></li>
-  <li><a href="#data-quality-and-traceability" id="toc-data-quality-and-traceability" class="nav-link" data-scroll-target="#data-quality-and-traceability">Data quality and traceability</a></li>
+  <li><a href="#which-declaration-phase-applies" id="toc-which-declaration-phase-applies" class="nav-link active" data-scroll-target="#which-declaration-phase-applies">Which declaration phase applies?</a></li>
+  <li><a href="#submission-in-three-steps" id="toc-submission-in-three-steps" class="nav-link" data-scroll-target="#submission-in-three-steps">Submission in three steps</a></li>
+  <li><a href="#documents-to-prepare" id="toc-documents-to-prepare" class="nav-link" data-scroll-target="#documents-to-prepare">Documents to prepare</a></li>
+  <li><a href="#on-the-way-staged-implementation" id="toc-on-the-way-staged-implementation" class="nav-link" data-scroll-target="#on-the-way-staged-implementation">“On the way”: staged implementation</a></li>
+  <li><a href="#responsibilities-and-contact" id="toc-responsibilities-and-contact" class="nav-link" data-scroll-target="#responsibilities-and-contact">Responsibilities and contact</a></li>
   </ul>
 </nav>
     </div>
@@ -551,14 +558,14 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content">
 <div role="note" class="translation-note" aria-label="Translation information" style="max-width:80rem;margin:0.75rem auto;padding:0.5rem 1rem;font-size:0.875rem;color:#555;">
 
-English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.
+English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.
 
 </div>
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./projekte-nachweisen.html">Declaration</a></li><li class="breadcrumb-item"><a href="./projekte-nachweisen.html">Project verification</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./projekte-nachweisen.html">Declaration</a></li><li class="breadcrumb-item"><a href="./projekte-nachweisen.html">Declaration process</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Project verification</h1>
+<h1 class="title">Declaration process</h1>
 </div>
 
 
@@ -575,43 +582,15 @@ English translation · Editorial update 16 November 2026. Original screenshots, 
 </header>
 
 
-<div class="lead">
-<p>From the concept studied, through the implemented solution, to verified operation</p>
-</div>
-<p>The klimaaktiv standard can be applied at different project stages. Distinguish two questions: <strong>Which quality level is achieved in the calculation?</strong> And <strong>how robust is the underlying project status?</strong> <a href="./research.html">The standard</a> describes quality levels; the declaration phase identifies the stage of verification.</p>
-<section id="three-declaration-phases" class="level2">
-<h2 class="anchored" data-anchor-id="three-declaration-phases">Three declaration phases</h2>
-<p>Verification can take place during design, after completion and using measured operational data. As the project progresses, the data basis and the declaration’s significance change.</p>
-<div id="fig-deklarationsphasen" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-deklarationsphasen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../illustrations/declaration/deklarationen.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Declaration according to project status: design, completion and operation, with increasing availability of as-built and measured data."><img src="../illustrations/declaration/deklarationen.svg" class="img-fluid figure-img" style="width:100.0%"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deklarationsphasen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Declaration according to project status: design, completion and operation, with increasing availability of as-built and measured data.
-</figcaption>
+<p>The <strong>quality level</strong> describes the energy and GHG requirements achieved. The <strong>declaration phase</strong> identifies the evidence available: design, completed construction or monitored operation. State both when describing a project.</p>
+<section id="which-declaration-phase-applies" class="level2">
+<h2 class="anchored" data-anchor-id="which-declaration-phase-applies">Which declaration phase applies?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/declaration/deklarationen.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Declaration phases and their evidence base."><img src="../illustrations/declaration/deklarationen.svg" class="full-figure img-fluid figure-img" alt="Declaration phases and their evidence base."></a></p>
+<figcaption>Declaration phases and their evidence base.</figcaption>
 </figure>
 </div>
-<section id="design-declaration-demonstrating-potential-and-variants" class="level3">
-<h3 class="anchored" data-anchor-id="design-declaration-demonstrating-potential-and-variants">📐 Design declaration — demonstrating potential and variants</h3>
-<p>A <strong>design declaration</strong> recognises a well-founded investigation of a district concept. It shows <strong>under which planning, technical and organisational conditions</strong> a target quality level could be achieved. Especially early on, it supports what-if questions: How much PV area would be needed? Which heat supply or mobility measures would make the difference? How strongly do construction types affect the GHG balance?</p>
-<p>The studied variant <strong>does not have to be implemented exactly as assessed</strong>. A design declaration is neither a commitment to build that variant nor proof of subsequent actual performance. What matters is a sufficiently detailed, traceable investigation and transparent identification of assumptions and dependencies.</p>
-</section>
-<section id="completion-declaration-checking-implementation" class="level3">
-<h3 class="anchored" data-anchor-id="completion-declaration-checking-implementation">🏗️ Completion declaration — checking implementation</h3>
-<p>The <strong>completion declaration</strong> assesses the <strong>district actually built or refurbished</strong>. Compare design measures with the as-built state: envelope, installed heat generation, available PV areas and capacities, storage, charging infrastructure and implemented mobility services.</p>
-<p>Document deviations from earlier variants and reassess them where relevant to the balance. The basis is evidenced construction and the resulting calculated target achievement, not merely the original design result.</p>
-</section>
-<section id="operational-or-monitoring-declaration-demonstrating-performance-in-use" class="level3">
-<h3 class="anchored" data-anchor-id="operational-or-monitoring-declaration-demonstrating-performance-in-use">🔍 Operational or monitoring declaration — demonstrating performance in use</h3>
-<p>The <strong>operational declaration</strong> supplements model-based assessment with <strong>measured operational data</strong> from at least one year of monitoring. Compare energy imports, generation and feed-in, and further flows and operating conditions where measurable and relevant to the quality level, with assessment assumptions.</p>
-<p>Sound interpretation considers weather, occupancy, changes in use and technical-system availability. Monitoring identifies differences between predicted and actual performance. It does not replace assessment of life-cycle or mobility emissions that cannot be measured directly.</p>
-<div id="tbl-deklarationsphasen" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-deklarationsphasen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Assessment basis and significance of declaration phases.
-</figcaption>
-<div aria-describedby="tbl-deklarationsphasen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -621,121 +600,64 @@ Table&nbsp;1: Assessment basis and significance of declaration phases.
 <thead>
 <tr class="header">
 <th>Phase</th>
-<th>Assessment basis</th>
-<th>What the declaration establishes</th>
+<th>Evidence</th>
+<th>What it establishes</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>📐 <strong>Design</strong></td>
-<td>District concept, technical assumptions and investigated variants</td>
-<td>Conditions under which a quality level is achievable</td>
+<td>Design</td>
+<td>Documented concept and calculated variants</td>
+<td>Conditions under which the intended quality level can be reached</td>
 </tr>
 <tr class="even">
-<td>🏗️ <strong>Completion</strong></td>
-<td>Evidenced construction and updated calculation</td>
-<td>Whether the implemented project meets requirements</td>
+<td>Completion</td>
+<td>Verified as-built measures and updated calculation</td>
+<td>Whether the completed project meets the requirements</td>
 </tr>
 <tr class="odd">
-<td>🔍 <strong>Operation / monitoring</strong></td>
-<td>Measurements and documented operating conditions</td>
-<td>The extent to which predicted performance is confirmed in operation</td>
+<td>Operation / monitoring</td>
+<td>At least one year of measurements and documented operating conditions</td>
+<td>How predicted performance compares with actual operation</td>
 </tr>
 </tbody>
 </table>
-</div>
+<p>A design declaration does not commit the project to exactly that variant. At completion, update relevant changes to the envelope, supply systems, PV, storage and mobility measures. Monitoring interpretation accounts for weather, occupancy and system availability; unmeasured life-cycle and mobility contributions still require assessment.</p>
+</section>
+<section id="submission-in-three-steps" class="level2">
+<h2 class="anchored" data-anchor-id="submission-in-three-steps">Submission in three steps</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/declaration/ihr_weg_zum_peq.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Route from initial assessment to submission and quality assurance."><img src="../illustrations/declaration/ihr_weg_zum_peq.svg" class="full-figure img-fluid figure-img" alt="Route from initial assessment to submission and quality assurance."></a></p>
+<figcaption>Route from initial assessment to submission and quality assurance.</figcaption>
 </figure>
 </div>
-<div class="callout callout-style-simple callout-warning callout-titled" title="Caution">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Caution
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Quality level</strong> describes the scope of energy and GHG requirements met. <strong>Declaration phase</strong> indicates whether assessment uses design assumptions, actual construction or measured operation. These are independent and must be reported together.</p>
-</div>
-</div>
+<ol type="1">
+<li><strong>Check feasibility:</strong> Discuss minimum requirements, objectives and timetable with the Plus-Energy District contact point. The initial programme assessment is distinct from this website’s <a href="./assessment-explained.html">building-typology explorer</a>.</li>
+<li><strong>Prepare the project:</strong> With a competence partner, define boundaries, variants, data sources and the scope of support. Prepare the calculation and supporting evidence.</li>
+<li><strong>Submit for review:</strong> Submit results and documents to the expert panel. Address questions and document accepted changes before declaration.</li>
+</ol>
 </section>
+<section id="documents-to-prepare" class="level2">
+<h2 class="anchored" data-anchor-id="documents-to-prepare">Documents to prepare</h2>
+<p>Keep project boundaries, areas, the selected variant, tool version, input sources and calculation results together. Distinguish assumptions, project calculations, verified as-built data and measurements. Document dependencies on measures not yet secured.</p>
+<p><a href="./declaration.html">Prepare verification in the tool</a> · <a href="./checklist.html">Final checklist</a></p>
 </section>
-<section id="on-the-way-reaching-the-target-in-stages" class="level2">
-<h2 class="anchored" data-anchor-id="on-the-way-reaching-the-target-in-stages">🧭 “On the way” — reaching the target in stages</h2>
-<p>Not every district meets all requirements for its intended quality level <strong>at the time of verification</strong>. Particularly in existing districts or phased development, important measures may take effect later.</p>
-<p>The declaration <strong>“Auf dem Weg zum Plus-Energie-Quartier”</strong> (“On the way to a positive energy district”) accounts for such pathways where later achievement within the intended period can be demonstrated plausibly. The concept provides a period of up to five years.</p>
-<p>Distinguish a general intention from a <strong>technically and temporally credible implementation pathway</strong>. Suitable evidence may include:</p>
-<ul>
-<li><strong>Reserved PV areas:</strong> secured roof or façade areas, including load capacity, shading, cable routes and future connection.</li>
-<li><strong>Prepared energy flexibility:</strong> metering, control and communication infrastructure plus an implementable control concept.</li>
-<li><strong>Technical provisions:</strong> conduits, space, routes or electrical connection reserves for expansion.</li>
-<li><strong>Traceable stages:</strong> specific measures, responsibilities, prerequisites and implementation dates.</li>
-</ul>
-<p>Such a pathway <strong>does not prove a quality level has already been achieved</strong>. Present the current state and intended complete achievement separately.</p>
-<p>GHG assessment must also include emissions before later implementation and additional manufacturing emissions of the measures. A good future result does not undo emissions already incurred.</p>
-<p>See <a href="./climate.html">LCA</a> for refurbishment and life-cycle assessment.</p>
-<div class="declaration-note">
-<p><strong>Declaration:</strong> Binding conditions for “On the way”, particularly deadlines, evidence and quality-level assignment, follow the applicable declaration requirements.</p>
-</div>
+<section id="on-the-way-staged-implementation" class="level2">
+<h2 class="anchored" data-anchor-id="on-the-way-staged-implementation">“On the way”: staged implementation</h2>
+<p>For existing districts or phased development, the concept allows a credible path to the target within up to five years. Document the present state separately from the intended quality level. Required evidence may include reserved PV areas, prepared control infrastructure, connection or space reserves, and a schedule with responsibilities and prerequisites.</p>
+<p>Include emissions before implementation and the embodied impacts of later measures. Applicable deadlines and eligibility follow the current declaration requirements. <a href="./climate.html">Life-cycle assessment</a>.</p>
 </section>
-<section id="verification-process" class="level2">
-<h2 class="anchored" data-anchor-id="verification-process">Verification process</h2>
-<p>A network of the contact point, competence partners and expert panel supports the path to klimaaktiv recognition. For project owners, the process has three steps.</p>
-<div id="fig-weg-zum-peq" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-weg-zum-peq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../illustrations/declaration/ihr_weg_zum_peq.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Your path to a positive energy district: initial minimum-requirement checks, selection of professional project support, submission and quality assurance."><img src="../illustrations/declaration/ihr_weg_zum_peq.svg" class="img-fluid figure-img" style="width:100.0%"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-weg-zum-peq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Your path to a positive energy district: initial minimum-requirement checks, selection of professional project support, submission and quality assurance.
-</figcaption>
+<section id="responsibilities-and-contact" class="level2">
+<h2 class="anchored" data-anchor-id="responsibilities-and-contact">Responsibilities and contact</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/declaration/programmteam.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Programme participants and their responsibilities."><img src="../illustrations/declaration/programmteam.svg" class="full-figure img-fluid figure-img" alt="Programme participants and their responsibilities."></a></p>
+<figcaption>Programme participants and their responsibilities.</figcaption>
 </figure>
 </div>
-<section id="step-1-check-minimum-requirements-and-prospects" class="level3">
-<h3 class="anchored" data-anchor-id="step-1-check-minimum-requirements-and-prospects">Step 1 — check minimum requirements and prospects</h3>
-<p>First clarify the project’s basic prerequisites and prospects of a successful declaration. A <strong>PED Quick Check</strong> can provide an initial assessment.</p>
-<p>Discuss possible concept adjustments, outstanding requirements and a suitable timetable. The <strong>Anlaufstelle Plus-Energie-Quartiere</strong> contact point supports this initial orientation.</p>
-</section>
-<section id="step-2-select-a-competence-partner" class="level3">
-<h3 class="anchored" data-anchor-id="step-2-select-a-competence-partner">Step 2 — select a competence partner</h3>
-<p>Project owners can select a <strong>klimaaktiv competence partner</strong> for detailed work.</p>
-<p>Together, define project scope, boundaries, variants and the services required. These may include data collection, calculation, technical advice and preparation of declaration documents.</p>
-<p>Competence partners support application of the standard and traceable preparation of evidence.</p>
-</section>
-<section id="step-3-submission-and-quality-assurance" class="level3">
-<h3 class="anchored" data-anchor-id="step-3-submission-and-quality-assurance">Step 3 — submission and quality assurance</h3>
-<p>Once project support is complete, submit the required results and documents for professional review.</p>
-<p>The <strong>klimaaktiv expert panel</strong> checks verification and may ask about assumptions, calculations or evidence. Successful review leads to the corresponding declaration or recognition.</p>
-<p>Quality assurance supports technical plausibility, traceability and consistent application of the standard.</p>
-</section>
-</section>
-<section id="participants-and-responsibilities" class="level2">
-<h2 class="anchored" data-anchor-id="participants-and-responsibilities">Participants and responsibilities</h2>
-<p>Verification is embedded in the klimaaktiv settlements and districts programme. Participants have different, coordinated roles.</p>
-<div id="fig-programmteam" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-programmteam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../illustrations/declaration/programmteam.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: The klimaaktiv programme team: contact point, settlements and districts team, competence partners and expert panel, working with project owners and technical designers."><img src="../illustrations/declaration/programmteam.svg" class="img-fluid figure-img" style="width:100.0%"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-programmteam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: The klimaaktiv programme team: contact point, settlements and districts team, competence partners and expert panel, working with project owners and technical designers.
-</figcaption>
-</figure>
-</div>
-<ul>
-<li><strong>PED contact point:</strong> initial information, advice on applicability and verification questions.</li>
-<li><strong>klimaaktiv settlements and districts:</strong> programme coordination and support for quality-assurance and advisory structures.</li>
-<li><strong>klimaaktiv competence partners:</strong> project advice, assessment and support preparing evidence.</li>
-<li><strong>klimaaktiv expert panel:</strong> technical quality assurance and review of submitted results.</li>
-<li><strong>Project owners and technical designers:</strong> project development, data provision, implementation and evidence documentation.</li>
-</ul>
-<p>Cooperation should enable traceable assessment while keeping responsibilities for design, calculation and quality assurance distinct.</p>
-</section>
-<section id="data-quality-and-traceability" class="level2">
-<h2 class="anchored" data-anchor-id="data-quality-and-traceability">Data quality and traceability</h2>
-<p>Verification combines architecture, building physics, building services, mobility planning and LCA. For influential inputs, identify <strong>reference assumptions</strong>, <strong>project-specific calculations</strong>, <strong>confirmed as-built information</strong> or <strong>measurements</strong>. Make dependencies on unsecured measures visible.</p>
-<p>Keep district boundary, uses, area references and assessment version consistent in variant comparisons. If these change, identify their effects on demand, context factors and allocated budgets.</p>
+<p>The contact point provides initial guidance; competence partners support project assessment and evidence preparation. The programme team coordinates the process and the expert panel reviews submissions. Project owners and designers provide the data and implement the measures.</p>
+<p><a href="./download.html">Programme information and supporting documents</a> · <a href="./about.html">Contact</a></p>
 
 
 </section>
@@ -1209,13 +1131,13 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./assessment-explained.html" class="pagination-link" aria-label="Quick Check">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Quick Check</span>
+      <a href="./assessment-explained.html" class="pagination-link" aria-label="Typology explorer">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Typology explorer</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./checklist.html" class="pagination-link" aria-label="Verification preparation checklist">
-        <span class="nav-page-text">Verification preparation checklist</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./declaration.html" class="pagination-link" aria-label="Preparing verification in the tool">
+        <span class="nav-page-text">Preparing verification in the tool</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

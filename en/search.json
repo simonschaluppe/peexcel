@@ -4,34 +4,11 @@
     "href": "variants.html",
     "title": "Managing variants",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nA project can contain multiple variants or scenarios. Variants store input configurations that can be loaded, edited and recalculated individually. The workflow is create/define → save/load → simulate → compare.\nThe ribbon excerpts below use the controls described on the orientation page. Older versions use different command names; each step notes the corresponding labels.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nA project can contain multiple variants or scenarios. Variants store input configurations that can be loaded, edited and recalculated individually. The workflow is create/define → save/load → simulate → compare.\nThe ribbon excerpts below use the controls described on the orientation page. Older versions use different command names; each step notes the corresponding labels.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Managing variants"
-    ]
-  },
-  {
-    "objectID": "variants.html#shared-data",
-    "href": "variants.html#shared-data",
-    "title": "Managing variants",
-    "section": "Shared data and saved results",
-    "text": "Shared data and saved results\nProjects group variants within your workbook. Profiles and catalogue entries can be shared. A saved variant does not contain its own historical copy of these data.\nWhen you edit a shared entry, the changes take effect the next time a variant using it is calculated. Saved results retain the state of their last simulation. Recalculate affected variants yourself before comparing or reusing their results.",
-    "crumbs": [
-      "Getting started",
-      "Modelling",
-      "Managing variants"
-    ]
-  },
-  {
-    "objectID": "variants.html#comparing-variants-deliberately",
-    "href": "variants.html#comparing-variants-deliberately",
-    "title": "Managing variants",
-    "section": "Comparing variants deliberately",
-    "text": "Comparing variants deliberately\nFirst save a traceable reference. Create variants changing individual parameters or related measures, such as PV sizing or heat supply. This helps identify which change causes a difference.\nMeaningful comparison requires aligned boundaries, reference areas, time bases and methods. Record tool version and calculation state. See variant comparison for evaluation.",
-    "crumbs": [
-      "Getting started",
-      "Modelling",
+      "Projects and variants",
       "Managing variants"
     ]
   },
@@ -44,6 +21,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Managing variants"
     ]
   },
@@ -52,10 +30,11 @@
     "href": "variants.html#load-variant",
     "title": "Managing variants",
     "section": "Loading a saved variant",
-    "text": "Loading a saved variant\n\n\n\nSelect a variant with control 5; save changes with control 6.\n\n\nSelect the project and variant in the manager and load it. Check names and loaded inputs; recalculate after changes or if results are out of date. Save unsaved changes before switching variants.",
+    "text": "Loading a saved variant\nSelect the project and variant in the manager and load it. Check names and loaded inputs; recalculate after changes or if results are out of date. Save unsaved changes before switching variants.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Managing variants"
     ]
   },
@@ -64,10 +43,50 @@
     "href": "variants.html#import-variants",
     "title": "Managing variants",
     "section": "Importing variants from a project file",
-    "text": "Importing variants from a project file\n\n\n\nImport: control 13 in variant management.\n\n\nChoose Importieren (13; import), called Projekt-Datei importieren in older versions, and select the project export file (.xlsx). In Projekt-Import: Varianten wählen, choose the entries to import.\n\n\n\nProject import: 1 checkboxes, 2 selection controls, 3 selection count, 4 OK.\n\n\n\nTick checkboxes: select the required entries. Highlighting a row alone does not select it.\nControl selection: Alle selects all entries; Keine clears the selection. Auswahl umkehren reverses which entries are selected.\nCheck the count: the counter shows how many entries are selected.\nOK: confirm your selection. Abbrechen cancels this dialog without confirming.\n\nIf PV-Import: Varianten wählen appears next, select the required PV profiles. Despite the dialog title, these are not project variants. The selection controls work the same way. The migration guide shows both dialogs and the subsequent simulation. Afterwards, check imported inputs and profile assignments.\nThe dialog screenshots were supplied by the project team and show example names. Their exact tool version was not specified. Labels may differ between versions.",
+    "text": "Importing variants from a project file\nChoose Importieren (13; import), called Projekt-Datei importieren in older versions, and select the project export file (.xlsx). In Projekt-Import: Varianten wählen, choose the entries to import.\n\n\n\nProject import: 1 checkboxes, 2 selection controls, 3 selection count, 4 OK.\n\n\n\nTick checkboxes: select the required entries. Highlighting a row alone does not select it.\nControl selection: Alle selects all entries; Keine clears the selection. Auswahl umkehren reverses which entries are selected.\nCheck the count: the counter shows how many entries are selected.\nOK: confirm your selection. Abbrechen cancels this dialog without confirming.\n\nIf PV-Import: Varianten wählen appears next, select the required PV profiles. Despite the dialog title, these are not project variants. The selection controls work the same way. The migration guide shows both dialogs and the subsequent simulation. Afterwards, check imported inputs and profile assignments.\nThe dialog screenshots were supplied by the project team and show example names. Their exact tool version was not specified. Labels may differ between versions.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
+      "Managing variants"
+    ]
+  },
+  {
+    "objectID": "variants.html#shared-data",
+    "href": "variants.html#shared-data",
+    "title": "Managing variants",
+    "section": "Shared data and saved results",
+    "text": "Shared data and saved results\nProjects group variants within your workbook. Profiles and catalogue entries can be shared. A saved variant does not contain its own historical copy of these data.\nWhen you edit a shared entry, the changes take effect the next time a variant using it is calculated. Saved results retain the state of their last simulation. Recalculate affected variants yourself before comparing or reusing their results.",
+    "crumbs": [
+      "Getting started",
+      "Modelling",
+      "Projects and variants",
+      "Managing variants"
+    ]
+  },
+  {
+    "objectID": "variants.html#comparing-variants-deliberately",
+    "href": "variants.html#comparing-variants-deliberately",
+    "title": "Managing variants",
+    "section": "Comparing variants deliberately",
+    "text": "Comparing variants deliberately\nFirst save a traceable reference. Create variants changing individual parameters or related measures, such as PV sizing or heat supply. This helps identify which change causes a difference.\nMeaningful comparison requires aligned boundaries, reference areas, time bases and methods. Record tool version and calculation state. See variant comparison for evaluation.",
+    "crumbs": [
+      "Getting started",
+      "Modelling",
+      "Projects and variants",
+      "Managing variants"
+    ]
+  },
+  {
+    "objectID": "variants.html#batch",
+    "href": "variants.html#batch",
+    "title": "Managing variants",
+    "section": "Calculating multiple variants",
+    "text": "Calculating multiple variants\nWhere in PEXL? Sheet Scen. Prepare the required variants, then calculate them together.\n\nWorkflow\n\nCreate and save variants with clear names and documented questions.\nAssemble the batch variants on Scen.\nInvoke Simulieren. The tool checks selections and estimates calculation time.\nConfirm successful checks and start, or cancel.\nReview calculation status and errors; associate results with variants.\nEvaluate calculated variants in comparison or Python.\n\nDocument inputs, tool version and calculation status together.\nSource: Training, slide 33: batch simulation (German).\n\n\nAutomating with Python\nBatch simulation with Python (German) demonstrates pexl.batch.run_batch: select scenarios from SCEN or a CSV/Excel list, save annual results, resume jobs and optionally export hourly values.",
+    "crumbs": [
+      "Getting started",
+      "Modelling",
+      "Projects and variants",
       "Managing variants"
     ]
   },
@@ -80,6 +99,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Managing variants"
     ]
   },
@@ -88,10 +108,11 @@
     "href": "systems.html",
     "title": "Storage and flexibility",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nEnergy flexibility connects the timing of renewable energy availability with district operation. Local PV surpluses and external flexibility signals can enable additional conditioning and storage charging. Minimum-demand coverage and flexible additional supply remain separate quantities.\nFlexible conditioning can shift energy uptake to hours with renewable surpluses or lower primary-energy and CO₂ factors. Preheating in winter and precooling in summer can also increase heat exchange with the surroundings and thus energy demand. Evaluate energy quantity, timing and assessment together.\nUser flexibility here means accepting temporary deviations from heating and cooling setpoints. The configured comfort band limits these deviations; assess possible comfort effects for the project.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nEnergy flexibility connects the timing of renewable energy availability with district operation. Local PV surpluses and external flexibility signals can enable additional conditioning and storage charging. Minimum-demand coverage and flexible additional supply remain separate quantities.\nFlexible conditioning can shift energy uptake to hours with renewable surpluses or lower primary-energy and CO₂ factors. Preheating in winter and precooling in summer can also increase heat exchange with the surroundings and thus energy demand. Evaluate energy quantity, timing and assessment together.\nUser flexibility here means accepting temporary deviations from heating and cooling setpoints. The configured comfort band limits these deviations; assess possible comfort effects for the project.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Storage and flexibility"
     ]
   },
@@ -104,6 +125,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Storage and flexibility"
     ]
   },
@@ -116,6 +138,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Storage and flexibility"
     ]
   },
@@ -128,6 +151,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Storage and flexibility"
     ]
   },
@@ -140,6 +164,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Storage and flexibility"
     ]
   },
@@ -152,6 +177,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Storage and flexibility"
     ]
   },
@@ -164,6 +190,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Storage and flexibility"
     ]
   },
@@ -176,6 +203,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Storage and flexibility"
     ]
   },
@@ -184,7 +212,7 @@
     "href": "simulation-variables.html",
     "title": "Simulation variables and parameters",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nThe version selector applies jointly to IN, OUT, SIM and presets. Choose your PEXL tool version. Search and domain filters work independently within each section.\nIN: Inputs · OUT: Results · SIM: Time series · Preset finder\nIN contains inputs and derived input quantities, OUT results and auxiliary quantities. SIM documents time-resolved simulation variables and recorded formulas. SIM identifiers are the column names of the Excel table SIM. These are definitions, not calculated project values. A missing unit does not mean dimensionless. A definition does not guarantee that every export contains that variable.\nMetadaten anzeigen (show metadata) reveals assignments, descriptions, formulas and cell references where recorded. Workbook labels and catalogue controls retain the original German wording. Find variables using the Excel Name Box.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nThe version selector applies jointly to IN, OUT, SIM and presets. Choose your PEXL tool version. Search and domain filters work independently within each section.\nIN: Inputs · OUT: Results · SIM: Time series · Preset finder\nIN contains inputs and derived input quantities, OUT results and auxiliary quantities. SIM documents time-resolved simulation variables and recorded formulas. SIM identifiers are the column names of the Excel table SIM. These are definitions, not calculated project values. A missing unit does not mean dimensionless. A definition does not guarantee that every export contains that variable.\nMetadaten anzeigen (show metadata) reveals assignments, descriptions, formulas and cell references where recorded. Workbook labels and catalogue controls retain the original German wording. Find variables using the Excel Name Box.",
     "crumbs": [
       "Getting started",
       "Reference",
@@ -220,7 +248,7 @@
     "href": "research.html",
     "title": "Methodology and research",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nPEXL implements the klimaaktiv standard for climate-neutral positive energy districts in a calculation and verification tool. The standard defines quantitative primary-energy and greenhouse-gas requirements for buildings and districts. Scientific foundations, target derivation and accounting rules are detailed in the online background report (German).\nPEXL combines building operation, hourly energy flows, renewable generation, location-specific mobility, life-cycle emissions and context factors in an integrated assessment model. It supports design variants, quantitative assessment of target achievement and traceable verification.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nPEXL implements the klimaaktiv standard for climate-neutral positive energy districts in a calculation and verification tool. The standard defines quantitative primary-energy and greenhouse-gas requirements for buildings and districts. Scientific foundations, target derivation and accounting rules are detailed in the online background report (German).\nPEXL combines building operation, hourly energy flows, renewable generation, location-specific mobility, life-cycle emissions and context factors in an integrated assessment model. It supports design variants, quantitative assessment of target achievement and traceable verification.",
     "crumbs": [
       "Getting started",
       "About the project",
@@ -268,10 +296,11 @@
     "href": "pv.html",
     "title": "PV inputs",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nHow much of your local PV generation can the district use itself? PEXL connects hourly generation with electricity demand, storage charging and grid feed-in. Investigate how system size and timing affect supply. For an initial model, size PV using roof area. For a specific system design, use your own externally simulated generation profile.\nThe Seestadt Aspern example and its executable analysis notebook (German) show seasonal profiles and hourly PV use, grid imports and exports. They help identify the timing of surpluses and questions for further investigation; the selected export channels do not constitute a complete connection-capacity or grid-capacity assessment.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nPEXL links hourly PV generation with demand, storage charging and grid feed-in. For initial variants, size the system from the roof area; for a specific design, import an externally calculated hourly generation profile.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "PV inputs"
     ]
   },
@@ -284,6 +313,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "PV inputs"
     ]
   },
@@ -296,6 +326,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "PV inputs"
     ]
   },
@@ -304,10 +335,11 @@
     "href": "pv.html#importing-pv-profiles-from-a-project-file",
     "title": "PV inputs",
     "section": "Importing PV profiles from a project file",
-    "text": "Importing PV profiles from a project file\nWhen importing a project file, PV-Import: Varianten wählen may appear. Tick the required profiles and confirm with OK. The migration guide shows the dialog and explains its selection controls.\nThis step transfers previously exported profiles. Entering an externally simulated hourly series on the PV-Import sheet is described above under Detailed input. After importing, check profile selection, scaling and loss factors, then recalculate affected variants.\nThe screenshots come from a supplied development version and show example values. Click to enlarge.1\nWeather data · Storage and flexibility · PV LCA and assessment boundary",
+    "text": "Importing PV profiles from a project file\nWhen importing a project file, PV-Import: Varianten wählen may appear. Tick the required profiles and confirm with OK. The migration guide shows the dialog and explains its selection controls.\nThis step transfers previously exported profiles. Entering an externally simulated hourly series on the PV-Import sheet is described above under Detailed input. After importing, check profile selection, scaling and loss factors, then recalculate affected variants.\nThe screenshots come from a supplied development version and show example values. Click to enlarge.1\nWeather data · Storage and flexibility · PV LCA and assessment boundary\nSee the Aspern F7 hourly example · Analyse exported profiles with Python.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "PV inputs"
     ]
   },
@@ -320,6 +352,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "PV inputs"
     ]
   },
@@ -328,7 +361,7 @@
     "href": "presets.html",
     "title": "Quick selection with presets",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nPreset catalogue: look up standard cases and their values\nPresets simplify entering typical building configurations and technical systems. Instead of setting many parameters individually, select a related parameter package.\nThis speeds up model creation and comparison of design variants. Adapt the applied values to your project afterwards.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nPreset catalogue: look up standard cases and their values\nPresets simplify entering typical building configurations and technical systems. Instead of setting many parameters individually, select a related parameter package.\nThis speeds up model creation and comparison of design variants. Adapt the applied values to your project afterwards.",
     "crumbs": [
       "Getting started",
       "Quick selection with presets"
@@ -339,7 +372,7 @@
     "href": "presets.html#applying-a-preset",
     "title": "Quick selection with presets",
     "section": "Applying a preset",
-    "text": "Applying a preset\n\nWhere in PEXL?\n\nSave the baseline: Save the current inputs as a variant.\nSelect a preset: Choose the desired configuration in quick selection.\nCheck inputs: Review applied values on the relevant technical sheet.\nRecalculate: Run calculation and assess the affected balances on the results sheet.\nCompare variants: Save the new state and use variant comparison.\n\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nPresets can overwrite existing inputs. Save the baseline first and do not rely on Excel’s Undo function.",
+    "text": "Applying a preset\nSelect a preset, check the adopted values in the relevant sheet and recalculate. For a comparison, follow the variant workflow.\n\n\n\n\n\n\nWarningCaution\n\n\n\nPresets can overwrite current inputs. Save the original variant before selection. Check system capacities, shares and activation switches for your project.",
     "crumbs": [
       "Getting started",
       "Quick selection with presets"
@@ -383,34 +416,11 @@
     "href": "model.html",
     "title": "Modelling the district",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nPEXL connects the physical simulation of a district with assessment of its energy and climate impacts. Describe buildings, uses and supply, calculate their interactions and compare results. PV sizing, heat supply and use affect the timing of grid electricity imports. Together with the conversion factors applied, this changes operational primary-energy and greenhouse gas balances.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nPEXL connects the physical simulation of a district with assessment of its energy and climate impacts. Describe buildings, uses and supply, calculate their interactions and compare results. PV sizing, heat supply and use affect the timing of grid electricity imports. Together with the conversion factors applied, this changes operational primary-energy and greenhouse gas balances.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Modelling the district"
-    ]
-  },
-  {
-    "objectID": "model.html#inputs-simulation-analysis",
-    "href": "model.html#inputs-simulation-analysis",
-    "title": "Modelling the district",
-    "section": "Inputs → simulation → analysis",
-    "text": "Inputs → simulation → analysis\nThis overview shows where to start in Excel and where to read about the technical relationships.\n\n\n\nStep\nKey question\nExcel sheets\nStarting point\n\n\n\n\nBuildings and uses\nWhich areas, envelope properties and use profiles belong to the project?\n🏙 Quartier · 🧱 Bauphysik · 👤 use parameters\nThermal envelope\n\n\nComponents\nWhich constructions and quantities belong in LCA?\nLCA_Komponenten · ☁ THG\nComponent assignment\n\n\nSupply\nHow are heat, cooling and electricity supplied?\n🔥H · ❄K · 💧WW · 💨L · 🌞 PV\nBuilding services · Energy flows\n\n\nLocation and mobility\nWhich journeys are generated, and which charging takes place on site?\n🏙 Quartier · 🚗 mobility\nMobility\n\n\nAssessment\nWhich boundaries and budgets apply?\nPEQ · PEQ+M · KN PEQ\nDeclaration",
-    "crumbs": [
-      "Getting started",
-      "Modelling",
-      "Modelling the district"
-    ]
-  },
-  {
-    "objectID": "model.html#what-the-simulation-brings-together",
-    "href": "model.html#what-the-simulation-brings-together",
-    "title": "Modelling the district",
-    "section": "What the simulation brings together",
-    "text": "What the simulation brings together\n\nOperational energy model\nThe model connects sources, conversion, storage and uses within the district boundary. It covers space heating and cooling, domestic hot water, ventilation, auxiliary energy and user electricity. Local PV generation, storage and flexibility measures change when electricity is imported, used or exported.1\n\n\n\nDistrict energy model: sources, supply systems, storage and uses connected by energy flows.\n\n\nA heat pump couples heat supply and electricity demand; PV generation, storage and electric mobility change the remaining grid flows. External enable signals model when flexible applications may take up additional energy. Variant comparisons show the effects on grid imports, primary energy and greenhouse gas emissions under the selected assessment assumptions.\n\n\nLife-cycle assessment\nAssessing climate neutrality requires embodied emissions as well as operation. PEXL provides a simplified life-cycle balance covering construction, operation, refurbishment and the biogenic storage considered. New construction and refurbishment differ in the interventions required and remaining energy-saving potential: assess additional material-related emissions together with operational savings.\n\n\n\nLife-cycle assessment: operational energy, construction, refurbishment and biogenic storage contribute to emissions over time.\n\n\nContributions are accumulated over the study period, rather than assessed as an annual indicator in kg CO₂e/m²/year. Changing emission factors affect the total. The budget is derived from a remaining climate budget; the background report (German) explains the climate target and allocation assumptions. The LCA page explains the period, decarbonisation and accounting rules applicable to new construction and refurbishment.",
-    "crumbs": [
-      "Getting started",
-      "Modelling",
+      "Project and building",
       "Modelling the district"
     ]
   },
@@ -423,6 +433,46 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
+      "Modelling the district"
+    ]
+  },
+  {
+    "objectID": "model.html#inputs-simulation-analysis",
+    "href": "model.html#inputs-simulation-analysis",
+    "title": "Modelling the district",
+    "section": "Inputs → simulation → analysis",
+    "text": "Inputs → simulation → analysis\nThis overview shows where to start in Excel and where to read about the technical relationships.\n\n\n\nStep\nKey question\nExcel sheets\nStarting point\n\n\n\n\nBuildings and uses\nWhich areas, envelope properties and use profiles belong to the project?\n🏙 Quartier · 🧱 Bauphysik · 👤 use parameters\nThermal envelope\n\n\nComponents\nWhich constructions and quantities belong in LCA?\nLCA_Komponenten · ☁ THG\nComponent assignment\n\n\nSupply\nHow are heat, cooling and electricity supplied?\n🔥H · ❄K · 💧WW · 💨L · 🌞 PV\nBuilding services · Energy flows\n\n\nLocation and mobility\nWhich journeys are generated, and which charging takes place on site?\n🏙 Quartier · 🚗 mobility\nMobility\n\n\nAssessment\nWhich boundaries and budgets apply?\nPEQ · PEQ+M · KN PEQ\nDeclaration",
+    "crumbs": [
+      "Getting started",
+      "Modelling",
+      "Project and building",
+      "Modelling the district"
+    ]
+  },
+  {
+    "objectID": "model.html#what-the-simulation-brings-together",
+    "href": "model.html#what-the-simulation-brings-together",
+    "title": "Modelling the district",
+    "section": "What the simulation brings together",
+    "text": "What the simulation brings together\n\nOperational energy model\nThe model connects sources, conversion, storage and uses within the district boundary. It covers space heating and cooling, domestic hot water, ventilation, auxiliary energy and user electricity. Local PV generation, storage and flexibility measures change when electricity is imported, used or exported.1\n\n\n\nDistrict energy model: sources, supply systems, storage and uses connected by energy flows.\n\n\nA heat pump couples heat supply and electricity demand; PV generation, storage and electric mobility change the remaining grid flows. External enable signals model when flexible applications may take up additional energy. Variant comparisons show the effects on grid imports, primary energy and greenhouse gas emissions under the selected assessment assumptions.\n\n\nLife-cycle assessment\nConstruction, operation and credited biogenic storage contribute to the cumulative GHG balance. The LCA guide explains the original life-cycle diagram and the corresponding inputs.",
+    "crumbs": [
+      "Getting started",
+      "Modelling",
+      "Project and building",
+      "Modelling the district"
+    ]
+  },
+  {
+    "objectID": "model.html#konzeptplanung",
+    "href": "model.html#konzeptplanung",
+    "title": "Modelling the district",
+    "section": "Model scope and applications",
+    "text": "Model scope and applications\n\nAre variant comparison and sensitivity studies already available?\nYes. Save inputs as variants, calculate individually or by batch, and evaluate in variant comparison. For example, compare storage sizes and C-rates with the same building and PV system. Variants are deliberately specified; this is not automatic optimisation.\n\n\nWhat time resolution is available?\nThe annual simulation uses 8,760 hours. Daily, monthly and annual evaluations aggregate these results. A 15-minute model would require adapted input data and calculation methods; splitting an hourly value into four equal intervals adds no temporal information.\n\n\nCan grid relief be assessed?\nHourly import/export profiles and peak feed-in support comparison of district exchange. Transformer loading, voltage limits and individual feeders require an additional grid model. Lower annual imports alone do not demonstrate relief at the critical grid hour.\n\n\nHow are CO₂ savings determined?\nCompare a reference and a measure variant with the same assessment boundary. Distinguish operational and life-cycle balances, using the same factors, periods and areas. If factors or signals change, report their effects explicitly, as in the flexibility example.\n\n\nAre economics, resilience and permitting covered?\nThe results structure contains cost fields for grid import, flexible import and feed-in. This does not establish a complete investment or life-cycle cost analysis. Check tariff assumptions and output completeness for economic evaluation. Grid-outage resilience, fire safety and permitting require additional criteria and studies.\n\n\nWhat data does a use case need?\nStart with location, areas and uses, envelope properties, supply, PV, storage and mobility assumptions. Presets support initial concepts; replace key assumptions with project-specific data afterwards. Comparison with operation benefits from time-aligned measurements of consumption, generation, grid exchange and, ideally, storage states. Data interfaces distinguish concept and validation data.",
+    "crumbs": [
+      "Getting started",
+      "Modelling",
+      "Project and building",
       "Modelling the district"
     ]
   },
@@ -435,6 +485,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Modelling the district"
     ]
   },
@@ -443,7 +494,7 @@
     "href": "mobility-analysis.html",
     "title": "Analysing mobility behaviour",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nParking periods determine when EVs can absorb and supply energy. PEXL connects hourly presence and travel demand with PV, charging infrastructure and other district demand. Comparing uses and seasons shows where flexible charging is effective.\nMobility model and inputs · Excel dashboard · Flexibility",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nParking periods determine when EVs can absorb and supply energy. PEXL connects hourly presence and travel demand with PV, charging infrastructure and other district demand. Comparing uses and seasons shows where flexible charging is effective.\nMobility model and inputs · Excel dashboard · Flexibility",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -491,7 +542,7 @@
     "href": "mobility-analysis.html#evaluating-your-own-mobility-variant",
     "title": "Analysing mobility behaviour",
     "section": "Evaluating your own mobility variant",
-    "text": "Evaluating your own mobility variant\n\nWhere in PEXL?\n\nSave a reference with unchanged building, weather and PV.\nOn 🚗 Mobilität, change one assumption, such as EV share, charging power or bidirectional use. Document minimum charge levels and vehicle capacities.\nCalculate and save a separate variant.\nOn 📊 Erg Ergebnisse, check local charging, external charging, mobility demand and EV full cycles.\nOn 📈 Dashboard, open the same winter and summer periods. Assess SoC and charging flows by use together.\nOn 🔎 var Variantenvergleich, compare energy and GHG effects.\n\n\nA further comparison of mobility measures may change distance travelled. In that case, the causation-based mobility balance matters alongside charging flows.\n\n\n\n\n\n\nWarningCaution – scope and limitations\n\n\n\nThe model represents vehicle groups with average states of charge. It supports concept comparisons and investigations of the use mix. An adequate average SoC does not guarantee that every vehicle is sufficiently charged at departure. Individual charging schedules and short-term power peaks require more detailed data and models.\n\n\nPublication: Annual Hourly E-Mobility Modelling and Assessment · Indicators · Managing variants",
+    "text": "Evaluating your own mobility variant\nUse the variant-comparison workflow. Vary EV share, charging power or bidirectional use while keeping the other assumptions fixed. Compare local and external charging, driving energy, full cycles and grid demand; use the same winter and summer periods to interpret states of charge and flows.\nA further comparison of mobility measures may change distance travelled. In that case, the causation-based mobility balance matters alongside charging flows.\n\n\n\n\n\n\nWarningCaution – scope and limitations\n\n\n\nThe model represents vehicle groups with average states of charge. It supports concept comparisons and investigations of the use mix. An adequate average SoC does not guarantee that every vehicle is sufficiently charged at departure. Individual charging schedules and short-term power peaks require more detailed data and models.\n\n\nPublication: Annual Hourly E-Mobility Modelling and Assessment · Indicators · Managing variants",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -499,18 +550,11 @@
     ]
   },
   {
-    "objectID": "learn.html",
-    "href": "learn.html",
-    "title": "Documentation and learning resources",
-    "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\n\n\n\n\n\n\n\nThe verification preparation checklist organises technical documentation by task.\nGetting started · Modelling · Results · Declaration · Python tutorials\nEnglish knowledge pages retain original screenshots, workbook labels and existing interactive resources. Python tutorials and downloads remain in their original language."
-  },
-  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Designing districts for the future",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nFor professional competence partners, designers, consultants, researchers and students: PEXL combines Excel with hourly simulation, traceable assessment methods and a Python interface. Developed by the Climate-fit Buildings and Districts research group at UAS Technikum Wien."
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nFor professional competence partners, designers, consultants, researchers and students: PEXL combines Excel with hourly simulation, traceable assessment methods and a Python interface. Developed by the Climate-fit Buildings and Districts research group at UAS Technikum Wien."
   },
   {
     "objectID": "index.html#what-you-can-investigate",
@@ -545,7 +589,7 @@
     "href": "glossary.html",
     "title": "Glossary",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nKey terms for modelling, simulation and assessment with PEXL. Look up variables, parameters and presets.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nKey terms for modelling, simulation and assessment with PEXL. Look up variables, parameters and presets.",
     "crumbs": [
       "Getting started",
       "Reference",
@@ -557,7 +601,7 @@
     "href": "glossary.html#begriffe",
     "title": "Glossary",
     "section": "Terms",
-    "text": "Terms\n\nAreas, energy and boundaries\n\n\n\nTerm\nMeaning and reference quantity\nFurther reading\n\n\n\n\nNGF / NFA\nNet floor area; NFA_total is total modelled NFA. Do not compare a value per m² NFA directly with one per m² GFA.\nModel\n\n\nBGF / GFA\nGross floor area; GFA_total is modelled GFA. The indicator’s unit identifies the applicable area.\nModel\n\n\nEnergy / power\nEnergy is a quantity, e.g. kWh; power is an energy flow, e.g. kW. An hourly kWh value over exactly one hour equals mean kW, not instantaneous peak power.\nTime resolution\n\n\nSpecific annual value\nFor example kWh/(m² NFA·a): annual energy per NFA. The schema often writes kWh/m²NGFa.\nIndicators\n\n\nFinal energy\nEnergy of the carriers used within the relevant boundary, before primary-energy assessment.\nAnnual balances\n\n\nPrimary energy\nEnergy assessed using conversion factors. Note context contributions separately; final-energy kWh and primary-energy kWh are different quantities.\nAssessment\n\n\nDemand / supply\nDifferent sides of a balance; meaning depends on system and report.\nReading results\n\n\nContext factor\nMethodological contribution for density, mobility or refurbishment, not physical generation.\nStandard and method\n\n\n\n\n\nPV, flexibility and storage\n\n\n\nTerm\nMeaning and limits\nFurther reading\n\n\n\n\nPV self-consumption\nPV energy used locally; the share refers to PV generation. Direct and flexible use may be separate.\nPV\n\n\nEnergy autonomy / self-supply\nLocal PV use relative to modelled electricity demand, distinct from self-consumption share or supply security.\nIndicators\n\n\nFlexibility\nShifting flows in time within technical and use-related limits.\nAnalysis\n\n\nState of charge / SoC\nStored energy or share of available capacity. Check the variable’s representation and unit.\nSystems\n\n\nC-rate\nCharge/discharge power divided by capacity: 0.5 h⁻¹ at 20 kWh equals 10 kW.\nSystems\n\n\nRound-trip efficiency / RTE\nEnergy delivered divided by energy absorbed over a storage cycle or evaluation period. The catalogue shows the unit actually stored in the schema.\nFlexibility\n\n\nEquivalent full cycles\nEnergy throughput relative to capacity according to the indicator definition. Partial cycles may sum to one full cycle.\nAnalysis\n\n\n\n\n\nCosts and climate impact\nThe catalogue includes costs for grid import, flexible import and feed-in, plus a cost total. Existing OUT definitions are not a complete economic model. Check tariffs, signs, period and included cost components for each project. Missing schema information is explicitly identified in the variable catalogue.\n\n\n\nTerm\nMeaning and reference quantity\nFurther reading\n\n\n\n\nTHG / GWP\nGreenhouse gas impact in CO₂ equivalents; period and area reference are part of the indicator.\nClimate impact\n\n\nOperational emissions / OE\nEmissions from assessed operational flows, dependent on factors and decarbonisation pathways.\nGHG balance\n\n\nEmbodied emissions / EE\nEmissions of assessed materials, constructions and systems; included life-cycle contributions follow the method.\nLCA\n\n\nLife cycle / LCA\nAssessment over the defined period. Cumulative kg CO₂e/m² is not directly comparable with annual kg CO₂e/(m²·a).\nMethod\n\n\nDecarbonisation pathway\nChange in assumed emission factors over time.\nClimate impact\n\n\n\n\n\nFinding your way around the tool\n\n\n\n\n\n\n\nTerm\nMeaning in the workflow\n\n\n\n\nPEQ / PED\nPositive energy district with a defined boundary and quality level.\n\n\nVariant / scenario\nDocumented assumptions and associated saved results.\n\n\nThermal envelope / zone\nEnvelope: boundary of the thermally assessed space. Zone: area grouped in the thermal model.\n\n\nUser electricity\nElectricity demand arising from use; designated requirements apply to declarations.\n\n\nDeclaration value / AUDIT\nMandatory declaration value, or tool-assisted checking of relevant inputs and deviations.\n\n\nIN / OUT\nInput and result tables. OUT also contains auxiliary quantities, not only independent KPIs.\n\n\nSIM2\nHourly export, separate from OUT results. SIM definitions are available in the simulation variable catalogue.\n\n\n\nFind Excel sheets · Prepare verification\n\n\nModel assumptions and interpretation\n\n\n\n\n\n\n\nTerm\nMeaning and distinction\n\n\n\n\nBalance boundary\nDefines the locations, energy flows and processes included. Read physical flows separately from assessment credits.\n\n\nReference case\nDocumented baseline for comparisons under otherwise identical conditions.\n\n\nSensitivity\nChange in a result when an assumption is varied. It indicates parameter dependence, not a probability.\n\n\nLoad profile\nDemand or power over time. Units and time steps determine how energy is calculated.\n\n\nTime step\nCalculation interval. Hourly values do not resolve shorter power peaks within an hour.\n\n\nPreset\nNamed set of prefilled inputs. Suitability for the project still needs checking.\n\n\nNamed range\nExcel name for a cell or range, allowing access through the variable name.\n\n\nIN / OUT / SIM\nIN defines inputs and derived input quantities, OUT aggregated results, SIM time-resolved simulation quantities. Definitions are distinct from actual export contents.\n\n\n\n\n\nMobility and temporal flexibility\n\n\n\n\n\n\n\nTerm\nMeaning and distinction\n\n\n\n\nMIV\nMotorised private transport; the model approach determines the included modes and travel activity.\n\n\nPassenger-kilometres / vehicle-kilometres\nPersons transported times distance versus vehicles times distance. Conversion requires an occupancy assumption.\n\n\nDestination / origin traffic\nTrips ending / starting in the district. This does not by itself determine the charging location.\n\n\nSimultaneity factor\nUse-specific coincidence or allocation factor. Its effect depends on the relevant formula; it is not a general efficiency.\n\n\nCharging shift\nRescheduling charging within presence, power and required state-of-charge constraints. Driving energy demand remains.\n\n\nBidirectional charging / V2B\nAdditional vehicle discharge to supply the building or district, where supported by the model and settings.\n\n\nLoad-shifting potential\nEnergy that can be rescheduled under model assumptions. Battery capacity alone is insufficient: presence, charging power and minimum charge levels limit availability.\n\n\nMinimum state of charge\nLower charge threshold for the operating case. Charging requirements and discharge limits may differ.\n\n\nExternal charging\nCharging outside the district, distinct from local charging power and local PV supply.",
+    "text": "Terms\n\nAreas, energy and boundaries\n\n\n\nTerm\nMeaning and reference quantity\nFurther reading\n\n\n\n\nNGF / NFA\nNet floor area; NFA_total is total modelled NFA. Do not compare a value per m² NFA directly with one per m² GFA.\nModel\n\n\nBGF / GFA\nGross floor area; GFA_total is modelled GFA. The indicator’s unit identifies the applicable area.\nModel\n\n\nEnergy / power\nEnergy is a quantity, e.g. kWh; power is an energy flow, e.g. kW. An hourly kWh value over exactly one hour equals mean kW, not instantaneous peak power.\nTime resolution\n\n\nSpecific annual value\nFor example kWh/(m² NFA·a): annual energy per NFA. The schema often writes kWh/m²NGFa.\nIndicators\n\n\nFinal energy\nEnergy of the carriers used within the relevant boundary, before primary-energy assessment.\nAnnual balances\n\n\nPrimary energy\nEnergy assessed using conversion factors. Note context contributions separately; final-energy kWh and primary-energy kWh are different quantities.\nAssessment\n\n\nDemand / supply\nDifferent sides of a balance; meaning depends on system and report.\nReading results\n\n\nContext factor\nMethodological contribution for density, mobility or refurbishment, not physical generation.\nStandard and method\n\n\n\n\n\nPV, flexibility and storage\n\n\n\nTerm\nMeaning and limits\nFurther reading\n\n\n\n\nPV self-consumption\nPV energy used locally; the share refers to PV generation. Direct and flexible use may be separate.\nPV\n\n\nEnergy autonomy / self-supply\nLocal PV use relative to modelled electricity demand, distinct from self-consumption share or supply security.\nIndicators\n\n\nFlexibility\nShifting flows in time within technical and use-related limits.\nAnalysis\n\n\nState of charge / SoC\nStored energy or share of available capacity. Check the variable’s representation and unit.\nSystems\n\n\nC-rate\nCharge/discharge power divided by capacity: 0.5 h⁻¹ at 20 kWh equals 10 kW.\nSystems\n\n\nRound-trip efficiency / RTE\nEnergy delivered divided by energy absorbed over a storage cycle or evaluation period. The catalogue shows the unit actually stored in the schema.\nFlexibility\n\n\nEquivalent full cycles\nEnergy throughput relative to capacity according to the indicator definition. Partial cycles may sum to one full cycle.\nAnalysis\n\n\n\n\n\nCosts and climate impact\nThe catalogue includes costs for grid import, flexible import and feed-in, plus a cost total. Existing OUT definitions are not a complete economic model. Check tariffs, signs, period and included cost components for each project. Missing schema information is explicitly identified in the variable catalogue.\n\n\n\nTerm\nMeaning and reference quantity\nFurther reading\n\n\n\n\nTHG / GWP\nGreenhouse gas impact in CO₂ equivalents; period and area reference are part of the indicator.\nClimate impact\n\n\nOperational emissions / OE\nEmissions from assessed operational flows, dependent on factors and decarbonisation pathways.\nGHG balance\n\n\nEmbodied emissions / EE\nEmissions of assessed materials, constructions and systems; included life-cycle contributions follow the method.\nLCA\n\n\nLife cycle / LCA\nAssessment over the defined period. Cumulative kg CO₂e/m² is not directly comparable with annual kg CO₂e/(m²·a).\nMethod\n\n\nDecarbonisation pathway\nChange in assumed emission factors over time.\nClimate impact\n\n\n\n\n\nFinding your way around the tool\n\n\n\n\n\n\n\nTerm\nMeaning in the workflow\n\n\n\n\nPEQ / PED\nPositive energy district with a defined boundary and quality level.\n\n\nVariant / scenario\nDocumented assumptions and associated saved results.\n\n\nThermal envelope / zone\nEnvelope: boundary of the thermally assessed space. Zone: area grouped in the thermal model.\n\n\nUser electricity\nElectricity demand arising from use; designated requirements apply to declarations.\n\n\nDeclaration value / AUDIT\nMandatory declaration value, or tool-assisted checking of relevant inputs and deviations.\n\n\nSIM2\nHourly export, separate from OUT results. SIM definitions are available in the simulation variable catalogue.\n\n\n\nFind Excel sheets · Prepare verification\n\n\nModel assumptions and interpretation\n\n\n\n\n\n\n\nTerm\nMeaning and distinction\n\n\n\n\nBalance boundary\nDefines the locations, energy flows and processes included. Read physical flows separately from assessment credits.\n\n\nReference case\nDocumented baseline for comparisons under otherwise identical conditions.\n\n\nSensitivity\nChange in a result when an assumption is varied. It indicates parameter dependence, not a probability.\n\n\nLoad profile\nDemand or power over time. Units and time steps determine how energy is calculated.\n\n\nTime step\nCalculation interval. Hourly values do not resolve shorter power peaks within an hour.\n\n\nPreset\nNamed set of prefilled inputs. Suitability for the project still needs checking.\n\n\nNamed range\nExcel name for a cell or range, allowing access through the variable name.\n\n\nIN / OUT / SIM\nIN defines inputs and derived input quantities, OUT aggregated results, SIM time-resolved simulation quantities. Definitions are distinct from actual export contents.\n\n\n\n\n\nMobility and temporal flexibility\n\n\n\n\n\n\n\nTerm\nMeaning and distinction\n\n\n\n\nMIV\nMotorised private transport; the model approach determines the included modes and travel activity.\n\n\nPassenger-kilometres / vehicle-kilometres\nPersons transported times distance versus vehicles times distance. Conversion requires an occupancy assumption.\n\n\nDestination / origin traffic\nTrips ending / starting in the district. This does not by itself determine the charging location.\n\n\nSimultaneity factor\nUse-specific coincidence or allocation factor. Its effect depends on the relevant formula; it is not a general efficiency.\n\n\nCharging shift\nRescheduling charging within presence, power and required state-of-charge constraints. Driving energy demand remains.\n\n\nBidirectional charging / V2B\nAdditional vehicle discharge to supply the building or district, where supported by the model and settings.\n\n\nLoad-shifting potential\nEnergy that can be rescheduled under model assumptions. Battery capacity alone is insufficient: presence, charging power and minimum charge levels limit availability.\n\n\nMinimum state of charge\nLower charge threshold for the operating case. Charging requirements and discharge limits may differ.\n\n\nExternal charging\nCharging outside the district, distinct from local charging power and local PV supply.",
     "crumbs": [
       "Getting started",
       "Reference",
@@ -569,29 +613,18 @@
     "href": "excel-overview.html",
     "title": "Getting started with PEXL",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nPEXL is the calculation and verification tool for the klimaaktiv standard for positive energy districts. It connects building operation, energy supply, motorised private mobility and life-cycle emissions in an hourly assessment model.\nUse Excel to investigate and calculate project variants, compare their energy and greenhouse gas balances, and prepare the evidence for a declaration.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nPEXL is the calculation and verification tool for the klimaaktiv standard for positive energy districts. It connects building operation, energy supply, motorised private mobility and life-cycle emissions in an hourly assessment model.\nUse Excel to investigate and calculate project variants, compare their energy and greenhouse gas balances, and prepare the evidence for a declaration.",
     "crumbs": [
       "Getting started",
       "Getting started with PEXL"
     ]
   },
   {
-    "objectID": "excel-overview.html#your-working-file-projects-and-variants",
-    "href": "excel-overview.html#your-working-file-projects-and-variants",
+    "objectID": "excel-overview.html#five-steps-to-your-first-evaluation",
+    "href": "excel-overview.html#five-steps-to-your-first-evaluation",
     "title": "Getting started with PEXL",
-    "section": "Your working file, projects and variants",
-    "text": "Your working file, projects and variants\nYou work in a locally saved PEXL Excel file (.xlsb). It holds your working state, including project inputs, saved variants and calculation results. One workbook can contain several projects, each with several variants. Project names group related variants, such as a baseline and different renovation measures.\nTwo save operations serve different purposes:\n\nSave a variant records a named input configuration within the tool. Its associated results come from the last simulation.\nSave the Excel file saves the entire working state to disk.\n\nImport and export support exchanging variants, combining projects, moving to a new tool version and further processing with Python. For everyday work, simply save your PEXL workbook regularly.\n\n\n\nThe PEXL workbook contains inputs, projects, variants, shared data and results. Import and export transfer data between files.",
-    "crumbs": [
-      "Getting started",
-      "Getting started with PEXL"
-    ]
-  },
-  {
-    "objectID": "excel-overview.html#inputs-profiles-and-catalogues",
-    "href": "excel-overview.html#inputs-profiles-and-catalogues",
-    "title": "Getting started with PEXL",
-    "section": "Inputs, profiles and catalogues",
-    "text": "Inputs, profiles and catalogues\nAlongside individual input parameters, PEXL uses stored profiles and catalogue data, such as PV and weather profiles, construction assemblies and life-cycle assessment components. Your project inputs select which data the calculation uses.\nPEXL includes standard data. Where a function supports custom data, you can add your own profiles or catalogue entries. Several variants and projects in the same workbook can share these data. See managing variants for what happens when shared data change.",
+    "section": "Five steps to your first evaluation",
+    "text": "Five steps to your first evaluation\n\n1. Download and open the Excel tool\nDownload the current Excel tool, save it locally and open it in Microsoft Excel. Enable macros for advanced operation and variant functions. Keep an unchanged starting file for your own projects.\n\n\n2. Define the project and baseline variant\n\nWhere in PEXL? Sheet ▶ (Quick Start).\nSelect the basic project and geometry parameters. Alternatively, load a saved variant.\n\n\n\n\nQuick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements.\n\n\n\n\n3. Set the configuration\nThe ribbon overview shows where to choose presets, save variants and check verification results.\nChoose suitable presets in the corresponding red drop-down fields, for example for the envelope, heating system or PV.\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nPresets apply several related parameters together. Check whether the resulting inputs suit your project.\n\n\n\nMake project-specific changes on the relevant technical sheets.\n\n\n4. Calculate and check results\n\nWhere in PEXL?\n\nTrigger calculation with F9.\nOpen 📊 Erg (Ergebnisse) and check annual balances.\nCheck primary-energy and GHG balances.\nIf needed, use 📈 (Dashboard) for hourly evaluations.\n\n\n\n\n\n\n\n\nWarningCaution\n\n\n\n\n\nExcel performance: Select Formulas → Calculation Options → Manual to avoid automatic recalculation after each edit. Press F9 after editing and before evaluating results or exporting a variant. Until then, displayed results may be out of date. This setting applies to all open workbooks. Select Automatic in the same menu to restore automatic calculation.1\n\n\n\n\n\n5. Save and compare the variant\nSave the project state as a clearly named variant. Change individual measures, recalculate and compare results in the variant comparison.\nTwo save operations serve different purposes:\n\nSave a variant records a named input configuration within the tool. Its associated results come from the last simulation.\nSave the Excel file saves the entire working state to disk.",
     "crumbs": [
       "Getting started",
       "Getting started with PEXL"
@@ -609,11 +642,22 @@
     ]
   },
   {
-    "objectID": "excel-overview.html#five-steps-to-your-first-evaluation",
-    "href": "excel-overview.html#five-steps-to-your-first-evaluation",
+    "objectID": "excel-overview.html#your-working-file-projects-and-variants",
+    "href": "excel-overview.html#your-working-file-projects-and-variants",
     "title": "Getting started with PEXL",
-    "section": "Five steps to your first evaluation",
-    "text": "Five steps to your first evaluation\n\n1. Download and open the Excel tool\nDownload the current Excel tool, save it locally and open it in Microsoft Excel. Enable macros for advanced operation and variant functions. Keep an unchanged starting file for your own projects.\n\n\n2. Define the project and baseline variant\n\nWhere in PEXL? Sheet ▶ (Quick Start).\nSelect the basic project and geometry parameters. Alternatively, load a saved variant.\n\n\n\n\nQuick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements.\n\n\n\n\n3. Set the configuration\nThe ribbon overview shows where to choose presets, save variants and check verification results.\nChoose suitable presets in the corresponding red drop-down fields, for example for the envelope, heating system or PV.\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nPresets apply several related parameters together. Check whether the resulting inputs suit your project.\n\n\n\nMake project-specific changes on the relevant technical sheets.\n\n\n4. Calculate and check results\n\nWhere in PEXL?\n\nTrigger calculation with F9.\nOpen 📊 Erg (Ergebnisse) and check annual balances.\nCheck primary-energy and GHG balances.\nIf needed, use 📈 (Dashboard) for hourly evaluations.\n\n\n\n\n\n\n\n\nWarningCaution\n\n\n\n\n\nExcel performance: Select Formulas → Calculation Options → Manual to avoid automatic recalculation after each edit. Press F9 after editing and before evaluating results or exporting a variant. Until then, displayed results may be out of date. This setting applies to all open workbooks. Select Automatic in the same menu to restore automatic calculation.1\n\n\n\n\n\n5. Save and compare the variant\nSave the project state as a clearly named variant. Change individual measures, recalculate and compare results in the variant comparison.",
+    "section": "Your working file, projects and variants",
+    "text": "Your working file, projects and variants\nYou work in a locally saved PEXL Excel file (.xlsb). It holds your working state, including project inputs, saved variants and calculation results. One workbook can contain several projects, each with several variants. Project names group related variants, such as a baseline and different renovation measures.\nImport and export support exchanging variants, combining projects, moving to a new tool version and further processing with Python. For everyday work, simply save your PEXL workbook regularly.\n\n\n\nThe PEXL workbook contains inputs, projects, variants, shared data and results. Import and export transfer data between files.",
+    "crumbs": [
+      "Getting started",
+      "Getting started with PEXL"
+    ]
+  },
+  {
+    "objectID": "excel-overview.html#inputs-profiles-and-catalogues",
+    "href": "excel-overview.html#inputs-profiles-and-catalogues",
+    "title": "Getting started with PEXL",
+    "section": "Inputs, profiles and catalogues",
+    "text": "Inputs, profiles and catalogues\nAlongside individual input parameters, PEXL uses stored profiles and catalogue data, such as PV and weather profiles, construction assemblies and life-cycle assessment components. Your project inputs select which data the calculation uses.\nPEXL includes standard data. Where a function supports custom data, you can add your own profiles or catalogue entries. Several variants and projects in the same workbook can share these data. See managing variants for what happens when shared data change.",
     "crumbs": [
       "Getting started",
       "Getting started with PEXL"
@@ -646,7 +690,7 @@
     "href": "excel-dashboard.html",
     "title": "Excel dashboard",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nThe dashboard shows hourly energy flows and storage states. A common time window lets you examine demand, supply and storage response together. The Python scenario explorer is a separate application.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nThe dashboard shows hourly energy flows and storage states. A common time window lets you examine demand, supply and storage response together. The Python scenario explorer is a separate application.",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -742,10 +786,11 @@
     "href": "envelope.html",
     "title": "Thermal envelope and heat flows",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nThe model distinguishes an actively cooled zone and a zone without active cooling, thermally decoupled from one another.1\nSolar gains enter through windows; internal heat gains arise inside the room.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nThe model distinguishes an actively cooled zone and a zone without active cooling, thermally decoupled from one another.1\nSolar gains enter through windows; internal heat gains arise inside the room.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Thermal envelope and heat flows"
     ]
   },
@@ -758,6 +803,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Thermal envelope and heat flows"
     ]
   },
@@ -770,127 +816,80 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Thermal envelope and heat flows"
     ]
   },
   {
     "objectID": "declaration.html",
     "href": "declaration.html",
-    "title": "Verification and declaration",
+    "title": "Preparing verification in the tool",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nDeclaration values are mandatory requirements for a declaration, not technical model limits. PEXL can calculate different assumptions. Document whether a variant is exploratory or prepared for klimaaktiv verification.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nDeclaration values are mandatory requirements for a declaration, not technical model limits. PEXL can calculate different assumptions. Document whether a variant is exploratory or prepared for klimaaktiv verification.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification and declaration"
+      "Preparing verification in the tool"
     ]
   },
   {
     "objectID": "declaration.html#what-may-vary-and-what-applies-to-verification",
     "href": "declaration.html#what-may-vary-and-what-applies-to-verification",
-    "title": "Verification and declaration",
+    "title": "Preparing verification in the tool",
     "section": "What may vary, and what applies to verification?",
     "text": "What may vary, and what applies to verification?\n\n\n\n\n\n\n\n\nTopic\nFree modelling\nklimaaktiv declaration\n\n\n\n\nPV LCA\nCan be modelled\nNot included in the klimaaktiv assessment method\n\n\nHourly conversion factors\nCustom assumptions possible\nUse prescribed declaration values\n\n\nUser electricity\nAlternative assumptions possible\nUse prescribed declaration values\n\n\nInternal heat gains\nAlternative assumptions possible\nUse prescribed declaration values\n\n\n\nThese examples illustrate the principle. Specific values and fields are documented in the tool version in use and its supporting material; this page does not maintain a second value table.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification and declaration"
+      "Preparing verification in the tool"
     ]
   },
   {
     "objectID": "declaration.html#preparing-verification",
     "href": "declaration.html#preparing-verification",
-    "title": "Verification and declaration",
+    "title": "Preparing verification in the tool",
     "section": "Preparing verification",
     "text": "Preparing verification\n\nVersion and objective: Document tool version, quality level and project boundary.\nEvidence for inputs: Record sources for areas, energy certificate, weather, PV, mobility and component data.\nDeclaration values: Identify differing model assumptions and apply verification requirements.\nCalculate and check: Review results and AUDIT; address errors and notices.\nAssessment boundary: Distinguish physical flows, virtual context contributions and assessed emissions.\nSave documentation: Keep variant, export, calculation state and verification documents together.\n\nAUDIT supports quality assurance. This website performs no separate eligibility check. Official contacts in the documentation can address verification questions.\nManual · Training, slides 34–35 · Contact",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification and declaration"
+      "Preparing verification in the tool"
     ]
   },
   {
     "objectID": "declaration.html#excel-nachweise",
     "href": "declaration.html#excel-nachweise",
-    "title": "Verification and declaration",
+    "title": "Preparing verification in the tool",
     "section": "Verification sheets",
     "text": "Verification sheets\nWhere in PEXL? PEQ (positive energy district), PEQ+M (PED with mobility) and KN PEQ (climate-neutral PED).\n\nRibbon: klimaaktiv PEQ → Nachweise → PEQ im Betrieb / PEQ mit Mobilität / Klimaneutrales PEQ\n\nThe sheets summarise project value, target or budget, and difference for each boundary. PEQ covers operation; PEQ+M adds motorised private transport; KN PEQ additionally covers life-cycle GHG assessment. Outputs support verification documentation but do not replace professional review.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification and declaration"
+      "Preparing verification in the tool"
     ]
   },
   {
     "objectID": "declaration.html#qualitaetssicherung",
     "href": "declaration.html#qualitaetssicherung",
-    "title": "Verification and declaration",
+    "title": "Preparing verification in the tool",
     "section": "Quality assurance",
     "text": "Quality assurance\nFor verification, align entered areas and use shares with project documents. Also check calculated net floor areas, volumes and floor-area ratio. Document the sources so model and submitted project version can be traced.\nWhere in PEXL? AUDIT (quality assurance).\nAUDIT supports automated plausibility checks, showing deviations from predefined declaration values for the current variant. A deviation need not be a modelling error; review it for verification and justify it in the audit report. Justification alone does not replace professional acceptance of a deviation.\n\nWhere in PEXL? Save project/variant name, tool version and calculation state. Check data sources and boundaries; address AUDIT notices individually. Apply mandatory requirements or clarify deviations professionally. File results and export with verification documentation.\n\nSource: Training, slides 4 and 35 (German).",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification and declaration"
+      "Preparing verification in the tool"
     ]
   },
   {
     "objectID": "declaration.html#bilanzschema",
     "href": "declaration.html#bilanzschema",
-    "title": "Verification and declaration",
+    "title": "Preparing verification in the tool",
     "section": "Connecting system boundaries and balances",
     "text": "Connecting system boundaries and balances\nThe three levels extend the contributions assessed: PEQ in operation covers building operation and use, PEQ+M adds motorised private transport, and KN PEQ also includes embodied emissions. See methodology and research for the national allocation model.\n\n\n\nBoundaries of the three assessment levels, local energy sources and context factors. German source labels.\n\n\n\n\n\nBalance diagram: energy imports, exports, context credits and primary-energy or GHG assessment. German source labels.\n\n\nReading guide: burgundy denotes building operation and grid supply, orange mobility, green eligible flexible renewable-surplus supply, and turquoise climate-neutral assessment. The zero factor applies to the eligible surplus supply, not to all grid electricity. The illustrated 320 kg CO₂eq/m² gross floor area is the training material’s cumulative reference budget for 2025–2075; the reduction pathway to 2050 is a separate concept. See periods and budget.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification and declaration"
-    ]
-  },
-  {
-    "objectID": "components.html",
-    "href": "components.html",
-    "title": "Assigning components correctly",
-    "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nComponent assignment connects geometry, quantities and life-cycle balance. A geometric area alone is not a complete LCA assignment. Construction, boundary conditions and use must be traceable.\nThe original figure adds situations beyond the simplified sections. Click to enlarge. Source: docs/ComponentTypes.png; see training, slides 13–14 (German).",
-    "crumbs": [
-      "Getting started",
-      "Modelling",
-      "Assigning components correctly"
-    ]
-  },
-  {
-    "objectID": "components.html#project-workflow",
-    "href": "components.html#project-workflow",
-    "title": "Assigning components correctly",
-    "section": "Project workflow",
-    "text": "Project workflow\n\nAssign areas and components according to actual construction.\nDistinguish outdoor air, ground, heated and unheated adjacent spaces.\nCheck quantities and units before importing LCA properties.\nDocument unshown elements such as balconies, columns and window frames separately.\nCheck adopted component values and assessment boundary.\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nIn the second reference model, the basement ceiling separates heated from unheated space and forms the thermal boundary. The internal floor slab is also an assessed construction component but is not an external thermal boundary there. Thermal and life-cycle balances examine different properties of the same component.\n\n\n\nFurther reading: Importing LCA data · Assessing embodied emissions.",
-    "crumbs": [
-      "Getting started",
-      "Modelling",
-      "Assigning components correctly"
-    ]
-  },
-  {
-    "objectID": "components.html#excel-zuordnung",
-    "href": "components.html#excel-zuordnung",
-    "title": "Assigning components correctly",
-    "section": "Assignment in Excel",
-    "text": "Assignment in Excel\nThermal inputs: 🧱 Bauphysik → opaque and translucent components.\nLCA: ☁ THG → Baulich (construction).\n\nWhere in PEXL? Assign category, construction and quantity for external walls, windows, roof, basement ceiling/foundation and intermediate floors. Check additional construction measures, grouped measures and overall LCA input for overlap. A component outside the thermal envelope can still have relevant manufacturing emissions.\n\nLCA and Eco2soft import",
-    "crumbs": [
-      "Getting started",
-      "Modelling",
-      "Assigning components correctly"
-    ]
-  },
-  {
-    "objectID": "components.html#from-section-to-category",
-    "href": "components.html#from-section-to-category",
-    "title": "Assigning components correctly",
-    "section": "From section to category",
-    "text": "From section to category\nThe second schematic section has two heated upper storeys and an explicitly unheated basement. The selector switches between categories. The list also names categories absent from this geometry; they are not reassigned to other components.\n\nThe interactive view remains available separately in German.\nOpen component catalogue",
-    "crumbs": [
-      "Getting started",
-      "Modelling",
-      "Assigning components correctly"
+      "Preparing verification in the tool"
     ]
   },
   {
@@ -898,10 +897,11 @@
     "href": "climate.html",
     "title": "Modelling life-cycle assessment",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nLife-cycle assessment combines construction, operation and user-induced mobility into a cumulative district GHG balance. For verification, the result is expressed per gross floor area (GFA) and compared with the GHG budget.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nLife-cycle assessment combines construction, operation and user-induced mobility into a cumulative district GHG balance. For verification, the result is expressed per gross floor area (GFA) and compared with the GHG budget.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling life-cycle assessment"
     ]
   },
@@ -914,6 +914,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling life-cycle assessment"
     ]
   },
@@ -922,10 +923,11 @@
     "href": "climate.html#excel-thg",
     "title": "Modelling life-cycle assessment",
     "section": "Construction selection on the THG sheet",
-    "text": "Construction selection on the THG sheet\n\nWhere in PEXL? ☁ THG → Bauweise (construction preset), Konstruktion (constructions) and TGA (technical building systems).\n\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nConstruction and materials: New-construction and refurbishment cases provide an initial material assignment. The table also contains test columns; check your selection.\n\nCheck the applied values for your project. How to apply presets.\n\n\n\n\n\n\nTHG sheet: 1 construction preset, 2 geometry transfer, 3 categories, 4 quantities and units, 5 construction types. German interface labels.\n\n\n\nBauweise: The quick selection establishes a preset. Name, description, type and quality identify the selected construction approach.\nBuilding geometry: “Aus aktueller Hülle abschätzen” (estimate from the current envelope) provides an initial quantity basis. Additional elements outside the thermal envelope are entered in their respective categories.\nCategory: External walls, windows, floors, foundations and other entries structure the construction balance.\nQuantity and functional unit: Each quantity uses its relevant unit, such as m² of external wall or number of columns.\nAuswahl Typ: A specific construction type is assigned to each entry, connecting project quantities to the underlying data.\n\nPreset selection → assignment by category → quantity and construction type → embodied contribution. The preset name alone does not fully describe the calculation state; the actual assignments and quantities determine it.\nSee component assignment for geometric boundaries. Align custom values, grouped measures and overall LCA inputs with entries already included.\n\nAssigning component categories\n\n\n\nComponent categories and thermal envelope\n\n\nThe pink outline identifies the thermal envelope. Internal floors, columns and unheated parts can also contribute to embodied emissions. The section explains geometric categories, not the layer build-up of an individual construction. See component assignment for boundary cases.",
+    "text": "Construction selection on the THG sheet\n\nWhere in PEXL? ☁ THG → Bauweise (construction preset), Konstruktion (constructions) and TGA (technical building systems).\n\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nConstruction and materials: New-construction and refurbishment cases provide an initial material assignment. The table also contains test columns; check your selection.\n\nCheck the applied values for your project. How to apply presets.\n\n\n\n\n\n\nTHG sheet: 1 construction preset, 2 geometry transfer, 3 categories, 4 quantities and units, 5 construction types. German interface labels.\n\n\n\nBauweise: The quick selection establishes a preset. Name, description, type and quality identify the selected construction approach.\nBuilding geometry: “Aus aktueller Hülle abschätzen” (estimate from the current envelope) provides an initial quantity basis. Additional elements outside the thermal envelope are entered in their respective categories.\nCategory: External walls, windows, floors, foundations and other entries structure the construction balance.\nQuantity and functional unit: Each quantity uses its relevant unit, such as m² of external wall or number of columns.\nAuswahl Typ: A specific construction type is assigned to each entry, connecting project quantities to the underlying data.\n\nPreset selection → assignment by category → quantity and construction type → embodied contribution. The preset name alone does not fully describe the calculation state; the actual assignments and quantities determine it.\n\nAssigning component categories\n\n\n\nComponent categories and thermal envelope\n\n\nThe pink outline identifies the thermal envelope. Internal floors, columns and unheated parts can also contribute to embodied emissions. The section explains geometric categories, not the layer build-up of an individual construction.\nAssign each quantity to its actual construction and boundary condition: outdoor air, ground, heated or unheated adjacent space. A basement ceiling above an unheated basement is part of the thermal boundary; an internal floor slab can contribute to embodied emissions without being an external thermal boundary. Check quantities and functional units, and avoid counting grouped measures or overall LCA inputs again as individual entries.\nOpen the interactive component catalogue. Its example section has two heated upper storeys and an unheated basement. Categories absent from that geometry remain listed but are not assigned to other components.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling life-cycle assessment"
     ]
   },
@@ -938,6 +940,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling life-cycle assessment"
     ]
   },
@@ -950,6 +953,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling life-cycle assessment"
     ]
   },
@@ -962,6 +966,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling life-cycle assessment"
     ]
   },
@@ -974,6 +979,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling life-cycle assessment"
     ]
   },
@@ -982,107 +988,84 @@
     "href": "climate.html#eco2soft",
     "title": "Modelling life-cycle assessment",
     "section": "Transferring external LCA data",
-    "text": "Transferring external LCA data\nFor Eco2soft data transfer, align system boundaries, reference areas, units, fossil and biogenic contributions and replacement assumptions. CSV field mapping determines which datasets or aggregate results are transferred. Afterwards, check their assignment to constructions and coverage of existing entries.\nThe screenshots were supplied by the project team and show an example project state; no tool version is visible. Numbered overlays identify the areas explained above and preserve the original values.",
+    "text": "Transferring external LCA data\nFor Eco2soft data transfer, align system boundaries, reference areas, units, fossil and biogenic contributions and replacement assumptions. CSV field mapping determines which datasets or aggregate results are transferred. Afterwards, check their assignment to constructions and coverage of existing entries.\nThe screenshots were supplied by the project team and show an example project state; no tool version is visible. Numbered overlays identify the areas explained above and preserve the original values.\n\nBudget comparison, time series and variant comparison explain how to read the results.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Modelling life-cycle assessment"
-    ]
-  },
-  {
-    "objectID": "climate.html#kumulierte-bilanz",
-    "href": "climate.html#kumulierte-bilanz",
-    "title": "Modelling life-cycle assessment",
-    "section": "Cumulative GHG results",
-    "text": "Cumulative GHG results\nBudget comparison, time series and variant comparison explain how to read the results.",
-    "crumbs": [
-      "Getting started",
-      "Modelling",
+      "Supply and assessment",
       "Modelling life-cycle assessment"
     ]
   },
   {
     "objectID": "checklist.html",
     "href": "checklist.html",
-    "title": "Verification preparation checklist",
+    "title": "Verification checklist",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nTechnical documentation for modelling, result analysis and preparing a klimaaktiv declaration. These workflows address competence partners and declaration-standard users, energy/building/building-services designers, researchers and university teaching.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nUse this checklist before submission. Each completed item should be traceable to the saved project and its supporting documents.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification preparation checklist"
+      "Verification checklist"
     ]
   },
   {
-    "objectID": "checklist.html#model-setup-and-data",
-    "href": "checklist.html#model-setup-and-data",
-    "title": "Verification preparation checklist",
-    "section": "Model setup and data",
-    "text": "Model setup and data\n\nDefine project structure and system boundary.\nCheck input data and interfaces.\nDocument the thermal boundary and component assignment.\nConfigure energy supply and operation.\nPerform calculation and variant management.",
+    "objectID": "checklist.html#project-and-inputs",
+    "href": "checklist.html#project-and-inputs",
+    "title": "Verification checklist",
+    "section": "Project and inputs",
+    "text": "Project and inputs\n\nProject boundary, uses, reference areas and intended quality level are documented.\nInput sources and their dates are recorded; assumptions and verified data are distinguishable.\nWeather and PV profiles are assigned correctly; custom data are available in the workbook.\nConstruction quantities, units and system boundaries have been checked for omissions and double counting.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification preparation checklist"
+      "Verification checklist"
     ]
   },
   {
-    "objectID": "checklist.html#analysis-and-verification-preparation",
-    "href": "checklist.html#analysis-and-verification-preparation",
-    "title": "Verification preparation checklist",
-    "section": "Analysis and verification preparation",
-    "text": "Analysis and verification preparation\n\nHeat, final-energy, primary-energy and GHG balances in variant comparison.\nAspern F7 electrical flows: seasonal daily profiles and chronological hourly values.\nMobility balance and life-cycle assessment.\nDeclaration values, AUDIT and verification documents.",
+    "objectID": "checklist.html#calculation-and-review",
+    "href": "checklist.html#calculation-and-review",
+    "title": "Verification checklist",
+    "section": "Calculation and review",
+    "text": "Calculation and review\n\nThe submitted variant has been recalculated after the last input changes.\nResults and dashboard views refer to the same calculation state.\nEnergy balances and GHG budget comparison have been reviewed.\nDeclaration-value deviations and AUDIT notices have been resolved or submitted for professional clarification.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification preparation checklist"
+      "Verification checklist"
     ]
   },
   {
-    "objectID": "checklist.html#reproducible-evaluations",
-    "href": "checklist.html#reproducible-evaluations",
-    "title": "Verification preparation checklist",
-    "section": "Reproducible evaluations",
-    "text": "Reproducible evaluations\nPython documentation provides executable notebooks for import, analysis, visualisation and publication. Website and notebooks use the same implementation functions. The existing notebooks remain in German.",
+    "objectID": "checklist.html#submission-package",
+    "href": "checklist.html#submission-package",
+    "title": "Verification checklist",
+    "section": "Submission package",
+    "text": "Submission package\n\nProject and variant names, tool version and declaration phase are identifiable.\nThe workbook, results and required evidence are saved together.\nAny staged implementation has a documented timetable, responsibilities and prerequisites.\n\nVerification in the tool · Declaration process · Reference documents",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Verification preparation checklist"
-    ]
-  },
-  {
-    "objectID": "checklist.html#reference-material",
-    "href": "checklist.html#reference-material",
-    "title": "Verification preparation checklist",
-    "section": "Reference material",
-    "text": "Reference material\n\n\n\nTopic\nTraining slides\nTechnical chapter\n\n\n\n\nContext and model structure\n1–8\nProject model\n\n\nEnergy and heat flows\n9–12, 15–16\nSupply, thermal envelope\n\n\nComponents\n13–14\nComponent assignment\n\n\nMobility\n17–20\nMobility\n\n\nFlexibility\n21\nSupply\n\n\nGHG and climate targets\n22–23\nLife cycle\n\n\nOperation and interfaces\n24–35\nWorkflow, interfaces, declaration\n\n\nContact\n36\nContact\n\n\n\nTraining PDF (German) · Glossary",
-    "crumbs": [
-      "Getting started",
-      "Declaration",
-      "Verification preparation checklist"
-    ]
-  },
-  {
-    "objectID": "checklist.html#excel-tasks",
-    "href": "checklist.html#excel-tasks",
-    "title": "Verification preparation checklist",
-    "section": "Excel tasks",
-    "text": "Excel tasks\nSheet navigator and notation · Presets · Migration · Variants · Results · Excel dashboard · Comparison · Batch simulation\nScreenshots and technical terminology follow PEXL training. Additional research examples cite their sources on the relevant pages.",
-    "crumbs": [
-      "Getting started",
-      "Declaration",
-      "Verification preparation checklist"
+      "Verification checklist"
     ]
   },
   {
     "objectID": "assessment-explained.html",
     "href": "assessment-explained.html",
-    "title": "Quick Check",
+    "title": "Building-typology explorer",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\n\n\n\n\n\n\n\nFilter 5,400 simulated building typologies by geometry, envelope, PV share, flexibility and heating system, and compare without a fixed selection limit. Filters and charts run directly in the browser, without a Python backend.\nGross floor area, plot area and the usable-area-weighted refurbishment share adjust contextual assessment. Original energy flows and GHG results remain unchanged. Original and adjusted assessments are shown separately. The Quick Check is a proof of concept for variant comparison, not a replacement for verification.\nOpen full-width explorer (German) Read building-sector notebook with charts (German) Download building-sector notebook Technical assessment tutorial (German)\nThe same generated HTML file can be embedded in other Quarto projects. It includes data and Plotly in full; no second calculation implementation is needed.\nBestand untersuchen (explore the stock) offers primary-energy demand versus supply, heating/cooling-demand distributions and primary/final-energy balances versus floor-area ratio. Analyse all filter matches or selected scenarios. PE and GHG comparisons remain below. Above 100 selected scenarios, individual contributions use compact WebGL lines; the detail table is paginated.\nThe existing interactive explorer is embedded unchanged below; controls and chart labels remain in German.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nCompare 5,400 precomputed building typologies by geometry, envelope, PV share, flexibility and heating system. The explorer supports initial orientation and comparison of existing scenarios; it does not calculate your project or replace the programme’s initial declaration assessment.\nGross floor area, plot area and refurbishment share adjust contextual assessment. Original energy flows and GHG results remain unchanged; original and adjusted assessments are shown separately. Controls and chart labels are in German.\nOpen the explorer at full width",
     "crumbs": [
       "Getting started",
       "Analysis",
-      "Quick Check"
+      "Typology explorer"
+    ]
+  },
+  {
+    "objectID": "assessment-explained.html#data-and-further-analysis",
+    "href": "assessment-explained.html#data-and-further-analysis",
+    "title": "Building-typology explorer",
+    "section": "Data and further analysis",
+    "text": "Data and further analysis\nRead the underlying notebook · Notebook-Download · Python",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Typology explorer"
     ]
   },
   {
@@ -1090,7 +1073,7 @@
     "href": "about.html",
     "title": "Project, contact and use",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nPEXL was developed by the Climate-fit Buildings and Districts research group at UAS Technikum Wien.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nPEXL was developed by the Climate-fit Buildings and Districts research group at UAS Technikum Wien.",
     "crumbs": [
       "Getting started",
       "About the project",
@@ -1150,7 +1133,7 @@
     "href": "about.html#licence-and-use",
     "title": "Project, contact and use",
     "section": "Licence and use",
-    "text": "Licence and use\nThe repository’s licence and usage notices apply. Please cite the source when using the tool in projects, publications or teaching.\n\n\n\nFunded by the City of Vienna under MA23 Call 35, “Stiftungsprofessuren und Kompetenzteams für Lehre”.",
+    "text": "Licence and use\nThe repository’s licence and usage notices apply. Please cite the source when using the tool in projects, publications or teaching.",
     "crumbs": [
       "Getting started",
       "About the project",
@@ -1158,47 +1141,11 @@
     ]
   },
   {
-    "objectID": "batch.html",
-    "href": "batch.html",
-    "title": "Automatic batch simulation",
-    "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nBatch simulation calculates many variants. It complements calculation of a single active variant and prepares joint analysis.",
-    "crumbs": [
-      "Getting started",
-      "Analysis",
-      "Automatic batch simulation"
-    ]
-  },
-  {
-    "objectID": "batch.html#workflow",
-    "href": "batch.html#workflow",
-    "title": "Automatic batch simulation",
-    "section": "Workflow",
-    "text": "Workflow\n\nCreate and save variants with clear names and documented questions.\nAssemble the batch variants on Scen.\nInvoke Simulieren. The tool checks selections and estimates calculation time.\nConfirm successful checks and start, or cancel.\nReview calculation status and errors; associate results with variants.\nEvaluate calculated variants in comparison or Python.\n\nDocument inputs, tool version and calculation status together.\nSource: Training, slide 33: batch simulation (German).",
-    "crumbs": [
-      "Getting started",
-      "Analysis",
-      "Automatic batch simulation"
-    ]
-  },
-  {
-    "objectID": "batch.html#automating-with-python",
-    "href": "batch.html#automating-with-python",
-    "title": "Automatic batch simulation",
-    "section": "Automating with Python",
-    "text": "Automating with Python\nBatch simulation with Python (German) demonstrates pexl.batch.run_batch: select scenarios from SCEN or a CSV/Excel list, save annual results, resume jobs and optionally export hourly values.",
-    "crumbs": [
-      "Getting started",
-      "Analysis",
-      "Automatic batch simulation"
-    ]
-  },
-  {
     "objectID": "climate-analysis.html",
     "href": "climate-analysis.html",
     "title": "Analysing life-cycle assessment",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nThree views answer complementary questions: How far is the result from the budget? When do emissions accumulate? Which contributions distinguish variants? Results are expressed per gross floor area (GFA).",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nThree views answer complementary questions: How far is the result from the budget? When do emissions accumulate? Which contributions distinguish variants? Results are expressed per gross floor area (GFA).",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -1210,7 +1157,7 @@
     "href": "climate-analysis.html#budgetvergleich",
     "title": "Analysing life-cycle assessment",
     "section": "Budget comparison",
-    "text": "Budget comparison\n\n\n\nGHG contributions and budget: 1 emissions, 2 excess, 3 budget\n\n\n\nEmission contributions: Building construction, building systems, vehicle manufacturing, building operation and mobility add up to approximately 422.6 kg CO₂eq/m² GFA. Displayed rounded components sum to 422.5.\nBudget excess: The red 102.6 is the difference from the budget, not an additional emission contribution.\nBudget: The hatched column marks 320 kg CO₂eq/m² GFA. A value below the budget indicates remaining headroom; it does not by itself establish a complete declaration.\n\n\n\n\nAdditional example: composition of the GHG balance\n\n\nThis existing SVG shows a separate example with different values and contribution categories. Do not combine its numbers with the screenshot above.",
+    "text": "Budget comparison\n\nBudget exceeded\n\n\n\nGHG contributions and budget: 1 emissions, 2 excess, 3 budget\n\n\n\nEmission contributions: Building construction, building systems, vehicle manufacturing, building operation and mobility add up to approximately 422.6 kg CO₂eq/m² GFA. Displayed rounded components sum to 422.5.\nBudget excess: The red 102.6 is the difference from the budget, not an additional emission contribution.\nBudget: The hatched column marks 320 kg CO₂eq/m² GFA. A value below the budget indicates remaining headroom; it does not by itself establish a complete declaration.\n\n\n\nBudget undershot\n\n\n\nAdditional example: composition of the GHG balance\n\n\nIn this separate example, emissions are about 228.6 kg CO₂eq/m² GFA. The green 91.4 marks the remaining headroom to the budget of 320. Both figures use the same reading principle but different project values.",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -1258,7 +1205,7 @@
     "href": "comparison.html",
     "title": "Comparing variants",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nCompare results of saved configurations, investigating individual measures and packages on the same accounting basis.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nCompare results of saved configurations, investigating individual measures and packages on the same accounting basis.",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -1294,7 +1241,7 @@
     "href": "dashboard.html",
     "title": "Python scenario explorer",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\n\n\n\n\n\n\n\nThe Excel dashboard is available directly in the workbook.\nThe scenario explorer runs locally using Streamlit. It opens PEXL project exports, filters variants and displays available reports.\nFrom the repository directory:\npython -m pip install -e \".[publication]\" streamlit pyxlsb\npython -m streamlit run apps/dashboard/main.py\nSelect the project export in the dashboard. The Excel reading engine required depends on file format. The file dialog needs a local desktop session.\nThe website’s example charts are static HTML files containing interactive Plotly figures. They do not require a running dashboard.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\n\n\n\n\n\n\n\nThe Excel dashboard is available directly in the workbook.\nThe scenario explorer runs locally using Streamlit. It opens PEXL project exports, filters variants and displays available reports.\nFrom the repository directory:\npython -m pip install -e \".[publication]\" streamlit pyxlsb\npython -m streamlit run apps/dashboard/main.py\nSelect the project export in the dashboard. The Excel reading engine required depends on file format. The file dialog needs a local desktop session.\nThe website’s example charts are static HTML files containing interactive Plotly figures. They do not require a running dashboard.",
     "crumbs": [
       "Getting started",
       "Python and automation",
@@ -1306,7 +1253,7 @@
     "href": "download.html",
     "title": "Downloads and requirements",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nDownload the PEXL verification tool and key application and verification documents.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nDownload the PEXL verification tool and key application and verification documents.",
     "crumbs": [
       "Getting started",
       "Downloads and requirements"
@@ -1339,7 +1286,7 @@
     "href": "examples.html",
     "title": "Examples",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nThe three exports use the same reference areas: 1,175.8 m² net floor area and 1,469.75 m² gross floor area, tool version 1.13.1_dev. The reference already includes PV. Variants differ in exported flexibility settings, not a general “without/with PV” comparison.\nPreselection labels and actually exported switches are shown separately. Saved inputs and results determine interpretation. Differing IN values as CSV.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nHow do flexibility settings change annual energy and GHG balances? The first example compares three renovation variants. A separate Aspern F7 example shows hourly electricity flows.",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -1423,7 +1370,7 @@
     "href": "excel-navigation.html",
     "title": "Finding your way around Excel",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nPEXL is organised into input groups, calculation and evaluation. Thematic technical sheets hold the main settings; additional sheets store variants, simulate and present results.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nPEXL is organised into input groups, calculation and evaluation. Thematic technical sheets hold the main settings; additional sheets store variants, simulate and present results.",
     "crumbs": [
       "Getting started",
       "Finding your way around Excel"
@@ -1445,7 +1392,7 @@
     "href": "excel-navigation.html#menueband",
     "title": "Finding your way around Excel",
     "section": "Ribbon overview",
-    "text": "Ribbon overview\nUse the ribbon to choose presets, manage variants and check results. The numbers below refer to the command table. German labels match the workbook.\n\nOfficial release 1.13.3\nFrom left to right, the ribbon provides Start and Schnellauswahl (home and presets, 1–2), Neues Projekt (new project, 3–4), Aktuelle Variante (current variant, 5–7), Variantenverwaltung (variant management, 8–13) and Nachweis (verification, 14–15). The current variant group also displays the project name, creation date and tool version.\nThe following sections are taken from 1.14.1_dev and show the controls shared with release 1.13.3.\n\n\n\nStart, presets and new project (1–4).\n\n\n\n\n\nCurrent variant and variant management (5–13).\n\n\n\n\n\nVerification status and declaration deviations (14–15).\n\n\n\n\nOther versions\n\n\n\n\n\n\nNote1.14.1_dev – diagnostics and expert mode\n\n\n\n\n\n\n\n\nDiagnostics and expert mode (16–21).\n\n\nTwo additional groups appear to the right of Nachweis in this development version. Diagnose contains the error tracing and model checks (16–17). Expertenmodus provides access to developer worksheets, batch simulation, the log and greenhouse gas components (18–21).\n\n\n\n\n\n\n\n\n\nNote1.12.7 – project variants\n\n\n\n\n\n\n\n\nRibbon in 1.12.7. No variant is loaded, so the project and variant names are blank.\n\n\nAfter Start and Schnellauswahl (1–2), the Projekt-Varianten group contains Varianten (22), Variante laden (5), Aktuelle Eingabe speichern (6) and Projekt-Datei importieren (13). The project and variant names depend on the loaded variant.\n\n\n\n\n\nRibbon commands and indicators\n\n\n\nNo.\nWorkbook label\nWhat it does\nVersion note\n\n\n\n\n1\nStart\nGo to the start sheet.\n\n\n\n2\nSchnellauswahl\nOpen an icon menu and choose a preset for that input group.\n\n\n\n3\nNeues Projekt anlegen\nCreate a project.\n\n\n\n4\nBasisvergleich anlegen\nSet up a baseline comparison for the project.\n\n\n\n5\nVariante auswählen\nOpen the dropdown showing the current variant name and select a saved variant to load.\nVariante laden in 1.12.7.\n\n\n6\nÄnderungen speichern\nSave the current inputs for the variant.\nAktuelle Eingabe speichern in 1.12.7.\n\n\n7\nZeitreihen exportieren\nExport the time series for the current variant.\n\n\n\n8\nSimulieren\nRun the simulation.\n\n\n\n9\nVergleichen\nCompare results across variants.\n\n\n\n10\nEingabe übernehmen\nTransfer inputs to the variant manager.\n\n\n\n11\nLöschen\nRemove a variant from the project.\n\n\n\n12\nExportieren\nExport variant data for sharing.\n\n\n\n13\nImportieren\nImport variant data from a project file.\nProjekt-Datei importieren in 1.12.7.\n\n\n14\nNachweis\nRead the PEQ, PEQ+M and KNPEQ status indicators alongside the calculated values.\n\n\n\n15\nDeklarationsabweichungen\nReview deviations relevant to the declaration.\n\n\n\n16\nFehler zurückverfolgen\nTrace a model error to its source.\n1.14.1_dev only.\n\n\n17\nModell prüfen\nRun the model check.\n1.14.1_dev only.\n\n\n18\nEntwicklerblätter\nOpen the worksheets used for model development.\n1.14.1_dev only.\n\n\n19\nBatchsimulation\nOpen batch simulation to run multiple variants.\n1.14.1_dev only.\n\n\n20\nProtokoll\nView the log.\n1.14.1_dev only.\n\n\n21\nTHG-Komponenten\nOpen the greenhouse gas components.\n1.14.1_dev only.\n\n\n22\nVarianten\nOpen the variant overview.\nAppears in 1.12.7.",
+    "text": "Ribbon overview\nUse the ribbon to choose presets, manage variants and check results. The numbers below refer to the command table. German labels match the workbook.\n\nCore commands\nFrom left to right, the ribbon provides Start and Schnellauswahl (home and presets, 1–2), Neues Projekt (new project, 3–4), Aktuelle Variante (current variant, 5–7), Variantenverwaltung (variant management, 8–13) and Nachweis (verification, 14–15). The current variant group also displays the project name, creation date and tool version.\nThe following sections are taken from 1.14.1_dev and show the controls shared with release 1.13.3.\n\n\n\nStart, presets and new project (1–4).\n\n\n\n\n\nCurrent variant and variant management (5–13).\n\n\n\n\n\nVerification status and declaration deviations (14–15).\n\n\n\n\nRibbon commands and indicators\n\n\n\nNo.\nWorkbook label\nWhat it does\nVersion note\n\n\n\n\n1\nStart\nGo to the start sheet.\n\n\n\n2\nSchnellauswahl\nOpen an icon menu and choose a preset for that input group.\n\n\n\n3\nNeues Projekt anlegen\nCreate a project.\n\n\n\n4\nBasisvergleich anlegen\nSet up a baseline comparison for the project.\n\n\n\n5\nVariante auswählen\nOpen the dropdown showing the current variant name and select a saved variant to load.\nVariante laden in 1.12.7.\n\n\n6\nÄnderungen speichern\nSave the current inputs for the variant.\nAktuelle Eingabe speichern in 1.12.7.\n\n\n7\nZeitreihen exportieren\nExport the time series for the current variant.\n\n\n\n8\nSimulieren\nRun the simulation.\n\n\n\n9\nVergleichen\nCompare results across variants.\n\n\n\n10\nEingabe übernehmen\nTransfer inputs to the variant manager.\n\n\n\n11\nLöschen\nRemove a variant from the project.\n\n\n\n12\nExportieren\nExport variant data for sharing.\n\n\n\n13\nImportieren\nImport variant data from a project file.\nProjekt-Datei importieren in 1.12.7.\n\n\n14\nNachweis\nRead the PEQ, PEQ+M and KNPEQ status indicators alongside the calculated values.\n\n\n\n15\nDeklarationsabweichungen\nReview deviations relevant to the declaration.\n\n\n\n16\nFehler zurückverfolgen\nTrace a model error to its source.\n1.14.1_dev only.\n\n\n17\nModell prüfen\nRun the model check.\n1.14.1_dev only.\n\n\n18\nEntwicklerblätter\nOpen the worksheets used for model development.\n1.14.1_dev only.\n\n\n19\nBatchsimulation\nOpen batch simulation to run multiple variants.\n1.14.1_dev only.\n\n\n20\nProtokoll\nView the log.\n1.14.1_dev only.\n\n\n21\nTHG-Komponenten\nOpen the greenhouse gas components.\n1.14.1_dev only.\n\n\n22\nVarianten\nOpen the variant overview.\nAppears in 1.12.7.",
     "crumbs": [
       "Getting started",
       "Finding your way around Excel"
@@ -1474,11 +1421,22 @@
     ]
   },
   {
+    "objectID": "excel-navigation.html#other-interface-versions",
+    "href": "excel-navigation.html#other-interface-versions",
+    "title": "Finding your way around Excel",
+    "section": "Other interface versions",
+    "text": "Other interface versions\n\n\n\n\n\n\nNote1.14.1_dev – diagnostics and expert mode\n\n\n\n\n\n\n\n\nDiagnostics and expert mode (16–21).\n\n\nTwo additional groups appear to the right of Nachweis in this development version. Diagnose contains the error tracing and model checks (16–17). Expertenmodus provides access to developer worksheets, batch simulation, the log and greenhouse gas components (18–21).\n\n\n\n\n\n\n\n\n\nNote1.12.7 – project variants\n\n\n\n\n\n\n\n\nRibbon in 1.12.7. No variant is loaded, so the project and variant names are blank.\n\n\nAfter Start and Schnellauswahl (1–2), the Projekt-Varianten group contains Varianten (22), Variante laden (5), Aktuelle Eingabe speichern (6) and Projekt-Datei importieren (13). The project and variant names depend on the loaded variant.",
+    "crumbs": [
+      "Getting started",
+      "Finding your way around Excel"
+    ]
+  },
+  {
     "objectID": "flexibility.html",
     "href": "flexibility.html",
     "title": "Analysing flexibility",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nWhen energy is used changes a district’s impact. The hourly annual simulation shows how buildings, hot water, batteries and EVs respond to PV surpluses and external enable signals. Annual indicators show the overall effect; hourly profiles explain it.\nConfigure inputs · Open hourly profiles · Compare variants",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nWhen energy is used changes a district’s impact. The hourly annual simulation shows how buildings, hot water, batteries and EVs respond to PV surpluses and external enable signals. Annual indicators show the overall effect; hourly profiles explain it.\nConfigure inputs · Open hourly profiles · Compare variants",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -1490,7 +1448,7 @@
     "href": "flexibility.html#setting-up-a-comparison",
     "title": "Analysing flexibility",
     "section": "Setting up a comparison",
-    "text": "Setting up a comparison\n\nWhere in PEXL?\n\nSave a reference variant with documented storage and flexibility settings.\nOn 🔋 Flexibilität und Speicher, initially change one measure: temperature band, battery capacity or C-rate. EV settings are on 🚗 Mobilität.\nRecalculate and save the measure variant. Keep weather, areas, PV and uses unchanged to isolate the measure.\nCompare annual balances on 🔎 var Variantenvergleich.\nOn 📈 Dashboard, compare the same winter and summer weeks: read demand, supply, temperatures and states of charge together.\n\n\nFor multiple parameter levels, such as three storage sizes and two C-rates, calculate prepared variants by batch. This evaluates selected combinations; it does not automatically search for a global optimum.",
+    "text": "Setting up a comparison\nUse the variant-comparison workflow. Change one flexibility parameter at a time: temperature band, battery capacity, C-rate or bidirectional EV use. Compare annual balances and the same winter and summer periods, including temperatures and states of charge.",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -1526,10 +1484,11 @@
     "href": "hvac.html",
     "title": "Heating, cooling, hot water and ventilation",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nUse PEXL to compare supply concepts at district scale: how do heat pumps, district heating, FreeCooling or heat recovery change heat and electricity balances? Inputs describe usable capacities, efficiencies and supply shares. They support concept assessment, rather than detailed design of individual systems or their controls.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nUse PEXL to compare supply concepts at district scale: how do heat pumps, district heating, FreeCooling or heat recovery change heat and electricity balances? Inputs describe usable capacities, efficiencies and supply shares. They support concept assessment, rather than detailed design of individual systems or their controls.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Heating, cooling, hot water and ventilation"
     ]
   },
@@ -1542,6 +1501,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Heating, cooling, hot water and ventilation"
     ]
   },
@@ -1554,6 +1514,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Heating, cooling, hot water and ventilation"
     ]
   },
@@ -1566,6 +1527,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Heating, cooling, hot water and ventilation"
     ]
   },
@@ -1578,6 +1540,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Heating, cooling, hot water and ventilation"
     ]
   },
@@ -1590,6 +1553,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Heating, cooling, hot water and ventilation"
     ]
   },
@@ -1598,10 +1562,11 @@
     "href": "interfaces.html",
     "title": "Data and interfaces",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nTransfer inputs traceably. The tool provides interfaces for energy performance certificates, weather, hourly PV generation and component data. Exact import fields and units depend on the tool version.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nTransfer inputs traceably. The tool provides interfaces for energy performance certificates, weather, hourly PV generation and component data. Exact import fields and units depend on the tool version.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Data and interfaces"
     ]
   },
@@ -1614,6 +1579,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Data and interfaces"
     ]
   },
@@ -1626,6 +1592,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Data and interfaces"
     ]
   },
@@ -1638,6 +1605,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Data and interfaces"
     ]
   },
@@ -1650,6 +1618,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Data and interfaces"
     ]
   },
@@ -1662,6 +1631,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Data and interfaces"
     ]
   },
@@ -1670,10 +1640,11 @@
     "href": "migration.html",
     "title": "Migrating to a new tool version",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nTo move to a newer PEXL version, export saved variants from the old workbook and import them into the new version.1 The download page lists available versions and release notes.\nThe project export file (.xlsx) transfers data. Your ongoing working state remains in the PEXL workbook (.xlsb), which you save directly during everyday work. Keep the old workbook to compare inputs and results.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nTo move to a newer PEXL version, export saved variants from the old workbook and import them into the new version.1 The download page lists available versions and release notes.\nThe project export file (.xlsx) transfers data. Your ongoing working state remains in the PEXL workbook (.xlsb), which you save directly during everyday work. Keep the old workbook to compare inputs and results.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Migrating to a new tool version"
     ]
   },
@@ -1686,6 +1657,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Migrating to a new tool version"
     ]
   },
@@ -1698,6 +1670,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Migrating to a new tool version"
     ]
   },
@@ -1710,6 +1683,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Migrating to a new tool version"
     ]
   },
@@ -1722,6 +1696,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Migrating to a new tool version"
     ]
   },
@@ -1734,6 +1709,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Migrating to a new tool version"
     ]
   },
@@ -1746,6 +1722,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Projects and variants",
       "Migrating to a new tool version"
     ]
   },
@@ -1754,10 +1731,11 @@
     "href": "mobility.html",
     "title": "Modelling mobility",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
@@ -1770,6 +1748,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
@@ -1782,6 +1761,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
@@ -1794,6 +1774,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
@@ -1806,6 +1787,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
@@ -1818,6 +1800,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
@@ -1830,6 +1813,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
@@ -1842,6 +1826,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
@@ -1854,6 +1839,7 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
@@ -1866,79 +1852,80 @@
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Supply and assessment",
       "Modelling mobility"
     ]
   },
   {
     "objectID": "projekte-nachweisen.html",
     "href": "projekte-nachweisen.html",
-    "title": "Project verification",
+    "title": "Declaration process",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nThe klimaaktiv standard can be applied at different project stages. Distinguish two questions: Which quality level is achieved in the calculation? And how robust is the underlying project status? The standard describes quality levels; the declaration phase identifies the stage of verification.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nThe quality level describes the energy and GHG requirements achieved. The declaration phase identifies the evidence available: design, completed construction or monitored operation. State both when describing a project.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Project verification"
+      "Declaration process"
     ]
   },
   {
-    "objectID": "projekte-nachweisen.html#three-declaration-phases",
-    "href": "projekte-nachweisen.html#three-declaration-phases",
-    "title": "Project verification",
-    "section": "Three declaration phases",
-    "text": "Three declaration phases\nVerification can take place during design, after completion and using measured operational data. As the project progresses, the data basis and the declaration’s significance change.\n\n\n\n\n\n\nFigure 1: Declaration according to project status: design, completion and operation, with increasing availability of as-built and measured data.\n\n\n\n\n📐 Design declaration — demonstrating potential and variants\nA design declaration recognises a well-founded investigation of a district concept. It shows under which planning, technical and organisational conditions a target quality level could be achieved. Especially early on, it supports what-if questions: How much PV area would be needed? Which heat supply or mobility measures would make the difference? How strongly do construction types affect the GHG balance?\nThe studied variant does not have to be implemented exactly as assessed. A design declaration is neither a commitment to build that variant nor proof of subsequent actual performance. What matters is a sufficiently detailed, traceable investigation and transparent identification of assumptions and dependencies.\n\n\n🏗️ Completion declaration — checking implementation\nThe completion declaration assesses the district actually built or refurbished. Compare design measures with the as-built state: envelope, installed heat generation, available PV areas and capacities, storage, charging infrastructure and implemented mobility services.\nDocument deviations from earlier variants and reassess them where relevant to the balance. The basis is evidenced construction and the resulting calculated target achievement, not merely the original design result.\n\n\n🔍 Operational or monitoring declaration — demonstrating performance in use\nThe operational declaration supplements model-based assessment with measured operational data from at least one year of monitoring. Compare energy imports, generation and feed-in, and further flows and operating conditions where measurable and relevant to the quality level, with assessment assumptions.\nSound interpretation considers weather, occupancy, changes in use and technical-system availability. Monitoring identifies differences between predicted and actual performance. It does not replace assessment of life-cycle or mobility emissions that cannot be measured directly.\n\n\n\nTable 1: Assessment basis and significance of declaration phases.\n\n\n\n\n\n\n\n\n\n\nPhase\nAssessment basis\nWhat the declaration establishes\n\n\n\n\n📐 Design\nDistrict concept, technical assumptions and investigated variants\nConditions under which a quality level is achievable\n\n\n🏗️ Completion\nEvidenced construction and updated calculation\nWhether the implemented project meets requirements\n\n\n🔍 Operation / monitoring\nMeasurements and documented operating conditions\nThe extent to which predicted performance is confirmed in operation\n\n\n\n\n\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nQuality level describes the scope of energy and GHG requirements met. Declaration phase indicates whether assessment uses design assumptions, actual construction or measured operation. These are independent and must be reported together.",
+    "objectID": "projekte-nachweisen.html#which-declaration-phase-applies",
+    "href": "projekte-nachweisen.html#which-declaration-phase-applies",
+    "title": "Declaration process",
+    "section": "Which declaration phase applies?",
+    "text": "Which declaration phase applies?\n\n\n\nDeclaration phases and their evidence base.\n\n\n\n\n\n\n\n\n\n\nPhase\nEvidence\nWhat it establishes\n\n\n\n\nDesign\nDocumented concept and calculated variants\nConditions under which the intended quality level can be reached\n\n\nCompletion\nVerified as-built measures and updated calculation\nWhether the completed project meets the requirements\n\n\nOperation / monitoring\nAt least one year of measurements and documented operating conditions\nHow predicted performance compares with actual operation\n\n\n\nA design declaration does not commit the project to exactly that variant. At completion, update relevant changes to the envelope, supply systems, PV, storage and mobility measures. Monitoring interpretation accounts for weather, occupancy and system availability; unmeasured life-cycle and mobility contributions still require assessment.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Project verification"
+      "Declaration process"
     ]
   },
   {
-    "objectID": "projekte-nachweisen.html#on-the-way-reaching-the-target-in-stages",
-    "href": "projekte-nachweisen.html#on-the-way-reaching-the-target-in-stages",
-    "title": "Project verification",
-    "section": "🧭 “On the way” — reaching the target in stages",
-    "text": "🧭 “On the way” — reaching the target in stages\nNot every district meets all requirements for its intended quality level at the time of verification. Particularly in existing districts or phased development, important measures may take effect later.\nThe declaration “Auf dem Weg zum Plus-Energie-Quartier” (“On the way to a positive energy district”) accounts for such pathways where later achievement within the intended period can be demonstrated plausibly. The concept provides a period of up to five years.\nDistinguish a general intention from a technically and temporally credible implementation pathway. Suitable evidence may include:\n\nReserved PV areas: secured roof or façade areas, including load capacity, shading, cable routes and future connection.\nPrepared energy flexibility: metering, control and communication infrastructure plus an implementable control concept.\nTechnical provisions: conduits, space, routes or electrical connection reserves for expansion.\nTraceable stages: specific measures, responsibilities, prerequisites and implementation dates.\n\nSuch a pathway does not prove a quality level has already been achieved. Present the current state and intended complete achievement separately.\nGHG assessment must also include emissions before later implementation and additional manufacturing emissions of the measures. A good future result does not undo emissions already incurred.\nSee LCA for refurbishment and life-cycle assessment.\n\nDeclaration: Binding conditions for “On the way”, particularly deadlines, evidence and quality-level assignment, follow the applicable declaration requirements.",
+    "objectID": "projekte-nachweisen.html#submission-in-three-steps",
+    "href": "projekte-nachweisen.html#submission-in-three-steps",
+    "title": "Declaration process",
+    "section": "Submission in three steps",
+    "text": "Submission in three steps\n\n\n\nRoute from initial assessment to submission and quality assurance.\n\n\n\nCheck feasibility: Discuss minimum requirements, objectives and timetable with the Plus-Energy District contact point. The initial programme assessment is distinct from this website’s building-typology explorer.\nPrepare the project: With a competence partner, define boundaries, variants, data sources and the scope of support. Prepare the calculation and supporting evidence.\nSubmit for review: Submit results and documents to the expert panel. Address questions and document accepted changes before declaration.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Project verification"
+      "Declaration process"
     ]
   },
   {
-    "objectID": "projekte-nachweisen.html#verification-process",
-    "href": "projekte-nachweisen.html#verification-process",
-    "title": "Project verification",
-    "section": "Verification process",
-    "text": "Verification process\nA network of the contact point, competence partners and expert panel supports the path to klimaaktiv recognition. For project owners, the process has three steps.\n\n\n\n\n\n\nFigure 2: Your path to a positive energy district: initial minimum-requirement checks, selection of professional project support, submission and quality assurance.\n\n\n\n\nStep 1 — check minimum requirements and prospects\nFirst clarify the project’s basic prerequisites and prospects of a successful declaration. A PED Quick Check can provide an initial assessment.\nDiscuss possible concept adjustments, outstanding requirements and a suitable timetable. The Anlaufstelle Plus-Energie-Quartiere contact point supports this initial orientation.\n\n\nStep 2 — select a competence partner\nProject owners can select a klimaaktiv competence partner for detailed work.\nTogether, define project scope, boundaries, variants and the services required. These may include data collection, calculation, technical advice and preparation of declaration documents.\nCompetence partners support application of the standard and traceable preparation of evidence.\n\n\nStep 3 — submission and quality assurance\nOnce project support is complete, submit the required results and documents for professional review.\nThe klimaaktiv expert panel checks verification and may ask about assumptions, calculations or evidence. Successful review leads to the corresponding declaration or recognition.\nQuality assurance supports technical plausibility, traceability and consistent application of the standard.",
+    "objectID": "projekte-nachweisen.html#documents-to-prepare",
+    "href": "projekte-nachweisen.html#documents-to-prepare",
+    "title": "Declaration process",
+    "section": "Documents to prepare",
+    "text": "Documents to prepare\nKeep project boundaries, areas, the selected variant, tool version, input sources and calculation results together. Distinguish assumptions, project calculations, verified as-built data and measurements. Document dependencies on measures not yet secured.\nPrepare verification in the tool · Final checklist",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Project verification"
+      "Declaration process"
     ]
   },
   {
-    "objectID": "projekte-nachweisen.html#participants-and-responsibilities",
-    "href": "projekte-nachweisen.html#participants-and-responsibilities",
-    "title": "Project verification",
-    "section": "Participants and responsibilities",
-    "text": "Participants and responsibilities\nVerification is embedded in the klimaaktiv settlements and districts programme. Participants have different, coordinated roles.\n\n\n\n\n\n\nFigure 3: The klimaaktiv programme team: contact point, settlements and districts team, competence partners and expert panel, working with project owners and technical designers.\n\n\n\n\nPED contact point: initial information, advice on applicability and verification questions.\nklimaaktiv settlements and districts: programme coordination and support for quality-assurance and advisory structures.\nklimaaktiv competence partners: project advice, assessment and support preparing evidence.\nklimaaktiv expert panel: technical quality assurance and review of submitted results.\nProject owners and technical designers: project development, data provision, implementation and evidence documentation.\n\nCooperation should enable traceable assessment while keeping responsibilities for design, calculation and quality assurance distinct.",
+    "objectID": "projekte-nachweisen.html#on-the-way-staged-implementation",
+    "href": "projekte-nachweisen.html#on-the-way-staged-implementation",
+    "title": "Declaration process",
+    "section": "“On the way”: staged implementation",
+    "text": "“On the way”: staged implementation\nFor existing districts or phased development, the concept allows a credible path to the target within up to five years. Document the present state separately from the intended quality level. Required evidence may include reserved PV areas, prepared control infrastructure, connection or space reserves, and a schedule with responsibilities and prerequisites.\nInclude emissions before implementation and the embodied impacts of later measures. Applicable deadlines and eligibility follow the current declaration requirements. Life-cycle assessment.",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Project verification"
+      "Declaration process"
     ]
   },
   {
-    "objectID": "projekte-nachweisen.html#data-quality-and-traceability",
-    "href": "projekte-nachweisen.html#data-quality-and-traceability",
-    "title": "Project verification",
-    "section": "Data quality and traceability",
-    "text": "Data quality and traceability\nVerification combines architecture, building physics, building services, mobility planning and LCA. For influential inputs, identify reference assumptions, project-specific calculations, confirmed as-built information or measurements. Make dependencies on unsecured measures visible.\nKeep district boundary, uses, area references and assessment version consistent in variant comparisons. If these change, identify their effects on demand, context factors and allocated budgets.",
+    "objectID": "projekte-nachweisen.html#responsibilities-and-contact",
+    "href": "projekte-nachweisen.html#responsibilities-and-contact",
+    "title": "Declaration process",
+    "section": "Responsibilities and contact",
+    "text": "Responsibilities and contact\n\n\n\nProgramme participants and their responsibilities.\n\n\nThe contact point provides initial guidance; competence partners support project assessment and evidence preparation. The programme team coordinates the process and the expert panel reviews submissions. Project owners and designers provide the data and implement the measures.\nProgramme information and supporting documents · Contact",
     "crumbs": [
       "Getting started",
       "Declaration",
-      "Project verification"
+      "Declaration process"
     ]
   },
   {
@@ -1946,7 +1933,7 @@
     "href": "python.html",
     "title": "Python and automation",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nChoose a tutorial for your task. Each guide explains requirements, data sources and steps, and includes a notebook download with saved results. Read it online or run it in a cloned repository.\nThe German tutorials are edited versions. The original working how-to notebooks remain available, partly in English and with further experiments. Tutorial links below open the existing German pages; their saved outputs are reused.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nChoose a tutorial for your task. Each guide explains requirements, data sources and steps, and includes a notebook download with saved results. Read it online or run it in a cloned repository.",
     "crumbs": [
       "Getting started",
       "Python and automation",
@@ -1966,8 +1953,8 @@
     ]
   },
   {
-    "objectID": "python.html#preparing-python",
-    "href": "python.html#preparing-python",
+    "objectID": "python.html#setup",
+    "href": "python.html#setup",
     "title": "Python and automation",
     "section": "Preparing Python",
     "text": "Preparing Python\nInstall once in the cloned repository:\npython -m pip install -e \".[publication]\"\nTutorials use existing pexl functions. Python reads and analyses saved exports; changed inputs are calculated in Excel. The website displays saved outputs and runs no simulation.",
@@ -1982,7 +1969,7 @@
     "href": "python.html#getting-started-and-data",
     "title": "Python and automation",
     "section": "Getting started and data",
-    "text": "Getting started and data\n\n\n\nTutorial\nWhat you learn\nRequirements\n\n\n\n\nWorking with Excel projects\nLoad, select variables/scenarios, change inputs and export\nSupplied development example\n\n\nCombining time-series exports\nMerge files and check hourly coverage\nSupplied F7 export; own files optional\n\n\nImporting Baubook data\nRetrieve products, categories and reference values\nOwn API access; no saved API results",
+    "text": "Getting started and data\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nWorking with Excel projects\nLoad, select variables/scenarios, change inputs and export\nSupplied development example\n\n\nCombining time-series exports\nMerge files and check hourly coverage\nSupplied F7 export; own files optional\n\n\nImporting Baubook data\nRetrieve products, categories and reference values\nOwn API access; no saved API results",
     "crumbs": [
       "Getting started",
       "Python and automation",
@@ -1994,7 +1981,7 @@
     "href": "python.html#simulation-and-analysis",
     "title": "Python and automation",
     "section": "Simulation and analysis",
-    "text": "Simulation and analysis\n\n\n\nTutorial\nWhat you learn\nRequirements\n\n\n\n\nBatch simulation with Python\nCalculate Excel scenarios and check exports\nWindows, Excel/VBA, pywin32; run locally\n\n\nAssessing primary energy and GHG\nCompare variants and create an assessment explorer\nSupplied project export\n\n\nElectrical flow profiles\nInvestigate seasonal and chronological partial flows\nSupplied F7 export\n\n\nGrid import and PV feed-in\nCompare peaks, patterns and duration curves\nSupplied F7 export\n\n\nSankey diagrams\nRead hot-water, heating and cooling paths\nSupplied development example\n\n\n\nFor a technical introduction without programming, open the Quick Check.",
+    "text": "Simulation and analysis\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nBatch simulation with Python\nCalculate Excel scenarios and check exports\nWindows, Excel/VBA, pywin32; run locally\n\n\nAssessing primary energy and GHG\nCompare variants and create an assessment explorer\nSupplied project export\n\n\nElectrical flow profiles\nInvestigate seasonal and chronological partial flows\nSupplied F7 export\n\n\nGrid import and PV feed-in\nCompare peaks, patterns and duration curves\nSupplied F7 export\n\n\nSankey diagrams\nRead hot-water, heating and cooling paths\nSupplied development example\n\n\n\nFor a technical introduction without programming, open the typology explorer.",
     "crumbs": [
       "Getting started",
       "Python and automation",
@@ -2006,7 +1993,7 @@
     "href": "python.html#visualisation-and-sharing",
     "title": "Python and automation",
     "section": "Visualisation and sharing",
-    "text": "Visualisation and sharing\n\n\n\nTutorial\nWhat you learn\nRequirements\n\n\n\n\nBuilding sections and teaching views\nExplain schematic geometry and overlays\nSupplied development example\n\n\nExporting figures\nProduce reports with provenance as HTML, optionally SVG/PNG\nChrome/Kaleido for SVG/PNG\n\n\n\nThe local scenario explorer complements the tutorials for recurring evaluations.",
+    "text": "Visualisation and sharing\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nVisualising building sections\nExplain schematic geometry and overlays\nSupplied development example\n\n\nExporting figures\nProduce reports with provenance as HTML, optionally SVG/PNG\nChrome/Kaleido for SVG/PNG\n\n\n\nThe local scenario explorer complements the tutorials for recurring evaluations.",
     "crumbs": [
       "Getting started",
       "Python and automation",
@@ -2018,7 +2005,7 @@
     "href": "python.html#development-and-documentation",
     "title": "Python and automation",
     "section": "Development and documentation",
-    "text": "Development and documentation\n\n\n\nTutorial\nWhat you learn\nRequirements\n\n\n\n\nChecking the schema\nGenerate bindings in isolation and investigate version differences\nSupplied schema exports\n\n\nMaintaining tutorials and the website\nAdd notebooks, build Quarto and check previews\nQuarto CLI; build is a deliberate separate step",
+    "text": "Development and documentation\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nChecking the schema\nGenerate bindings in isolation and investigate version differences\nSupplied schema exports\n\n\nMaintaining tutorials and the website\nAdd notebooks, build Quarto and check previews\nQuarto CLI; build is a deliberate separate step",
     "crumbs": [
       "Getting started",
       "Python and automation",
@@ -2030,7 +2017,7 @@
     "href": "results.html",
     "title": "Results and indicators",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nThis sheet contains tables and charts for the currently calculated variant. It is distinct from the internal OUT results store and the Excel dashboard for time-resolved analysis.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nThis sheet contains tables and charts for the currently calculated variant. It is distinct from the internal OUT results store and the Excel dashboard for time-resolved analysis.",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -2042,7 +2029,7 @@
     "href": "results.html#choosing-the-right-view",
     "title": "Results and indicators",
     "section": "Choosing the right view",
-    "text": "Choosing the right view\n\n\n\nQuestion\nView\n\n\n\n\nHow much energy is required and supplied over the year?\nAnnual balances on this page\n\n\nWhen do demand, surplus and storage charging occur?\nExcel dashboard\n\n\nWhat do temperature bands, signals and storage change?\nFlexibility analysis\n\n\nHow do parking periods and use affect charging?\nMobility behaviour\n\n\nWhich combination of measures performs better?\nVariant comparison",
+    "text": "Choosing the right view\n\n\n\nQuestion\nView\n\n\n\n\nHow much energy is required and supplied over the year?\nAnnual balances on this page\n\n\nWhen do demand, surplus and storage charging occur?\nExcel dashboard\n\n\nWhat do temperature bands, signals and storage change?\nFlexibility analysis\n\n\nHow do parking periods and use affect charging?\nMobility behaviour\n\n\nWhich combination of measures performs better?\nVariant comparison\n\n\nHow does the life-cycle balance compare with the GHG budget?\nLCA analysis",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -2050,11 +2037,11 @@
     ]
   },
   {
-    "objectID": "results.html#kennzahlen",
-    "href": "results.html#kennzahlen",
+    "objectID": "results.html#reading-annual-balances",
+    "href": "results.html#reading-annual-balances",
     "title": "Results and indicators",
-    "section": "Available indicators",
-    "text": "Available indicators\nBrowse all OUT variables: units, labels and assignments from the active schema, including costs, flexibility and storage.\nAnnual results complement hourly charts. Keep indicator, reference area and balance boundary consistent when comparing.\n\n\n\n\n\n\n\n\nArea\nIndicators\nInterpretation\n\n\n\n\nBuildings\nHeating/cooling demand, heat gains and losses\nDistinguish annual energy from power and temperature\n\n\nElectricity\nDemand, grid import, PV use and feed-in\nRead local supply separately from external mobility charging\n\n\nPV self-consumption\nDirect, flexible and total shares\nShare of PV generation assigned to the respective local uses\n\n\nEnergy autonomy\nLocal direct and flexible PV use relative to electricity demand\nA PV-related indicator, not supply security or islanding capability\n\n\nGrid feed-in\nPeak PV export in kW and its timestamp\nMaximum on an hourly basis; no statement about shorter peaks or grid voltages\n\n\nStationary battery\nAnnual charge/discharge, losses, round-trip efficiency, equivalent full cycles\nAssess use and losses together; full cycles alone do not determine service life\n\n\nFlexibility\nAnnual and summer/winter enabled-time shares, flexible grid and PV use\nEnablement is an opportunity; actual use depends on demand and storage state\n\n\nMobility\nDistance travelled, electric/fossil destination-traffic demand, EV charging and full cycles\nGenerated traffic and physical charging have different boundaries\n\n\nAssessment\nPrimary energy, operational/embodied GHG contributions, total balance and distance to budget\nAssessed quantities complement physical flows\n\n\n\n\nSelf-consumption and energy autonomy\nThe PV self-consumption share divides direct plus flexible local PV use by PV generation. Energy autonomy uses the same numerator but total electricity demand as denominator. Higher PV yield can affect these two shares differently.\nWhen comparing tools, align definitions, including mobility and storage charging. The same term, such as “self-sufficiency”, does not guarantee the same boundary.",
+    "section": "Reading annual balances",
+    "text": "Reading annual balances\n\n\n\nExplained example balances for PED and PED with mobility. German source labels.\n\n\nThe figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The balance diagram relates energy flows to assessment.\nInterpret GHG budgets, time series and the comparison on sheet ☁️🔍.",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -2134,45 +2121,39 @@
     ]
   },
   {
+    "objectID": "results.html#kennzahlen",
+    "href": "results.html#kennzahlen",
+    "title": "Results and indicators",
+    "section": "Available indicators",
+    "text": "Available indicators\nBrowse all OUT variables: units, labels and assignments from the active schema, including costs, flexibility and storage.\nAnnual results complement hourly charts. Keep indicator, reference area and balance boundary consistent when comparing.\n\n\n\n\n\n\n\n\nArea\nIndicators\nInterpretation\n\n\n\n\nBuildings\nHeating/cooling demand, heat gains and losses\nDistinguish annual energy from power and temperature\n\n\nElectricity\nDemand, grid import, PV use and feed-in\nRead local supply separately from external mobility charging\n\n\nPV self-consumption\nDirect, flexible and total shares\nShare of PV generation assigned to the respective local uses\n\n\nEnergy autonomy\nLocal direct and flexible PV use relative to electricity demand\nA PV-related indicator, not supply security or islanding capability\n\n\nGrid feed-in\nPeak PV export in kW and its timestamp\nMaximum on an hourly basis; no statement about shorter peaks or grid voltages\n\n\nStationary battery\nAnnual charge/discharge, losses, round-trip efficiency, equivalent full cycles\nAssess use and losses together; full cycles alone do not determine service life\n\n\nFlexibility\nAnnual and summer/winter enabled-time shares, flexible grid and PV use\nEnablement is an opportunity; actual use depends on demand and storage state\n\n\nMobility\nDistance travelled, electric/fossil destination-traffic demand, EV charging and full cycles\nGenerated traffic and physical charging have different boundaries\n\n\nAssessment\nPrimary energy, operational/embodied GHG contributions, total balance and distance to budget\nAssessed quantities complement physical flows\n\n\n\n\nSelf-consumption and energy autonomy\nThe PV self-consumption share divides direct plus flexible local PV use by PV generation. Energy autonomy uses the same numerator but total electricity demand as denominator. Higher PV yield can affect these two shares differently.\nWhen comparing tools, align definitions, including mobility and storage charging. The same term, such as “self-sufficiency”, does not guarantee the same boundary.",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Results and indicators"
+    ]
+  },
+  {
     "objectID": "results.html#konzeptplanung",
     "href": "results.html#konzeptplanung",
     "title": "Results and indicators",
-    "section": "Common concept-design questions",
-    "text": "Common concept-design questions\n\nAre variant comparison and sensitivity studies already available?\nYes. Save inputs as variants, calculate individually or by batch, and evaluate in variant comparison. For example, compare storage sizes and C-rates with the same building and PV system. Variants are deliberately specified; this is not automatic optimisation.\n\n\nWhat time resolution is available?\nThe annual simulation uses 8,760 hours. Daily, monthly and annual evaluations aggregate these results. A 15-minute model would require adapted input data and calculation methods; splitting an hourly value into four equal intervals adds no temporal information.\n\n\nCan grid relief be assessed?\nHourly import/export profiles and peak feed-in support comparison of district exchange. Transformer loading, voltage limits and individual feeders require an additional grid model. Lower annual imports alone do not demonstrate relief at the critical grid hour.\n\n\nHow are CO₂ savings determined?\nCompare a reference and a measure variant with the same assessment boundary. Distinguish operational and life-cycle balances, using the same factors, periods and areas. If factors or signals change, report their effects explicitly, as in the flexibility example.\n\n\nAre economics, resilience and permitting covered?\nThe results structure contains cost fields for grid import, flexible import and feed-in. This does not establish a complete investment or life-cycle cost analysis. Check tariff assumptions and output completeness for economic evaluation. Grid-outage resilience, fire safety and permitting require additional criteria and studies.\n\n\nWhat data does a use case need?\nStart with location, areas and uses, envelope properties, supply, PV, storage and mobility assumptions. Presets support initial concepts; replace key assumptions with project-specific data afterwards. Comparison with operation benefits from time-aligned measurements of consumption, generation, grid exchange and, ideally, storage states. Data interfaces distinguish concept and validation data.",
+    "section": "Model scope",
+    "text": "Model scope\nCapabilities, resolution and additional investigations.",
     "crumbs": [
       "Getting started",
       "Analysis",
       "Results and indicators"
     ]
-  },
-  {
-    "objectID": "results.html#reading-an-example-energy-balance",
-    "href": "results.html#reading-an-example-energy-balance",
-    "title": "Results and indicators",
-    "section": "Reading an example energy balance",
-    "text": "Reading an example energy balance\n\n\n\nExplained example balances for PED and PED with mobility. German source labels.\n\n\nThe figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The balance diagram relates energy flows to assessment.\nInterpret GHG budgets, time series and the comparison on sheet ☁️🔍.",
-    "crumbs": [
-      "Getting started",
-      "Analysis",
-      "Results and indicators"
-    ]
-  },
-  {
-    "objectID": "start.html",
-    "href": "start.html",
-    "title": "Using the tool",
-    "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\n\n\n\n\n\n\n\nThe current English guide is Getting started with PEXL.\nExcel navigation · Presets · Quality assurance"
   },
   {
     "objectID": "usage.html",
     "href": "usage.html",
     "title": "Use parameters",
     "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\n\n\n\n\n\n\n\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nHot-water demand: klimaaktiv Deklaration provides a declaration case. OIB selections are explicitly marked as not yet populated.\nUser electricity: For declaration, use Deklaration. Kein Nutzerstrom (no user electricity) is labelled for studies; SIA2024 is labelled Veraltet (outdated).\n\nCheck the applied values for your project. How to apply presets.\n\n\n\n\nWhere in PEXL? Sheet 👤 (Nutzungsparameter).\n\nUse data connects floor areas with user electricity, lighting and internal heat gains. Use-specific assumptions affect both electricity demand and the thermal model.\n\nWhere in PEXL?\n\n\n\n\n\n\n\nInput area\nEditing and checking\n\n\n\n\nUser electricity\nCheck annual consumption or scaling by use; distinguish temporal profile from annual quantity\n\n\nInternal loads and heat gains\nCheck heating and cooling assumptions and their effect on heating/cooling demand\n\n\nCommon-area electricity\nCheck assumptions for shared consumers\n\n\nLighting and daylight control\nCheck use, scaling and control assumptions; avoid double counting with user electricity\n\n\n\nRecalculate and compare user electricity and internal gains on the results sheet. Set the underlying floor areas on 🏙 Quartier.\n\n\nDeclaration: User electricity and internal heat gains may be varied for modelling studies. Verification requires the designated declaration values. AUDIT helps identify deviations.\n\nTechnical context: Training, slides 11, 30 and 35. Field reference: manual pp. 72–73 (German).",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\n\n\n\n\n\n\n\n\nWhere in PEXL? Sheet 👤 (Nutzungsparameter).\n\nUse data connects floor areas with user electricity, lighting and internal heat gains. Use-specific assumptions affect both electricity demand and the thermal model.\n\nWhere in PEXL?\n\n\n\n\n\n\n\nInput area\nEditing and checking\n\n\n\n\nUser electricity\nCheck annual consumption or scaling by use; distinguish temporal profile from annual quantity\n\n\nInternal loads and heat gains\nCheck heating and cooling assumptions and their effect on heating/cooling demand\n\n\nCommon-area electricity\nCheck assumptions for shared consumers\n\n\nLighting and daylight control\nCheck use, scaling and control assumptions; avoid double counting with user electricity\n\n\n\nRecalculate and compare user electricity and internal gains on the results sheet. Set the underlying floor areas on 🏙 Quartier.\n\n\nDeclaration: User electricity and internal heat gains may be varied for modelling studies. Verification requires the designated declaration values. AUDIT helps identify deviations.\n\nTechnical context: Training, slides 11, 30 and 35. Field reference: manual pp. 72–73 (German).\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nHot-water demand: klimaaktiv Deklaration provides a declaration case. OIB selections are explicitly marked as not yet populated.\nUser electricity: For declaration, use Deklaration. Kein Nutzerstrom (no user electricity) is labelled for studies; SIA2024 is labelled Veraltet (outdated).\n\nCheck the applied values for your project. How to apply presets.",
     "crumbs": [
       "Getting started",
       "Modelling",
+      "Project and building",
       "Use parameters"
     ]
   }
