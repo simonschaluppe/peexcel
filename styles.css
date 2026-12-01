@@ -139,3 +139,8 @@ body:has(.mobility-story) .translation-note{display:none}
 .mobility-story table{font-size:1rem}
 .mobility-story .manual-figure{max-height:650px;object-fit:contain}
 @media print{.mobility-story h2{break-before:page}.mobility-figure object{min-width:0}.mobility-story .callout{break-inside:avoid}}
+
+/* Keep LCA documentation and its original figures within narrow viewports. */
+body.climate-document main.content{min-width:0;overflow-wrap:break-word}
+body.climate-document main.content .quarto-figure{min-width:0;max-width:100%}
+body.climate-document main.content img{max-width:100%;height:auto}

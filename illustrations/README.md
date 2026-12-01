@@ -219,3 +219,19 @@ DE/EN verwenden dieselben Originale mit übersetzten Erläuterungen im Seitentex
 Keine berechneten Werte oder Beschriftungen in den Originalen verändert.
 Bei Erneuerung die SVG-Markierungen an das neue Bild anpassen und beide
 Sprachfassungen sowie die Darstellung kontrollieren.
+
+## Ökobilanz: Modellierung und Analyse (01.12.2026)
+
+Die Lebenszyklusdarstellung verwendet die unveränderte deutsche Originalgrafik
+climate/lifecycle.png und die englische Originalabbildung lifecycle-en.png aus
+Schneider et al., Declaration-Ready Climate-Neutral PEDs, Preprint, Abbildung 2:
+https://www.preprints.org/manuscript/202509.1033 (abgerufen 01.12.2026).
+Bildquelle: https://www.preprints.org/frontend/picture/ms_xml/manuscript/4ce9224ddda97db89da1192c2fc62da2/preprints-176137-g002.png
+Die vereinfachten lifecycle-method-Neuzeichnungen wurden auf Nutzerwunsch entfernt.
+Originalgrafiken nicht vereinfachend neu zeichnen; Änderungen im Begleittext erläutern.
+thg-budget und thg-comparison verwenden unveränderte Nutzerscreenshots vom
+01.12.2026; *-source.png erhalten die Originale, SVGs ergänzen nummerierte Rahmen.
+Keine Toolversion sichtbar. Die englische Seite erklärt die deutschen Originale.
+Die Komponentenabbildung wird gemeinsam mit components.qmd referenziert, nicht dupliziert.
+
+Im THG-Vergleich markieren die Punkte 2–5 die Balken der mittleren Variante.

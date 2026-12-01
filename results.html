@@ -273,7 +273,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./climate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ökobilanz</span></a>
+ <span class="menu-text">Ökobilanz modellieren</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -327,6 +327,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./mobility-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Mobilitätsverhalten</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ökobilanz</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -796,6 +802,7 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <p>Die Zahlen sind ein Schulungsbeispiel, keine Zielwerte für dein Projekt. Lies zuerst die Bilanzgrenze und vergleiche dann Bedarf, Deckung und Saldo. Die Erweiterung um Mobilität verändert die einbezogenen Beiträge. Das <a href="./declaration.html#bilanzschema">Bilanzschema</a> ordnet Energieflüsse und Bewertung ein.</p>
+<p><a href="./climate-analysis.html">THG-Budget, Zeitverlauf und Vergleich im Blatt ☁️🔍 interpretieren</a>.</p>
 
 
 </section>
@@ -947,7 +954,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

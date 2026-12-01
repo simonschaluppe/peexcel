@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Ökobilanz – PEXL</title>
+<title>Ökobilanz modellieren – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -95,7 +95,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed climate-document quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -166,7 +166,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./climate.html">Ökobilanz</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./climate.html">Ökobilanz modellieren</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -273,7 +273,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./climate.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Ökobilanz</span></a>
+ <span class="menu-text">Ökobilanz modellieren</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -327,6 +327,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./mobility-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Mobilitätsverhalten</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ökobilanz</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -579,22 +585,26 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul>
-  <li><a href="#kumulierte-bilanz" id="toc-kumulierte-bilanz" class="nav-link active" data-scroll-target="#kumulierte-bilanz">Kumulierte THG-Bilanz</a></li>
-  <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Bauweise und Konstruktionen im THG-Blatt</a></li>
+  <li><a href="#so-entsteht-die-ökobilanz" id="toc-so-entsteht-die-ökobilanz" class="nav-link active" data-scroll-target="#so-entsteht-die-ökobilanz">So entsteht die Ökobilanz</a></li>
+  <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Bauweise und Konstruktionen im THG-Blatt</a>
+  <ul class="collapse">
+  <li><a href="#bauteilkategorien-zuordnen" id="toc-bauteilkategorien-zuordnen" class="nav-link" data-scroll-target="#bauteilkategorien-zuordnen">Bauteilkategorien zuordnen</a></li>
+  </ul></li>
   <li><a href="#tga" id="toc-tga" class="nav-link" data-scroll-target="#tga">Technische Gebäudeausstattung</a></li>
   <li><a href="#systemgrenzen" id="toc-systemgrenzen" class="nav-link" data-scroll-target="#systemgrenzen">Systemgrenzen und berücksichtigte Beiträge</a></li>
   <li><a href="#biogene-beitraege" id="toc-biogene-beitraege" class="nav-link" data-scroll-target="#biogene-beitraege">Biogene Beiträge</a></li>
   <li><a href="#bilanzzeitraum" id="toc-bilanzzeitraum" class="nav-link" data-scroll-target="#bilanzzeitraum">Bilanzzeitraum und Dekarbonisierung</a></li>
   <li><a href="#eco2soft" id="toc-eco2soft" class="nav-link" data-scroll-target="#eco2soft">Externe Ökobilanzdaten übernehmen</a></li>
+  <li><a href="#kumulierte-bilanz" id="toc-kumulierte-bilanz" class="nav-link" data-scroll-target="#kumulierte-bilanz">Kumulierte THG-Ergebnisse</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./climate.html">Ökobilanz</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./climate.html">Ökobilanz modellieren</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Ökobilanz</h1>
+<h1 class="title">Ökobilanz modellieren</h1>
 </div>
 
 
@@ -612,43 +622,15 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Die Ökobilanz führt die Emissionen aus Errichtung, Betrieb und nutzerinduzierter Mobilität zu einer kumulierten Quartiersbilanz zusammen. Für den Nachweis wird dieser Wert auf die Bruttogrundfläche (BGF) bezogen und dem THG-Budget gegenübergestellt.</p>
-<section id="kumulierte-bilanz" class="level2">
-<h2 class="anchored" data-anchor-id="kumulierte-bilanz">Kumulierte THG-Bilanz</h2>
+<section id="so-entsteht-die-ökobilanz" class="level2">
+<h2 class="anchored" data-anchor-id="so-entsteht-die-ökobilanz">So entsteht die Ökobilanz</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="illustrations/climate/thg-cumulative.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>Kumulierter Emissionsverlauf: Errichtungsbeiträge, laufende Beiträge und Gutschriften sowie Vergleich mit dem THG-Budget. Bereitgestellte Ergebnisansicht bis 2050.</figcaption>
+<p><img src="illustrations/climate/lifecycle.png" class="full-figure img-fluid figure-img"></p>
+<figcaption>Lebenszyklusbilanz: Betrieb, Errichtung, Erneuerungen, biogene Speicherung und Dekarbonisierung</figcaption>
 </figure>
 </div>
-<ol type="1">
-<li><strong>Errichtung:</strong> Die anfänglichen Beiträge aus Gebäude, technischer Gebäudeausstattung (TGA) und berücksichtigter Fahrzeugherstellung bilden den Ausgangswert.</li>
-<li><strong>Laufende Beiträge und Gutschriften:</strong> Betrieb und Mobilität verändern die Bilanz über die Jahre. Negative Beiträge, etwa aus Netzeinspeisung, reduzieren den Saldo.</li>
-<li><strong>Kumulierter Saldo:</strong> Die rote Linie führt die berücksichtigten Beiträge zusammen. Ihr Verlauf zeigt, wann das verfügbare Budget beansprucht wird.</li>
-<li><strong>Budgetvergleich:</strong> Die gestrichelte türkisfarbene Linie stellt das THG-Budget dar. Die Ergebnisansicht zeigt den Verlauf bis 2050; Zeitrahmen und Dekarbonisierungsannahmen sind <a href="#bilanzzeitraum">unten erläutert</a>.</li>
-</ol>
-<p>Die THG-Bilanz wird in <strong>kg CO₂eq/m² BGF</strong> ausgewiesen. Die jährliche Primärenergiebilanz verwendet dagegen <strong>kWh PE/(m² NGF·a)</strong>. Die Bezugsflächen gehören deshalb zur Dokumentation jedes Ergebnisvergleichs.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Zusammensetzung der kumulierten Bilanz">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Zusammensetzung der kumulierten Bilanz
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="illustrations/balances/emissionsbilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>Aufteilung einer kumulierten THG-Beispielbilanz in Emissionsbeiträge und Budget.</figcaption>
-</figure>
-</div>
-<p>Die vorhandene SVG-Darstellung ergänzt den zeitlichen Verlauf um die Zusammensetzung der Bilanz. Beide Abbildungen zeigen unterschiedliche Beispiele.</p>
-</div>
-</div>
-</div>
+<p>Bauweisen geben die Typzuordnung je Kategorie vor. Projektmengen und Datensatzkennwerte bestimmen die baulichen Beiträge; Betrieb und Mobilität ergänzen zeitabhängige Beiträge. Berücksichtigte biogene Speicherung und Exportgutschriften reduzieren die Bilanz. <a href="./climate-analysis.html">Ergebnisse interpretieren</a>.</p>
 </section>
 <section id="excel-thg" class="level2">
 <h2 class="anchored" data-anchor-id="excel-thg">Bauweise und Konstruktionen im THG-Blatt</h2>
@@ -656,7 +638,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Wo im PEXL?</strong> Blatt <span class="excel-menu teal">☁ THG</span> → <span class="excel-section">Bauweise</span>, <span class="excel-section">Konstruktion</span> und <span class="excel-section">TGA</span>.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled" title="Noch keine eigenen Werte? Standardfälle nutzen">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -665,7 +647,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong><a href="./simulation-variables.html#preset-construction_type">Konstruktion und Materialien</a>:</strong> Für eine erste Materialbelegung stehen Neubau- und Sanierungsfälle bereit. Die Tabelle enthält auch Testspalten; prüfe die konkrete Auswahl.</li>
@@ -689,6 +671,16 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <p><strong>Bauweisenwahl → Zuordnung je Kategorie → Menge und Konstruktionstyp → baulicher Emissionsbeitrag.</strong> Eine Bauweisenbezeichnung allein beschreibt den Berechnungsstand nicht vollständig; maßgeblich sind die tatsächlich zugeordneten Positionen und Mengen.</p>
 <p>Die geometrische Abgrenzung der Kategorien erläutert <a href="./components.html">Bauteile richtig zuordnen</a>. Eigene Kennwerte, Sammelmaßnahmen oder eine LCA-Gesamteingabe sind mit den bereits erfassten Positionen abzugleichen.</p>
+<section id="bauteilkategorien-zuordnen" class="level3">
+<h3 class="anchored" data-anchor-id="bauteilkategorien-zuordnen">Bauteilkategorien zuordnen</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/components/components.png" class="full-figure img-fluid figure-img"></p>
+<figcaption>Bauteilkategorien und thermische Hülle</figcaption>
+</figure>
+</div>
+<p>Die rosa Linie kennzeichnet die thermische Hülle. Innere Decken, Stützen und unbeheizte Gebäudeteile können ebenfalls zur Herstellungsbilanz beitragen. Der Schnitt erläutert geometrische Kategorien, nicht den Schichtenaufbau eines einzelnen Konstruktionstyps. Grenzfälle erläutert <a href="./components.html">Bauteile richtig zuordnen</a>.</p>
+</section>
 </section>
 <section id="tga" class="level2">
 <h2 class="anchored" data-anchor-id="tga">Technische Gebäudeausstattung</h2>
@@ -703,7 +695,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Wichtige Anlagen:</strong> Zusätzliche Anlagen besitzen eigene Bezugsgrößen. Im Ausschnitt stehen beispielsweise Erdsonden in Stück und Batteriespeicher in kWh.</li>
 <li><strong>Auswahl Typ:</strong> Der Datensatz muss zur Anlage und ihrer funktionellen Einheit passen. Grundausstattung und separat erfasste Anlagen sind hinsichtlich ihres Leistungsumfangs abzugleichen.</li>
 </ol>
-<p>Nach Änderungen werden die Varianten neu berechnet. Das <a href="./results.html">Ergebnisblatt</a> und der <a href="./examples.html#thg-bilanz">THG-Variantenvergleich</a> zeigen die Auswirkungen auf die Quartiersbilanz.</p>
+<p>Nach Änderungen werden die Varianten neu berechnet. Das <a href="./results.html">Ergebnisblatt</a> und der <a href="./climate-analysis.html#variantenvergleich">THG-Variantenvergleich</a> zeigen die Auswirkungen auf die Quartiersbilanz.</p>
 </section>
 <section id="systemgrenzen" class="level2">
 <h2 class="anchored" data-anchor-id="systemgrenzen">Systemgrenzen und berücksichtigte Beiträge</h2>
@@ -754,7 +746,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="bilanzzeitraum" class="level2">
 <h2 class="anchored" data-anchor-id="bilanzzeitraum">Bilanzzeitraum und Dekarbonisierung</h2>
-<p>Das Paper verwendet den Referenzrahmen <strong>2025–2075</strong> und Emissionsfaktoren, die im Dekarbonisierungsszenario bis <strong>2050</strong> auf null sinken. Der gezeigte Ergebnisverlauf bis 2050 und der Referenzrahmen sind entsprechend getrennt zu dokumentieren. Maßgeblich für eine konkrete Auswertung sind die im Projekt eingestellte Zeitbasis und die verwendeten Faktoren. <a href="https://doi.org/10.3390/designs9060123">Methodische Grundlage</a>.</p>
+<p>Der Nachweis verwendet den Referenzzeitraum <strong>2025–2075</strong>. Ab <strong>2050 werden Emissionsfaktoren mit null angesetzt</strong>, da vollständig dekarbonisierte Systeme unterstellt werden. Erneuerungsbeiträge werden nur vor 2050 und im gewählten Bilanzumfang berücksichtigt. Eine bis 2050 dargestellte Zeitreihe zeigt daher einen anderen Zeitausschnitt als der gesamte Referenzzeitraum. Die tatsächlichen Projekteinstellungen sind zu dokumentieren. <a href="https://doi.org/10.3390/designs9060123">Methodische Grundlage</a>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="illustrations/climate/absenkpfade.svg" class="manual-figure img-fluid figure-img"></p>
@@ -763,7 +755,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>Der betriebliche Beitrag ergibt sich aus den Energieflüssen und ihren zeitbezogenen Emissionsfaktoren. Dadurch beeinflussen Eigenverbrauch, Speicherbetrieb und Lastverschiebung die Bewertung zusätzlich zur jährlichen Energiemenge.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte – Lebenszyklus und betriebliche Bilanz">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -772,17 +764,11 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/climate/lifecycle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Lebenszyklusdarstellung mit Errichtung, Betrieb, Instandsetzung und biogenen Beiträgen."><img src="illustrations/climate/lifecycle.png" class="manual-figure img-fluid figure-img" alt="Lebenszyklusdarstellung mit Errichtung, Betrieb, Instandsetzung und biogenen Beiträgen."></a></p>
-<figcaption>Lebenszyklusdarstellung mit Errichtung, Betrieb, Instandsetzung und biogenen Beiträgen.</figcaption>
-</figure>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."><img src="illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."></a></p>
+<p><a href="illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."><img src="illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."></a></p>
 <figcaption>Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung.</figcaption>
 </figure>
 </div>
@@ -796,6 +782,10 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="eco2soft">Externe Ökobilanzdaten übernehmen</h2>
 <p>Für die Übernahme aus Eco2soft sind Systemgrenze, Bezugsfläche, Einheiten, fossile und biogene Beiträge sowie Erneuerungsannahmen abzugleichen. Die Feldzuordnung im CSV-Import legt fest, welche Datensätze beziehungsweise Sammelergebnisse übernommen werden. Anschließend die Zuordnung zu den Konstruktionen und die Abdeckung bereits vorhandener Positionen prüfen.</p>
 <p>Die Bedienansichten wurden vom Projektteam bereitgestellt und zeigen einen beispielhaften Projektstand; eine Toolversionsnummer ist darin nicht sichtbar. Die Nummern markieren die erläuterten Bereiche, die Originalwerte bleiben erhalten.</p>
+</section>
+<section id="kumulierte-bilanz" class="level2">
+<h2 class="anchored" data-anchor-id="kumulierte-bilanz">Kumulierte THG-Ergebnisse</h2>
+<p><a href="./climate-analysis.html">Budgetvergleich, Zeitverlauf und Variantenvergleich</a> erläutern die Ergebnisdarstellung.</p>
 
 
 </section>
@@ -947,7 +937,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

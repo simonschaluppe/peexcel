@@ -896,217 +896,109 @@
   {
     "objectID": "climate.html",
     "href": "climate.html",
-    "title": "Life-cycle assessment",
+    "title": "Modelling life-cycle assessment",
     "section": "",
     "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nLife-cycle assessment combines construction, operation and user-induced mobility into a cumulative district GHG balance. For verification, the result is expressed per gross floor area (GFA) and compared with the GHG budget.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Life-cycle assessment"
+      "Modelling life-cycle assessment"
     ]
   },
   {
-    "objectID": "climate.html#kumulierte-bilanz",
-    "href": "climate.html#kumulierte-bilanz",
-    "title": "Life-cycle assessment",
-    "section": "Cumulative GHG balance",
-    "text": "Cumulative GHG balance\n\n\n\nCumulative emissions: initial embodied contributions, ongoing contributions and credits, and comparison with the GHG budget. Supplied result view through 2050.\n\n\n\nConstruction: Initial contributions from buildings, technical building systems and included vehicle manufacturing establish the starting value.\nOngoing contributions and credits: Operation and mobility change the balance over time. Negative contributions, such as grid feed-in credits, reduce the total.\nCumulative total: The red line combines the included contributions and shows how the available budget is used over time.\nBudget comparison: The dashed turquoise line marks the GHG budget. This result view runs through 2050; the time basis and decarbonisation assumptions are described below.\n\nGHG results are expressed in kg CO₂eq/m² GFA. Annual primary energy uses kWh PE/(m² NFA·year). Reference areas therefore form part of every documented comparison.\n\n\n\n\n\n\nNoteComposition of the cumulative balance\n\n\n\n\n\n\n\n\nContributions to an example cumulative GHG balance and its budget. German source labels.\n\n\nThe existing SVG complements the time series by showing the composition of the balance. The two figures show different examples.",
+    "objectID": "climate.html#how-the-balance-is-calculated",
+    "href": "climate.html#how-the-balance-is-calculated",
+    "title": "Modelling life-cycle assessment",
+    "section": "How the balance is calculated",
+    "text": "How the balance is calculated\n\n\n\nOriginal life-cycle diagram: operation, construction, replacements, biogenic storage and decarbonisation\n\n\nSource: Schneider et al., Declaration-Ready Climate-Neutral PEDs, preprint, Figure 2, reproduced unchanged.\nConstruction presets assign types by category. Project quantities and dataset values determine the embodied contributions; operation and mobility add time-dependent contributions. Included biogenic storage and export credits reduce the balance. Interpret the results.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Life-cycle assessment"
+      "Modelling life-cycle assessment"
     ]
   },
   {
     "objectID": "climate.html#excel-thg",
     "href": "climate.html#excel-thg",
-    "title": "Life-cycle assessment",
+    "title": "Modelling life-cycle assessment",
     "section": "Construction selection on the THG sheet",
-    "text": "Construction selection on the THG sheet\n\nWhere in PEXL? ☁ THG → Bauweise (construction preset), Konstruktion (constructions) and TGA (technical building systems).\n\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nConstruction and materials: New-construction and refurbishment cases provide an initial material assignment. The table also contains test columns; check your selection.\n\nCheck the applied values for your project. How to apply presets.\n\n\n\n\n\n\nTHG sheet: 1 construction preset, 2 geometry transfer, 3 categories, 4 quantities and units, 5 construction types. German interface labels.\n\n\n\nBauweise: The quick selection establishes a preset. Name, description, type and quality identify the selected construction approach.\nBuilding geometry: “Aus aktueller Hülle abschätzen” (estimate from the current envelope) provides an initial quantity basis. Additional elements outside the thermal envelope are entered in their respective categories.\nCategory: External walls, windows, floors, foundations and other entries structure the construction balance.\nQuantity and functional unit: Each quantity uses its relevant unit, such as m² of external wall or number of columns.\nAuswahl Typ: A specific construction type is assigned to each entry, connecting project quantities to the underlying data.\n\nPreset selection → assignment by category → quantity and construction type → embodied contribution. The preset name alone does not fully describe the calculation state; the actual assignments and quantities determine it.\nSee component assignment for geometric boundaries. Align custom values, grouped measures and overall LCA inputs with entries already included.",
+    "text": "Construction selection on the THG sheet\n\nWhere in PEXL? ☁ THG → Bauweise (construction preset), Konstruktion (constructions) and TGA (technical building systems).\n\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nConstruction and materials: New-construction and refurbishment cases provide an initial material assignment. The table also contains test columns; check your selection.\n\nCheck the applied values for your project. How to apply presets.\n\n\n\n\n\n\nTHG sheet: 1 construction preset, 2 geometry transfer, 3 categories, 4 quantities and units, 5 construction types. German interface labels.\n\n\n\nBauweise: The quick selection establishes a preset. Name, description, type and quality identify the selected construction approach.\nBuilding geometry: “Aus aktueller Hülle abschätzen” (estimate from the current envelope) provides an initial quantity basis. Additional elements outside the thermal envelope are entered in their respective categories.\nCategory: External walls, windows, floors, foundations and other entries structure the construction balance.\nQuantity and functional unit: Each quantity uses its relevant unit, such as m² of external wall or number of columns.\nAuswahl Typ: A specific construction type is assigned to each entry, connecting project quantities to the underlying data.\n\nPreset selection → assignment by category → quantity and construction type → embodied contribution. The preset name alone does not fully describe the calculation state; the actual assignments and quantities determine it.\nSee component assignment for geometric boundaries. Align custom values, grouped measures and overall LCA inputs with entries already included.\n\nAssigning component categories\n\n\n\nComponent categories and thermal envelope\n\n\nThe pink outline identifies the thermal envelope. Internal floors, columns and unheated parts can also contribute to embodied emissions. The section explains geometric categories, not the layer build-up of an individual construction. See component assignment for boundary cases.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Life-cycle assessment"
+      "Modelling life-cycle assessment"
     ]
   },
   {
     "objectID": "climate.html#tga",
     "href": "climate.html#tga",
-    "title": "Life-cycle assessment",
+    "title": "Modelling life-cycle assessment",
     "section": "Technical building systems",
     "text": "Technical building systems\n\n\n\nBuilding systems: 1 basic equipment, 2 additional systems with quantities and units, 3 assigned types. German interface labels.\n\n\n\nTGA Basis: Heating/cooling/hot water, ventilation, sanitary installations and electrical systems use the displayed reference areas and datasets.\nWichtige Anlagen: Additional systems have their own reference quantities. The example uses numbers of ground probes and kWh of battery capacity.\nAuswahl Typ: Match the dataset to the system and functional unit. Check the coverage of basic equipment against separately entered systems.\n\nRecalculate changed variants. The results sheet and GHG comparison show the effects on the district balance.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Life-cycle assessment"
+      "Modelling life-cycle assessment"
     ]
   },
   {
     "objectID": "climate.html#systemgrenzen",
     "href": "climate.html#systemgrenzen",
-    "title": "Life-cycle assessment",
+    "title": "Modelling life-cycle assessment",
     "section": "System boundaries and included contributions",
     "text": "System boundaries and included contributions\n\n\n\nTHG boundary controls: 1 life-cycle modules, 2 PV manufacturing, 3 vehicle manufacturing. German interface labels.\n\n\n\nLife-cycle modules: Controls are shown for A1–A3, B and C1–C4. A1–A3 is enabled in the supplied view; B and C1–C4 are disabled.\nPV manufacturing: Its inclusion is indicated separately.\nVehicle manufacturing: This contribution is also controlled separately and is enabled in the example.\n\nThese switches document the displayed input state. “B = FALSCH” alone does not establish that all operational energy emissions are excluded from the district balance; the switch must be traced to its calculation scope.\nThe project balance covers included construction contributions, emissions from heating, cooling and electricity, and attributed everyday motorised individual mobility (EMIM). Replacements and other life-cycle contributions follow the selected calculation scope. Public transport, walking, cycling and journeys attributed to other districts lie outside this mobility boundary.\n\nDeclaration — PV: PV exports receive grid-substitution credit. In klimaaktiv assessment, PV manufacturing is assigned to the energy sector rather than counted again within the project. Tool modelling options and declaration scope are therefore distinct.\n\nThe balance diagram explains the allocation of contributions; the background report’s accounting rules provide the methodological context.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Life-cycle assessment"
+      "Modelling life-cycle assessment"
     ]
   },
   {
     "objectID": "climate.html#biogene-beitraege",
     "href": "climate.html#biogene-beitraege",
-    "title": "Life-cycle assessment",
+    "title": "Modelling life-cycle assessment",
     "section": "Biogenic contributions",
     "text": "Biogenic contributions\nSimplified crediting distinguishes material origin and regrowth cycle:\n\n\n\nMaterial group\nCredited share of biogenic CO₂ content\n\n\n\n\nFast-growing plants, such as straw, hemp and flax\n100%\n\n\nStandard timber from managed forests\n55%\n\n\nCalamity timber with verified origin\n100%\n\n\n\nThese factors apply to the biogenic portion, not total manufacturing emissions. “Perennial plants” is therefore insufficient as a dataset category. Source: Schneider et al., Declaration-Ready Climate-Neutral PEDs, Section 2.5.2.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Life-cycle assessment"
+      "Modelling life-cycle assessment"
     ]
   },
   {
     "objectID": "climate.html#bilanzzeitraum",
     "href": "climate.html#bilanzzeitraum",
-    "title": "Life-cycle assessment",
+    "title": "Modelling life-cycle assessment",
     "section": "Study period and decarbonisation",
-    "text": "Study period and decarbonisation\nThe paper uses 2025–2075 as its reference period and emission factors reaching zero by 2050 in the decarbonisation scenario. Distinguish the displayed result through 2050 from that reference period. A project assessment must document its actual time settings and factors. Methodological source.\n\n\n\nEmission-factor reduction pathways by energy carrier.\n\n\nOperational contributions combine energy flows with time-dependent emission factors. Self-consumption, storage and load shifting therefore affect assessment alongside annual energy quantities.\n\n\n\n\n\n\nNoteResearch / Expert — life cycle and operational balance\n\n\n\n\n\n\n\n\nLife-cycle view of construction, operation, refurbishment and biogenic contributions.\n\n\n\n\n\nOperational boundary: energy imports, local PV use and exports.\n\n\nThese figures from the project documentation expand on temporal and sectoral allocation.\n\n\n\nThe background report documents budget derivation.",
+    "text": "Study period and decarbonisation\nThe assessment uses 2025–2075 as its reference period. Emission factors are set to zero from 2050, assuming fully decarbonised systems; replacement contributions are included only before 2050 and within the selected scope. A chart ending in 2050 therefore shows a different time extent from the full reference period. Document the actual project settings. Methodological source.\n\n\n\nEmission-factor reduction pathways by energy carrier.\n\n\nOperational contributions combine energy flows with time-dependent emission factors. Self-consumption, storage and load shifting therefore affect assessment alongside annual energy quantities.\n\n\n\n\n\n\nNoteResearch / Expert — life cycle and operational balance\n\n\n\n\n\n\n\n\nOperational boundary: energy imports, local PV use and exports.\n\n\nThese figures from the project documentation expand on temporal and sectoral allocation.\n\n\n\nThe background report documents budget derivation.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Life-cycle assessment"
+      "Modelling life-cycle assessment"
     ]
   },
   {
     "objectID": "climate.html#eco2soft",
     "href": "climate.html#eco2soft",
-    "title": "Life-cycle assessment",
+    "title": "Modelling life-cycle assessment",
     "section": "Transferring external LCA data",
     "text": "Transferring external LCA data\nFor Eco2soft data transfer, align system boundaries, reference areas, units, fossil and biogenic contributions and replacement assumptions. CSV field mapping determines which datasets or aggregate results are transferred. Afterwards, check their assignment to constructions and coverage of existing entries.\nThe screenshots were supplied by the project team and show an example project state; no tool version is visible. Numbered overlays identify the areas explained above and preserve the original values.",
     "crumbs": [
       "Getting started",
       "Modelling",
-      "Life-cycle assessment"
+      "Modelling life-cycle assessment"
     ]
   },
   {
-    "objectID": "batch.html",
-    "href": "batch.html",
-    "title": "Automatic batch simulation",
-    "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nBatch simulation calculates many variants. It complements calculation of a single active variant and prepares joint analysis.",
+    "objectID": "climate.html#kumulierte-bilanz",
+    "href": "climate.html#kumulierte-bilanz",
+    "title": "Modelling life-cycle assessment",
+    "section": "Cumulative GHG results",
+    "text": "Cumulative GHG results\nBudget comparison, time series and variant comparison explain how to read the results.",
     "crumbs": [
       "Getting started",
-      "Analysis",
-      "Automatic batch simulation"
-    ]
-  },
-  {
-    "objectID": "batch.html#workflow",
-    "href": "batch.html#workflow",
-    "title": "Automatic batch simulation",
-    "section": "Workflow",
-    "text": "Workflow\n\nCreate and save variants with clear names and documented questions.\nAssemble the batch variants on Scen.\nInvoke Simulieren. The tool checks selections and estimates calculation time.\nConfirm successful checks and start, or cancel.\nReview calculation status and errors; associate results with variants.\nEvaluate calculated variants in comparison or Python.\n\nDocument inputs, tool version and calculation status together.\nSource: Training, slide 33: batch simulation (German).",
-    "crumbs": [
-      "Getting started",
-      "Analysis",
-      "Automatic batch simulation"
-    ]
-  },
-  {
-    "objectID": "batch.html#automating-with-python",
-    "href": "batch.html#automating-with-python",
-    "title": "Automatic batch simulation",
-    "section": "Automating with Python",
-    "text": "Automating with Python\nBatch simulation with Python (German) demonstrates pexl.batch.run_batch: select scenarios from SCEN or a CSV/Excel list, save annual results, resume jobs and optionally export hourly values.",
-    "crumbs": [
-      "Getting started",
-      "Analysis",
-      "Automatic batch simulation"
-    ]
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "Project, contact and use",
-    "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nPEXL was developed by the Climate-fit Buildings and Districts research group at UAS Technikum Wien.",
-    "crumbs": [
-      "Getting started",
-      "About the project",
-      "Project, contact and use"
-    ]
-  },
-  {
-    "objectID": "about.html#project-context-and-funding",
-    "href": "about.html#project-context-and-funding",
-    "title": "Project, contact and use",
-    "section": "Project context and funding",
-    "text": "Project context and funding\nPEXL development took place, among other activities, within the teaching competence team “KlimSta – Klimafitte Stadtsanierung” (climate-fit urban refurbishment) and work on the klimaaktiv quality standard for positive energy districts.\nKlimSta was funded by the City of Vienna — Municipal Department 23 (Economic Affairs, Labour and Statistics) under “Stiftungsprofessuren und Kompetenzteams für Lehre”, Call 35.\n\n\n\nCity of Vienna",
-    "crumbs": [
-      "Getting started",
-      "About the project",
-      "Project, contact and use"
-    ]
-  },
-  {
-    "objectID": "about.html#contact-and-exchange",
-    "href": "about.html#contact-and-exchange",
-    "title": "Project, contact and use",
-    "section": "Contact and exchange",
-    "text": "Contact and exchange\nSimon Schneider · UAS Technikum Wien Climate-fit Buildings and Districts research group\nSubmit technical questions, bug reports and suggestions through GitHub Issues. For technical questions about klimaaktiv declarations, use the official contacts in the documentation and the programme’s information services.",
-    "crumbs": [
-      "Getting started",
-      "About the project",
-      "Project, contact and use"
-    ]
-  },
-  {
-    "objectID": "about.html#newsletter",
-    "href": "about.html#newsletter",
-    "title": "Project, contact and use",
-    "section": "Newsletter",
-    "text": "Newsletter\nThe klimaaktiv PEQ Kompetenzpartner Newsletter covers tool updates, events, training and declaration developments.\nSubscribe to the newsletter",
-    "crumbs": [
-      "Getting started",
-      "About the project",
-      "Project, contact and use"
-    ]
-  },
-  {
-    "objectID": "about.html#repository-and-contributions",
-    "href": "about.html#repository-and-contributions",
-    "title": "Project, contact and use",
-    "section": "Repository and contributions",
-    "text": "Repository and contributions\n\n\n\nArea\nContents\n\n\n\n\nexcel/tool, excel/development\nStable and development files\n\n\nsrc/pexl\nImport, export, validation, analysis and visualisation\n\n\nnotebooks\nExecutable how-tos, analysis and validation\n\n\ndata/schemas, data/examples\nSchemas and example/test data\n\n\ndocs\nReports, presentations and development documentation\n\n\nwebsite\nThis Quarto user documentation\n\n\ntests, pyproject.toml\nChecks and Python project configuration\n\n\n\nRepository · Changelog · Project guidelines",
-    "crumbs": [
-      "Getting started",
-      "About the project",
-      "Project, contact and use"
-    ]
-  },
-  {
-    "objectID": "about.html#licence-and-use",
-    "href": "about.html#licence-and-use",
-    "title": "Project, contact and use",
-    "section": "Licence and use",
-    "text": "Licence and use\nThe repository’s licence and usage notices apply. Please cite the source when using the tool in projects, publications or teaching.\n\n\n\nFunded by the City of Vienna under MA23 Call 35, “Stiftungsprofessuren und Kompetenzteams für Lehre”.",
-    "crumbs": [
-      "Getting started",
-      "About the project",
-      "Project, contact and use"
-    ]
-  },
-  {
-    "objectID": "assessment-explained.html",
-    "href": "assessment-explained.html",
-    "title": "Quick Check",
-    "section": "",
-    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\n\n\n\n\n\n\n\nFilter 5,400 simulated building typologies by geometry, envelope, PV share, flexibility and heating system, and compare without a fixed selection limit. Filters and charts run directly in the browser, without a Python backend.\nGross floor area, plot area and the usable-area-weighted refurbishment share adjust contextual assessment. Original energy flows and GHG results remain unchanged. Original and adjusted assessments are shown separately. The Quick Check is a proof of concept for variant comparison, not a replacement for verification.\nOpen full-width explorer (German) Read building-sector notebook with charts (German) Download building-sector notebook Technical assessment tutorial (German)\nThe same generated HTML file can be embedded in other Quarto projects. It includes data and Plotly in full; no second calculation implementation is needed.\nBestand untersuchen (explore the stock) offers primary-energy demand versus supply, heating/cooling-demand distributions and primary/final-energy balances versus floor-area ratio. Analyse all filter matches or selected scenarios. PE and GHG comparisons remain below. Above 100 selected scenarios, individual contributions use compact WebGL lines; the detail table is paginated.\nThe existing interactive explorer is embedded unchanged below; controls and chart labels remain in German.",
-    "crumbs": [
-      "Getting started",
-      "Analysis",
-      "Quick Check"
+      "Modelling",
+      "Modelling life-cycle assessment"
     ]
   },
   {
@@ -1182,6 +1074,186 @@
     ]
   },
   {
+    "objectID": "assessment-explained.html",
+    "href": "assessment-explained.html",
+    "title": "Quick Check",
+    "section": "",
+    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\n\n\n\n\n\n\n\nFilter 5,400 simulated building typologies by geometry, envelope, PV share, flexibility and heating system, and compare without a fixed selection limit. Filters and charts run directly in the browser, without a Python backend.\nGross floor area, plot area and the usable-area-weighted refurbishment share adjust contextual assessment. Original energy flows and GHG results remain unchanged. Original and adjusted assessments are shown separately. The Quick Check is a proof of concept for variant comparison, not a replacement for verification.\nOpen full-width explorer (German) Read building-sector notebook with charts (German) Download building-sector notebook Technical assessment tutorial (German)\nThe same generated HTML file can be embedded in other Quarto projects. It includes data and Plotly in full; no second calculation implementation is needed.\nBestand untersuchen (explore the stock) offers primary-energy demand versus supply, heating/cooling-demand distributions and primary/final-energy balances versus floor-area ratio. Analyse all filter matches or selected scenarios. PE and GHG comparisons remain below. Above 100 selected scenarios, individual contributions use compact WebGL lines; the detail table is paginated.\nThe existing interactive explorer is embedded unchanged below; controls and chart labels remain in German.",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Quick Check"
+    ]
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Project, contact and use",
+    "section": "",
+    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nPEXL was developed by the Climate-fit Buildings and Districts research group at UAS Technikum Wien.",
+    "crumbs": [
+      "Getting started",
+      "About the project",
+      "Project, contact and use"
+    ]
+  },
+  {
+    "objectID": "about.html#project-context-and-funding",
+    "href": "about.html#project-context-and-funding",
+    "title": "Project, contact and use",
+    "section": "Project context and funding",
+    "text": "Project context and funding\nPEXL development took place, among other activities, within the teaching competence team “KlimSta – Klimafitte Stadtsanierung” (climate-fit urban refurbishment) and work on the klimaaktiv quality standard for positive energy districts.\nKlimSta was funded by the City of Vienna — Municipal Department 23 (Economic Affairs, Labour and Statistics) under “Stiftungsprofessuren und Kompetenzteams für Lehre”, Call 35.\n\n\n\nCity of Vienna",
+    "crumbs": [
+      "Getting started",
+      "About the project",
+      "Project, contact and use"
+    ]
+  },
+  {
+    "objectID": "about.html#contact-and-exchange",
+    "href": "about.html#contact-and-exchange",
+    "title": "Project, contact and use",
+    "section": "Contact and exchange",
+    "text": "Contact and exchange\nSimon Schneider · UAS Technikum Wien Climate-fit Buildings and Districts research group\nSubmit technical questions, bug reports and suggestions through GitHub Issues. For technical questions about klimaaktiv declarations, use the official contacts in the documentation and the programme’s information services.",
+    "crumbs": [
+      "Getting started",
+      "About the project",
+      "Project, contact and use"
+    ]
+  },
+  {
+    "objectID": "about.html#newsletter",
+    "href": "about.html#newsletter",
+    "title": "Project, contact and use",
+    "section": "Newsletter",
+    "text": "Newsletter\nThe klimaaktiv PEQ Kompetenzpartner Newsletter covers tool updates, events, training and declaration developments.\nSubscribe to the newsletter",
+    "crumbs": [
+      "Getting started",
+      "About the project",
+      "Project, contact and use"
+    ]
+  },
+  {
+    "objectID": "about.html#repository-and-contributions",
+    "href": "about.html#repository-and-contributions",
+    "title": "Project, contact and use",
+    "section": "Repository and contributions",
+    "text": "Repository and contributions\n\n\n\nArea\nContents\n\n\n\n\nexcel/tool, excel/development\nStable and development files\n\n\nsrc/pexl\nImport, export, validation, analysis and visualisation\n\n\nnotebooks\nExecutable how-tos, analysis and validation\n\n\ndata/schemas, data/examples\nSchemas and example/test data\n\n\ndocs\nReports, presentations and development documentation\n\n\nwebsite\nThis Quarto user documentation\n\n\ntests, pyproject.toml\nChecks and Python project configuration\n\n\n\nRepository · Changelog · Project guidelines",
+    "crumbs": [
+      "Getting started",
+      "About the project",
+      "Project, contact and use"
+    ]
+  },
+  {
+    "objectID": "about.html#licence-and-use",
+    "href": "about.html#licence-and-use",
+    "title": "Project, contact and use",
+    "section": "Licence and use",
+    "text": "Licence and use\nThe repository’s licence and usage notices apply. Please cite the source when using the tool in projects, publications or teaching.\n\n\n\nFunded by the City of Vienna under MA23 Call 35, “Stiftungsprofessuren und Kompetenzteams für Lehre”.",
+    "crumbs": [
+      "Getting started",
+      "About the project",
+      "Project, contact and use"
+    ]
+  },
+  {
+    "objectID": "batch.html",
+    "href": "batch.html",
+    "title": "Automatic batch simulation",
+    "section": "",
+    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nBatch simulation calculates many variants. It complements calculation of a single active variant and prepares joint analysis.",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Automatic batch simulation"
+    ]
+  },
+  {
+    "objectID": "batch.html#workflow",
+    "href": "batch.html#workflow",
+    "title": "Automatic batch simulation",
+    "section": "Workflow",
+    "text": "Workflow\n\nCreate and save variants with clear names and documented questions.\nAssemble the batch variants on Scen.\nInvoke Simulieren. The tool checks selections and estimates calculation time.\nConfirm successful checks and start, or cancel.\nReview calculation status and errors; associate results with variants.\nEvaluate calculated variants in comparison or Python.\n\nDocument inputs, tool version and calculation status together.\nSource: Training, slide 33: batch simulation (German).",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Automatic batch simulation"
+    ]
+  },
+  {
+    "objectID": "batch.html#automating-with-python",
+    "href": "batch.html#automating-with-python",
+    "title": "Automatic batch simulation",
+    "section": "Automating with Python",
+    "text": "Automating with Python\nBatch simulation with Python (German) demonstrates pexl.batch.run_batch: select scenarios from SCEN or a CSV/Excel list, save annual results, resume jobs and optionally export hourly values.",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Automatic batch simulation"
+    ]
+  },
+  {
+    "objectID": "climate-analysis.html",
+    "href": "climate-analysis.html",
+    "title": "Analysing life-cycle assessment",
+    "section": "",
+    "text": "English translation · Editorial update 16 November 2026. Original screenshots, interactive tools, catalogues and notebook outputs are shared with the German site and retain their original language.\nThree views answer complementary questions: How far is the result from the budget? When do emissions accumulate? Which contributions distinguish variants? Results are expressed per gross floor area (GFA).",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Analysing life-cycle assessment"
+    ]
+  },
+  {
+    "objectID": "climate-analysis.html#budgetvergleich",
+    "href": "climate-analysis.html#budgetvergleich",
+    "title": "Analysing life-cycle assessment",
+    "section": "Budget comparison",
+    "text": "Budget comparison\n\n\n\nGHG contributions and budget: 1 emissions, 2 excess, 3 budget\n\n\n\nEmission contributions: Building construction, building systems, vehicle manufacturing, building operation and mobility add up to approximately 422.6 kg CO₂eq/m² GFA. Displayed rounded components sum to 422.5.\nBudget excess: The red 102.6 is the difference from the budget, not an additional emission contribution.\nBudget: The hatched column marks 320 kg CO₂eq/m² GFA. A value below the budget indicates remaining headroom; it does not by itself establish a complete declaration.\n\n\n\n\nAdditional example: composition of the GHG balance\n\n\nThis existing SVG shows a separate example with different values and contribution categories. Do not combine its numbers with the screenshot above.",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Analysing life-cycle assessment"
+    ]
+  },
+  {
+    "objectID": "climate-analysis.html#kumulierte-bilanz",
+    "href": "climate-analysis.html#kumulierte-bilanz",
+    "title": "Analysing life-cycle assessment",
+    "section": "Cumulative GHG balance",
+    "text": "Cumulative GHG balance\n\n\n\nCumulative emissions: initial embodied contributions, ongoing contributions and credits, and comparison with the GHG budget. Supplied result view through 2050.\n\n\n\nConstruction: Initial contributions from buildings, technical building systems and included vehicle manufacturing establish the starting value.\nOngoing contributions and credits: Operation and mobility change the balance over time. Negative contributions, such as grid feed-in credits, reduce the total.\nCumulative total: The red line combines the included contributions and shows how the available budget is used over time.\nBudget comparison: The dashed turquoise line marks the GHG budget. This result view runs through 2050; the time basis and decarbonisation assumptions are described on the modelling page.\n\nGHG results are expressed in kg CO₂eq/m² GFA. Annual primary energy uses kWh PE/(m² NFA·year). Reference areas therefore form part of every documented comparison.",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Analysing life-cycle assessment"
+    ]
+  },
+  {
+    "objectID": "climate-analysis.html#variantenvergleich",
+    "href": "climate-analysis.html#variantenvergleich",
+    "title": "Analysing life-cycle assessment",
+    "section": "Variant comparison on sheet ☁️🔍",
+    "text": "Variant comparison on sheet ☁️🔍\n\n\n\nStepped GHG comparison of three examples\n\n\n\nBudget reference: The light blue area marks the budget of 320 kg CO₂eq/m² GFA.\nEE — embodied emissions: Construction contributions from the building, building systems and included vehicle manufacturing form the starting balance.\nEE Offsets — biogenic storage: Credited biogenic storage reduces embodied emissions. The turquoise marker identifies the resulting construction balance.\nOE — operational emissions: Building operation and fossil/electric everyday mobility add to that balance.\nOE Offsets — export credits: PV export and exported electric-car mileage reduce the total. The yellow-green marker identifies the life-cycle balance.\n\nThe numbered stages are marked in the middle variant; the same reading order applies to all groups. Bars start at the preceding subtotal, so their absolute upper edge is not the contribution itself. The final balances are 202.1, 192.4 and 320.3 kg CO₂eq/m² GFA. The third is slightly above the shown budget; numerical output is needed for a precise check.\nA low initial construction contribution does not necessarily produce the lowest life-cycle result. These examples represent different buildings and measure combinations, so they do not isolate the effect of an individual measure. The turquoise construction markers and yellow-green life-cycle markers are subtotals, not additional contributions.",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Analysing life-cycle assessment"
+    ]
+  },
+  {
+    "objectID": "climate-analysis.html#comparing-results-consistently",
+    "href": "climate-analysis.html#comparing-results-consistently",
+    "title": "Analysing life-cycle assessment",
+    "section": "Comparing results consistently",
+    "text": "Comparing results consistently\nUse the same reference area, study period, system boundaries and calculation state. EE denotes embodied and OE operational contributions. Biogenic storage and substitution credits are accounting contributions, not avoided physical energy flows within the building. For the allocation of exported mobility, see mobility analysis.\nModel inputs and methodology · Export-based worked examples · Variant comparison workflow\nThe original screenshots retain their German interface labels and values. The examples on this page show different project states and must not be added together. The supplied screenshots show no tool version.",
+    "crumbs": [
+      "Getting started",
+      "Analysis",
+      "Analysing life-cycle assessment"
+    ]
+  },
+  {
     "objectID": "comparison.html",
     "href": "comparison.html",
     "title": "Comparing variants",
@@ -1210,7 +1282,7 @@
     "href": "comparison.html#example-storage-capacity-and-charging-power",
     "title": "Comparing variants",
     "section": "Example: storage capacity and charging power",
-    "text": "Example: storage capacity and charging power\nSave a reference without a stationary battery and variants with 10 and 20 kWh. For each capacity, test C-rates of 0.5 and 1 h⁻¹. Keep PV, weather, uses and comfort band unchanged. Resulting powers are 5, 10, 10 and 20 kW.\nCompare self-consumption, autonomy, imports, peak feed-in, losses, full cycles and GHG balance. These numbers illustrate an experiment, not a sizing recommendation. Hourly profiles explain whether larger capacity is used or power is the main limitation.\nEvaluate flexibility · Indicators and definitions",
+    "text": "Example: storage capacity and charging power\nSave a reference without a stationary battery and variants with 10 and 20 kWh. For each capacity, test C-rates of 0.5 and 1 h⁻¹. Keep PV, weather, uses and comfort band unchanged. Resulting powers are 5, 10, 10 and 20 kW.\nCompare self-consumption, autonomy, imports, peak feed-in, losses, full cycles and GHG balance. These numbers illustrate an experiment, not a sizing recommendation. Hourly profiles explain whether larger capacity is used or power is the main limitation.\nEvaluate flexibility · Indicators and definitions\nInterpret GHG budgets, time series and the comparison on sheet ☁️🔍.",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -1339,7 +1411,7 @@
     "href": "examples.html#aspern-f7",
     "title": "Examples",
     "section": "Aspern F7: time-resolved electrical flows",
-    "text": "Aspern F7: time-resolved electrical flows\nAspern PVCheck _ F7.xlsx contains 8,760 hourly values on the 2018 timeline. Charts show conventional imports, direct PV use, flexible PV use where nonzero, and PV feed-in. Imports include conventional components grouped under E_grid in the schema.\nBoundary: These are selected flow profiles, not a closed consumption balance. Consumption, storage and complete signal-controlled import channels are absent from this export. Missing quantities are not treated as zero.\n\nSeasonal mean daily profiles\nThe four seasons derive from exported calendar information. Each hour of day shows the average over all corresponding hours in the season. Values are mean power in W/m² net floor area, calculated from hourly Wh/m² after verifying a one-hour interval. Seasonal means are not actual daily profiles.\n\n\n\n\nAspern F7 seasonal electrical flow profiles.\n\n\nFull-size interactive HTML · SVG · PNG\n\n\nChronological hourly values\nJanuary and July weeks are directly selectable windows. Zoom, range selection and legend controls support analysis of individual contributions. These weeks provide orientation; they are not statistically representative samples. Positive values represent local PV use and conventional imports, negative values PV feed-in.\n\nThe existing interactive view remains separately available. Chart labels and controls are reused unchanged.\nOpen hourly profile · Channel inventory CSV · Executable analysis workflow (German)",
+    "text": "Aspern F7: time-resolved electrical flows\nAspern PVCheck _ F7.xlsx contains 8,760 hourly values on the 2018 timeline. Charts show conventional imports, direct PV use, flexible PV use where nonzero, and PV feed-in. Imports include conventional components grouped under E_grid in the schema.\nBoundary: These are selected flow profiles, not a closed consumption balance. Consumption, storage and complete signal-controlled import channels are absent from this export. Missing quantities are not treated as zero.\n\nSeasonal mean daily profiles\nThe four seasons derive from exported calendar information. Each hour of day shows the average over all corresponding hours in the season. Values are mean power in W/m² net floor area, calculated from hourly Wh/m² after verifying a one-hour interval. Seasonal means are not actual daily profiles.\n\n\n\n\nAspern F7 seasonal electrical flow profiles.\n\n\nFull-size interactive HTML · SVG · PNG\n\n\nChronological hourly values\nJanuary and July weeks are directly selectable windows. Zoom, range selection and legend controls support analysis of individual contributions. These weeks provide orientation; they are not statistically representative samples. Positive values represent local PV use and conventional imports, negative values PV feed-in.\n\nThe existing interactive view remains separately available. Chart labels and controls are reused unchanged.\nOpen hourly profile · Channel inventory CSV · Executable analysis workflow (German)\nInterpret GHG budgets, time series and the comparison on sheet ☁️🔍.",
     "crumbs": [
       "Getting started",
       "Analysis",
@@ -2078,7 +2150,7 @@
     "href": "results.html#reading-an-example-energy-balance",
     "title": "Results and indicators",
     "section": "Reading an example energy balance",
-    "text": "Reading an example energy balance\n\n\n\nExplained example balances for PED and PED with mobility. German source labels.\n\n\nThe figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The balance diagram relates energy flows to assessment.",
+    "text": "Reading an example energy balance\n\n\n\nExplained example balances for PED and PED with mobility. German source labels.\n\n\nThe figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The balance diagram relates energy flows to assessment.\nInterpret GHG budgets, time series and the comparison on sheet ☁️🔍.",
     "crumbs": [
       "Getting started",
       "Analysis",
