@@ -2,6 +2,17 @@
 
 Diese Leitlinien gelten für das gesamte Repository.
 
+## Backlog und Entwicklungsworkflow
+
+- GitHub Issues in `simonschaluppe/peexcel` sind die zentrale, verbindliche Ablage offener Entwicklungsaufgaben. Keine parallelen Aufgabenlisten, Boards oder zusätzlichen Projektmanagementsysteme pflegen. Analyse und Entscheidungen erfolgen im Chat; der Agent übernimmt die Backlog-Administration auch bei informellen oder per Sprache formulierten Anliegen.
+- Vor neuen Issues bestehende Issues auf Überschneidungen und bei Bedarf die Implementierung prüfen. Beschlossene Lösungen kompakt im passenden Issue festhalten und bei späteren Diskussionen aktualisieren. Auch unfertige Ideen mit offenen Fragen aufnehmen. Keine Implementierung ohne ausdrücklichen Auftrag; ein ausreichend spezifiziertes Issue allein ist kein Umsetzungsauftrag.
+- Excel/VBA zur Umsetzung durch den Nutzer knapp spezifizieren: Problem/Ziel, beschlossener Ansatz, relevante Variablen und Tabellen, Formeln/Berechnungslogik, offene Fragen. Keine ausführlichen Implementierungsanleitungen, allgemeinen Erklärungen oder redundanten Abnahmekriterien; die Fassadenbegrünung dient als fachliche Orientierung.
+- Python/PEXL/Website für Coding-Agenten je nach Komplexität mit Ziel, relevanter bestehender Implementierung, fachlichen/technischen Anforderungen, gegebenenfalls API-Design, Architekturvorgaben, Abgrenzung sowie Abnahmekriterien und Tests spezifizieren. Bestehende Architekturregeln bleiben uneingeschränkt gültig; keine unnötigen Abstraktionen oder parallelen Datenstrukturen. Übergreifende Aufgaben bei Bedarf in verknüpfte Excel- und Python-Issues teilen, damit beide unabhängig bearbeitet werden können.
+- Der Agent klassifiziert sukzessive bei der Bearbeitung: Komponente `excel`, `python` oder `cross-platform`; Konzeptreife `idea` (erfasst), `concept` (in Diskussion) oder `ready` (ausreichend konkret). Geeignete bestehende Labels wiederverwenden; `vba` für reine VBA-Aufgaben beibehalten. `backlog` bezeichnet geringe Priorität und ersetzt keine Konzeptreife. Fehlende Labels bei der Einrichtung ergänzen; keine vollständige Umstrukturierung erzwingen.
+- Backlog-Abfragen immer anhand aktueller GitHub Issues beantworten: Nummer mit Link, prägnanter Titel, bei Bedarf Lösungsansatz in ein bis zwei Sätzen und offene Entscheidung. Details nur bei Bedarf.
+- Informelle Anweisungen: „Ins Backlog aufnehmen“ bedeutet Issue erstellen/aktualisieren; „ausdiskutieren“ bedeutet Zwischenstand und offene Fragen dokumentieren; „So machen wir das“ bedeutet den Beschluss im bereits behandelten Backlog-Thema dokumentieren; „Das mache ich selbst“ bedeutet kompakte manuelle Spezifikation; „Das soll Codex umsetzen“ bedeutet agentengerechte Spezifikation vorbereiten. „Das habe ich erledigt“ erlaubt das Schließen des eindeutig zugeordneten Issues.
+- Issues nur nach fachlicher Prüfung schließen oder zusammenführen. Bei einer beauftragten Sichtung zunächst konkrete Vorschläge mit Issue-Links vorlegen; diese sind keine Freigabe zur Änderung. Tatsächlich vorgenommene Änderungen und verbleibende Unsicherheiten offenlegen.
+
 ## Website: Redaktion und Zielgruppe
 
 - Die Website ist eine Wissensplattform für Studierende und PEQ-Kompetenzpartnerinnen und -partner mit energietechnischem Hintergrund. Sie soll die Handhabung von PEExcel erleichtern und zum Erkunden seiner Möglichkeiten motivieren.
