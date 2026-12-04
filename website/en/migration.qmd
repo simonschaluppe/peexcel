@@ -65,6 +65,18 @@ Screenshots show a supplied development version and example dialogs. Export and 
 
 Load an imported variant and inspect inputs, especially new or changed parameters. If you use custom weather or PV profiles, check that they exist in the new tool and are assigned correctly. This ensures the next calculation uses the intended project state.
 
+### Checking the import log {#importprotokoll}
+
+Open the [LOG]{.excel-menu} sheet and find the entries for your variant. If the sheet is hidden, right-click a visible sheet tab and select **Unhide → LOG**. Use the result column to identify which inputs need checking after the import.
+
+[![Three common messages in the import log.](../illustrations/migration/import-protokoll.png){.manual-figure fig-alt="The import log marks a value imported despite a difference, an imported error value and a missing variable."}](../illustrations/migration/import-protokoll.png)
+
+1. **Value imported despite a difference.** Check the affected input, such as a construction type or GWP parameter.
+2. **Error value imported.** Check the source value and correct the affected input in the new workbook.
+3. **Variable missing from the source file.** If the log says the target remains blank, check whether the variant needs an input there.
+
+### Recalculating variants
+
 If you postponed simulation or corrected inputs, calculate now with the new version. Compare results with the previous state. Repeat for other variants you intend to use. Save the new workbook and record the version used.
 
 ## Why results may change

@@ -2,24 +2,33 @@
 title: "Comparing variants"
 ---
 
-::: {.excel-operation}
-**Where in PEXL?** [🔎 var]{.excel-menu .red} (**Variantenvergleich**).
-:::
-
 Compare results of saved configurations, investigating individual measures and packages on the same accounting basis.
 
-::: {.excel-path}
-**Ribbon:** klimaaktiv PEQ → Ergebnisse → [Vergleich]{.excel-action}
-:::
+## Setting up a comparison {#vergleich-aufbauen}
+
+Calculate and save the required variants individually or by [batch](variants.qmd#batch). Check that floor areas, assessment boundaries, weather data and assessment assumptions are comparable. Record deliberate differences.
 
 ::: {.excel-operation}
-**Setting up a comparison**
-
-1. Calculate and save the required variants individually or by [batch](variants.qmd#batch).
-2. Select the comparison group on **Variantenvergleich**.
-3. Restrict chart ranges to the variants actually being assessed.
-4. Ensure consistent areas, boundaries, weather and assessment assumptions; document deliberate differences.
+**Where in PEXL?** Open the **klimaaktiv PEQ** tab and select **Variantenverwaltung** (Variant management) → [Vergleichen]{.excel-action} (Compare).
 :::
+
+::: {.callout-note title="Tool version and migration"}
+These steps describe PEQ-Nachweistool **v1.14.2**. Ribbon paths and workflow may differ in later versions.
+
+See [Migrating to a new tool version](migration.qmd) for instructions on transferring existing projects and variants to a newer workbook.
+:::
+
+[![The Compare command in variant management.](../illustrations/variants/vergleich-menue.png){.manual-figure width=380 fig-alt="Excel variant management menu with the German Vergleichen command outlined."}](../illustrations/variants/vergleich-menue.png)
+
+1. **Vergleichen** opens the list of saved variants.
+
+[![Two saved variants selected for comparison.](../illustrations/variants/vergleich-auswahl.png){.manual-figure width=400 fig-alt="Variant selection dialog showing two checked options, the selection counter and OK."}](../illustrations/variants/vergleich-auswahl.png)
+
+1. **Select variants.** Tick the checkbox for each variant to compare.
+2. **Check the selection.** The counter shows how many variants you selected.
+3. **Confirm.** Click **OK**. Once the results have updated, check the variant names on the [🔍var]{.excel-menu} sheet.
+
+Restrict chart ranges to the variants you intend to compare.
 
 ![Primary-energy comparison of individual measures and combinations. This training figure does not show the website's three Bsp refurbishment variants.](../illustrations/examples/variant-comparison.png){.manual-figure}
 
@@ -41,4 +50,4 @@ Compare self-consumption, autonomy, imports, peak feed-in, losses, full cycles a
 
 [Evaluate flexibility](flexibility.qmd) · [Indicators and definitions](results.qmd#kennzahlen)
 
-[Interpret GHG budgets, time series and the comparison on sheet ☁️🔍](climate-analysis.qmd).
+[Open the GHG variant comparison](climate-analysis.qmd#variantenvergleich)

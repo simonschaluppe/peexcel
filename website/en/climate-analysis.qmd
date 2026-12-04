@@ -32,7 +32,13 @@ In this separate example, emissions are about **228.6 kg CO₂eq/m² GFA**. The 
 
 GHG results are expressed in **kg CO₂eq/m² GFA**. Annual primary energy uses **kWh PE/(m² NFA·year)**. Reference areas therefore form part of every documented comparison.
 
-## Variant comparison on sheet ☁️🔍 {#variantenvergleich}
+## Variant comparison on the 🔍var sheet {#variantenvergleich}
+
+[Select the calculated variants](comparison.qmd#vergleich-aufbauen). On the [🔍var]{.excel-menu} sheet, scroll to the right past the primary-energy comparison until you reach the GHG charts. Check that the group labels match your selected variants.
+
+[![The 🔍var sheet tab.](../illustrations/climate/thg-vergleich-blattreiter.png){.manual-figure fig-alt="Excel sheet tabs with the variant comparison tab outlined."}](../illustrations/climate/thg-vergleich-blattreiter.png)
+
+1. **🔍var** is the sheet tab for the variant comparison.
 
 [![Stepped GHG comparison of three examples](../illustrations/climate/thg-comparison.svg){.full-figure}](../illustrations/climate/thg-comparison.svg)
 
@@ -45,6 +51,10 @@ GHG results are expressed in **kg CO₂eq/m² GFA**. Annual primary energy uses 
 The numbered stages are marked in the middle variant; the same reading order applies to all groups. Bars start at the preceding subtotal, so their absolute upper edge is not the contribution itself. The final balances are **202.1**, **192.4** and **320.3 kg CO₂eq/m² GFA**. The third is slightly above the shown budget; numerical output is needed for a precise check.
 
 A low initial construction contribution does not necessarily produce the lowest life-cycle result. These examples represent different buildings and measure combinations, so they do not isolate the effect of an individual measure. The turquoise construction markers and yellow-green life-cycle markers are subtotals, not additional contributions.
+
+::: {.callout-warning title="Important"}
+If the top of a bar is cut off, check the vertical axis maximum in Excel under **Format Axis**. Adjust the range so that all values are visible and verify any unexpected results against the worksheet values.
+:::
 
 ## Comparing results consistently
 

@@ -19,6 +19,7 @@ Diese Leitlinien gelten für das gesamte Repository.
 - Stil der abgenommenen Erklärungsseiten fortführen: zugeschnittene Original-Screenshots mit Rahmen, Nummern und zugehörigen Erläuterungen. Einschübe einheitlich als „Wo im PEExcel?“, „Deklaration“, „Forschung / Experte“ und „Achtung“ kennzeichnen; Zuordnung und Gestaltung stehen im Redaktionsablauf.
 - Verständliche Tutorials, aussagekräftige Grafiken, echte Bedienansichten und fachlich belegte besondere Funktionen des Tools hervorheben. Keine unbelegten Alleinstellungsversprechen; technische Zusammenhänge direkt erklären.
 - Verbindlicher Redaktionsablauf: [Website-Redaktion](docs/development/website_editorial_workflow.md). Hypothesis-Kommentare auf Aufforderung sammeln, konkrete Aktionen und Materialbedarf hier im Chat vorlegen und erst nach ausdrücklicher Freigabe umsetzen. Kurze Annotationen sind ausreichend; Unklarheiten nicht stillschweigend als freigegeben behandeln.
+- Bei Website-Aufträgen bearbeitet der Agent die Quarto-Quellen, zugehörige Assets und redaktionelle Dokumentation. Der Projektverantwortliche übernimmt Quarto-Rendern, Vorschau und Veröffentlichung. Abweichungen nur auf ausdrücklichen Auftrag.
 
 ## Review- und Wartungsaufwand
 

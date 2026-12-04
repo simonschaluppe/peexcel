@@ -65,6 +65,18 @@ Die Abbildungen zeigen die vom Projektteam bereitgestellte Entwicklungsfassung u
 
 Lade nach dem Import eine übertragene Variante und kontrolliere ihre Eingaben. Achte besonders auf neue oder geänderte Parameter. Wenn du eigene Wetter- oder PV-Profile verwendest, prüfe auch, ob diese im neuen Tool verfügbar und richtig zugeordnet sind. So stellst du sicher, dass die nächste Berechnung auf dem beabsichtigten Projektstand aufbaut.
 
+### Das Importprotokoll prüfen {#importprotokoll}
+
+Öffne nach dem Import das Blatt [LOG]{.excel-menu} und suche nach den Einträgen zur betreffenden Variante. Falls der Reiter ausgeblendet ist, klicke mit der rechten Maustaste auf einen sichtbaren Blattreiter und wähle **Einblenden → LOG**. Die Meldung in der Ergebnisspalte zeigt, was mit dem jeweiligen Wert passiert ist. Nutze diese Information, um die importierten Eingaben in der neuen Arbeitsmappe gezielt zu prüfen.
+
+[![Ausschnitt aus dem Importprotokoll mit den Spalten für Variable und Meldung. Drei markierte Zeilen zeigen einen trotz Abweichung importierten Wert (bei "ka-Abweichungen" unbedenklich), einen übernommenen Fehlerwert und eine in der Quelldatei fehlende Variable.](illustrations/migration/import-protokoll.png){.manual-figure fig-alt="Ausschnitt aus dem Importprotokoll mit den Spalten für Variable und Meldung. Drei markierte Zeilen zeigen einen trotz Abweichung importierten Wert, einen übernommenen Fehlerwert und eine in der Quelldatei fehlende Variable."}](illustrations/migration/import-protokoll.png)
+
+1. **Wert trotz Abweichung importiert.** Prüfe die betroffene Eingabe, besonders bei Flächen, Konstruktionstypen und GWP-Parametern. (bei "ka-Abweichung" unbedenklich, das sind nur interne Meta-Daten)
+2. **Fehlerwert übernommen.** Prüfe den Wert in der Quelldatei und korrigiere die betroffene Eingabe in der neuen Arbeitsmappe.
+3. **Variable fehlt in der Quelldatei.** Wenn der Zielwert laut Protokoll leer bleibt, kontrolliere, ob die neue Version für deine Variante an dieser Stelle eine Eingabe benötigt.
+
+### Varianten neu berechnen
+
 Wenn du die Simulation im Abschlussdialog noch nicht gestartet hast oder Eingaben korrigiert hast, berechne die Variante jetzt mit der neuen Toolversion. Vergleiche die Ergebnisse anschließend mit deinem bisherigen Stand. Wiederhole diese Prüfung für die weiteren Varianten, die du weiterbearbeiten möchtest. Speichere die neue Arbeitsmappe und halte fest, mit welcher Toolversion du gerechnet hast.
 
 ## Warum sich Ergebnisse nach dem Wechsel ändern können

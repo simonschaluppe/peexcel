@@ -2,22 +2,33 @@
 title: "Variantenvergleich"
 ---
 
-**Excel-Ort:** Blatt [🔎 var]{.excel-menu .red} ("Variantenvergleich").
-
 Der Variantenvergleich stellt die Ergebnisse mehrerer gespeicherter Konfigurationen gegenüber. Einzelmaßnahmen und Maßnahmenpakete werden auf derselben Bilanzgrundlage untersucht.
 
-::: {.excel-path}
-**Menüband:** klimaaktiv PEQ → Ergebnisse → [Vergleich]{.excel-action}
-:::
+## Vergleich aufbauen {#vergleich-aufbauen}
+
+Berechne und speichere die gewünschten Varianten einzeln oder per [Batch](variants.qmd#batch). Prüfe, ob Bezugsflächen, Systemgrenzen, Wettergrundlagen und Bewertungsannahmen zusammenpassen. Soll der Vergleich den Einfluss einer anderen Bauweise zeigen, halte die übrigen Eingaben wie Energieversorgung und Mobilität möglichst gleich. Dokumentiere Unterschiede, die du bewusst mituntersuchst.
 
 ::: {.excel-operation}
-
-### Vergleich aufbauen
-1. Die benötigten Varianten einzeln oder per [Batch](variants.qmd#batch) berechnen und speichern.
-2. Im Blatt [🔎 var]{.excel-menu .red} ("Variantenvergleich") die Vergleichsgruppe auswählen.
-3. Diagrammbereiche auf die tatsächlich auszuwertenden Varianten beschränken.
-4. Gleiche Bezugsflächen, Systemgrenzen, Wettergrundlagen und Bewertungsannahmen sicherstellen; bewusste Unterschiede dokumentieren.
+**Wo im PEExcel?** Öffne den Menübandeintrag **klimaaktiv PEQ** und wähle in **Variantenverwaltung** den Befehl [Vergleichen]{.excel-action}.
 :::
+
+::: {.callout-note title="Toolversion und Migration"}
+Der beschriebene Ablauf bezieht sich auf das PEQ-Nachweistool **v1.14.2**. In neueren Versionen können Menüpfade und Bedienabläufe abweichen.
+
+Wie du bestehende Projekte und Varianten in eine neuere Arbeitsmappe überträgst, zeigt die Anleitung [Migration auf eine neue Toolversion](migration.qmd).
+:::
+
+[![Menü der Variantenverwaltung mit eingerahmtem Befehl „Vergleichen“.](illustrations/variants/vergleich-menue.png){.manual-figure width=380 fig-alt="Menü der Variantenverwaltung mit eingerahmtem Befehl „Vergleichen“."}](illustrations/variants/vergleich-menue.png)
+
+1. **Vergleichen** öffnet den Dialog mit den gespeicherten Varianten.
+
+[![Dialog „Varianten vergleichen“ mit zwei gesetzten Häkchen, dem Auswahlzähler und der Schaltfläche „OK“.](illustrations/variants/vergleich-auswahl.png){.manual-figure width=400 fig-alt="Dialog „Varianten vergleichen“ mit zwei gesetzten Häkchen, dem Auswahlzähler und der Schaltfläche „OK“."}](illustrations/variants/vergleich-auswahl.png)
+
+1. **Varianten auswählen.** Setze links ein Häkchen bei jeder Variante, die du gemeinsam auswerten möchtest.
+2. **Auswahl prüfen.** Der Zähler zeigt, wie viele Varianten ausgewählt sind.
+3. **Übernehmen.** Klicke auf **OK**. Kontrolliere anschließend die Variantennamen im Vergleichsblatt [🔍var]{.excel-menu}. Falls sich die Ergebnisanzeige nach dem Wechsel noch aktualisiert, prüfe die Namen und Diagramme nach Abschluss der Berechnung erneut.
+
+Beschränke die Diagrammbereiche bei Bedarf auf die tatsächlich auszuwertenden Varianten.
 
 ![Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website.](illustrations/examples/variant-comparison.png){.manual-figure}
 
@@ -39,4 +50,4 @@ Nach der Berechnung Eigenverbrauch, Energie-Autonomie, Bezug, Einspeisespitze, V
 
 [Flexibilität auswerten](flexibility.qmd) · [Kennzahlen und Definitionen](results.qmd#kennzahlen)
 
-[THG-Budget, Zeitverlauf und Vergleich im Blatt ☁️🔍 interpretieren](climate-analysis.qmd).
+[Zum THG-Variantenvergleich](climate-analysis.qmd#variantenvergleich)

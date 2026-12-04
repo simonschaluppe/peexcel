@@ -15,8 +15,18 @@ Erklären, was eine Funktion leistet, wofür sie nützlich ist, wo sie zu finden
 3. Im Chat eine nummerierte Aktionsliste nach Seiten vorlegen: gewünschtes Ergebnis, konkrete vorgeschlagene Änderung, zugehörige Kommentare, offene fachliche Fragen und erforderliche Screenshots oder Grafiken. Zusammengehörige Kommentare dürfen ein Arbeitspaket bilden. Übergreifende Erweiterungen separat ausweisen.
 4. Der Projektverantwortliche gibt die Liste oder einzelne Punkte frei, fordert Konkretisierungen, korrigiert Annahmen oder liefert Bildmaterial. Bis dahin ausschließlich lesen, analysieren und Vorschläge ausarbeiten; die betroffenen Seiten noch nicht ändern. Freigabegrenzen auch bei Teilfreigaben beachten.
 5. Erst nach Freigabe umsetzen. Fehlende Abbildungen konkret anfordern oder vorhandene Quellen zur Wiederverwendung vorschlagen. Echte Bedienansichten verwenden; keine erfundenen Screenshots oder Berechnungsergebnisse.
-6. Gerenderte Vorschau samt kurzer Zuordnung „Kommentar → Änderung“, Prüfstatus und offenen Punkten im Chat zur Abnahme vorlegen. Änderungen aus dieser Rückmeldung einarbeiten.
-7. Abnahme, Veröffentlichung und Löschen sind getrennte Schritte. Standard: abnehmen, im autorisierten Umfang veröffentlichen und prüfen, anschließend die zugehörigen erledigten Annotationen löschen. Eine ausdrücklich anders vereinbarte Reihenfolge ist möglich. Unmittelbar vor dem Löschen IDs und Änderungszeiten mit dem bearbeiteten Stand abgleichen; neue oder geänderte Kommentare erhalten. Löschung prüfen und berichten. Keine Kommentare anderer Seiten oder neuer Bearbeitungsrunden löschen.
+6. Der Agent bearbeitet die Quarto-Quellen, zugehörige Assets und redaktionelle Dokumentation. Im Chat hält er die Zuordnung der Rückmeldungen zu den Änderungen, den Prüfstatus und offene Punkte fest. Der Projektverantwortliche rendert die Website, prüft die Quarto-Vorschau und nimmt die Änderungen ab. Der Agent übernimmt Rendern oder Vorschau nur auf ausdrücklichen Auftrag.
+7. Der Projektverantwortliche veröffentlicht die abgenommene Fassung und prüft sie. Die Veröffentlichung durch den Agenten braucht einen ausdrücklichen Auftrag. Zugehörige erledigte Annotationen erst nach bestätigter Veröffentlichung im freigegebenen Umfang löschen. Unmittelbar vor dem Löschen IDs und Änderungszeiten mit dem bearbeiteten Stand abgleichen. Neue oder geänderte Kommentare erhalten. Löschung prüfen und berichten.
+
+### Workshop-Aufzeichnungen
+
+Aus einer Workshop-Aufzeichnung entsteht ein Quarto-Abschnitt für eine bestehende
+Wissensseite oder bei einem eigenständigen Thema eine neue Quarto-Seite. Prüfe die
+vorhandenen Seiten zuerst. Die Aktionsliste nennt je Ergänzung die Zielseite und
+den Zielabschnitt, die fachlichen und versionsbezogenen Prüfpunkte sowie die
+benötigten Abbildungen. Lege den Quarto-Entwurf bis zur Freigabe lokal ab.
+Dokumentiere zu Workshop-Abbildungen auch die Aufzeichnung und die Videoposition.
+Für die Übernahme, Vorschau, Abnahme und Veröffentlichung gilt der Ablauf oben.
 
 ## Darstellung und Bildablage
 
