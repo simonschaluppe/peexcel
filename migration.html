@@ -610,7 +610,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#den-import-abschließen" id="toc-den-import-abschließen" class="nav-link" data-scroll-target="#den-import-abschließen">Den Import abschließen</a></li>
   <li><a href="#die-importierten-varianten-simulieren" id="toc-die-importierten-varianten-simulieren" class="nav-link" data-scroll-target="#die-importierten-varianten-simulieren">Die importierten Varianten simulieren</a></li>
   </ul></li>
-  <li><a href="#das-übertragene-projekt-prüfen-und-neu-berechnen" id="toc-das-übertragene-projekt-prüfen-und-neu-berechnen" class="nav-link" data-scroll-target="#das-übertragene-projekt-prüfen-und-neu-berechnen">4. Das übertragene Projekt prüfen und neu berechnen</a></li>
+  <li><a href="#das-übertragene-projekt-prüfen-und-neu-berechnen" id="toc-das-übertragene-projekt-prüfen-und-neu-berechnen" class="nav-link" data-scroll-target="#das-übertragene-projekt-prüfen-und-neu-berechnen">4. Das übertragene Projekt prüfen und neu berechnen</a>
+  <ul class="collapse">
+  <li><a href="#importprotokoll" id="toc-importprotokoll" class="nav-link" data-scroll-target="#importprotokoll">Das Importprotokoll prüfen</a></li>
+  <li><a href="#varianten-neu-berechnen" id="toc-varianten-neu-berechnen" class="nav-link" data-scroll-target="#varianten-neu-berechnen">Varianten neu berechnen</a></li>
+  </ul></li>
   <li><a href="#warum-sich-ergebnisse-nach-dem-wechsel-ändern-können" id="toc-warum-sich-ergebnisse-nach-dem-wechsel-ändern-können" class="nav-link" data-scroll-target="#warum-sich-ergebnisse-nach-dem-wechsel-ändern-können">Warum sich Ergebnisse nach dem Wechsel ändern können</a></li>
   </ul>
 </nav>
@@ -744,7 +748,25 @@ Abbildung&nbsp;5: Nach dem Import kannst du die übernommenen Varianten sofort s
 <section id="das-übertragene-projekt-prüfen-und-neu-berechnen" class="level2">
 <h2 class="anchored" data-anchor-id="das-übertragene-projekt-prüfen-und-neu-berechnen">4. Das übertragene Projekt prüfen und neu berechnen</h2>
 <p>Lade nach dem Import eine übertragene Variante und kontrolliere ihre Eingaben. Achte besonders auf neue oder geänderte Parameter. Wenn du eigene Wetter- oder PV-Profile verwendest, prüfe auch, ob diese im neuen Tool verfügbar und richtig zugeordnet sind. So stellst du sicher, dass die nächste Berechnung auf dem beabsichtigten Projektstand aufbaut.</p>
+<section id="importprotokoll" class="level3">
+<h3 class="anchored" data-anchor-id="importprotokoll">Das Importprotokoll prüfen</h3>
+<p>Öffne nach dem Import das Blatt <span class="excel-menu">LOG</span> und suche nach den Einträgen zur betreffenden Variante. Falls der Reiter ausgeblendet ist, klicke mit der rechten Maustaste auf einen sichtbaren Blattreiter und wähle <strong>Einblenden → LOG</strong>. Die Meldung in der Ergebnisspalte zeigt, was mit dem jeweiligen Wert passiert ist. Nutze diese Information, um die importierten Eingaben in der neuen Arbeitsmappe gezielt zu prüfen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/migration/import-protokoll.png" class="manual-figure img-fluid figure-img" alt="Ausschnitt aus dem Importprotokoll mit den Spalten für Variable und Meldung. Drei markierte Zeilen zeigen einen trotz Abweichung importierten Wert, einen übernommenen Fehlerwert und eine in der Quelldatei fehlende Variable."></p>
+<figcaption>Ausschnitt aus dem Importprotokoll mit den Spalten für Variable und Meldung. Drei markierte Zeilen zeigen einen trotz Abweichung importierten Wert (bei “ka-Abweichungen” unbedenklich), einen übernommenen Fehlerwert und eine in der Quelldatei fehlende Variable.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Wert trotz Abweichung importiert.</strong> Prüfe die betroffene Eingabe, besonders bei Flächen, Konstruktionstypen und GWP-Parametern. (bei “ka-Abweichung” unbedenklich, das sind nur interne Meta-Daten)</li>
+<li><strong>Fehlerwert übernommen.</strong> Prüfe den Wert in der Quelldatei und korrigiere die betroffene Eingabe in der neuen Arbeitsmappe.</li>
+<li><strong>Variable fehlt in der Quelldatei.</strong> Wenn der Zielwert laut Protokoll leer bleibt, kontrolliere, ob die neue Version für deine Variante an dieser Stelle eine Eingabe benötigt.</li>
+</ol>
+</section>
+<section id="varianten-neu-berechnen" class="level3">
+<h3 class="anchored" data-anchor-id="varianten-neu-berechnen">Varianten neu berechnen</h3>
 <p>Wenn du die Simulation im Abschlussdialog noch nicht gestartet hast oder Eingaben korrigiert hast, berechne die Variante jetzt mit der neuen Toolversion. Vergleiche die Ergebnisse anschließend mit deinem bisherigen Stand. Wiederhole diese Prüfung für die weiteren Varianten, die du weiterbearbeiten möchtest. Speichere die neue Arbeitsmappe und halte fest, mit welcher Toolversion du gerechnet hast.</p>
+</section>
 </section>
 <section id="warum-sich-ergebnisse-nach-dem-wechsel-ändern-können" class="level2">
 <h2 class="anchored" data-anchor-id="warum-sich-ergebnisse-nach-dem-wechsel-ändern-können">Warum sich Ergebnisse nach dem Wechsel ändern können</h2>

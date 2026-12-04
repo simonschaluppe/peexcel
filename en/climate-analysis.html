@@ -552,7 +552,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#budget-undershot" id="toc-budget-undershot" class="nav-link" data-scroll-target="#budget-undershot">Budget undershot</a></li>
   </ul></li>
   <li><a href="#kumulierte-bilanz" id="toc-kumulierte-bilanz" class="nav-link" data-scroll-target="#kumulierte-bilanz">Cumulative GHG balance</a></li>
-  <li><a href="#variantenvergleich" id="toc-variantenvergleich" class="nav-link" data-scroll-target="#variantenvergleich">Variant comparison on sheet ☁️🔍</a></li>
+  <li><a href="#variantenvergleich" id="toc-variantenvergleich" class="nav-link" data-scroll-target="#variantenvergleich">Variant comparison on the 🔍var sheet</a></li>
   <li><a href="#comparing-results-consistently" id="toc-comparing-results-consistently" class="nav-link" data-scroll-target="#comparing-results-consistently">Comparing results consistently</a></li>
   </ul>
 </nav>
@@ -630,7 +630,17 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p>GHG results are expressed in <strong>kg CO₂eq/m² GFA</strong>. Annual primary energy uses <strong>kWh PE/(m² NFA·year)</strong>. Reference areas therefore form part of every documented comparison.</p>
 </section>
 <section id="variantenvergleich" class="level2">
-<h2 class="anchored" data-anchor-id="variantenvergleich">Variant comparison on sheet ☁️🔍</h2>
+<h2 class="anchored" data-anchor-id="variantenvergleich">Variant comparison on the 🔍var sheet</h2>
+<p><a href="./comparison.html#vergleich-aufbauen">Select the calculated variants</a>. On the <span class="excel-menu">🔍var</span> sheet, scroll to the right past the primary-energy comparison until you reach the GHG charts. Check that the group labels match your selected variants.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/climate/thg-vergleich-blattreiter.png" class="manual-figure img-fluid figure-img" alt="Excel sheet tabs with the variant comparison tab outlined."></p>
+<figcaption>The 🔍var sheet tab.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>🔍var</strong> is the sheet tab for the variant comparison.</li>
+</ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../illustrations/climate/thg-comparison.svg" class="full-figure img-fluid figure-img"></p>
@@ -646,6 +656,19 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </ol>
 <p>The numbered stages are marked in the middle variant; the same reading order applies to all groups. Bars start at the preceding subtotal, so their absolute upper edge is not the contribution itself. The final balances are <strong>202.1</strong>, <strong>192.4</strong> and <strong>320.3 kg CO₂eq/m² GFA</strong>. The third is slightly above the shown budget; numerical output is needed for a precise check.</p>
 <p>A low initial construction contribution does not necessarily produce the lowest life-cycle result. These examples represent different buildings and measure combinations, so they do not isolate the effect of an individual measure. The turquoise construction markers and yellow-green life-cycle markers are subtotals, not additional contributions.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Important">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If the top of a bar is cut off, check the vertical axis maximum in Excel under <strong>Format Axis</strong>. Adjust the range so that all values are visible and verify any unexpected results against the worksheet values.</p>
+</div>
+</div>
 </section>
 <section id="comparing-results-consistently" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-results-consistently">Comparing results consistently</h2>

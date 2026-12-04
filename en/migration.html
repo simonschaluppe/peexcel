@@ -554,7 +554,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#complete-the-import" id="toc-complete-the-import" class="nav-link" data-scroll-target="#complete-the-import">Complete the import</a></li>
   <li><a href="#simulate-imported-variants" id="toc-simulate-imported-variants" class="nav-link" data-scroll-target="#simulate-imported-variants">Simulate imported variants</a></li>
   </ul></li>
-  <li><a href="#check-the-transferred-project-and-recalculate" id="toc-check-the-transferred-project-and-recalculate" class="nav-link" data-scroll-target="#check-the-transferred-project-and-recalculate">4. Check the transferred project and recalculate</a></li>
+  <li><a href="#check-the-transferred-project-and-recalculate" id="toc-check-the-transferred-project-and-recalculate" class="nav-link" data-scroll-target="#check-the-transferred-project-and-recalculate">4. Check the transferred project and recalculate</a>
+  <ul class="collapse">
+  <li><a href="#importprotokoll" id="toc-importprotokoll" class="nav-link" data-scroll-target="#importprotokoll">Checking the import log</a></li>
+  <li><a href="#recalculating-variants" id="toc-recalculating-variants" class="nav-link" data-scroll-target="#recalculating-variants">Recalculating variants</a></li>
+  </ul></li>
   <li><a href="#why-results-may-change" id="toc-why-results-may-change" class="nav-link" data-scroll-target="#why-results-may-change">Why results may change</a></li>
   </ul>
 </nav>
@@ -694,7 +698,25 @@ Figure&nbsp;5: After importing, you can simulate the variants immediately. Calcu
 <section id="check-the-transferred-project-and-recalculate" class="level2">
 <h2 class="anchored" data-anchor-id="check-the-transferred-project-and-recalculate">4. Check the transferred project and recalculate</h2>
 <p>Load an imported variant and inspect inputs, especially new or changed parameters. If you use custom weather or PV profiles, check that they exist in the new tool and are assigned correctly. This ensures the next calculation uses the intended project state.</p>
+<section id="importprotokoll" class="level3">
+<h3 class="anchored" data-anchor-id="importprotokoll">Checking the import log</h3>
+<p>Open the <span class="excel-menu">LOG</span> sheet and find the entries for your variant. If the sheet is hidden, right-click a visible sheet tab and select <strong>Unhide → LOG</strong>. Use the result column to identify which inputs need checking after the import.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/migration/import-protokoll.png" class="manual-figure img-fluid figure-img" alt="The import log marks a value imported despite a difference, an imported error value and a missing variable."></p>
+<figcaption>Three common messages in the import log.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Value imported despite a difference.</strong> Check the affected input, such as a construction type or GWP parameter.</li>
+<li><strong>Error value imported.</strong> Check the source value and correct the affected input in the new workbook.</li>
+<li><strong>Variable missing from the source file.</strong> If the log says the target remains blank, check whether the variant needs an input there.</li>
+</ol>
+</section>
+<section id="recalculating-variants" class="level3">
+<h3 class="anchored" data-anchor-id="recalculating-variants">Recalculating variants</h3>
 <p>If you postponed simulation or corrected inputs, calculate now with the new version. Compare results with the previous state. Repeat for other variants you intend to use. Save the new workbook and record the version used.</p>
+</section>
 </section>
 <section id="why-results-may-change" class="level2">
 <h2 class="anchored" data-anchor-id="why-results-may-change">Why results may change</h2>

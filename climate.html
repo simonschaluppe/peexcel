@@ -606,6 +606,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Bauweise und Konstruktionen im THG-Blatt</a>
   <ul class="collapse">
   <li><a href="#bauteilzuordnung" id="toc-bauteilzuordnung" class="nav-link" data-scroll-target="#bauteilzuordnung">Bauteilkategorien zuordnen</a></li>
+  <li><a href="#konstruktionstyp-pruefen" id="toc-konstruktionstyp-pruefen" class="nav-link" data-scroll-target="#konstruktionstyp-pruefen">Einen Konstruktionstyp im Katalog prüfen</a></li>
   </ul></li>
   <li><a href="#tga" id="toc-tga" class="nav-link" data-scroll-target="#tga">Technische Gebäudeausstattung</a></li>
   <li><a href="#systemgrenzen" id="toc-systemgrenzen" class="nav-link" data-scroll-target="#systemgrenzen">Systemgrenzen und berücksichtigte Beiträge</a></li>
@@ -710,6 +711,19 @@ ul.task-list li input[type="checkbox"] {
 <p>Die rosa Linie kennzeichnet die thermische Hülle. Innere Decken, Stützen und unbeheizte Gebäudeteile können ebenfalls zur Herstellungsbilanz beitragen.</p>
 <p>Ordne jede Menge der tatsächlichen Konstruktion und Randbedingung zu: Außenluft, Erdreich, beheizter oder unbeheizter Nachbarraum. Eine Kellerdecke über einem unbeheizten Keller gehört zur thermischen Grenze; eine innere Geschoßdecke kann zur Herstellungsbilanz beitragen, ohne thermische Außenbegrenzung zu sein. Mengen und funktionelle Einheiten prüfen und Sammelmaßnahmen oder LCA-Gesamteingaben nicht nochmals als Einzelpositionen erfassen.</p>
 </section>
+<section id="konstruktionstyp-pruefen" class="level3">
+<h3 class="anchored" data-anchor-id="konstruktionstyp-pruefen">Einen Konstruktionstyp im Katalog prüfen</h3>
+<p>Lies im Blatt <span class="excel-menu">THG</span> in der Spalte <strong>Auswahl Typ</strong> den Namen der zugeordneten Konstruktion ab. Suche diesen Namen im Blatt <span class="excel-menu">LCA_Komponenten</span>. Falls der Reiter ausgeblendet ist, klicke mit der rechten Maustaste auf einen sichtbaren Blattreiter und wähle <strong>Einblenden → LCA_Komponenten</strong>. Prüfe dort die funktionale Einheit und den GWP-Datensatz. Für eine Außenwand bezieht sich der Kennwert auf die im Datensatz angegebene Wandeinheit. Die Menge für dein Projekt steht separat als <strong>Bezugsgröße</strong> im Blatt <strong>THG</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/climate/konstruktionstyp-auswahl.png" class="manual-figure img-fluid figure-img" alt="THG-Eingabetabelle mit geöffneter Auswahl für die Außenwand. Links stehen die Bauteilkategorie, die Bezugsgröße und die funktionale Einheit."></p>
+<figcaption>THG-Eingabetabelle mit geöffneter Auswahl für die Außenwand. Links stehen die Bauteilkategorie, die Bezugsgröße und die funktionale Einheit.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Auswahl Typ</strong> enthält die Katalogbezeichnung, über die du den Datensatz wiederfindest.</li>
+</ol>
+</section>
 </section>
 <section id="tga" class="level2">
 <h2 class="anchored" data-anchor-id="tga">Technische Gebäudeausstattung</h2>
@@ -798,7 +812,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."><img src="illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."></a></p>
+<p><a href="illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."><img src="illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."></a></p>
 <figcaption>Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung.</figcaption>
 </figure>
 </div>

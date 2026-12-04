@@ -235,3 +235,24 @@ Keine Toolversion sichtbar. Die englische Seite erklärt die deutschen Originale
 Die Komponentenabbildung wird gemeinsam mit components.qmd referenziert, nicht dupliziert.
 
 Im THG-Vergleich markieren die Punkte 2–5 die Balken der mittleren Variante.
+
+
+## Workshop Ökobilanz und Tool-Migration (04.12.2026)
+
+Die Ausschnitte stammen aus der lokalen Workshop-Aufzeichnung vom 04.12.2026.
+Die Aufnahme zeigt **1.14.3_dev**. Menüpfad und Diagrammblatt der Vergleichsanleitung
+sind auch in der Arbeitsmappe am Release-Tag **v1.14.2** hinterlegt. Die
+deutschen Originalbeschriftungen werden in beiden Sprachfassungen erklärt.
+
+| Datei | Videoposition |
+|---|---|
+| `variants/vergleich-menue.png` | 00:38:57 |
+| `variants/vergleich-auswahl.png` | 00:39:06 |
+| `climate/thg-vergleich-blattreiter.png` | 00:42:24 |
+| `migration/import-protokoll.png` | 00:18:02 |
+| `climate/konstruktionstyp-auswahl.png` | 00:02:15 |
+
+Die Bilder sind zugeschnitten und nummeriert. Im Auswahldialog wurden die
+Projekt- und Variantennamen abgedeckt. Bei Änderungen der Bedienoberfläche
+Ausschnitte und nummerierte Erläuterungen in den deutschen und englischen
+Quarto-Quellen gemeinsam aktualisieren.

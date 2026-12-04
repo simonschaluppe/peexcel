@@ -550,6 +550,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Construction selection on the THG sheet</a>
   <ul class="collapse">
   <li><a href="#bauteilzuordnung" id="toc-bauteilzuordnung" class="nav-link" data-scroll-target="#bauteilzuordnung">Assigning component categories</a></li>
+  <li><a href="#konstruktionstyp-pruefen" id="toc-konstruktionstyp-pruefen" class="nav-link" data-scroll-target="#konstruktionstyp-pruefen">Checking a construction type in the catalogue</a></li>
   </ul></li>
   <li><a href="#tga" id="toc-tga" class="nav-link" data-scroll-target="#tga">Technical building systems</a></li>
   <li><a href="#systemgrenzen" id="toc-systemgrenzen" class="nav-link" data-scroll-target="#systemgrenzen">System boundaries and included contributions</a></li>
@@ -661,6 +662,19 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p>The pink outline identifies the thermal envelope. Internal floors, columns and unheated parts can also contribute to embodied emissions.</p>
 <p>Assign each quantity to its actual construction and boundary condition: outdoor air, ground, heated or unheated adjacent space. A basement ceiling above an unheated basement is part of the thermal boundary; an internal floor slab can contribute to embodied emissions without being an external thermal boundary. Check quantities and functional units, and avoid counting grouped measures or overall LCA inputs again as individual entries.</p>
 </section>
+<section id="konstruktionstyp-pruefen" class="level3">
+<h3 class="anchored" data-anchor-id="konstruktionstyp-pruefen">Checking a construction type in the catalogue</h3>
+<p>On the <span class="excel-menu">THG</span> sheet, read the assigned construction name in the <strong>Auswahl Typ</strong> (Select type) column. Look it up on the <span class="excel-menu">LCA_Komponenten</span> sheet and check the functional unit and GWP data. If the sheet is hidden, right-click a visible sheet tab and select <strong>Unhide → LCA_Komponenten</strong>. The project quantity is listed under <strong>Bezugsgröße</strong> on the <strong>THG</strong> sheet.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/climate/konstruktionstyp-auswahl.png" class="manual-figure img-fluid figure-img" alt="The highlighted type dropdown is next to the quantity and functional unit on the THG sheet."></p>
+<figcaption>Selecting an external wall type from the catalogue.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Auswahl Typ</strong> shows the name to use when looking up the catalogue entry.</li>
+</ol>
+</section>
 </section>
 <section id="tga" class="level2">
 <h2 class="anchored" data-anchor-id="tga">Technical building systems</h2>
@@ -749,7 +763,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Operational boundary: energy imports, local PV use and exports."><img src="../illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Operational boundary: energy imports, local PV use and exports."></a></p>
+<p><a href="../illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Operational boundary: energy imports, local PV use and exports."><img src="../illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Operational boundary: energy imports, local PV use and exports."></a></p>
 <figcaption>Operational boundary: energy imports, local PV use and exports.</figcaption>
 </figure>
 </div>

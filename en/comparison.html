@@ -546,7 +546,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#interpreting-balances-together" id="toc-interpreting-balances-together" class="nav-link active" data-scroll-target="#interpreting-balances-together">Interpreting balances together</a></li>
+  <li><a href="#vergleich-aufbauen" id="toc-vergleich-aufbauen" class="nav-link active" data-scroll-target="#vergleich-aufbauen">Setting up a comparison</a></li>
+  <li><a href="#interpreting-balances-together" id="toc-interpreting-balances-together" class="nav-link" data-scroll-target="#interpreting-balances-together">Interpreting balances together</a></li>
   <li><a href="#example-storage-capacity-and-charging-power" id="toc-example-storage-capacity-and-charging-power" class="nav-link" data-scroll-target="#example-storage-capacity-and-charging-power">Example: storage capacity and charging power</a></li>
   </ul>
 </nav>
@@ -579,28 +580,55 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> <span class="excel-menu red">🔎 var</span> (<strong>Variantenvergleich</strong>).</p>
-</div>
 <p>Compare results of saved configurations, investigating individual measures and packages on the same accounting basis.</p>
-<div class="excel-path">
-<p><strong>Ribbon:</strong> klimaaktiv PEQ → Ergebnisse → <span class="excel-action">Vergleich</span></p>
-</div>
+<section id="vergleich-aufbauen" class="level2">
+<h2 class="anchored" data-anchor-id="vergleich-aufbauen">Setting up a comparison</h2>
+<p>Calculate and save the required variants individually or by <a href="./variants.html#batch">batch</a>. Check that floor areas, assessment boundaries, weather data and assessment assumptions are comparable. Record deliberate differences.</p>
 <div class="excel-operation">
-<p><strong>Setting up a comparison</strong></p>
-<ol type="1">
-<li>Calculate and save the required variants individually or by <a href="./variants.html#batch">batch</a>.</li>
-<li>Select the comparison group on <strong>Variantenvergleich</strong>.</li>
-<li>Restrict chart ranges to the variants actually being assessed.</li>
-<li>Ensure consistent areas, boundaries, weather and assessment assumptions; document deliberate differences.</li>
-</ol>
+<p><strong>Where in PEXL?</strong> Open the <strong>klimaaktiv PEQ</strong> tab and select <strong>Variantenverwaltung</strong> (Variant management) → <span class="excel-action">Vergleichen</span> (Compare).</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Tool version and migration">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Tool version and migration
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These steps describe PEQ-Nachweistool <strong>v1.14.2</strong>. Ribbon paths and workflow may differ in later versions.</p>
+<p>See <a href="./migration.html">Migrating to a new tool version</a> for instructions on transferring existing projects and variants to a newer workbook.</p>
+</div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/examples/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Primary-energy comparison of individual measures and combinations. This training figure does not show the website’s three Bsp refurbishment variants."><img src="../illustrations/examples/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="Primary-energy comparison of individual measures and combinations. This training figure does not show the website’s three Bsp refurbishment variants."></a></p>
+<p><img src="../illustrations/variants/vergleich-menue.png" class="manual-figure img-fluid figure-img" alt="Excel variant management menu with the German Vergleichen command outlined." width="380"></p>
+<figcaption>The Compare command in variant management.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Vergleichen</strong> opens the list of saved variants.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../illustrations/variants/vergleich-auswahl.png" class="manual-figure img-fluid figure-img" alt="Variant selection dialog showing two checked options, the selection counter and OK." width="400"></p>
+<figcaption>Two saved variants selected for comparison.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Select variants.</strong> Tick the checkbox for each variant to compare.</li>
+<li><strong>Check the selection.</strong> The counter shows how many variants you selected.</li>
+<li><strong>Confirm.</strong> Click <strong>OK</strong>. Once the results have updated, check the variant names on the <span class="excel-menu">🔍var</span> sheet.</li>
+</ol>
+<p>Restrict chart ranges to the variants you intend to compare.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/examples/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Primary-energy comparison of individual measures and combinations. This training figure does not show the website’s three Bsp refurbishment variants."><img src="../illustrations/examples/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="Primary-energy comparison of individual measures and combinations. This training figure does not show the website’s three Bsp refurbishment variants."></a></p>
 <figcaption>Primary-energy comparison of individual measures and combinations. This training figure does not show the website’s three Bsp refurbishment variants.</figcaption>
 </figure>
 </div>
+</section>
 <section id="interpreting-balances-together" class="level2">
 <h2 class="anchored" data-anchor-id="interpreting-balances-together">Interpreting balances together</h2>
 <p>Envelope quality changes heat demand; PV changes generation and supply timing; flexible building services and storage shift imports. Mobility measures affect an additional boundary. Read combined effects from the calculated package, not by simply adding isolated improvements.</p>
@@ -613,7 +641,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p>Save a reference without a stationary battery and variants with 10 and 20 kWh. For each capacity, test C-rates of 0.5 and 1 h⁻¹. Keep PV, weather, uses and comfort band unchanged. Resulting powers are 5, 10, 10 and 20 kW.</p>
 <p>Compare self-consumption, autonomy, imports, peak feed-in, losses, full cycles and GHG balance. These numbers illustrate an experiment, not a sizing recommendation. <a href="./excel-dashboard.html">Hourly profiles</a> explain whether larger capacity is used or power is the main limitation.</p>
 <p><a href="./flexibility.html">Evaluate flexibility</a> · <a href="./results.html#kennzahlen">Indicators and definitions</a></p>
-<p><a href="./climate-analysis.html">Interpret GHG budgets, time series and the comparison on sheet ☁️🔍</a>.</p>
+<p><a href="./climate-analysis.html#variantenvergleich">Open the GHG variant comparison</a></p>
 
 
 </section>

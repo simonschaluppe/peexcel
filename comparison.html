@@ -630,26 +630,55 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Excel-Ort:</strong> Blatt <span class="excel-menu red">🔎 var</span> (“Variantenvergleich”).</p>
 <p>Der Variantenvergleich stellt die Ergebnisse mehrerer gespeicherter Konfigurationen gegenüber. Einzelmaßnahmen und Maßnahmenpakete werden auf derselben Bilanzgrundlage untersucht.</p>
-<div class="excel-path">
-<p><strong>Menüband:</strong> klimaaktiv PEQ → Ergebnisse → <span class="excel-action">Vergleich</span></p>
+<section id="vergleich-aufbauen" class="level2">
+<h2 class="anchored" data-anchor-id="vergleich-aufbauen">Vergleich aufbauen</h2>
+<p>Berechne und speichere die gewünschten Varianten einzeln oder per <a href="./variants.html#batch">Batch</a>. Prüfe, ob Bezugsflächen, Systemgrenzen, Wettergrundlagen und Bewertungsannahmen zusammenpassen. Soll der Vergleich den Einfluss einer anderen Bauweise zeigen, halte die übrigen Eingaben wie Energieversorgung und Mobilität möglichst gleich. Dokumentiere Unterschiede, die du bewusst mituntersuchst.</p>
+<div class="excel-operation">
+<p><strong>Wo im PEExcel?</strong> Öffne den Menübandeintrag <strong>klimaaktiv PEQ</strong> und wähle in <strong>Variantenverwaltung</strong> den Befehl <span class="excel-action">Vergleichen</span>.</p>
 </div>
-<section id="vergleich-aufbauen" class="level3 excel-operation">
-<h3 class="anchored" data-anchor-id="vergleich-aufbauen">Vergleich aufbauen</h3>
-<ol type="1">
-<li>Die benötigten Varianten einzeln oder per <a href="./variants.html#batch">Batch</a> berechnen und speichern.</li>
-<li>Im Blatt <span class="excel-menu red">🔎 var</span> (“Variantenvergleich”) die Vergleichsgruppe auswählen.</li>
-<li>Diagrammbereiche auf die tatsächlich auszuwertenden Varianten beschränken.</li>
-<li>Gleiche Bezugsflächen, Systemgrenzen, Wettergrundlagen und Bewertungsannahmen sicherstellen; bewusste Unterschiede dokumentieren.</li>
-</ol>
-</section>
+<div class="callout callout-style-default callout-note callout-titled" title="Toolversion und Migration">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Toolversion und Migration
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Der beschriebene Ablauf bezieht sich auf das PEQ-Nachweistool <strong>v1.14.2</strong>. In neueren Versionen können Menüpfade und Bedienabläufe abweichen.</p>
+<p>Wie du bestehende Projekte und Varianten in eine neuere Arbeitsmappe überträgst, zeigt die Anleitung <a href="./migration.html">Migration auf eine neue Toolversion</a>.</p>
+</div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/examples/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."><img src="illustrations/examples/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."></a></p>
+<p><img src="illustrations/variants/vergleich-menue.png" class="manual-figure img-fluid figure-img" alt="Menü der Variantenverwaltung mit eingerahmtem Befehl „Vergleichen“." width="380"></p>
+<figcaption>Menü der Variantenverwaltung mit eingerahmtem Befehl „Vergleichen“.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Vergleichen</strong> öffnet den Dialog mit den gespeicherten Varianten.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="illustrations/variants/vergleich-auswahl.png" class="manual-figure img-fluid figure-img" alt="Dialog „Varianten vergleichen“ mit zwei gesetzten Häkchen, dem Auswahlzähler und der Schaltfläche „OK“." width="400"></p>
+<figcaption>Dialog „Varianten vergleichen“ mit zwei gesetzten Häkchen, dem Auswahlzähler und der Schaltfläche „OK“.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Varianten auswählen.</strong> Setze links ein Häkchen bei jeder Variante, die du gemeinsam auswerten möchtest.</li>
+<li><strong>Auswahl prüfen.</strong> Der Zähler zeigt, wie viele Varianten ausgewählt sind.</li>
+<li><strong>Übernehmen.</strong> Klicke auf <strong>OK</strong>. Kontrolliere anschließend die Variantennamen im Vergleichsblatt <span class="excel-menu">🔍var</span>. Falls sich die Ergebnisanzeige nach dem Wechsel noch aktualisiert, prüfe die Namen und Diagramme nach Abschluss der Berechnung erneut.</li>
+</ol>
+<p>Beschränke die Diagrammbereiche bei Bedarf auf die tatsächlich auszuwertenden Varianten.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/examples/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."><img src="illustrations/examples/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."></a></p>
 <figcaption>Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website.</figcaption>
 </figure>
 </div>
+</section>
 <section id="bilanzen-gemeinsam-interpretieren" class="level2">
 <h2 class="anchored" data-anchor-id="bilanzen-gemeinsam-interpretieren">Bilanzen gemeinsam interpretieren</h2>
 <p>Hüllqualität verändert Wärmebedarf; PV verändert Erzeugung und zeitliche Deckung; flexible HKLS und Speicher verschieben den Bezug. Mobilitätsmaßnahmen wirken auf eine zusätzliche Bilanzgrenze. Die kombinierte Wirkung ist aus dem berechneten Maßnahmenpaket abzulesen und nicht aus der bloßen Summe isolierter Verbesserungen.</p>
@@ -662,7 +691,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Eine Referenz ohne stationäre Batterie sowie Varianten mit 10 und 20 kWh speichern. Für beide Speichergrößen beispielsweise 0,5 und 1 h⁻¹ als C-Rate untersuchen. PV, Wetter, Nutzungen und Komfortband gleich halten. Die resultierenden Leistungen betragen 5, 10, 10 und 20 kW.</p>
 <p>Nach der Berechnung Eigenverbrauch, Energie-Autonomie, Bezug, Einspeisespitze, Verluste, Vollzyklen und THG-Bilanz gegenüberstellen. Die Zahlen sind ein Beispiel für den Versuchsaufbau, keine Dimensionierungsempfehlung. Der <a href="./excel-dashboard.html">Stundenverlauf</a> erklärt, ob eine größere Kapazität tatsächlich genutzt wird oder vor allem die Leistung begrenzt.</p>
 <p><a href="./flexibility.html">Flexibilität auswerten</a> · <a href="./results.html#kennzahlen">Kennzahlen und Definitionen</a></p>
-<p><a href="./climate-analysis.html">THG-Budget, Zeitverlauf und Vergleich im Blatt ☁️🔍 interpretieren</a>.</p>
+<p><a href="./climate-analysis.html#variantenvergleich">Zum THG-Variantenvergleich</a></p>
 
 
 </section>
