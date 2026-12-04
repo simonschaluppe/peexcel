@@ -637,7 +637,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Die Ökobilanz führt die Emissionen aus Errichtung, Betrieb und nutzerinduzierter Mobilität zu einer kumulierten Quartiersbilanz zusammen. Für den Nachweis wird dieser Wert auf die Bruttogrundfläche (BGF) bezogen und dem THG-Budget gegenübergestellt.</p>
+<p>Die Ökobilanz führt die Emissionen aus Errichtung, Betrieb und nutzerinduzierter Mobilität zu einer kumulierten Quartiersbilanz zusammen. Für den Nachweis wird dieser Wert auf die Bruttogrundfläche (BGF) bezogen und dem <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">THG-Budget</a> gegenübergestellt, das aus der nationalen Betrachtung zur Erreichung des Pariser Klimaziels abgeleitet ist.</p>
 <section id="so-entsteht-die-ökobilanz" class="level2">
 <h2 class="anchored" data-anchor-id="so-entsteht-die-ökobilanz">So entsteht die Ökobilanz</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -680,12 +680,25 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <ol type="1">
 <li><strong>Bauweise:</strong> Die Schnellauswahl legt die Vorauswahl fest. Name, Beschreibung, Typ und Qualität dokumentieren die gewählte Bauweise.</li>
-<li><strong>Gebäudegeometrie:</strong> „Aus aktueller Hülle abschätzen“ bietet einen Ausgangspunkt für die Mengen. Ergänzungen außerhalb der thermischen Hülle werden in den entsprechenden Kategorien erfasst.</li>
+<li><strong>Gebäudegeometrie:</strong> „Aus aktueller Hülle abschätzen“ bietet einen Ausgangspunkt für die Mengen. Fehlende Bauteile innerhalb und außerhalb der thermischen Hülle müssen in den entsprechenden Kategorien <strong>händisch ergänzt</strong> werden.</li>
 <li><strong>Kategorie:</strong> Außenwand, Fenster, Decken, Fundamente und weitere Positionen strukturieren die bauliche Bilanz.</li>
 <li><strong>Bezugsgröße und funktionelle Einheit:</strong> Die Menge wird in der zur Position gehörenden Einheit angesetzt, beispielsweise m² Außenwand oder Stück Stützen.</li>
 <li><strong>Auswahl Typ:</strong> Jeder Position wird ein konkreter Konstruktionstyp zugeordnet. Damit werden die projektspezifische Menge und die hinterlegte Datengrundlage miteinander verknüpft.</li>
 </ol>
 <p><strong>Bauweisenwahl → Zuordnung je Kategorie → Menge und Konstruktionstyp → baulicher Emissionsbeitrag.</strong> Eine Bauweisenbezeichnung allein beschreibt den Berechnungsstand nicht vollständig; maßgeblich sind die tatsächlich zugeordneten Positionen und Mengen.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Achtung">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warnung</span>Achtung
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Die Abschätzung aus der thermischen Hülle ersetzt keine vollständige Mengenerfassung. Prüfe insbesondere tragende und nichttragende Innenwände sowie Untergeschossbauteile und ergänze fehlende Mengen händisch. Fehlende Positionen führen zu einer Unterschätzung der Errichtungsemissionen.</p>
+</div>
+</div>
 <section id="bauteilzuordnung" class="level3">
 <h3 class="anchored" data-anchor-id="bauteilzuordnung">Bauteilkategorien zuordnen</h3>
 <div class="quarto-figure quarto-figure-center">
@@ -694,9 +707,8 @@ ul.task-list li input[type="checkbox"] {
 <figcaption>Bauteilkategorien und thermische Hülle</figcaption>
 </figure>
 </div>
-<p>Die rosa Linie kennzeichnet die thermische Hülle. Innere Decken, Stützen und unbeheizte Gebäudeteile können ebenfalls zur Herstellungsbilanz beitragen. Der Schnitt erläutert geometrische Kategorien, nicht den Schichtenaufbau eines einzelnen Konstruktionstyps.</p>
+<p>Die rosa Linie kennzeichnet die thermische Hülle. Innere Decken, Stützen und unbeheizte Gebäudeteile können ebenfalls zur Herstellungsbilanz beitragen.</p>
 <p>Ordne jede Menge der tatsächlichen Konstruktion und Randbedingung zu: Außenluft, Erdreich, beheizter oder unbeheizter Nachbarraum. Eine Kellerdecke über einem unbeheizten Keller gehört zur thermischen Grenze; eine innere Geschoßdecke kann zur Herstellungsbilanz beitragen, ohne thermische Außenbegrenzung zu sein. Mengen und funktionelle Einheiten prüfen und Sammelmaßnahmen oder LCA-Gesamteingaben nicht nochmals als Einzelpositionen erfassen.</p>
-<p><a href="assets/components/index.html">Interaktiven Bauteilkatalog öffnen</a>. Der Beispielschnitt zeigt zwei beheizte Obergeschosse und einen unbeheizten Keller. Kategorien, die dort nicht vorkommen, bleiben in der Liste, werden aber nicht anderen Bauteilen zugeordnet.</p>
 </section>
 </section>
 <section id="tga" class="level2">
@@ -708,14 +720,16 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 </div>
 <ol type="1">
-<li><strong>TGA Basis:</strong> Heizung/Kühlung/Warmwasser, Lüftung, Sanitär und Elektro werden mit den angezeigten Bezugsflächen und Datensätzen erfasst.</li>
-<li><strong>Wichtige Anlagen:</strong> Zusätzliche Anlagen besitzen eigene Bezugsgrößen. Im Ausschnitt stehen beispielsweise Erdsonden in Stück und Batteriespeicher in kWh.</li>
+<li><strong>TGA Basis:</strong> Heizung/Kühlung/Warmwasser, Lüftung, Sanitär und Elektro werden mit den angezeigten Bezugsflächen und Datensätzen erfasst. Dafür stehen zwei pauschale Konfigurationen zur Verfügung: <strong>vereinfacht</strong> für wenig aufwendige Sanierungen und <strong>aufwendig</strong> für Neubauten und umfangreichere Sanierungen.</li>
+<li><strong>Wichtige Anlagen:</strong> Zusätzliche Anlagen besitzen eigene Bezugsgrößen. Im Ausschnitt stehen beispielsweise Erdsonden in Stück und Batteriespeicher in kWh. Nach Auswahl einer Haustechnikkomponente werden die zugehörigen Angaben gegebenenfalls erst nach einer <strong>Neuberechnung des Arbeitsblatts</strong> angezeigt.</li>
 <li><strong>Auswahl Typ:</strong> Der Datensatz muss zur Anlage und ihrer funktionellen Einheit passen. Grundausstattung und separat erfasste Anlagen sind hinsichtlich ihres Leistungsumfangs abzugleichen.</li>
 </ol>
 <p>Nach Änderungen werden die Varianten neu berechnet. Das <a href="./results.html">Ergebnisblatt</a> und der <a href="./climate-analysis.html#variantenvergleich">THG-Variantenvergleich</a> zeigen die Auswirkungen auf die Quartiersbilanz.</p>
 </section>
 <section id="systemgrenzen" class="level2">
 <h2 class="anchored" data-anchor-id="systemgrenzen">Systemgrenzen und berücksichtigte Beiträge</h2>
+<p>Zur Projektbilanz gehören die berücksichtigten baulichen Beiträge, die betrieblichen Emissionen aus Wärme, Kälte und Strom sowie die zugerechnete motorisierte Individualmobilität (EMIM). Erneuerungen und weitere Lebenszyklusbeiträge richten sich nach dem gewählten Berechnungsumfang. ÖPNV, Fuß- und Radverkehr sowie anderen Gebieten zugeordnete Fahrten liegen außerhalb dieser Mobilitätsgrenze.</p>
+<p>Die <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">Deklarationsmethode</a> und das Paper <a href="https://doi.org/10.3390/designs9060123">Declaration-Ready Climate-Neutral PEDs</a> beschreiben den Bewertungsrahmen. Die baulichen Beiträge aus Instandhaltung, Reparatur, Ersatz und Umbau/Erneuerung (B2–B5) können über den Schalter „B“ einbezogen werden. Der energetische Betrieb (B6) bleibt immer enthalten. Der zeitliche Ansatz bis zur angenommenen Dekarbonisierung 2050 ist unter <a href="#bilanzzeitraum">Bilanzzeitraum und Dekarbonisierung</a> erläutert.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="illustrations/climate/thg-boundaries.svg" class="img-fluid figure-img" width="500"></p>
@@ -728,7 +742,6 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Herstellung MIV:</strong> Auch die Fahrzeugherstellung wird separat berücksichtigt; sie ist im gezeigten Stand aktiviert.</li>
 </ol>
 <p>Der Schalter <strong>„B“</strong> betrifft die baulichen Beiträge aus <strong>Instandhaltung (B2), Reparatur (B3), Ersatz (B4) und Umbau/Erneuerung (B5)</strong>. Die betrieblichen Energieemissionen aus Wärme, Kälte und Strom (<strong>B6</strong>) werden in PEXL unabhängig von diesem Schalter immer bilanziert.</p>
-<p>Zur Projektbilanz gehören die berücksichtigten baulichen Beiträge, die betrieblichen Emissionen aus Wärme, Kälte und Strom sowie die zugerechnete motorisierte Individualmobilität (EMIM). Erneuerungen und weitere Lebenszyklusbeiträge richten sich nach dem gewählten Berechnungsumfang. ÖPNV, Fuß- und Radverkehr sowie anderen Gebieten zugeordnete Fahrten liegen außerhalb dieser Mobilitätsgrenze.</p>
 <div class="declaration-note">
 <p><strong>Deklaration – PV:</strong> PV-Export wird als Netzsubstitution bilanziert. In der klimaaktiv-Bewertung wird die PV-Herstellung dem Energiesektor zugerechnet und nicht nochmals im Projekt erfasst. Die Modellierbarkeit im Tool und die Berücksichtigung im Nachweis sind daher zu unterscheiden.</p>
 </div>
@@ -772,7 +785,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>Der betriebliche Beitrag ergibt sich aus den Energieflüssen und ihren zeitbezogenen Emissionsfaktoren. Dadurch beeinflussen Eigenverbrauch, Speicherbetrieb und Lastverschiebung die Bewertung zusätzlich zur jährlichen Energiemenge.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte – Lebenszyklus und betriebliche Bilanz">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -781,7 +794,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -801,6 +814,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Die Bedienansichten wurden vom Projektteam bereitgestellt und zeigen einen beispielhaften Projektstand; eine Toolversionsnummer ist darin nicht sichtbar. Die Nummern markieren die erläuterten Bereiche, die Originalwerte bleiben erhalten.</p>
 <p><span id="kumulierte-bilanz"></span></p>
 <p><a href="./climate-analysis.html">Budgetvergleich, Zeitverlauf und Variantenvergleich</a> erläutern die Ergebnisdarstellung.</p>
+<p><a href="assets/components/index.html">Interaktiven Bauteilkatalog öffnen</a>.</p>
 
 
 </section>
