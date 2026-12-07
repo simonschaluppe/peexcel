@@ -18,11 +18,11 @@ These steps describe PEQ-Nachweistool **v1.14.2**. Ribbon paths and workflow may
 See [Migrating to a new tool version](migration.qmd) for instructions on transferring existing projects and variants to a newer workbook.
 :::
 
-[![The Compare command in variant management.](../illustrations/variants/vergleich-menue.png){.manual-figure width=380 fig-alt="Excel variant management menu with the German Vergleichen command outlined."}](../illustrations/variants/vergleich-menue.png)
+[![The Compare command in variant management.](../illustrations/variants/vergleich-menue.png){.manual-figure style="width: 280px; max-width: 100%; height: auto;" fig-alt="Excel variant management menu with the German Vergleichen command outlined."}](../illustrations/variants/vergleich-menue.png)
 
 1. **Vergleichen** opens the list of saved variants.
 
-[![Two saved variants selected for comparison.](../illustrations/variants/vergleich-auswahl.png){.manual-figure width=400 fig-alt="Variant selection dialog showing two checked options, the selection counter and OK."}](../illustrations/variants/vergleich-auswahl.png)
+[![Two saved variants selected for comparison.](../illustrations/variants/vergleich-auswahl.png){.manual-figure style="width: 260px; max-width: 100%; height: auto;" fig-alt="Variant selection dialog showing two checked options, the selection counter and OK."}](../illustrations/variants/vergleich-auswahl.png)
 
 1. **Select variants.** Tick the checkbox for each variant to compare.
 2. **Check the selection.** The counter shows how many variants you selected.
@@ -37,6 +37,8 @@ Restrict chart ranges to the variants you intend to compare.
 Envelope quality changes heat demand; PV changes generation and supply timing; flexible building services and storage shift imports. Mobility measures affect an additional boundary. Read combined effects from the calculated package, not by simply adding isolated improvements.
 
 Primary-energy charts also include context contributions. These are assessment quantities, not additional physical generation.
+
+All three variants in the linked refurbishment example already use PV. Compare grid imports and local PV use in the final-energy balance first. Then use the primary-energy and GHG balances to assess the effect of shifting imports in time. Identify each control strategy from the activation settings recorded in its export.
 
 [Real refurbishment examples: four balances](examples.qmd) · [Managing variants](variants.qmd)
 

@@ -1,0 +1,168 @@
+---
+title: "Workshop Ökobilanz und Tool-Migration – Wissensextraktion und Integrationsvorschlag"
+lang: de
+toc: true
+---
+
+Interne Redaktionsunterlage zur Aufnahme vom 4. Dezember 2026. Grundlage sind sämtliche 649 Zeitblöcke des gelieferten TXT von 18:30:58 bis 19:34:11. Die automatische Spracherkennung enthält Aussetzer, abgebrochene Sätze und fehlerhafte Fachbegriffe. Die Zitate geben den Wortlaut des Exports wieder. Fragen der Lehrperson sind als Lernimpulse gekennzeichnet. Bei unverständlichen Fragen bleibt der Bezug offen.
+
+Die MP4 beginnt ungefähr um 18:32:05 und dauert 49:07. Die MP4-Spalte bezeichnet die Suchposition zum Beginn der Originalaussage. Das Bild kann der Erklärung vorausgehen. Die Demonstration wechselt zwischen älterem Tool und **1.14.3_dev**. Für **v1.14.2** sind Menüpfad und Vergleichsblatt anhand des Release-Stands bestätigt. Andere Live-Beobachtungen gelten für die demonstrierte Arbeitsmappe.
+
+## Integration nach redaktionellem Nutzen
+
+1. **Ökobilanz modellieren.** Unter [Technische Gebäudeausstattung](../../website/climate.qmd#tga) die funktionale Einheit des gewählten Anlagendatensatzes hervorheben. Unter [Bauteilzuordnung](../../website/climate.qmd#bauteilzuordnung) eine kurze Mengenprüfung für Innenwände, Tiefgarage und Zwischendecken einfügen. Die vorhandenen Bilder zur Bauweisenwahl und zum Katalog decken den Bedienweg ab.
+2. **Ökobilanz analysieren.** Unter [Kumulierte THG-Bilanz](../../website/climate-analysis.qmd#kumulierte-bilanz) eine Lernfrage zum abflachenden Exportbeitrag ergänzen. Unter Budgetvergleich mit einem kleinen Zahlenbeispiel zeigen, wie stark die Fahrzeugherstellung das Ergebnis beeinflusst. Die Deklarationsgrenze beim Beispiel ausdrücklich mitführen.
+3. **Mobilität.** Auf [Mobilitätsverhalten analysieren](../../website/mobility-analysis.qmd) eine FAQ zur Plausibilität hoher Fahrleistungen einer Sammelgarage aufnehmen. Erst Standort, Nutzerkreis und Zuordnung der externen Fahrleistung klären. Der im Workshop erwähnte Prozentwert ist als Anleitung ungeeignet.
+4. **Varianten vergleichen.** Unter [Vergleich aufbauen](../../website/comparison.qmd#vergleich-aufbauen) zum [Sanierungsbeispiel](../../website/examples.qmd) verweisen und die Regelstrategien anhand von Netzbezug, PV-Nutzung und deren Bewertung vergleichen. Menü, Dialog und Achsenprüfung sind bereits bebildert.
+5. **Migration.** Im bestehenden [Importprotokoll](../../website/migration.qmd#importprotokoll) genügt eine präzisierende FAQ zum Unterschied zwischen fehlendem Eingabewert und Vorgabe bei der Berechnung. Für eine verbindliche Antwort das jeweilige Eingabefeld prüfen. Die Bedienfolge einschließlich PV-Profilen ist bereits dokumentiert.
+
+## Technischer Abgleich und zusätzliche Quellen
+
+- Das [IN-Schema](../../data/schemas/current/IN.csv) unterscheidet Konstruktionstyp und Bezugsfläche (GWP_walls_name und GWP_ref_area_walls). borehole_count verwendet Stück. GWP_refratio_boreholes dividiert die Anzahl durch GFA_total. Eine Bohrlänge ist somit vor der Eingabe in eine Stückzahl für den gewählten Typ zu übersetzen.
+- Das [OUT-Schema](../../data/schemas/current/OUT.csv) führt GWP_oe_lc_grid_feedin und GWP_oe_lc_mob_export getrennt. Das gemeinsame Prinzip der Exportgutschrift im Vortrag begründet keine Austauschbarkeit der Kennwerte.
+- Die [PEXL-Auswertung](../../src/pexl/reporting/gwp.py) behandelt vorhandene Nullen als Ergebnis und löst historische Errichtungsdaten mit gröberen Kategorien auf. Beim Vergleich alter Exporte die Herkunft der Detailwerte berücksichtigen. Diese Information stammt aus dem Code.
+- Im Release-Abgleich sind THG und 🔍var sichtbar, LOG und LCA_Komponenten initial ausgeblendet. Die Menüdefinition enthält Variantenverwaltung → Vergleichen. Die Fachseiten enthalten inzwischen die zugehörigen Bedienhinweise. Ein interaktiver Regressionstest einzelner Makros ist durch diesen Abgleich nicht belegt.
+- Geprüfte Bildstellen im Format MP4-Laufzeit: 00:02:15 Typauswahl, 00:18:02 Importprotokoll, 00:38:57 Vergleichsmenü, 00:39:06 Auswahl, 00:42:24 Blattreiter und 00:43:02 THG-Diagramm nach Achsenkorrektur. Die ersten fünf Ausschnitte sind bereits [im Bildnachweis](../../website/illustrations/README.md) dokumentiert.
+
+## Elemente nach Thema
+
+**Belegart:** T = direkt belegter Vortrag oder beobachteter Einzelfall, A = redaktionell abgeleitete Anleitung, Frage oder Rechnung. Zusätzliche Implementierungsbefunde stehen im technischen Abgleich. Bei A belegt das Zitat den Ausgangspunkt der Ableitung.
+
+
+### Bauweisen und Mengen
+
+Ziel: [bestehender Abschnitt](../../website/climate.qmd#excel-thg).
+
+| ID | Typ | Belegart | Inhalt | Originalaussage | Uhrzeit | MP4 |
+|---|---|---|---|---|---|---|
+| W01 | Funktion | T | Die Bauweisen-Schnellauswahl belegt Konstruktionstypen vor. Die Projektmengen sind gesonderte Eingaben. | „Typische, hinterlegte Bauweisen auszuwählen, die sich dann automatisch befüllen.“ | 18:32:52 | 0:00:47 |
+| W02 | Anwendungsbeispiel | T | Für den Neubauvergleich zuerst konventionellen Stahlbeton als Referenz wählen, danach die tatsächlich zugeordneten Bauteile kontrollieren. | „als Ausgangsvariante im Neubau auf konventionell Stahlbeton.“ | 18:55:27 | 0:23:22 |
+| W03 | Praxistipp | T | Bei einem aus baubook übernommenen Typ den Code zum Nachschlagen verwenden. Die Zuordnung gilt für Datensätze mit entsprechender Herkunft. | „Diese Codes sind eben genau die Codes, die dann im Baubook zum entsprechenden Bauteiltyp führen.“ | 18:34:42 | 0:02:37 |
+| W04 | Bedienung | T | Nach Typwechsel neu berechnen und den angezeigten Kennwert prüfen. | „und dann, wenn man neu berechnet wird der eben hinten nachgeschaut.“ | 18:34:53 | 0:02:48 |
+| W05 | Glossar | T | FU bezeichnet die funktionale Einheit des Datensatzes. Für die Außenwand zählt die Wandfläche, bei technischen Anlagen kann Stück maßgeblich sein. | „Fu steht hier für die funktionale Einheit dieses jeweiligen dieser jeweiligen Kategorie.“ | 18:36:20 | 0:04:15 |
+| W06 | Modellgrenze | T | Die THG-Bewertung betrachtet das Treibhauspotenzial. Weitere Umweltwirkungen wie Versauerung verlangen eigene Indikatoren. | „Theoretisch gibt es dann auch noch andere Umweltauswirkungen wie Primärenergie, Einsatz, fossil nicht erneuerbar, nicht erneuerbar als wichtige Umweltauswirkung.“ | 18:35:05 | 0:03:00 |
+| W07 | Methodik | T | Herstellung, Instandhaltung bzw. Ersatz und Lebensende nach Modulgruppen auseinanderhalten. Die gesprochene Zuordnung ist stellenweise unklar. | „Für die Instandsetzung, Wartung, Erneuerung der Gebäudekomponente der jeweiligen Gebäudekomponente C 1 bis C4, die Abbruch, Instandsetzung, Recycling am Ende des Lebenszyklus etc.“ | 18:36:00 | 0:03:55 |
+| W08 | Bedienung | T | Hüllflächen als Ausgangspunkt übernehmen. Außenwand, Dach und erdberührter Boden decken nur einen Teil der Errichtung ab. | „Dann werden aus der thermischen Hülle dieselben Flächen genommen wie die in der thermischen Hülle aber nur für Außenwände.“ | 18:55:52 | 0:23:47 |
+| W09 | Modellannahme | T | Die Geschosszahl beeinflusst die Abschätzung der Zwischendecken. Ergebnis gegen Geschosspläne prüfen. | „und wenn Geschossanzahl eingegeben wurde, auch die Anzahl an Geschossdecken dazwischen.“ | 18:56:05 | 0:24:00 |
+| W10 | Checkliste | A | Tragende und nichttragende Innenwände, Tiefgaragenbauteile sowie Decken außerhalb der thermischen Hülle auf fehlende Mengen prüfen. | „Unterirdischen Bauteile außerhalb der thermischen Hülle etc.“ | 18:56:39 | 0:24:34 |
+| W11 | Plausibilität | T | Innenwandfläche mit der Außenwandfläche vergleichen. Die im Vortrag genannte Größenordnung hängt von Nutzung und Grundriss ab und ist kein allgemeiner Mindestwert. | „Jetzt kann es natürlich sein, dass Sie nicht so genaue Modell haben, aber nichtsdestotrotz ist wichtig, dass Sie hier entsprechende Annahmen, dann treffen, sprich die Innenwände, sind üblicherweise mindestens so groß wie die Außenwände.“ | 18:56:44 | 0:24:39 |
+| W12 | Best Practice | A | Geschätzte Mengen samt Herleitung in der Präsentation ausweisen. Auch fehlende Geometrie ausdrücklich dokumentieren. | „Diese Werte sollten Sie auf jeden Fall in ihrer Präsentation auch mitpräsentieren.“ | 18:57:10 | 0:25:05 |
+| W13 | Workaround | T | Für einen bewusst ausgeschlossenen Bestandsbeitrag nennt der Vortrag Menge null oder Entfernung der Typzuordnung. Eignung für die jeweilige Bilanzgrenze und verbleibende Beiträge prüfen. | „Sie können entweder auf die Flächen auf 0 setzen, oder wenn Sie die Flächen beibehalten wollen, können Sie genauso gut auch die Typen auf 0 setzen, dann kommt auch nichts raus.“ | 19:05:54 | 0:33:49 |
+| W14 | Entscheidungshilfe | A | Bei einer Sanierung zuerst feststellen, welche Bauteile erhalten, erneuert oder ergänzt werden. Dann Datensatz und Menge je Eingriff zuordnen. | „Sie müssen auf jeden Fall schauen Sie auf jeden Fall, was da dann jeweils in den Bauteilen drinsteckt.“ | 19:05:42 | 0:33:37 |
+
+### Technische Anlagen
+
+Ziel: [bestehender Abschnitt](../../website/climate.qmd#tga).
+
+| ID | Typ | Belegart | Inhalt | Originalaussage | Uhrzeit | MP4 |
+|---|---|---|---|---|---|---|
+| W15 | Modellannahme | T | Die TGA-Grundausstattung lässt sich über die BGF abschätzen. Größere Einzelanlagen werden separat parametrisiert. | „Hauptkategorien, die man pauschal auf Basis der Bgf abschätzen kann.“ | 18:37:00 | 0:04:55 |
+| W16 | Richtwert | T | Im Workshop werden rund 10–30 kg CO₂eq/m² BGF für die TGA-Basis genannt. Herkunft, Leistungsumfang und Übertragbarkeit sind offen. | „Bgf: ist so ein Richtwert für die Tga-basis, damit man das schnell dann aber doch halbwegs detailliert hinsichtlich Heizung, Lüftung sanitär abbilden kann.“ | 18:52:09 | 0:20:04 |
+| W17 | Alternative | T | Der Vortrag nennt eine manuelle Sammelposition als Alternative zur TGA-Basis. Überschneidungen zwischen Sammel- und Einzelposten prüfen. | „Es ist natürlich sehr work in Progress Sie können natürlich das Ganze auch ohne der Tga-basis rechnen und die Tga-basis dann in dem sonstigen irgendwie händisch.“ | 18:37:49 | 0:05:44 |
+| W18 | Modellgrenze | T | Der Detaillierungsgrad orientiert sich an der Quartiersgeometrie. Große Anlagen einzeln erfassen, Kleinteile über dokumentierte Pauschalen abbilden. | „Aber wir haben uns da absichtlich beschränkt, wirklich auf die großen Brocken, weil wir wollen.“ | 18:52:30 | 0:20:25 |
+| W19 | Troubleshooting | T | Ist die Einheit einer gewählten Erdsonde unklar, neu berechnen und die angezeigte Einheit lesen. Im Beispiel ist es Stück. | „Muss man neu berechnen, steht A Steht Stück da.“ | 18:53:10 | 0:21:05 |
+| W20 | Lernfrage | A | Für die Wissensseite genügt die Angabe der datensatzbezogenen Einheit Stück. | „Wie würden Sie die ermitteln?“ | 18:53:24 | 0:21:19 |
+| W21 | Planungshilfe | T | Für die Vorabschätzung erwähnt der Vortrag eine Potenzialkarte mit Gebietspolygon und Wärmeleistung. Dienst und Eingabegrößen vor Verlinkung identifizieren. | „Austria, Erdwärmepotenzialkarten, wo sie das Untersuchungsareal direkt online mit einem Polygon definieren können, die Wärmeleistung angeben, die sie ja haben, aus dem Quartier.“ | 18:54:22 | 0:22:17 |
+| W22 | Beispiel | T | Bei Pufferspeichern den hinterlegten Speichertyp und sein Nennvolumen prüfen, bevor die Stückzahl eingetragen wird. | „Da gibt es, glaube ich, dann, okay, wie viel Stück Edelstahl, 2.000 l, Speicher.“ | 18:54:53 | 0:22:48 |
+
+### Bilanz lesen und vergleichen
+
+Ziel: [bestehender Abschnitt](../../website/climate-analysis.qmd).
+
+| ID | Typ | Belegart | Inhalt | Originalaussage | Uhrzeit | MP4 |
+|---|---|---|---|---|---|---|
+| W23 | FAQ | T | Was zeigen die beiden THG-Diagramme? Die Summenansicht zeigt die Distanz zum Budget, der Zeitverlauf zeigt den Zeitpunkt der Beanspruchung. | „Einerseits das Emissionsbudget kumuliert, als Summen dargestellt gegenüber dem Budget.“ | 18:58:40 | 0:26:35 |
+| W24 | Definition | T | Der Workshop vergleicht die kumulierte THG-Bilanz mit 320 kg CO₂eq/m² BGF. Zeitraum und Bezugsfläche gehören neben den Wert. | „Die 320 kg pro Quadratmeter.“ | 18:59:18 | 0:27:13 |
+| W25 | Rechenbeispiel | A | 100 kg CO₂eq/m² BGF Fahrzeugherstellung entsprechen bei 320 kg Budget rund 31 %. Das ist ein Beitrag der Beispielvariante, keine allgemeine Fahrzeugpauschale. | „Die Errichtung eines motorisierten Individualverkehrs, der hier allein 100.“ | 19:02:41 | 0:30:36 |
+| W26 | Deklaration | T | Das Ausschalten der Fahrzeugherstellung dient im Vortrag der Sensitivitätsanalyse. Die so reduzierte Bilanz wird dort ausdrücklich als unzulässig für die Deklaration bezeichnet. | „nicht mit berücksichtigen, ist allerdings für die Deklaration natürlich nicht zulässig.“ | 19:02:50 | 0:30:45 |
+| W27 | Glossar | T | Biogene Speicherung und Stromexport werden als unterschiedliche entlastende Beiträge ausgewiesen. Beim Vergleich getrennt auslesen. | „auch für biogene Speicherung, also Co2-speicherung in den Holz und anderen biogenen Materialien.“ | 19:03:27 | 0:31:22 |
+| W28 | Bedienung | T | Zur Frage nach den größten Errichtungsbeiträgen die Diagramme nach Bauteil- und Anlagenkategorien heranziehen. | „und nachdem man da jetzt nicht allzu viel sieht, insbesondere wenn man nur die Ökobilanz der Errichtung betrachten und vergleichen will, gibt es da oben dann noch, Das sind mehr Diagrammhilfen, die man verwenden kann, um das zu analysieren, wo das dann eben nach den einzelnen Kategorien aufgeteilt ist.“ | 19:07:16 | 0:35:11 |
+| W29 | Methodik | T | Netzeinspeisung und außerhalb des Quartiers genutzte elektrische Fahrleistung werden als Export behandelt. Die beiden Ergebnisgrößen im OUT-Schema bleiben getrennt. | „Das ist so quasi in unserem Simulationssystem dasselbe, weil es für uns keine Rolle spielt, ob wir den Strom ins Netz einspeisen oder den Strom in E-cars einspeisen, die ihn dann außerhalb des Quartiersverfahren.“ | 19:18:17 | 0:46:12 |
+| W30 | Selbsttest | A | Warum wächst die kumulierte Exportgutschrift bei gleichbleibender Exportmenge nicht linear? Bei sinkender CO₂-Intensität des verdrängten Stroms nimmt die jährliche zusätzliche Gutschrift ab. | „Sie wachsen ja, Wachsen sie linear.“ | 19:18:44 | 0:46:39 |
+| W31 | Interpretation | T | Am Schnittpunkt von kumulierter Bilanz und Budgetlinie das erste Überschreitungsjahr ablesen. Ein späterer Schnittpunkt und ein niedrigerer Endsaldo beantworten unterschiedliche Fragen. | „und man sieht dann auch, ab welchem Jahr man das Budget überschritten hätte.“ | 19:20:25 | 0:48:20 |
+| W32 | Präsentationstipp | T | Farben für dieselben Bilanzbeiträge über mehrere Posterdiagramme beibehalten. | „Ich habe versucht, ein einheitliches Farbschema durchzuziehen, und ich freue mich, wenn ich es auch wiedererkenne in den Postern usw., weil, dann kenne ich mich leichter aus.“ | 18:58:57 | 0:26:52 |
+| W33 | Troubleshooting | T | Bei einer oben abgeschnittenen Säule zuerst den Maximalwert der Achse prüfen. Zahlen am Blatt gegenlesen, bevor ein Bilanzfehler angenommen wird. | „Die Achse ist gar nicht so weit ausgerichtet, dass man das sieht.“ | 19:15:10 | 0:43:05 |
+
+### Mobilität und Varianten
+
+Ziel: [bestehender Abschnitt](../../website/comparison.qmd).
+
+| ID | Typ | Belegart | Inhalt | Originalaussage | Uhrzeit | MP4 |
+|---|---|---|---|---|---|---|
+| W34 | Anwendungsbeispiel | T | Eine Sammelgarage in Aspern erklärt, warum Mobilität und PV im Beispiel dominieren. Für Vergleiche den Nutzungskontext mit angeben. | „Ah, das ist die Sammelgarage in Aspern.“ | 18:58:12 | 0:26:07 |
+| W35 | Plausibilität | T | Standortklasse an das Quartier anpassen und die daraus folgenden Personenkilometer prüfen. Im Workshop wird Wien Randbezirke erwogen. | „Location diskutiert, festgelegt werden muss, damit die Personen Jahreskilometer des Quartiers auch mit der tatsächlichen Standort zusammenpassen.“ | 19:01:02 | 0:28:57 |
+| W36 | Prüffolge | A | Nach einer Standortänderung neu simulieren und Fahrleistung sowie THG-Beitrag mit dem Ausgangsstand vergleichen. | „Schauen wir da nochmal rein nochmal, neu simulieren.“ | 19:01:13 | 0:29:08 |
+| W37 | Bedienung | T | Referenz und geänderte Bauweise getrennt speichern. Eindeutige Variantennamen für den späteren Vergleich vergeben. | „Das andere speichere ich auch nochmal, das konventionell.“ | 19:10:43 | 0:38:38 |
+| W38 | Funktion | T | Über Variantenverwaltung → Vergleichen die gespeicherten Varianten auswählen. Die Diagrammgruppen anhand der Namen kontrollieren. | „Können Sie hier eben dann sagen, Okay, welche Varianten wollen Sie vergleichen?“ | 19:11:13 | 0:39:08 |
+| W39 | Workaround | T | Bei verzögerter Anzeige Berechnungsstand und Referenznamen kontrollieren. Die Live-Beobachtung belegt keine allgemeine Pflicht zur manuellen Neuberechnung nach jeder Auswahl. | „Man muss noch mal neu berechnen, damit er dann diese neue Referenz.“ | 19:11:30 | 0:39:25 |
+| W40 | Lernfrage | A | Den Nutzen der Bilanzen am verlinkten Sanierungsvergleich erläutern. Die exportierten Aktivierungsschalter erlauben die Zuordnung zu den Regelstrategien. | „Gut, in der Primärenergiebilanz tut sich nichts, weil man sieht, schon, da ist eine Sammelgarage, Da gibt es nur Mobilität und Pv, sonst gibt es da nichts.“ | 19:11:45 | 0:39:40 |
+| W41 | Anwendungsbeispiel | T | Gründerzeitbestand mit Gas als Referenz, thermisch saniert mit Fernwärme und thermisch saniert mit flexibler Wärmepumpe gegenüberstellen. | „Okay, Da vergleichen wir Gründerzeit Ausgangslage, thermisch saniert und saniert mit Fernwärme und thermisch saniert, mit flexibler Wärmepumpe.“ | 19:12:38 | 0:40:33 |
+| W42 | Interpretation | A | Im Vergleich von Hülle und Wärmeerzeuger ändern sich mehrere Größen zugleich. Für einen isolierten Maßnahmeneffekt eine Zwischenvariante berechnen. | „Zuerst sehen Sie alles überschattet von dem Gasverbrauch logischerweise und dann eine starke Reduktion in beiden Varianten durch die Sanierung.“ | 19:13:14 | 0:41:09 |
+
+### Migration und Versionswahl
+
+Ziel: [bestehender Abschnitt](../../website/migration.qmd).
+
+| ID | Typ | Belegart | Inhalt | Originalaussage | Uhrzeit | MP4 |
+|---|---|---|---|---|---|---|
+| W43 | Bedienung | T | Vor der Migration die Toolversion auf dem Startblatt feststellen und zusammen mit dem Rechenstand dokumentieren. | „Es steht, glaube ich, auf dem allerersten Startblatt stets drauf.“ | 18:40:47 | 0:08:42 |
+| W44 | Versionshinweis | T | Ältere und neuere Versionen gruppieren die Exportbefehle unterschiedlich. Der Vortrag zeigt dazu bewusst eine ältere Version. | „Ich habe nur die Buttons wie sie heißen umbenannt, weil ich dachte, es ist einfacher für die Zukunft.“ | 18:43:08 | 0:11:03 |
+| W45 | Funktion | T | Gespeicherte Varianten aus der alten Arbeitsmappe als Projektdatei mit Inputs und Outputs exportieren. | „Die Varianten, die sie bereits bearbeitet haben, in ein kleines Excel-file, das nur wirklich die Inputs und Outputs beinhaltet.“ | 18:39:51 | 0:07:46 |
+| W46 | Anwendung | T | Der Projektexport dient auch der Weiterverarbeitung mehrerer Varianten in Python. | „Das kann dann auch weiter verwendet werden, also gerade wenn man mit Python tausende verschiedene Varianten durchrechnet usw.“ | 18:45:44 | 0:13:39 |
+| W47 | Praxistipp | T | Nach dem Export die alte Arbeitsmappe schließen, besonders auf Geräten mit begrenztem Arbeitsspeicher. | „und wenn Sie das importieren, empfehle ich Ihnen dringend, das alte Tool zu schließen, weil beide Excel-tools offen zu haben.“ | 18:46:38 | 0:14:33 |
+| W48 | Bedienung | T | Beim Import einzelne oder alle benötigten Varianten auswählen und den angezeigten Umfang kontrollieren. | „Man kann jetzt jedes Händisch auswählen oder alle auf einmal etc.“ | 18:49:16 | 0:17:11 |
+| W49 | FAQ | T | Müssen eigene PV-Profile händisch kopiert werden? Referenzierte, mitexportierte Profile im Importdialog auswählen und die Zuordnung im Ziel prüfen. | „Hinterlegt wurden, wie bei Ihnen ja auch der Fall, dann speichert er auch die Pv-profile, die verwendet wurden, in den alten Varianten und importiert auch diese Pv-profile.“ | 18:49:30 | 0:17:25 |
+| W50 | Checkliste | T | Vor der Simulation das Importprotokoll auf fehlende Variablen, Fehlerwerte und unerwartete Abweichungen prüfen. | „Da ins Protokoll zu schauen und zu schauen, ob da irgendwas abweichendes oder Unerwartetes ist.“ | 18:50:02 | 0:17:57 |
+| W51 | FAQ | T | Die Simulation kann sofort oder später über die Variantenverwaltung laufen. Für Ergebnisse der neuen Toolversion die importierten Varianten mit dieser Version berechnen. | „Okay, es sollen die importierten Varianten jetzt simuliert werden, weil erst dann sind auch die Ergebnisse im neuen Tool verfügbar.“ | 18:49:51 | 0:17:46 |
+| W52 | Missverständnis | A | Fehlender Quellparameter, leerer importierter Zielwert und verwendeter Simulationsdefault sind drei unterschiedliche Zustände. Für die konkrete Eingabe LOG und Eingabeblatt prüfen. | „d. h., da werden einfach Default-werte angenommen.“ | 18:48:57 | 0:16:52 |
+
+### Lehrorganisation außerhalb der MP4
+
+| ID | Typ | Belegart | Inhalt | Originalaussage | Uhrzeit | MP4 |
+|---|---|---|---|---|---|---|
+| W53 | Teilnehmerfrage | T | Die Frage nach einem Unterschied ist erhalten, das Vergleichspaar fehlt. Eine fachliche Antwort lässt sich daraus nicht rekonstruieren. | „Wo ist der Unterschied.“ | 19:21:36 | außerhalb |
+| W54 | Organisation | T | Für die konkret besprochene Prüfung wurden 50 Minuten genannt. Keine allgemeine Prüfungsregel für die Plattform. | „Ok, Sie haben 50 min Zeit für die Bearbeitung.“ | 19:26:26 | außerhalb |
+| W55 | Praxistipp | T | Vor der Bearbeitung alle Fragen lesen und Zeit für offene Textantworten einplanen. | „Lesen Sie sich vielleicht zuerst meine Empfehlung Alle Fragen durch, bevor Sie mit den ersten beginnen, Weil ich glaube, die ersten sind die, wo am meisten.“ | 19:26:52 | außerhalb |
+| W56 | Organisation | T | Die besprochene Prüfung umfasste laut Vortrag 40 Fragen, geordnet nach Themenblöcken. | „Es sind 40 Fragen.“ | 19:28:42 | außerhalb |
+
+## Beobachtungen und offene Entscheidungen
+
+### Bugs und Verbesserungsmöglichkeiten
+
+Ziel: [bestehender Abschnitt](../../website/comparison.qmd).
+
+| ID | Typ | Belegart | Inhalt | Originalaussage | Uhrzeit | MP4 |
+|---|---|---|---|---|---|---|
+| P01 | Bugverdacht | T | Wolken-Schaltfläche ruft im Workshop das Blatt nicht wie erwartet auf. Vor einer Fehlerzuordnung Callback und betroffene Version reproduzieren. Das geschlossene Ribbon-Epic #395 belegt keinen Fix dieses Einzelfalls. | „Dass sie auch erreichen, wenn Sie hier oben in der Schnellauswahl auf die Wolke klicken, obwohl, ah ja, da war, was die Wolke da fehlt der Code.“ | 18:32:32 | 0:00:27 |
+| P02 | Bugverdacht | T | Diagrammverhalten ließ sich live nicht abschließend erklären. Achsenbegrenzung und falsche Variantenzuordnung getrennt prüfen. #390 ist die bestehende Anlaufstelle für die Vergleichsansicht. | „Bin mir nicht ganz sicher, warum das jetzt hier nicht mehr funktioniert.“ | 19:16:47 | 0:44:42 |
+| P03 | Presetprüfung | T | Beim Wechsel auf ökologischen Beton bleibt eine unerwartete Zuordnung. Gewählte Kategorie und Datensatz im konkreten Preset prüfen. Fachlich verwandt mit #366. | „wurde jetzt kein ökologischer Stahlbeton verwendet.“ | 19:04:09 | 0:32:04 |
+| P04 | Historischer Fehler | T | Im Workshop wird eine NGF/BGF-Korrektur als Anlass zum Wechsel auf 1.14.2 angeführt. Einzelfall und betroffene Jahreskennzahl präzisieren, bevor ältere Ergebnisse verworfen werden. | „14, 2 zu verwenden, ist auf jeden Fall nicht schlecht, weil ich bin auf einem Bug bei der Lebenszyklusanalyse bei der Ngf.“ | 18:44:18 | 0:12:13 |
+| P05 | Versionsgrenze | T | Experimentelle Verschattung durch Fassadenbegrünung wird in der Entwicklungsfassung erwähnt. Keine rückwirkende Annahme für alte Projekte. | „Ich meine, die Developer Version hat so experimentelle Grünverschattungsfaktoren von Fassadenbegrünung vor Fenstern drinnen.“ | 18:44:04 | 0:11:59 |
+
+### Methodische und redaktionelle Klärung
+
+Ziel: [bestehender Abschnitt](../../website/climate.qmd).
+
+| ID | Typ | Belegart | Inhalt | Originalaussage | Uhrzeit | MP4 |
+|---|---|---|---|---|---|---|
+| P06 | Dokumentationslücke | T | Die Lehrperson korrigiert die Modulbezeichnung mündlich auf B2 bis B5. Tabellenkopf und Datensatz je Modellstand vergleichen. Verwandt mit #360. | „2 bis 5, Sollte das eigentlich hier heißen.“ | 18:35:56 | 0:03:51 |
+| P07 | Widerspruch | T | Die Empfehlung zur jeweils neuesten Developer-Version steht neben der Empfehlung für die stabile 1.14.2. Für den Nachweis die freigegebene Zielversion dokumentieren. | „Es spielt jetzt keine große Rolle, aber wenn Sie schon migrieren, dann am besten immer auf die Developer-version.“ | 18:44:26 | 0:12:21 |
+| P08 | Offene Fachfrage | T | Welche Bezugsgröße erklärt den genannten E-Mobilitätsanteil von 600 %? Nutzerkreis, Stellplätze und exportierte Fahrleistung müssen vor einer Anleitung zur Sammelgarage geklärt werden. | „Also so könnten Sie eine Sammelgarage modellieren, einfach den Anteil an E-mobilität erhöhen.“ | 18:58:17 | 0:26:12 |
+| P09 | Offene Fachfrage | T | Im Livefall schien die Standortänderung das Ergebnis kaum zu verändern. Eingangswert, Personenkilometer und tatsächlich berechnete Variante prüfen. Ursache offen. | „Allerdings, wenn ich das richtig gesehen habe, nichts verändert.“ | 19:01:28 | 0:29:23 |
+| P10 | Offene Fachfrage | T | Der Hinweis zur PV-Anlage bricht ab. Die gesprochene Stelle belegt keine pauschale Ausnahme der PV-Herstellung. | „Aber was wichtig sind, sind eben die großen Brocken Pv-anlage nicht.“ | 18:52:45 | 0:20:40 |
+| P11 | Dokumentationslücke | A | Für emissionsärmeren Beton und Recyclingstahl einen passenden Datensatz und dessen Systemgrenzen benennen. Ein Recyclinganteil allein liefert keinen GWP-Kennwert. | „Es gibt die Möglichkeit, den Stahl aus rezykliertem Stahl zu verwenden, wo man einen Teil des Co2 nicht anschreiben muss und dasselbe beim Beton bei den Zuschlagstoffen.“ | 19:04:15 | 0:32:10 |
+| P12 | Unbestimmte Fehlermeldung | T | Nach Ende der Bildspur wird eine Fehlfunktion erwähnt. Funktion und Version sind im Text unklar. | „Das funktioniert dann noch nicht richtig.“ | 19:23:17 | außerhalb |
+
+
+## GitHub-Abgleich
+
+Abfrage am 4. Dezember 2026 im Repository simonschaluppe/peexcel, inklusive offener und geschlossener Issues. Die Verweise bezeichnen fachliche Überschneidungen. Die Reproduktion des jeweiligen Workshopbefunds bleibt gesondert zu prüfen.
+
+- [#390 – Szenarienvergleich](https://github.com/simonschaluppe/peexcel/issues/390) behandelt die Verbindung von Eingabeunterschieden und Ergebnisansicht. [#367](https://github.com/simonschaluppe/peexcel/issues/367) wurde darin zusammengeführt.
+- [#366 – Preset-Zuordnungen](https://github.com/simonschaluppe/peexcel/issues/366) ist für eine belegte falsche Bauweisenzuordnung relevant. [#360 – LCA-/THG-Methodik](https://github.com/simonschaluppe/peexcel/issues/360) umfasst Modulgrenzen, Mengen und Quellen.
+- [#342 – Defaultwerte nach Import](https://github.com/simonschaluppe/peexcel/issues/342) ist geschlossen und beschreibt wiederholte Bestätigungen. Für den hier beschriebenen Unterschied zwischen fehlender Quellvariable und leerem Zielwert liefert der LOG-Screenshot den konkreteren Beleg.
+- [#395 – Ribbon updates](https://github.com/simonschaluppe/peexcel/issues/395) und [#309 – THG E-Cars](https://github.com/simonschaluppe/peexcel/issues/309) sind historische, geschlossene Themen. Aus ihrem Abschluss lässt sich weder der Zustand des Wolkenbuttons noch die fachliche Zulässigkeit der Sammelgaragen-Skalierung ableiten.
+
+## Grenzen der Auswertung
+
+Die Wortmeldungen zur Bestandsbilanzierung, zur PV-Herstellung und zur Prüfung nach Ende der Aufnahme sind teilweise fragmentarisch. Aussagen über die Ursache eines Fehlers, die Herkunft des TGA-Richtwerts, konkrete Normvorgaben oder einen externen Geothermie-Dienst brauchen zusätzliche fachliche Belege. Die Vorschläge zu diesen Punkten sind redaktionelle Prüffragen. Im Transkript enthaltene Zugangshinweise und Gesprächsfüller haben keinen Wissensplattformbezug.
