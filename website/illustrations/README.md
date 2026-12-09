@@ -256,3 +256,5 @@ Die Bilder sind zugeschnitten und nummeriert. Im Auswahldialog wurden die
 Projekt- und Variantennamen abgedeckt. Bei Änderungen der Bedienoberfläche
 Ausschnitte und nummerierte Erläuterungen in den deutschen und englischen
 Quarto-Quellen gemeinsam aktualisieren.
+
+**Verschattung** (‘shading/’): Schema aus dem Projektbestand und zwei Originalansichten des Bauphysik-Blatts, vom Projektteam bereitgestellt. Die Screenshots zeigen keine Versionsnummer. Bei geänderten Eingabefeldern beide Sprachfassungen der Hüllenseite prüfen.

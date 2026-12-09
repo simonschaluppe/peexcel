@@ -51,4 +51,35 @@ Worked example: 100 m² of wall at 0.20 W/(m² K) and 50 m² at 0.40 W/(m² K) g
 Window U-values refer to the whole window including the frame; g-values refer to glazing. Weight g-values by glazing area and account for frame fractions and shading separately. Do not combine orientations. This simplification assumes comparable solar exposure and boundary conditions; document component areas and assumptions.
 :::
 
+## Shading and solar protection {#verschattung}
+
+![Window shading by vegetation, an overhang and movable blinds.](../illustrations/shading/schema-en.svg){width=680 .manual-figure}
+
+For each orientation and hour, the three shading factors give the fraction of incident irradiance $I$ that reaches the glazing:
+
+$$
+f_{\mathrm S}=F_{\mathrm{BS}}\,F_{\mathrm{GS}}\,F_{\mathrm{MS}},
+\qquad I_{\mathrm{eff}}=f_{\mathrm S}\,I
+$$
+
+Multiplying this effective irradiance (W/m²) by the glazing area $A_{\mathrm{gl}}$ (m²) and the solar energy transmittance of the glazing $g$ gives the solar heat gain (W) for that orientation:
+
+$$
+\dot Q_{\mathrm{sol}}=I_{\mathrm{eff}}\,A_{\mathrm{gl}}\,g
+$$
+
+**Geometric shading.** Select the surrounding obstructions and overhangs. The upper block suggests winter and summer factors for each orientation. To use them, copy the values into the green input cells below. For the north window in the screenshot, the suggested winter factor is 82%, while the active input is 49%.
+
+![Building physics sheet: suggested shading factors above and active inputs below.](../illustrations/shading/geometry.png){.manual-figure}
+
+**Façade vegetation.** The vegetation shading factor is available from **PEXL 1.14.3**. For each façade orientation, select the plant species and enter the share of window area covered by vegetation. At 0% coverage the selected plant has no shading effect.
+
+**Movable blinds.** For each building use, set the solar transmittance and the illuminance threshold in lux. A transmittance of 100% leaves solar radiation unchanged.
+
+![Façade vegetation inputs by orientation above and movable blind settings by building use below.](../illustrations/shading/vegetation-blinds.png){.manual-figure}
+
+::: {.callout-note collapse=true title="Research / Expert"}
+Window coverage describes the area in front of which plants grow. On that area, PEXL uses monthly factors by species and orientation to account for seasonal changes in foliage. Even with full coverage, some radiation reaches the glazing. [GLASGrün study](https://doi.org/10.1016/j.buildenv.2025.113399).
+:::
+
 [^rc-modell]: According to the project team, the thermal calculation follows the simplified dynamic approach of ÖNORM B 8110-6. This identifies the methodological basis, not a claim of full compliance with the standard. Each zone uses a simplified thermal RC model with one thermal mass: heat capacity C represents storage, and resistances R represent heat exchange. No heat exchange is assumed between the two zones. The model supports energy concept assessment; it is not a detailed multi-zone room model. Explanation by the project team; [PEXL training, slides 11–14](../downloads/schulung.pdf) (German).

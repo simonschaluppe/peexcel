@@ -51,4 +51,35 @@ Rechenbeispiel: 100 m² Wand mit 0,20 W/(m² K) und 50 m² mit 0,40 W/(m² K) er
 Bei Fenstern bezieht sich der U-Wert auf das gesamte Fenster einschließlich Rahmen, der g-Wert auf die Verglasung. g-Werte daher nach Glasfläche gewichten; Rahmenanteile und Verschattung separat berücksichtigen. Unterschiedliche Orientierungen nicht zusammenfassen. Die Vereinfachung setzt vergleichbare Besonnung und Randbedingungen voraus; dokumentiere die Teilflächen und Annahmen.
 :::
 
+## Verschattung und Sonnenschutz {#verschattung}
+
+![Verschattung am Fenster durch Vegetation, Überstand und mobilen Sonnenschutz.](illustrations/shading/schema.svg){width=680 .manual-figure}
+
+Für jede Orientierung und Stunde ergibt das Produkt der drei Verschattungsfaktoren den Anteil der Einstrahlung $I$, der die Verglasung erreicht:
+
+$$
+f_{\mathrm S}=F_{\mathrm{BS}}\,F_{\mathrm{GS}}\,F_{\mathrm{MS}},
+\qquad I_{\mathrm{eff}}=f_{\mathrm S}\,I
+$$
+
+Aus der wirksamen Einstrahlung (W/m²), der Glasfläche $A_{\mathrm{gl}}$ (m²) und dem Gesamtenergiedurchlassgrad $g$ der Verglasung ergibt sich der solare Wärmegewinn (W) dieser Orientierung:
+
+$$
+\dot Q_{\mathrm{sol}}=I_{\mathrm{eff}}\,A_{\mathrm{gl}}\,g
+$$
+
+**Geometrische Verschattung.** Wähle Fremdverschattung und horizontale Überstände aus. Der obere Block schlägt je Orientierung Faktoren für Winter und Sommer vor. Um sie zu übernehmen, kopiere die Werte in die grünen Eingabefelder darunter. Für das Nordfenster zeigt der Screenshot im Winter 82 % als Vorschlag. Für die Berechnung sind 49 % eingetragen.
+
+![Blatt Bauphysik mit Vorschlagswerten oben und wirksamen geometrischen Verschattungsfaktoren unten.](illustrations/shading/geometry.png){.manual-figure}
+
+**Fassadenbegrünung.** Der Grünverschattungsfaktor ist ab **PEXL 1.14.3** verfügbar. Wähle je Fassadenorientierung die Pflanzenart und gib an, vor welchem Anteil der Fensterfläche die Vegetation wächst. Bei 0 % Begrünungsgrad hat die gewählte Pflanze keine Verschattungswirkung.
+
+**Mobiler Sonnenschutz.** Gib je Nutzung den Strahlungsdurchlass und die Beleuchtungsstärke in Lux an, ab der der Sonnenschutz wirksam wird. Bei 100 % Durchlass bleibt die Einstrahlung unverändert.
+
+![Fassadenbegrünung je Orientierung oben und Einstellungen für den mobilen Sonnenschutz je Nutzung unten.](illustrations/shading/vegetation-blinds.png){.manual-figure}
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Der Begrünungsgrad beschreibt die bedeckte Fensterfläche. Für diesen Anteil berücksichtigt PEXL den saisonalen Laubwechsel über monatliche Faktoren je Pflanzenart und Orientierung. Auch bei vollständiger Flächendeckung gelangt ein Teil der Strahlung zur Verglasung. [GLASGrün-Studie](https://doi.org/10.1016/j.buildenv.2025.113399).
+:::
+
 [^rc-modell]: Nach fachlicher Einordnung des Projektteams orientiert sich die thermische Berechnung am vereinfachten dynamischen Verfahren der ÖNORM B 8110-6. Dies beschreibt den methodischen Bezug, keinen vollständigen Normkonformitätsnachweis. Jede der beiden Modellzonen wird als vereinfachtes thermisches RC-Ersatzmodell mit einer Speichermasse beschrieben: Die Wärmekapazität C bildet die thermische Speicherung ab, die Widerstände R den Wärmeaustausch. Zwischen aktiv gekühlter und nicht aktiv gekühlter Zone wird kein Wärmeaustausch angesetzt. Das Modell dient der energetischen Konzeptbewertung und ist kein detailliertes Mehrzonen-Raummodell. Erläuterung des Projektteams; ergänzend [PEXL-Schulung, Folien 11–14](downloads/schulung.pdf).
