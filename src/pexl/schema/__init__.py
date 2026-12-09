@@ -2,9 +2,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import importlib.util
+from importlib.resources import files
 from pathlib import Path
 import re
+from shutil import copyfile
 import sys
+from typing import Iterable
+
+import pandas as pd
 
 from pexl.io.converter import xlsx_to_dataset_dir
 
@@ -40,6 +45,26 @@ def _normalize_version_name(value: str) -> str:
         raise ValueError("Could not derive a valid version name.")
 
     return value
+
+
+def load_data(table: str, *, version: str | None = None) -> pd.DataFrame:
+    """Read a packaged schema data table into a fresh DataFrame.
+
+    Version defaults to the active schema. Dotted versions and normalized
+    module suffixes are both accepted. Empty cells are parsed as missing values.
+    """
+    from . import current
+
+    if not table or Path(table).name != table or table in (".", ".."):
+        raise ValueError(f"Invalid schema data table name: {table!r}")
+    key = current.SCHEMA_VERSION if version is None else _normalize_version_name(version)
+    path = files("pexl.schema.generated").joinpath("data", key, f"{table}.csv")
+    if not path.is_file():
+        raise FileNotFoundError(f"Schema {key} has no packaged data table {table!r}")
+    with path.open("r", encoding="utf-8-sig", newline="") as stream:
+        return pd.read_csv(
+            stream, sep=";", keep_default_na=False, na_values=[""], float_precision="round_trip"
+        )
 
 
 def _default_dataset_dir_for_xlsx(xlsx_path: Path) -> Path:
@@ -91,6 +116,7 @@ def create(
     dataset_dir: str | Path | None = None,
     generated_dir: str | Path | None = None,
     version: str | None = None,
+    data_sheets: Iterable[str] | None = None,
     replace_files: bool = False,
 ) -> SchemaBuildResult:
     """
@@ -103,10 +129,12 @@ def create(
     - variable/schema bindings
     - timeseries/SIM bindings
     - chart/report bindings
+    - package resources copied from the dataset's data directory
 
     Parameters
     ----------
-    ...
+    data_sheets:
+        Optional worksheet names forwarded to the workbook converter.
     replace_files:
         Passed to `xlsx_to_dataset_dir(...)` when `path` is a workbook.
     """
@@ -134,6 +162,7 @@ def create(
             xlsx_path=source_path,
             out_dir=schema_dir,
             mode="schema",
+            data_sheets=data_sheets,
             replace_files=replace_files,
         )
 
@@ -161,6 +190,17 @@ def create(
             module_path,
             module_name,
         )
+
+    data_dir = generated_dir / "data" / module_version
+    sources = {path.name: path for path in (schema_dir / "data").glob("*.csv")}
+    for source in sorted(sources.values()):
+        target = data_dir / source.name
+        if source.resolve() != target.resolve():
+            data_dir.mkdir(parents=True, exist_ok=True)
+            copyfile(source, target)
+    for stale in data_dir.glob("*.csv"):
+        if stale.name not in sources:
+            stale.unlink()
 
     return SchemaBuildResult(
         source_path=source_path,

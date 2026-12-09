@@ -1,9 +1,10 @@
 # src/pexl/io/converter.py
 from __future__ import annotations
 
+import csv
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal, Mapping
+from typing import Iterable, Literal, Mapping
 
 import json
 
@@ -19,6 +20,8 @@ SCHEMA_SHEETS = {
     "CHART_metadata": "CHART_metadata",
     "CHART_types": "CHART_types",
 }
+
+SCHEMA_DATA_SHEETS = ("LCA_Komponenten", "construction_type")
 
 SCHEMA_REQUIRED_COLUMNS = {
     "IN": "var_name",
@@ -41,6 +44,7 @@ def xlsx_to_dataset_dir(
     *,
     sheets: Mapping[str, str] | None = None,
     mode: Mode = "schema",
+    data_sheets: Iterable[str] | None = None,
     delimiter: str = ";",
     encoding: str = "utf-8-sig",
     replace_files: bool = False,
@@ -53,9 +57,13 @@ def xlsx_to_dataset_dir(
           * writes IN.csv and OUT.csv filtered to rows with non-empty var_name (if present)
           * writes SIM.csv with var_name: Column name and Formula
           * strips whitespace in all cells
+          * writes optional data tables under data/ as UTF-8 semicolon-separated CSV
           * writes AUDIT.json containing exclusions + counts
       - mode="raw":
           * writes all sheets as-is to .csv files (only fillna(""))
+
+    Pass `data_sheets` to select additional worksheet names explicitly. By
+    default the converter includes known data sheets when present.
 
     Notes:
       - This function does not perform semantic schema validation. It only converts.
@@ -112,10 +120,37 @@ def xlsx_to_dataset_dir(
 
     audit_path: Path | None = None
     if audit is not None:
+        written.update(_export_schema_data(xlsx_path, out_dir, data_sheets))
         audit_path = out_dir / "AUDIT.json"
         audit_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
 
     return ConvertResult(out_dir=out_dir, written=written, audit_path=audit_path)
+
+
+def _export_schema_data(
+    xlsx_path: Path, out_dir: Path, data_sheets: Iterable[str] | None
+) -> dict[str, Path]:
+    written = {}
+    with pd.ExcelFile(xlsx_path) as workbook:
+        names = [name for name in SCHEMA_DATA_SHEETS if name in workbook.sheet_names]
+        if data_sheets is not None:
+            names = list(dict.fromkeys(data_sheets))
+        for name in names:
+            if not name or Path(name).name != name or name in (".", ".."):
+                raise ValueError(f"Invalid schema data table name: {name!r}")
+            path = out_dir / "data" / f"{name}.csv"
+            path.parent.mkdir(exist_ok=True)
+            if workbook.engine == "openpyxl":
+                # Keep original headers, text, blank cells and Excel error values.
+                rows = workbook.book[name].values
+            else:
+                rows = workbook.parse(name, header=None, keep_default_na=False).itertuples(
+                    index=False, name=None
+                )
+            with path.open("w", encoding="utf-8-sig", newline="") as stream:
+                csv.writer(stream, delimiter=";", lineterminator="\n").writerows(rows)
+            written[f"data/{name}"] = path
+    return written
 
 
 def _prepare_out_dir(out_dir: Path, *, replace_files: bool = False) -> None:
