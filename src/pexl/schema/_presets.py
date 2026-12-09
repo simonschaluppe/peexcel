@@ -7,6 +7,23 @@ import re
 from . import _normalize_version_name, current
 
 
+_PRESET_METADATA = frozenset({"dropdown_name", "description", "unit"})
+
+
+def _preset_layout(header, variable_names, table):
+    """Find the preset columns and canonical variable rows in an exported table."""
+    start = header.index("PRESETS>") + 1
+    rows = {}
+    for index, key in enumerate(variable_names):
+        if not isinstance(key, str) or not key.strip():
+            continue
+        key = key.strip()
+        if key in rows:
+            raise ValueError(f"Duplicate variable: {table}/{key}")
+        rows[key] = index
+    return start, rows
+
+
 def _version_order(version):
     match = re.fullmatch(r"v?(\d+(?:_\d+)*)(.*)", version)
     if match is None:
@@ -68,35 +85,31 @@ def _read_catalog(path, version, *, is_current):
                 continue
             label_column = header.index('label_de') if 'label_de' in header else 0
             unit_column = header.index('unit') if 'unit' in header else None
-            vi, start = header.index('var_name'), header.index('PRESETS>') + 1
-            records, row_numbers = {}, {}
-            for row_number, row in enumerate(rows, 2):
-                key = row[vi].value
-                if key is None:
-                    continue
-                if key in records:
-                    raise ValueError(f'Duplicate variable: {sheet.title}/{key}')
-                records[key] = row
-                row_numbers[key] = row_number
+            vi = header.index('var_name')
+            data_rows = list(rows)
+            start, row_indices = _preset_layout(
+                header, (row[vi].value for row in data_rows), sheet.title
+            )
+            records = {key: data_rows[index] for key, index in row_indices.items()}
             presets = []
             for col in range(start, len(header)):
                 if header[col] is None:
                     continue
                 values, locations = {}, {}
                 for key, row in records.items():
-                    if key in ('dropdown_name', 'description', 'unit'):
+                    if key in _PRESET_METADATA:
                         continue
                     cell = row[col]
                     if cell.data_type in ('f', 'e'):
                         raise ValueError(f'Unresolved formula/error: {sheet.title}!{cell.coordinate}')
                     values[key] = cell.value
-                    locations[key] = f'{get_column_letter(col + 1)}{row_numbers[key]}'
+                    locations[key] = f'{get_column_letter(col + 1)}{row_indices[key] + 2}'
                 get = lambda key: records[key][col].value if key in records else None
                 presets.append(dict(name=str(header[col]), display_name=get('dropdown_name'),
                                     description=get('description'), unit=get('unit'), values=values, cells=locations))
             labels = {}
             for key, row in records.items():
-                if key in ('dropdown_name', 'description', 'unit'):
+                if key in _PRESET_METADATA:
                     continue
                 source = variables.get(key, {})
                 fallback = row[label_column].value

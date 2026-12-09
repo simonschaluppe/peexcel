@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import logging
 from pathlib import Path
 from typing import Any, Literal
@@ -217,6 +217,47 @@ def collect_series_rows(df: pd.DataFrame) -> list[SeriesRow]:
     return rows
 
 
+def _restore_gwp_metadata(charts: list[ChartRow], series: list[SeriesRow]) -> None:
+    """Fill gaps in Excel exports that omit the established Python GWP series."""
+    from .generated.reports_1_13_1_dev import CHARTS
+
+    names = {chart.chart_name for chart in charts}
+    if "gwp_ee_detail" not in names:
+        return
+    populated = {row.chart_name for row in series}
+
+    for name in ("gwp_ee", "district_gwp_ee", "gwp_ee_fossil_biogenic"):
+        reference = CHARTS[name]
+        if name in populated:
+            continue
+        if name not in names:
+            if name != "gwp_ee_fossil_biogenic":
+                continue
+            charts.append(ChartRow(
+                name, reference.tab_name, reference.title, reference.chart_type,
+                len(charts), reference.title_de, reference.title_en,
+            ))
+        series.extend(
+            SeriesRow(name, row.label_de, row.var_name, row.role,
+                      row.order, row.color, row.pattern, row.label_en)
+            for row in reference.series
+        )
+
+    if not any(row.chart_name == "gwp_ee_detail" and row.role == "Balance Variable" for row in series):
+        name = "gwp_ee_detail"
+        reference = CHARTS[name]
+        marker = next(row for row in reference.series if row.role == "Balance Variable")
+        series.append(SeriesRow(name, marker.label_de, marker.var_name, marker.role,
+                                marker.order, marker.color, marker.pattern, marker.label_en))
+        index = next(i for i, chart in enumerate(charts) if chart.chart_name == name)
+        chart = charts[index]
+        if chart.chart_type == "build_gwp_chart":
+            charts[index] = replace(
+                chart, chart_type=reference.chart_type, title=reference.title,
+                title_de=reference.title_de, title_en=reference.title_en,
+            )
+
+
 def _schema_var_names(
     df_in: pd.DataFrame | None,
     df_out: pd.DataFrame | None,
@@ -313,6 +354,7 @@ def generate_report_module_text(
 ) -> str:
     charts = collect_chart_rows(df_chart_types)
     series = collect_series_rows(df_chart_metadata)
+    _restore_gwp_metadata(charts, series)
 
     validate_report_rows(
         charts,
