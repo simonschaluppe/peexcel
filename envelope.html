@@ -603,6 +603,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#eingaben-im-bauphysik-blatt" id="toc-eingaben-im-bauphysik-blatt" class="nav-link" data-scroll-target="#eingaben-im-bauphysik-blatt">Eingaben im Bauphysik-Blatt</a></li>
   </ul></li>
+  <li><a href="#verschattung" id="toc-verschattung" class="nav-link" data-scroll-target="#verschattung">Verschattung und Sonnenschutz</a></li>
   </ul>
 </nav>
     </div>
@@ -740,9 +741,58 @@ window.Quarto = {
 </div>
 </div>
 </div>
-
-
 </section>
+</section>
+<section id="verschattung" class="level2">
+<h2 class="anchored" data-anchor-id="verschattung">Verschattung und Sonnenschutz</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/shading/schema.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Verschattung am Fenster durch Vegetation, Überstand und mobilen Sonnenschutz."><img src="illustrations/shading/schema.svg" class="manual-figure img-fluid figure-img" width="680" alt="Verschattung am Fenster durch Vegetation, Überstand und mobilen Sonnenschutz."></a></p>
+<figcaption>Verschattung am Fenster durch Vegetation, Überstand und mobilen Sonnenschutz.</figcaption>
+</figure>
+</div>
+<p>Für jede Orientierung und Stunde ergibt das Produkt der drei Verschattungsfaktoren den Anteil der Einstrahlung <span class="math inline">\(I\)</span>, der die Verglasung erreicht:</p>
+<p><span class="math display">\[
+f_{\mathrm S}=F_{\mathrm{BS}}\,F_{\mathrm{GS}}\,F_{\mathrm{MS}},
+\qquad I_{\mathrm{eff}}=f_{\mathrm S}\,I
+\]</span></p>
+<p>Aus der wirksamen Einstrahlung (W/m²), der Glasfläche <span class="math inline">\(A_{\mathrm{gl}}\)</span> (m²) und dem Gesamtenergiedurchlassgrad <span class="math inline">\(g\)</span> der Verglasung ergibt sich der solare Wärmegewinn (W) dieser Orientierung:</p>
+<p><span class="math display">\[
+\dot Q_{\mathrm{sol}}=I_{\mathrm{eff}}\,A_{\mathrm{gl}}\,g
+\]</span></p>
+<p><strong>Geometrische Verschattung.</strong> Wähle Fremdverschattung und horizontale Überstände aus. Der obere Block schlägt je Orientierung Faktoren für Winter und Sommer vor. Um sie zu übernehmen, kopiere die Werte in die grünen Eingabefelder darunter. Für das Nordfenster zeigt der Screenshot im Winter 82 % als Vorschlag. Für die Berechnung sind 49 % eingetragen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/shading/geometry.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Blatt Bauphysik mit Vorschlagswerten oben und wirksamen geometrischen Verschattungsfaktoren unten."><img src="illustrations/shading/geometry.png" class="manual-figure img-fluid figure-img" alt="Blatt Bauphysik mit Vorschlagswerten oben und wirksamen geometrischen Verschattungsfaktoren unten."></a></p>
+<figcaption>Blatt Bauphysik mit Vorschlagswerten oben und wirksamen geometrischen Verschattungsfaktoren unten.</figcaption>
+</figure>
+</div>
+<p><strong>Fassadenbegrünung.</strong> Der Grünverschattungsfaktor ist ab <strong>PEXL 1.14.3</strong> verfügbar. Wähle je Fassadenorientierung die Pflanzenart und gib an, vor welchem Anteil der Fensterfläche die Vegetation wächst. Bei 0 % Begrünungsgrad hat die gewählte Pflanze keine Verschattungswirkung.</p>
+<p><strong>Mobiler Sonnenschutz.</strong> Gib je Nutzung den Strahlungsdurchlass und die Beleuchtungsstärke in Lux an, ab der der Sonnenschutz wirksam wird. Bei 100 % Durchlass bleibt die Einstrahlung unverändert.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/shading/vegetation-blinds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Fassadenbegrünung je Orientierung oben und Einstellungen für den mobilen Sonnenschutz je Nutzung unten."><img src="illustrations/shading/vegetation-blinds.png" class="manual-figure img-fluid figure-img" alt="Fassadenbegrünung je Orientierung oben und Einstellungen für den mobilen Sonnenschutz je Nutzung unten."></a></p>
+<figcaption>Fassadenbegrünung je Orientierung oben und Einstellungen für den mobilen Sonnenschutz je Nutzung unten.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Der Begrünungsgrad beschreibt die bedeckte Fensterfläche. Für diesen Anteil berücksichtigt PEXL den saisonalen Laubwechsel über monatliche Faktoren je Pflanzenart und Orientierung. Auch bei vollständiger Flächendeckung gelangt ein Teil der Strahlung zur Verglasung. <a href="https://doi.org/10.1016/j.buildenv.2025.113399">GLASGrün-Studie</a>.</p>
+</div>
+</div>
+</div>
+
+
 </section>
 
 

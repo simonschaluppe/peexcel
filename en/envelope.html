@@ -547,6 +547,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#inputs-on-the-building-physics-sheet" id="toc-inputs-on-the-building-physics-sheet" class="nav-link" data-scroll-target="#inputs-on-the-building-physics-sheet">Inputs on the building-physics sheet</a></li>
   </ul></li>
+  <li><a href="#verschattung" id="toc-verschattung" class="nav-link" data-scroll-target="#verschattung">Shading and solar protection</a></li>
   </ul>
 </nav>
     </div>
@@ -690,9 +691,58 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 </div>
 </div>
-
-
 </section>
+</section>
+<section id="verschattung" class="level2">
+<h2 class="anchored" data-anchor-id="verschattung">Shading and solar protection</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/shading/schema-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Window shading by vegetation, an overhang and movable blinds."><img src="../illustrations/shading/schema-en.svg" class="manual-figure img-fluid figure-img" width="680" alt="Window shading by vegetation, an overhang and movable blinds."></a></p>
+<figcaption>Window shading by vegetation, an overhang and movable blinds.</figcaption>
+</figure>
+</div>
+<p>For each orientation and hour, the three shading factors give the fraction of incident irradiance <span class="math inline">\(I\)</span> that reaches the glazing:</p>
+<p><span class="math display">\[
+f_{\mathrm S}=F_{\mathrm{BS}}\,F_{\mathrm{GS}}\,F_{\mathrm{MS}},
+\qquad I_{\mathrm{eff}}=f_{\mathrm S}\,I
+\]</span></p>
+<p>Multiplying this effective irradiance (W/m²) by the glazing area <span class="math inline">\(A_{\mathrm{gl}}\)</span> (m²) and the solar energy transmittance of the glazing <span class="math inline">\(g\)</span> gives the solar heat gain (W) for that orientation:</p>
+<p><span class="math display">\[
+\dot Q_{\mathrm{sol}}=I_{\mathrm{eff}}\,A_{\mathrm{gl}}\,g
+\]</span></p>
+<p><strong>Geometric shading.</strong> Select the surrounding obstructions and overhangs. The upper block suggests winter and summer factors for each orientation. To use them, copy the values into the green input cells below. For the north window in the screenshot, the suggested winter factor is 82%, while the active input is 49%.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/shading/geometry.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Building physics sheet: suggested shading factors above and active inputs below."><img src="../illustrations/shading/geometry.png" class="manual-figure img-fluid figure-img" alt="Building physics sheet: suggested shading factors above and active inputs below."></a></p>
+<figcaption>Building physics sheet: suggested shading factors above and active inputs below.</figcaption>
+</figure>
+</div>
+<p><strong>Façade vegetation.</strong> The vegetation shading factor is available from <strong>PEXL 1.14.3</strong>. For each façade orientation, select the plant species and enter the share of window area covered by vegetation. At 0% coverage the selected plant has no shading effect.</p>
+<p><strong>Movable blinds.</strong> For each building use, set the solar transmittance and the illuminance threshold in lux. A transmittance of 100% leaves solar radiation unchanged.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/shading/vegetation-blinds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Façade vegetation inputs by orientation above and movable blind settings by building use below."><img src="../illustrations/shading/vegetation-blinds.png" class="manual-figure img-fluid figure-img" alt="Façade vegetation inputs by orientation above and movable blind settings by building use below."></a></p>
+<figcaption>Façade vegetation inputs by orientation above and movable blind settings by building use below.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Window coverage describes the area in front of which plants grow. On that area, PEXL uses monthly factors by species and orientation to account for seasonal changes in foliage. Even with full coverage, some radiation reaches the glazing. <a href="https://doi.org/10.1016/j.buildenv.2025.113399">GLASGrün study</a>.</p>
+</div>
+</div>
+</div>
+
+
 </section>
 
 
