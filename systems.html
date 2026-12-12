@@ -574,10 +574,12 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#excel-flexibilitaet" id="toc-excel-flexibilitaet" class="nav-link" data-scroll-target="#excel-flexibilitaet">Freigaben und Quellen</a>
   <ul class="collapse">
   <li><a href="#im-excel-tool" id="toc-im-excel-tool" class="nav-link" data-scroll-target="#im-excel-tool">Im Excel-Tool</a></li>
+  <li><a href="#eigenes-freigabesignal-verwenden" id="toc-eigenes-freigabesignal-verwenden" class="nav-link" data-scroll-target="#eigenes-freigabesignal-verwenden">Eigenes Freigabesignal verwenden</a></li>
   </ul></li>
   <li><a href="#thermische-gebäudemasse" id="toc-thermische-gebäudemasse" class="nav-link" data-scroll-target="#thermische-gebäudemasse">Thermische Gebäudemasse</a>
   <ul class="collapse">
   <li><a href="#komfortband-und-systemauswahl" id="toc-komfortband-und-systemauswahl" class="nav-link" data-scroll-target="#komfortband-und-systemauswahl">Komfortband und Systemauswahl</a></li>
+  <li><a href="#signal-timing" id="toc-signal-timing" class="nav-link" data-scroll-target="#signal-timing">Freigabedauer und Gebäudereaktion abstimmen</a></li>
   </ul></li>
   <li><a href="#warmwasserspeicher" id="toc-warmwasserspeicher" class="nav-link" data-scroll-target="#warmwasserspeicher">Warmwasserspeicher</a></li>
   <li><a href="#elektrische-batterie" id="toc-elektrische-batterie" class="nav-link" data-scroll-target="#elektrische-batterie">Elektrische Batterie</a></li>
@@ -705,6 +707,19 @@ ul.task-list li input[type="checkbox"] {
 <p>PV-Überschussnutzung und <span class="excel-field">Signal verwenden</span> getrennt prüfen. Festlegen, welche Anwendungen das Signal nutzen dürfen und welche Leistungsgrenzen gelten. <a href="./presets.html">Presets</a> dienen der Vorauswahl; entscheidend sind die tatsächlichen Schalter und Parameter.</p>
 </section>
 <p>Die PV-Erzeugung wird auf der eigenen Seite <a href="./pv.html">PV-Eingabe</a> konfiguriert. Konventioneller Netzbezug, flexibler Netzbezug und Eigenverbrauch sind in der Auswertung getrennt zu verfolgen.</p>
+<section id="eigenes-freigabesignal-verwenden" class="level3">
+<h3 class="anchored" data-anchor-id="eigenes-freigabesignal-verwenden">Eigenes Freigabesignal verwenden</h3>
+<p>Für eine preis-, wind- oder emissionsabhängige Steuerung leite aus der Ausgangsreihe zuerst ein stündliches Freigabeprofil ab. Im gezeigten Beispiel gibt <strong>1</strong> die signalgeführte Zusatzladung frei, <strong>0</strong> sperrt sie. Die reguläre Bedarfsdeckung bleibt möglich.</p>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Trage im Signalblatt die 8.760 Stundenwerte in zeitlicher Reihenfolge in eine freie Custom-Spalte ein. Prüfe, ob Excel die Werte als Zahlen erkennt. Gib der Spalte einen eindeutigen Namen und wähle ihn oben im Auswahlfeld. Aktiviere im Blatt <strong>Flexibilität und Speicher</strong> die Signalnutzung für die gewünschte Anwendung und speichere die Einstellungen als Variante.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/signal-selection.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen."><img src="illustrations/flexibility/signal-selection.jpg" class="manual-figure img-fluid figure-img" alt="Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen."></a></p>
+<figcaption>Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen.</figcaption>
+</figure>
+</div>
+</section>
 </section>
 <section id="thermische-gebäudemasse" class="level2">
 <h2 class="anchored" data-anchor-id="thermische-gebäudemasse">Thermische Gebäudemasse</h2>
@@ -750,6 +765,11 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>Die Werte illustrieren das Prinzip und sind keine allgemeinen Vorgaben. Das Temperaturband ist eine Differenz in Kelvin; der daraus berechnete Sollwert eine Temperatur in °C. Zusätzlich begrenzen Anlagen- und Abgabeleistung die tatsächlich mögliche Konditionierung.</p>
 </section>
+<section id="signal-timing" class="level3">
+<h3 class="anchored" data-anchor-id="signal-timing">Freigabedauer und Gebäudereaktion abstimmen</h3>
+<p>Vergleiche die <strong>Dauer einer Freigabe</strong> mit der Zeit, die die Heizung vom regulären Sollwert bis zur oberen Komfortgrenze benötigt. Vergleiche anschließend die <strong>Pause zwischen Freigaben</strong> mit der Zeit, in der das Gebäude wieder auf den regulären Sollwert abkühlt. Selbst bei gleichem Freigabeanteil kann ein Profil mit kurzen, häufigen Fenstern eine andere Speicherwirkung erzielen als eines mit langen, seltenen Fenstern.</p>
+<p>Die thermische Zeitkonstante hängt von der wirksamen Wärmekapazität und dem Wärmeverlustkoeffizienten ab. Wie lange ein konkreter Temperaturhub dauert, hängt zusätzlich von Heizleistung, Außentemperatur sowie solaren und internen Gewinnen ab. Prüfe die Abstimmung am <a href="./flexibility.html#signal-response">Jännerbeispiel im Dashboard</a>.</p>
+</section>
 </section>
 <section id="warmwasserspeicher" class="level2">
 <h2 class="anchored" data-anchor-id="warmwasserspeicher">Warmwasserspeicher</h2>
@@ -794,7 +814,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="dynamische-bewertung">Dynamische Bewertung</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/systems/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung."><img src="illustrations/systems/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung."></a></p>
+<p><a href="illustrations/systems/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung."><img src="illustrations/systems/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung."></a></p>
 <figcaption>Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung.</figcaption>
 </figure>
 </div>

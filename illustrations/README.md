@@ -258,3 +258,5 @@ Ausschnitte und nummerierte Erläuterungen in den deutschen und englischen
 Quarto-Quellen gemeinsam aktualisieren.
 
 **Verschattung** (‘shading/’): Schema aus dem Projektbestand und zwei Originalansichten des Bauphysik-Blatts, vom Projektteam bereitgestellt. Die Screenshots zeigen keine Versionsnummer. Bei geänderten Eingabefeldern beide Sprachfassungen der Hüllenseite prüfen.
+
+Die Ausschnitte in flexibility/signal-selection.jpg (21:13), signal-response.jpg (24:18) und signal-tradeoff.jpg (33:40) stammen aus der Aufzeichnung »2026-12-12 NDK Signale«. Signalblatt und Dashboard zeigen PEXL 1.14.4_dev, der Jahresvergleich das Signallabor-Notebook. Bei Änderungen der Signalauswahl oder Diagrammachsen die nummerierten Ausschnitte und die Bildlegenden beider Sprachfassungen gemeinsam prüfen.

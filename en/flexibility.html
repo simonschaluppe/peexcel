@@ -514,7 +514,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#setting-up-a-comparison" id="toc-setting-up-a-comparison" class="nav-link active" data-scroll-target="#setting-up-a-comparison">Setting up a comparison</a></li>
+  <li><a href="#setting-up-a-comparison" id="toc-setting-up-a-comparison" class="nav-link active" data-scroll-target="#setting-up-a-comparison">Setting up a comparison</a>
+  <ul class="collapse">
+  <li><a href="#weigh-flexible-import-against-additional-electricity-use" id="toc-weigh-flexible-import-against-additional-electricity-use" class="nav-link" data-scroll-target="#weigh-flexible-import-against-additional-electricity-use">Weigh flexible import against additional electricity use</a></li>
+  </ul></li>
+  <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">Why does additional charging stop before the signal ends?</a></li>
   <li><a href="#research-example-using-hours-with-lower-emissions" id="toc-research-example-using-hours-with-lower-emissions" class="nav-link" data-scroll-target="#research-example-using-hours-with-lower-emissions">Research example: using hours with lower emissions</a></li>
   <li><a href="#what-to-check-in-hourly-profiles" id="toc-what-to-check-in-hourly-profiles" class="nav-link" data-scroll-target="#what-to-check-in-hourly-profiles">What to check in hourly profiles</a></li>
   </ul>
@@ -553,6 +557,31 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <section id="setting-up-a-comparison" class="level2">
 <h2 class="anchored" data-anchor-id="setting-up-a-comparison">Setting up a comparison</h2>
 <p>Use the <a href="./comparison.html">variant-comparison workflow</a>. Change one flexibility parameter at a time: temperature band, battery capacity, C-rate or bidirectional EV use. Compare annual balances and the same winter and summer periods, including temperatures and states of charge.</p>
+<section id="weigh-flexible-import-against-additional-electricity-use" class="level3">
+<h3 class="anchored" data-anchor-id="weigh-flexible-import-against-additional-electricity-use">Weigh flexible import against additional electricity use</h3>
+<p>Compare each variant with the same building under regular operation. Keep weather, equipment, mobility demand and regular comfort requirements fixed. Each point represents a variant. Both axes show annual differences from the reference in kWh/(m² net floor area·year).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/signal-tradeoff.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Annual comparison in the signal lab. ① Additional electricity use. ② Additional flexible grid import. Point 1 is the reference."><img src="../illustrations/flexibility/signal-tradeoff.jpg" class="manual-figure img-fluid figure-img" alt="Annual comparison in the signal lab. ① Additional electricity use. ② Additional flexible grid import. Point 1 is the reference."></a></p>
+<figcaption>Annual comparison in the signal lab. ① Additional electricity use. ② Additional flexible grid import. Point 1 is the reference.</figcaption>
+</figure>
+</div>
+<p>Points 2 and 4 are at roughly the same height: both variants achieve a similar increase in flexible grid import. Point 2 does so with less additional electricity. To select a temperature offset, compare successive settings. How much more flexible import does the next kelvin deliver, and how much additional electricity and comfort latitude does it require?</p>
+</section>
+</section>
+<section id="signal-response" class="level2">
+<h2 class="anchored" data-anchor-id="signal-response">Why does additional charging stop before the signal ends?</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> In the <a href="./excel-dashboard.html">dashboard</a>, select a winter period with heating demand. Read the enable signal, electricity demand and room temperature for the same hours.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis."><img src="../illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis."></a></p>
+<figcaption>January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis.</figcaption>
+</figure>
+</div>
+<p>In this building, one enable window lasts about six hours. Additional electricity use for preheating is visible for only about one to two hours. The room has cooled only slightly since the previous window and soon reaches the upper comfort limit again. Little thermal storage capacity remains for the rest of the window.</p>
+<p>Check <strong>the gap before the signal</strong> as well. If the temperature reaches the regular setpoint early, regular heating may resume before the next enable period. For precooling, read the same traces with the temperature change reversed. <a href="./systems.html#signal-timing">Match the signal to the building</a>.</p>
 </section>
 <section id="research-example-using-hours-with-lower-emissions" class="level2">
 <h2 class="anchored" data-anchor-id="research-example-using-hours-with-lower-emissions">Research example: using hours with lower emissions</h2>
@@ -603,7 +632,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p>Source: Schneider et al.&nbsp;(2025), section 3.3, table 9. The operational emissions balance includes the paper’s B6–D2 life-cycle assessment; electricity imports are annual values. Relative changes are taken from the paper.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."><img src="../illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."></a></p>
+<p><a href="../illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."><img src="../illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."></a></p>
 <figcaption>Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025).</figcaption>
 </figure>
 </div>

@@ -515,10 +515,14 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#how-storage-options-work-together" id="toc-how-storage-options-work-together" class="nav-link active" data-scroll-target="#how-storage-options-work-together">How storage options work together</a></li>
-  <li><a href="#excel-flexibilitaet" id="toc-excel-flexibilitaet" class="nav-link" data-scroll-target="#excel-flexibilitaet">Enable settings and sources</a></li>
+  <li><a href="#excel-flexibilitaet" id="toc-excel-flexibilitaet" class="nav-link" data-scroll-target="#excel-flexibilitaet">Enable settings and sources</a>
+  <ul class="collapse">
+  <li><a href="#use-a-custom-enable-signal" id="toc-use-a-custom-enable-signal" class="nav-link" data-scroll-target="#use-a-custom-enable-signal">Use a custom enable signal</a></li>
+  </ul></li>
   <li><a href="#thermal-building-mass" id="toc-thermal-building-mass" class="nav-link" data-scroll-target="#thermal-building-mass">Thermal building mass</a>
   <ul class="collapse">
   <li><a href="#comfort-band-and-system-selection" id="toc-comfort-band-and-system-selection" class="nav-link" data-scroll-target="#comfort-band-and-system-selection">Comfort band and system selection</a></li>
+  <li><a href="#signal-timing" id="toc-signal-timing" class="nav-link" data-scroll-target="#signal-timing">Match enable periods to the building response</a></li>
   </ul></li>
   <li><a href="#warmwasserspeicher" id="toc-warmwasserspeicher" class="nav-link" data-scroll-target="#warmwasserspeicher">Hot-water storage</a></li>
   <li><a href="#electric-battery" id="toc-electric-battery" class="nav-link" data-scroll-target="#electric-battery">Electric battery</a></li>
@@ -605,6 +609,19 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p><strong>Where in PEXL?</strong> Check PV-surplus use and <span class="excel-field">Signal verwenden</span> (use signal) separately. Specify which applications may use the signal and their power limits. <a href="./presets.html">Presets</a> provide an initial selection; actual switches and parameters are decisive.</p>
 </div>
 <p>Configure generation on the <a href="./pv.html">PV page</a>. Track conventional grid import, flexible grid import and self-consumption separately in the results.</p>
+<section id="use-a-custom-enable-signal" class="level3">
+<h3 class="anchored" data-anchor-id="use-a-custom-enable-signal">Use a custom enable signal</h3>
+<p>For price-, wind- or emissions-based control, first convert the source series into an hourly enable profile. In this example <strong>1</strong> enables additional charging and <strong>0</strong> disables it. The system can still meet regular demand.</p>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> Enter the 8,760 hourly values in chronological order in a free custom column on the signal sheet. Check that Excel reads the entries as numbers. Give the column a unique name and select it in the dropdown above. On the <strong>Flexibility and storage</strong> sheet, enable signal use for the intended application and save the settings as a variant.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/signal-selection.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name."><img src="../illustrations/flexibility/signal-selection.jpg" class="manual-figure img-fluid figure-img" alt="Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name."></a></p>
+<figcaption>Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name.</figcaption>
+</figure>
+</div>
+</section>
 </section>
 <section id="thermal-building-mass" class="level2">
 <h2 class="anchored" data-anchor-id="thermal-building-mass">Thermal building mass</h2>
@@ -650,6 +667,11 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </table>
 <p>These examples illustrate the principle, not general requirements. The band is a difference in kelvin; the resulting setpoint is a temperature in °C. System and emission capacities further limit actual conditioning.</p>
 </section>
+<section id="signal-timing" class="level3">
+<h3 class="anchored" data-anchor-id="signal-timing">Match enable periods to the building response</h3>
+<p>Compare the <strong>length of an enable period</strong> with the time needed to heat the building from its regular setpoint to the upper comfort limit. Then compare the <strong>gap between periods</strong> with the time needed to cool back to the regular setpoint. Even with the same share of enabled hours, short, frequent windows can produce a different storage response from long, infrequent ones.</p>
+<p>The thermal time constant depends on effective heat capacity and the heat loss coefficient. The duration of a particular temperature rise also depends on heating capacity, outdoor temperature and solar and internal gains. See the <a href="./flexibility.html#signal-response">January dashboard example</a>.</p>
+</section>
 </section>
 <section id="warmwasserspeicher" class="level2">
 <h2 class="anchored" data-anchor-id="warmwasserspeicher">Hot-water storage</h2>
@@ -694,7 +716,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <h2 class="anchored" data-anchor-id="dynamic-assessment">Dynamic assessment</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/systems/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."><img src="../illustrations/systems/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."></a></p>
+<p><a href="../illustrations/systems/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."><img src="../illustrations/systems/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."></a></p>
 <figcaption>Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training.</figcaption>
 </figure>
 </div>

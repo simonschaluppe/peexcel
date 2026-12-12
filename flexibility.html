@@ -570,7 +570,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul>
-  <li><a href="#einen-vergleich-aufbauen" id="toc-einen-vergleich-aufbauen" class="nav-link active" data-scroll-target="#einen-vergleich-aufbauen">Einen Vergleich aufbauen</a></li>
+  <li><a href="#einen-vergleich-aufbauen" id="toc-einen-vergleich-aufbauen" class="nav-link active" data-scroll-target="#einen-vergleich-aufbauen">Einen Vergleich aufbauen</a>
+  <ul class="collapse">
+  <li><a href="#flexiblen-bezug-gegen-mehrbedarf-abwägen" id="toc-flexiblen-bezug-gegen-mehrbedarf-abwägen" class="nav-link" data-scroll-target="#flexiblen-bezug-gegen-mehrbedarf-abwägen">Flexiblen Bezug gegen Mehrbedarf abwägen</a></li>
+  </ul></li>
+  <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">Warum endet die Zusatzladung vor der Freigabe?</a></li>
   <li><a href="#forschungsbeispiel-emissionsärmere-stunden-nutzen" id="toc-forschungsbeispiel-emissionsärmere-stunden-nutzen" class="nav-link" data-scroll-target="#forschungsbeispiel-emissionsärmere-stunden-nutzen">Forschungsbeispiel: emissionsärmere Stunden nutzen</a></li>
   <li><a href="#was-im-stundenverlauf-zu-prüfen-ist" id="toc-was-im-stundenverlauf-zu-prüfen-ist" class="nav-link" data-scroll-target="#was-im-stundenverlauf-zu-prüfen-ist">Was im Stundenverlauf zu prüfen ist</a></li>
   </ul>
@@ -603,6 +607,31 @@ ul.task-list li input[type="checkbox"] {
 <section id="einen-vergleich-aufbauen" class="level2">
 <h2 class="anchored" data-anchor-id="einen-vergleich-aufbauen">Einen Vergleich aufbauen</h2>
 <p>Verwende den <a href="./comparison.html">Arbeitsablauf für Variantenvergleiche</a>. Ändere gezielt eine Flexibilitätseinstellung: Temperaturband, Batteriekapazität, C-Rate oder bidirektionale Fahrzeugnutzung. Vergleiche Jahresbilanzen und dieselben Winter- und Sommerzeiträume einschließlich Temperaturen und Ladezuständen.</p>
+<section id="flexiblen-bezug-gegen-mehrbedarf-abwägen" class="level3">
+<h3 class="anchored" data-anchor-id="flexiblen-bezug-gegen-mehrbedarf-abwägen">Flexiblen Bezug gegen Mehrbedarf abwägen</h3>
+<p>Vergleiche jede Variante mit demselben Gebäude im regulären Betrieb. Halte Wetter, Ausstattung, Mobilitätsleistung und reguläre Komfortanforderungen gleich. Im Diagramm steht jeder Punkt für eine Variante. Beide Achsen zeigen Jahresdifferenzen zur Referenz in kWh/(m² NGF·a).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/signal-tradeoff.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Jahresvergleich im Signallabor. ① Elektrischer Mehraufwand. ② Zusätzlicher flexibler Netzbezug. Punkt 1 ist die Referenz."><img src="illustrations/flexibility/signal-tradeoff.jpg" class="manual-figure img-fluid figure-img" alt="Jahresvergleich im Signallabor. ① Elektrischer Mehraufwand. ② Zusätzlicher flexibler Netzbezug. Punkt 1 ist die Referenz."></a></p>
+<figcaption>Jahresvergleich im Signallabor. ① Elektrischer Mehraufwand. ② Zusätzlicher flexibler Netzbezug. Punkt 1 ist die Referenz.</figcaption>
+</figure>
+</div>
+<p>Die Punkte 2 und 4 liegen etwa auf gleicher Höhe: Beide Varianten erschließen ähnlich viel zusätzlichen flexiblen Netzbezug. Punkt 2 erreicht das bei geringerem elektrischem Mehraufwand. Um den Temperaturhub zu wählen, vergleiche anschließend benachbarte Hubstufen. Wie viel zusätzlicher flexibler Bezug entsteht je weiterem Kelvin und was kostet das an Energie und Komfortspielraum?</p>
+</section>
+</section>
+<section id="signal-response" class="level2">
+<h2 class="anchored" data-anchor-id="signal-response">Warum endet die Zusatzladung vor der Freigabe?</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Wähle im <a href="./excel-dashboard.html">Dashboard</a> einen Winterzeitraum mit Heizbetrieb. Lies das Freigabesignal, den Strombedarf und die Raumtemperatur für dieselben Stunden ab.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Jännerausschnitt. ① Freigabesignal, ② Strombedarf und Nutzung, ③ Raumtemperatur auf derselben Zeitachse."><img src="illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="Jännerausschnitt. ① Freigabesignal, ② Strombedarf und Nutzung, ③ Raumtemperatur auf derselben Zeitachse."></a></p>
+<figcaption>Jännerausschnitt. ① Freigabesignal, ② Strombedarf und Nutzung, ③ Raumtemperatur auf derselben Zeitachse.</figcaption>
+</figure>
+</div>
+<p>Im gezeigten Gebäude dauert ein Freigabefenster rund sechs Stunden. Zusätzliche elektrische Aufnahme zum Vorheizen ist nur etwa ein bis zwei Stunden sichtbar. Die Raumtemperatur ist seit der vorigen Freigabe wenig gesunken und erreicht beim Nachheizen rasch wieder die obere Komfortgrenze. Für den Rest des Fensters steht kaum noch thermische Speicherkapazität zur Verfügung.</p>
+<p>Prüfe deshalb <strong>auch die Pause vor dem Signal</strong>. Erreicht das Gebäude schon früh wieder den regulären Sollwert, kann bis zur nächsten Freigabe reguläres Heizen erforderlich sein. Für Vorkühlung gilt dieselbe Lesereihenfolge mit umgekehrter Temperaturänderung. <a href="./systems.html#signal-timing">Signal und Gebäude aufeinander abstimmen</a>.</p>
 </section>
 <section id="forschungsbeispiel-emissionsärmere-stunden-nutzen" class="level2">
 <h2 class="anchored" data-anchor-id="forschungsbeispiel-emissionsärmere-stunden-nutzen">Forschungsbeispiel: emissionsärmere Stunden nutzen</h2>
@@ -653,7 +682,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Quelle: Schneider et al.&nbsp;(2025), Abschnitt 3.3, Tabelle 9. Die betriebliche Emissionsbilanz umfasst die dort ausgewiesene Lebenszyklusbewertung B6–D2; die Stromimporte sind Jahreswerte. Relative Änderungen sind aus dem Paper übernommen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Forschungsbeispiel Quartier 4: jährliche Strombeiträge und effektive Emissionsintensitäten bei unterschiedlichen Faktoren, Signalen und Speicheroptionen. Originalabbildung 11 aus Schneider et al.&nbsp;(2025), englische Beschriftung."><img src="illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Forschungsbeispiel Quartier 4: jährliche Strombeiträge und effektive Emissionsintensitäten bei unterschiedlichen Faktoren, Signalen und Speicheroptionen. Originalabbildung 11 aus Schneider et al.&nbsp;(2025), englische Beschriftung."></a></p>
+<p><a href="illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Forschungsbeispiel Quartier 4: jährliche Strombeiträge und effektive Emissionsintensitäten bei unterschiedlichen Faktoren, Signalen und Speicheroptionen. Originalabbildung 11 aus Schneider et al.&nbsp;(2025), englische Beschriftung."><img src="illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Forschungsbeispiel Quartier 4: jährliche Strombeiträge und effektive Emissionsintensitäten bei unterschiedlichen Faktoren, Signalen und Speicheroptionen. Originalabbildung 11 aus Schneider et al.&nbsp;(2025), englische Beschriftung."></a></p>
 <figcaption>Forschungsbeispiel Quartier 4: jährliche Strombeiträge und effektive Emissionsintensitäten bei unterschiedlichen Faktoren, Signalen und Speicheroptionen. Originalabbildung 11 aus Schneider et al.&nbsp;(2025), englische Beschriftung.</figcaption>
 </figure>
 </div>
