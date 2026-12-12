@@ -49,6 +49,16 @@ PV-Überschussnutzung und [Signal verwenden]{.excel-field} getrennt prüfen. Fes
 
 Die PV-Erzeugung wird auf der eigenen Seite [PV-Eingabe](pv.qmd) konfiguriert. Konventioneller Netzbezug, flexibler Netzbezug und Eigenverbrauch sind in der Auswertung getrennt zu verfolgen.
 
+### Eigenes Freigabesignal verwenden
+
+Für eine preis-, wind- oder emissionsabhängige Steuerung leite aus der Ausgangsreihe zuerst ein stündliches Freigabeprofil ab. Im gezeigten Beispiel gibt **1** die signalgeführte Zusatzladung frei, **0** sperrt sie. Die reguläre Bedarfsdeckung bleibt möglich.
+
+::: {.excel-operation}
+**Wo im PEXL?** Trage im Signalblatt die 8.760 Stundenwerte in zeitlicher Reihenfolge in eine freie Custom-Spalte ein. Prüfe, ob Excel die Werte als Zahlen erkennt. Gib der Spalte einen eindeutigen Namen und wähle ihn oben im Auswahlfeld. Aktiviere im Blatt **Flexibilität und Speicher** die Signalnutzung für die gewünschte Anwendung und speichere die Einstellungen als Variante.
+:::
+
+![Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen.](illustrations/flexibility/signal-selection.jpg){.manual-figure}
+
 ## Thermische Gebäudemasse
 
 Zusätzliche elektrische Heizung beziehungsweise Kühlung kann die Gebäudemasse als Speicher nutzen. Verwendetes System und zulässige Abweichung vom Solltemperaturniveau bestimmen die Vor-Konditionierung. Die Bauweise beziehungsweise wirksame Speichermasse wird im Blatt [🧱]{.excel-menu .darkred} ("Bauphysik") eingestellt; siehe [Bauphysik](envelope.qmd#excel-bauphysik).
@@ -65,6 +75,12 @@ Die folgenden Felder legen fest, wie weit die Raumtemperatur bei flexibler Kondi
 | [Verwendetes Kühl-System]{.excel-field} | System 1 | Erzeuger für die flexible Kühlung |
 
 Die Werte illustrieren das Prinzip und sind keine allgemeinen Vorgaben. Das Temperaturband ist eine Differenz in Kelvin; der daraus berechnete Sollwert eine Temperatur in °C. Zusätzlich begrenzen Anlagen- und Abgabeleistung die tatsächlich mögliche Konditionierung.
+
+### Freigabedauer und Gebäudereaktion abstimmen {#signal-timing}
+
+Vergleiche die **Dauer einer Freigabe** mit der Zeit, die die Heizung vom regulären Sollwert bis zur oberen Komfortgrenze benötigt. Vergleiche anschließend die **Pause zwischen Freigaben** mit der Zeit, in der das Gebäude wieder auf den regulären Sollwert abkühlt. Selbst bei gleichem Freigabeanteil kann ein Profil mit kurzen, häufigen Fenstern eine andere Speicherwirkung erzielen als eines mit langen, seltenen Fenstern.
+
+Die thermische Zeitkonstante hängt von der wirksamen Wärmekapazität und dem Wärmeverlustkoeffizienten ab. Wie lange ein konkreter Temperaturhub dauert, hängt zusätzlich von Heizleistung, Außentemperatur sowie solaren und internen Gewinnen ab. Prüfe die Abstimmung am [Jännerbeispiel im Dashboard](flexibility.qmd#signal-response).
 
 ## Warmwasserspeicher {#warmwasserspeicher}
 

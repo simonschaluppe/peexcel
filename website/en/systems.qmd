@@ -45,6 +45,16 @@ Minimum supply remains part of the simulation. Flexible charging uses additional
 
 Configure generation on the [PV page](pv.qmd). Track conventional grid import, flexible grid import and self-consumption separately in the results.
 
+### Use a custom enable signal
+
+For price-, wind- or emissions-based control, first convert the source series into an hourly enable profile. In this example **1** enables additional charging and **0** disables it. The system can still meet regular demand.
+
+::: {.excel-operation}
+**Where in PEXL?** Enter the 8,760 hourly values in chronological order in a free custom column on the signal sheet. Check that Excel reads the entries as numbers. Give the column a unique name and select it in the dropdown above. On the **Flexibility and storage** sheet, enable signal use for the intended application and save the settings as a variant.
+:::
+
+![Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name.](../illustrations/flexibility/signal-selection.jpg){.manual-figure}
+
 ## Thermal building mass
 
 Additional electric heating or cooling can use building mass as storage. The selected system and permitted departure from the temperature setpoint determine preconditioning. Set construction type or effective thermal mass on [🧱]{.excel-menu .darkred} **Bauphysik**; see [building physics](envelope.qmd#excel-bauphysik).
@@ -61,6 +71,12 @@ These fields define the permissible departure from the room-temperature setpoint
 | [Verwendetes Kühl-System]{.excel-field} | System 1 | Generator for flexible cooling |
 
 These examples illustrate the principle, not general requirements. The band is a difference in kelvin; the resulting setpoint is a temperature in °C. System and emission capacities further limit actual conditioning.
+
+### Match enable periods to the building response {#signal-timing}
+
+Compare the **length of an enable period** with the time needed to heat the building from its regular setpoint to the upper comfort limit. Then compare the **gap between periods** with the time needed to cool back to the regular setpoint. Even with the same share of enabled hours, short, frequent windows can produce a different storage response from long, infrequent ones.
+
+The thermal time constant depends on effective heat capacity and the heat loss coefficient. The duration of a particular temperature rise also depends on heating capacity, outdoor temperature and solar and internal gains. See the [January dashboard example](flexibility.qmd#signal-response).
 
 ## Hot-water storage {#warmwasserspeicher}
 

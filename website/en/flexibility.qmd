@@ -11,6 +11,26 @@ title: "Analysing flexibility"
 Use the [variant-comparison workflow](comparison.qmd). Change one flexibility parameter at a time: temperature band, battery capacity, C-rate or bidirectional EV use. Compare annual balances and the same winter and summer periods, including temperatures and states of charge.
 
 
+### Weigh flexible import against additional electricity use
+
+Compare each variant with the same building under regular operation. Keep weather, equipment, mobility demand and regular comfort requirements fixed. Each point represents a variant. Both axes show annual differences from the reference in kWh/(m² net floor area·year).
+
+![Annual comparison in the signal lab. ① Additional electricity use. ② Additional flexible grid import. Point 1 is the reference.](../illustrations/flexibility/signal-tradeoff.jpg){.manual-figure}
+
+Points 2 and 4 are at roughly the same height: both variants achieve a similar increase in flexible grid import. Point 2 does so with less additional electricity. To select a temperature offset, compare successive settings. How much more flexible import does the next kelvin deliver, and how much additional electricity and comfort latitude does it require?
+
+## Why does additional charging stop before the signal ends? {#signal-response}
+
+::: {.excel-operation}
+**Where in PEXL?** In the [dashboard](excel-dashboard.qmd), select a winter period with heating demand. Read the enable signal, electricity demand and room temperature for the same hours.
+:::
+
+![January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis.](../illustrations/flexibility/signal-response.jpg){.manual-figure}
+
+In this building, one enable window lasts about six hours. Additional electricity use for preheating is visible for only about one to two hours. The room has cooled only slightly since the previous window and soon reaches the upper comfort limit again. Little thermal storage capacity remains for the rest of the window.
+
+Check **the gap before the signal** as well. If the temperature reaches the regular setpoint early, regular heating may resume before the next enable period. For precooling, read the same traces with the temperature change reversed. [Match the signal to the building](systems.qmd#signal-timing).
+
 ## Research example: using hours with lower emissions
 
 The **Quartier 4** case study investigates thermal flexibility with a heat pump and thermally activated building components, supplemented by a stationary battery and bidirectional EV use. Building demand, PV generation, uses and mobility demand remain unchanged. Emission factors, enable signals and storage options vary.

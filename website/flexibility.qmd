@@ -12,6 +12,26 @@ title: "Flexibilität analysieren"
 Verwende den [Arbeitsablauf für Variantenvergleiche](comparison.qmd). Ändere gezielt eine Flexibilitätseinstellung: Temperaturband, Batteriekapazität, C-Rate oder bidirektionale Fahrzeugnutzung. Vergleiche Jahresbilanzen und dieselben Winter- und Sommerzeiträume einschließlich Temperaturen und Ladezuständen.
 
 
+### Flexiblen Bezug gegen Mehrbedarf abwägen
+
+Vergleiche jede Variante mit demselben Gebäude im regulären Betrieb. Halte Wetter, Ausstattung, Mobilitätsleistung und reguläre Komfortanforderungen gleich. Im Diagramm steht jeder Punkt für eine Variante. Beide Achsen zeigen Jahresdifferenzen zur Referenz in kWh/(m² NGF·a).
+
+![Jahresvergleich im Signallabor. ① Elektrischer Mehraufwand. ② Zusätzlicher flexibler Netzbezug. Punkt 1 ist die Referenz.](illustrations/flexibility/signal-tradeoff.jpg){.manual-figure}
+
+Die Punkte 2 und 4 liegen etwa auf gleicher Höhe: Beide Varianten erschließen ähnlich viel zusätzlichen flexiblen Netzbezug. Punkt 2 erreicht das bei geringerem elektrischem Mehraufwand. Um den Temperaturhub zu wählen, vergleiche anschließend benachbarte Hubstufen. Wie viel zusätzlicher flexibler Bezug entsteht je weiterem Kelvin und was kostet das an Energie und Komfortspielraum?
+
+## Warum endet die Zusatzladung vor der Freigabe? {#signal-response}
+
+::: {.excel-operation}
+**Wo im PEXL?** Wähle im [Dashboard](excel-dashboard.qmd) einen Winterzeitraum mit Heizbetrieb. Lies das Freigabesignal, den Strombedarf und die Raumtemperatur für dieselben Stunden ab.
+:::
+
+![Jännerausschnitt. ① Freigabesignal, ② Strombedarf und Nutzung, ③ Raumtemperatur auf derselben Zeitachse.](illustrations/flexibility/signal-response.jpg){.manual-figure}
+
+Im gezeigten Gebäude dauert ein Freigabefenster rund sechs Stunden. Zusätzliche elektrische Aufnahme zum Vorheizen ist nur etwa ein bis zwei Stunden sichtbar. Die Raumtemperatur ist seit der vorigen Freigabe wenig gesunken und erreicht beim Nachheizen rasch wieder die obere Komfortgrenze. Für den Rest des Fensters steht kaum noch thermische Speicherkapazität zur Verfügung.
+
+Prüfe deshalb **auch die Pause vor dem Signal**. Erreicht das Gebäude schon früh wieder den regulären Sollwert, kann bis zur nächsten Freigabe reguläres Heizen erforderlich sein. Für Vorkühlung gilt dieselbe Lesereihenfolge mit umgekehrter Temperaturänderung. [Signal und Gebäude aufeinander abstimmen](systems.qmd#signal-timing).
+
 ## Forschungsbeispiel: emissionsärmere Stunden nutzen
 
 Die Fallstudie zu **Quartier 4** untersucht thermische Flexibilität mit Wärmepumpe und Bauteilaktivierung, ergänzt um eine stationäre Batterie und bidirektionale EV-Nutzung. Gebäudebedarf, PV-Erzeugung, Nutzungen und Mobilitätsbedarf bleiben als Grundlagen gleich. Verglichen werden unterschiedliche Emissionsfaktoren, Freigabesignale und Speicheroptionen.
