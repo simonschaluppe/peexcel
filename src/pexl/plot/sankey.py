@@ -32,19 +32,23 @@ def _variable_label(variable: VariableMeta, language: Language) -> str:
 
 
 def to_frame(
-    scenario: Scenario,
+    scenario: Scenario | pd.Series,
     spec: SankeySpec,
     *,
     language: Language = "de",
     drop_zero: bool = True,
 ) -> pd.DataFrame:
-    """Materialize one Sankey specification for one scenario."""
+    """Read flows from a scenario or an annual row indexed by Excel variable names.
+
+    Select all columns referenced by spec.flows. Missing columns raise KeyError.
+    Null values are skipped."""
     rows = []
 
     for flow in spec.flows:
-        value = getattr(scenario.v, flow.variable.attr_name)
+        value = (scenario[flow.variable.var_name] if isinstance(scenario, pd.Series)
+                 else getattr(scenario.v, flow.variable.attr_name))
 
-        if value is None:
+        if pd.isna(value):
             continue
 
         value = float(value)
@@ -94,13 +98,13 @@ def to_frame(
 
 
 def render(
-    scenario: Scenario,
+    scenario: Scenario | pd.Series,
     spec: SankeySpec,
     *,
     language: Language = "de",
     drop_zero: bool = True,
 ) -> go.Figure:
-    """Render one PEExcel scenario as a localized Plotly Sankey diagram."""
+    """Render a PEExcel scenario or one pandas row as a localized Plotly Sankey."""
     flows = to_frame(
         scenario,
         spec,
@@ -158,8 +162,13 @@ def render(
         )
     )
 
+    name = scenario.name
+    if isinstance(scenario, pd.Series):
+        name = scenario.get("scenario_name", name)
+        if isinstance(name, tuple):
+            name = " / ".join(map(str, name))
     fig.update_layout(
-        title=f"{scenario.name} – {spec.title.get(language)}",
+        title=f"{name} – {spec.title.get(language)}",
         font_size=11,
     )
 

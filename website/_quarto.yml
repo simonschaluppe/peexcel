@@ -4,10 +4,12 @@ project:
   render:
     - "*.qmd"
     - "tutorial_*.ipynb"
+    - "demo_usecase_web.ipynb"
     - "!downloads/**"
     - "!assets/**"
     - "!en/**"
   pre-render:
+    - python ../scripts/stage_web_demo.py
     - python ../scripts/output_catalog.py
   post-render:
     - python ../scripts/render_english_site.py
@@ -86,7 +88,7 @@ website:
           - section: "Einstieg und Daten"
             contents: [tutorial_excel.ipynb, tutorial_zeitreihen.ipynb, tutorial_baubook.ipynb]
           - section: "Simulieren und analysieren"
-            contents: [tutorial_batch.ipynb, tutorial_bewertung.ipynb, tutorial_stromprofile.ipynb, tutorial_netzlast.ipynb, tutorial_sankey.ipynb]
+            contents: [demo_usecase_web.ipynb, tutorial_batch.ipynb, tutorial_bewertung.ipynb, tutorial_stromprofile.ipynb, tutorial_netzlast.ipynb, tutorial_sankey.ipynb]
           - section: "Visualisieren und weitergeben"
             contents: [tutorial_gebaeudeschnitt.ipynb, tutorial_grafikexport.ipynb, dashboard.qmd]
           - section: "Entwicklung und Dokumentation"

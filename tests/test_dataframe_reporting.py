@@ -6,6 +6,7 @@ import pytest
 
 from pexl import Project, reporting, plot
 from pexl.model.scenario import Scenario
+from pexl.reporting.sankeys import HEATING_SYSTEM, DHW_SYSTEM, COOLING_SYSTEM
 from pexl.schema.current import CHARTS, ATTR_NAME_MAP
 
 
@@ -86,3 +87,21 @@ def test_streaming_conversion_preserves_values_and_previous_output(tmp_path):
     with pytest.raises(ValueError):
         export_annual_batch(source, output.parent)
     assert output.read_bytes() == original
+
+
+@pytest.mark.parametrize("spec", [HEATING_SYSTEM, DHW_SYSTEM, COOLING_SYSTEM])
+def test_sankey_accepts_annual_row(spec):
+    scenario = Scenario("demo")
+    scenario.v.project_scenario_name = "demo"
+    for i, flow in enumerate(spec.flows):
+        setattr(scenario.v, flow.variable.attr_name, i)
+    row = pd.Series(scenario.to_var_dict(), name=("run", "demo"))
+    actual = plot.sankey(row, spec)
+    assert actual.layout.title.text.startswith("run / demo")
+    assert actual.data[0].to_json() == plot.sankey(scenario, spec).data[0].to_json()
+
+    key = spec.flows[-1].variable.var_name
+    with pytest.raises(KeyError, match=key):
+        plot.sankey(row.drop(key), spec)
+    row[key] = pd.NA
+    assert len(plot.sankey(row, spec).data[0].link.value) < len(actual.data[0].link.value)
