@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./variants.html" rel="next">
+<link href="./presets.html" rel="next">
 <link href="./mobility.html" rel="prev">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -123,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -192,8 +192,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -223,12 +229,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -263,14 +263,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -298,6 +298,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -312,12 +318,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -382,6 +382,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -519,6 +525,7 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#bauteilzuordnung" id="toc-bauteilzuordnung" class="nav-link" data-scroll-target="#bauteilzuordnung">Assigning component categories</a></li>
   <li><a href="#konstruktionstyp-pruefen" id="toc-konstruktionstyp-pruefen" class="nav-link" data-scroll-target="#konstruktionstyp-pruefen">Checking a construction type in the catalogue</a></li>
+  <li><a href="#partial-retrofit" id="toc-partial-retrofit" class="nav-link" data-scroll-target="#partial-retrofit">How do I account for a partial retrofit?</a></li>
   </ul></li>
   <li><a href="#tga" id="toc-tga" class="nav-link" data-scroll-target="#tga">Technical building systems</a></li>
   <li><a href="#systemgrenzen" id="toc-systemgrenzen" class="nav-link" data-scroll-target="#systemgrenzen">System boundaries and included contributions</a></li>
@@ -605,7 +612,6 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <li><strong>Quantity and functional unit:</strong> Each quantity uses its relevant unit, such as m² of external wall or number of columns.</li>
 <li><strong>Auswahl Typ:</strong> A specific construction type is assigned to each entry, connecting project quantities to the underlying data.</li>
 </ol>
-<p><strong>Preset selection → assignment by category → quantity and construction type → embodied contribution.</strong> The preset name alone does not fully describe the calculation state; the actual assignments and quantities determine it.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Caution">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -643,6 +649,11 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <li><strong>Auswahl Typ</strong> shows the name to use when looking up the catalogue entry.</li>
 </ol>
 </section>
+<section id="partial-retrofit" class="level3">
+<h3 class="anchored" data-anchor-id="partial-retrofit">How do I account for a partial retrofit?</h3>
+<p>The <a href="./envelope.html#mean-u">mean U-value</a> describes the entire wall. For new insulation, use the area actually insulated. Check whether the catalogue entry covers only the added layers or a complete wall assembly.</p>
+<p>If a category contains several assemblies, use a spare “Sonstige” (other) entry where the dataset and functional unit match. Reconcile externally assessed components with the entries already included so each measure counts once. Also check the quantities of replaced building services below.</p>
+</section>
 </section>
 <section id="tga" class="level2">
 <h2 class="anchored" data-anchor-id="tga">Technical building systems</h2>
@@ -662,7 +673,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <section id="systemgrenzen" class="level2">
 <h2 class="anchored" data-anchor-id="systemgrenzen">System boundaries and included contributions</h2>
 <p>The project balance covers included construction contributions, emissions from heating, cooling and electricity, and attributed everyday motorised individual mobility (EMIM). Replacements and other life-cycle contributions follow the selected calculation scope. Public transport, walking, cycling and journeys attributed to other districts lie outside this mobility boundary.</p>
-<p>The <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">declaration method</a> and the paper <a href="https://doi.org/10.3390/designs9060123">Declaration-Ready Climate-Neutral PEDs</a> describe the assessment framework. Building-component contributions from maintenance, repair, replacement and refurbishment (B2–B5) can be included using the “B” switch. Operational energy use (B6) is always included. See <a href="#bilanzzeitraum">Study period and decarbonisation</a> for the time horizon up to the assumed decarbonisation in 2050.</p>
+<p>The <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">declaration method</a> and the paper <a href="https://doi.org/10.3390/designs9060123">Declaration-Ready Climate-Neutral PEDs</a> describe the assessment framework. See <a href="#bilanzzeitraum">Study period and decarbonisation</a> for the time horizon up to the assumed decarbonisation in 2050.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../illustrations/climate/thg-boundaries.svg" class="img-fluid figure-img" width="500"></p>
@@ -744,7 +755,6 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <section id="eco2soft" class="level2">
 <h2 class="anchored" data-anchor-id="eco2soft">Transferring external LCA data</h2>
 <p>For Eco2soft data transfer, align system boundaries, reference areas, units, fossil and biogenic contributions and replacement assumptions. CSV field mapping determines which datasets or aggregate results are transferred. Afterwards, check their assignment to constructions and coverage of existing entries.</p>
-<p>The screenshots were supplied by the project team and show an example project state; no tool version is visible. Numbered overlays identify the areas explained above and preserve the original values.</p>
 <p><span id="kumulierte-bilanz"></span></p>
 <p><a href="./climate-analysis.html">Budget comparison, time series and variant comparison</a> explain how to read the results.</p>
 <p><a href="../assets/components/index.html">Open the interactive component catalogue</a>.</p>
@@ -1226,8 +1236,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./variants.html" class="pagination-link" aria-label="Managing variants">
-        <span class="nav-page-text">Managing variants</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./presets.html" class="pagination-link" aria-label="Quick selection with presets">
+        <span class="nav-page-text">Quick selection with presets</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

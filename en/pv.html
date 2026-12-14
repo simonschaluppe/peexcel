@@ -123,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -192,8 +192,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -223,12 +229,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -263,14 +263,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -298,6 +298,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -312,12 +318,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -382,6 +382,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -548,7 +554,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p>PEXL links hourly PV generation with demand, storage charging and grid feed-in. For initial variants, size the system from the roof area; for a specific design, import an externally calculated hourly generation profile.</p>
+<p>For an initial estimate, use roof-area scaling. If you have simulated the PV system, use its <a href="#profilimport">hourly generation profile</a>.</p>
 <div class="excel-operation">
 <p><strong>Where in PEXL?</strong> Select and size the system on <span class="excel-menu darkred">🌞 PV</span> (<strong>Photovoltaik</strong>). Enter hourly profiles on <strong>PV-Import</strong>. Quick selection is also available on the <strong>klimaaktiv PEQ</strong> ribbon.</p>
 </div>

@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./interfaces.html" rel="next">
+<link href="./hvac.html" rel="next">
 <link href="./usage.html" rel="prev">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -152,7 +152,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -221,8 +221,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -252,12 +258,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -292,14 +292,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -327,6 +327,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -341,12 +347,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -411,6 +411,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -546,6 +552,7 @@ window.Quarto = {
   <li><a href="#excel-bauphysik" id="toc-excel-bauphysik" class="nav-link active" data-scroll-target="#excel-bauphysik">Entering building-physics inputs</a>
   <ul class="collapse">
   <li><a href="#inputs-on-the-building-physics-sheet" id="toc-inputs-on-the-building-physics-sheet" class="nav-link" data-scroll-target="#inputs-on-the-building-physics-sheet">Inputs on the building-physics sheet</a></li>
+  <li><a href="#mean-u" id="toc-mean-u" class="nav-link" data-scroll-target="#mean-u">How do I combine different external wall types?</a></li>
   </ul></li>
   <li><a href="#verschattung" id="toc-verschattung" class="nav-link" data-scroll-target="#verschattung">Shading and solar protection</a></li>
   </ul>
@@ -691,6 +698,14 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 </div>
 </div>
+</section>
+<section id="mean-u" class="level3">
+<h3 class="anchored" data-anchor-id="mean-u">How do I combine different external wall types?</h3>
+<p>For opaque wall sections with the same thermal boundary conditions, calculate an area-weighted U-value. Use the U-value <span class="math inline">\(U_i\)</span> of each assembly and its area <span class="math inline">\(A_i\)</span>. Deduct windows where the starting area includes them.</p>
+<p><span class="math display">\[
+U_\mathrm{eq}=\frac{\sum_i A_i U_i}{\sum_i A_i}
+\]</span></p>
+<p>This preserves the total transmission heat transfer coefficient. For a partial retrofit, include both insulated and unchanged areas. Keep the individual areas for <a href="./climate.html#partial-retrofit">quantities on the THG sheet</a>.</p>
 </section>
 </section>
 <section id="verschattung" class="level2">
@@ -1225,8 +1240,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./interfaces.html" class="pagination-link" aria-label="Data and interfaces">
-        <span class="nav-page-text">Data and interfaces</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./hvac.html" class="pagination-link" aria-label="Heating, cooling, hot water and ventilation">
+        <span class="nav-page-text">Heating, cooling, hot water and ventilation</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

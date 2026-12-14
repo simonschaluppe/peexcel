@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./excel-dashboard.html" rel="next">
-<link href="./migration.html" rel="prev">
+<link href="./interfaces.html" rel="prev">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -123,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -192,8 +192,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -223,12 +229,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -263,14 +263,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -298,6 +298,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -312,12 +318,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -382,6 +382,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -525,6 +531,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#kennzahlen" id="toc-kennzahlen" class="nav-link" data-scroll-target="#kennzahlen">Available indicators</a>
   <ul class="collapse">
   <li><a href="#self-consumption-and-energy-autonomy" id="toc-self-consumption-and-energy-autonomy" class="nav-link" data-scroll-target="#self-consumption-and-energy-autonomy">Self-consumption and energy autonomy</a></li>
+  <li><a href="#cost-scope" id="toc-cost-scope" class="nav-link" data-scroll-target="#cost-scope">Which costs does PEXL report?</a></li>
   </ul></li>
   <li><a href="#konzeptplanung" id="toc-konzeptplanung" class="nav-link" data-scroll-target="#konzeptplanung">Model scope</a></li>
   </ul>
@@ -561,7 +568,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <div class="excel-operation">
 <p><strong>Where in PEXL?</strong> <span class="excel-menu red">📊 Erg</span> (<strong>Ergebnisse</strong>).</p>
 </div>
-<p>This sheet contains tables and charts for the currently calculated variant. It is distinct from the internal <strong>OUT</strong> results store and the <a href="./excel-dashboard.html">Excel dashboard</a> for time-resolved analysis.</p>
+<p>The results sheet shows the current variant. Open the <a href="./excel-dashboard.html">dashboard</a> for individual hours.</p>
 <div class="excel-path">
 <p><strong>Ribbon:</strong> klimaaktiv PEQ → Ergebnisse → <span class="excel-action">Ergebnisse</span></p>
 </div>
@@ -708,6 +715,11 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <h3 class="anchored" data-anchor-id="self-consumption-and-energy-autonomy">Self-consumption and energy autonomy</h3>
 <p>The <strong>PV self-consumption share</strong> divides direct plus flexible local PV use by PV generation. <strong>Energy autonomy</strong> uses the same numerator but total electricity demand as denominator. Higher PV yield can affect these two shares differently.</p>
 <p>When comparing tools, align definitions, including mobility and storage charging. The same term, such as “self-sufficiency”, does not guarantee the same boundary.</p>
+</section>
+<section id="cost-scope" class="level3">
+<h3 class="anchored" data-anchor-id="cost-scope">Which costs does PEXL report?</h3>
+<p>The OUT catalogue lists <code>cost_total</code> under <strong>electricity costs</strong>. Check the import tariff, feed-in remuneration and billing period. Before adding fields, verify whether grid imports already include flexible imports and how the export credit is signed.</p>
+<p>For the life cycle cost of a <a href="./comparison.html#retrofit">retrofit package</a>, include investment, other energy carriers, maintenance and replacement in an external calculation. Use the same price base and study period across variants.</p>
 </section>
 </section>
 <section id="konzeptplanung" class="level2">
@@ -1186,8 +1198,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./migration.html" class="pagination-link" aria-label="Migrating to a new tool version">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Migrating to a new tool version</span>
+      <a href="./interfaces.html" class="pagination-link" aria-label="Data and interfaces">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Data and interfaces</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

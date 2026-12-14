@@ -36,8 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./model.html" rel="next">
-<link href="./excel-navigation.html" rel="prev">
+<link href="./interfaces.html" rel="next">
+<link href="./climate.html" rel="prev">
 <link href="./illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -163,7 +163,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./excel-overview.html">Starten</a></li><li class="breadcrumb-item"><a href="./presets.html">Schnellauswahl mit Presets</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./presets.html">Schnellauswahl mit Presets</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -177,13 +177,13 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
  <span class="menu-text">Starten</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./excel-overview.html" class="sidebar-item-text sidebar-link">
@@ -204,21 +204,27 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Schnellauswahl mit Presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Varianten verwalten</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migration auf eine neue Toolversion</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
  <span class="menu-text">Modellieren</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./model.html" class="sidebar-item-text sidebar-link">
@@ -235,12 +241,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermische Hülle und Wärmeflüsse</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Daten und Schnittstellen</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -275,14 +275,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Varianten verwalten</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Schnellauswahl mit Presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migration auf eine neue Toolversion</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Daten und Schnittstellen</span></a>
   </div>
 </li>
       </ul>
@@ -310,6 +310,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variantenvergleich</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Flexibilität</span></a>
   </div>
@@ -324,12 +330,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ökobilanz</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Variantenvergleich</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -363,14 +363,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Checkliste vor der Einreichung</span></a>
+  <a href="./declaration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nachweis im Tool vorbereiten</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./declaration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Nachweis im Tool vorbereiten</span></a>
+  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste vor der Einreichung</span></a>
   </div>
 </li>
       </ul>
@@ -394,6 +394,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulationsvariablen und Parameter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Häufige Fragen und Fehlerbehebung</span></a>
   </div>
 </li>
       </ul>
@@ -573,6 +579,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#preset-anwenden" id="toc-preset-anwenden" class="nav-link active" data-scroll-target="#preset-anwenden">Preset anwenden</a></li>
   <li><a href="#beispiel-heizsystem-ändern" id="toc-beispiel-heizsystem-ändern" class="nav-link" data-scroll-target="#beispiel-heizsystem-ändern">Beispiel: Heizsystem ändern</a></li>
   <li><a href="#verfügbare-eingabegruppen" id="toc-verfügbare-eingabegruppen" class="nav-link" data-scroll-target="#verfügbare-eingabegruppen">Verfügbare Eingabegruppen</a></li>
+  <li><a href="#custom-envelope" id="toc-custom-envelope" class="nav-link" data-scroll-target="#custom-envelope">Eigenes Hüllpaket anlegen</a></li>
   <li><a href="#presets-und-projektspezifische-eingaben" id="toc-presets-und-projektspezifische-eingaben" class="nav-link" data-scroll-target="#presets-und-projektspezifische-eingaben">Presets und projektspezifische Eingaben</a></li>
   </ul>
 </nav>
@@ -580,7 +587,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./excel-overview.html">Starten</a></li><li class="breadcrumb-item"><a href="./presets.html">Schnellauswahl mit Presets</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./model.html">Modellieren</a></li><li class="breadcrumb-item"><a href="./presets.html">Schnellauswahl mit Presets</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Schnellauswahl mit Presets</h1>
 </div>
@@ -699,9 +706,30 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 </section>
+<section id="custom-envelope" class="level2">
+<h2 class="anchored" data-anchor-id="custom-envelope">Eigenes Hüllpaket anlegen</h2>
+<p>Wenn mehrere Gebäude dieselbe Sanierungsqualität erhalten, kannst du die gemeinsamen Kennwerte als Preset hinterlegen. Die Bauteilflächen bleiben gebäudespezifisch.</p>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Sichere die Ausgangsvariante. Öffne im Blatt <strong>Gebäudehülle und Bauphysik</strong> die Preset-Tabelle unterhalb der Eingaben. Die Abbildungen zeigen den Entwicklungsstand 1.14.4_dev.</p>
+</div>
+<p>① <strong>Spalte ergänzen.</strong> Füge am rechten Tabellenrand eine Spalte mit eindeutiger Kennung und Anzeigenamen ein. Trage U-Werte, g-Werte und Wärmebrückenzuschlag gemäß den Zeilenbezeichnungen ein. Die Zahlen im Bild sind Demonstrationswerte.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/presets/envelope-preset.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="① Die neue Spalte „Eigene“ enthält das Paket „Beispielhülle“."><img src="illustrations/presets/envelope-preset.svg" class="manual-figure img-fluid figure-img" width="540" alt="① Die neue Spalte „Eigene“ enthält das Paket „Beispielhülle“."></a></p>
+<figcaption>① Die neue Spalte „Eigene“ enthält das Paket „Beispielhülle“.</figcaption>
+</figure>
+</div>
+<p>② <strong>Paket anwenden.</strong> Berechne die Arbeitsmappe neu. Wähle „Beispielhülle“ in der Schnellauswahl und kontrolliere die übernommenen Werte. Speichere das Ergebnis als eigene Variante.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/presets/envelope-auswahl.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="② Die Schnellauswahl zeigt das Paket. Darunter lässt sich der U-Wert der Außenwand prüfen."><img src="illustrations/presets/envelope-auswahl.svg" class="manual-figure img-fluid figure-img" alt="② Die Schnellauswahl zeigt das Paket. Darunter lässt sich der U-Wert der Außenwand prüfen."></a></p>
+<figcaption>② Die Schnellauswahl zeigt das Paket. Darunter lässt sich der U-Wert der Außenwand prüfen.</figcaption>
+</figure>
+</div>
+<p>Prüfe für die <a href="./climate.html#partial-retrofit">Ökobilanz</a> zusätzlich die tatsächlich ausgeführten Maßnahmen und Mengen.</p>
+</section>
 <section id="presets-und-projektspezifische-eingaben" class="level2">
 <h2 class="anchored" data-anchor-id="presets-und-projektspezifische-eingaben">Presets und projektspezifische Eingaben</h2>
-<p>Ein Preset ist eine <strong>Eingabehilfe, kein projektspezifischer Nachweis</strong>. Der Preset-Name beschreibt nicht sämtliche aktiven Einstellungen. Maßgeblich sind die tatsächlich übernommenen Parameterwerte.</p>
 <p>Insbesondere technische Leistungen, Systemanteile, Sollwerte, Verluste und Aktivierungsschalter sind auf Plausibilität und Übereinstimmung mit dem untersuchten Projekt zu prüfen.</p>
 <div class="declaration-note">
 <p><strong>Für die Deklaration:</strong> Beispielwerte und Schätzungen sind durch geeignete Projektangaben zu ersetzen. Als Deklarationswerte gekennzeichnete Parameter sind für die Nachweisführung verbindlich, können jedoch in freien Modellvarianten abweichend eingestellt werden.</p>
@@ -1187,13 +1215,13 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./excel-navigation.html" class="pagination-link" aria-label="Orientierung im Excel-Tool">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Orientierung im Excel-Tool</span>
+      <a href="./climate.html" class="pagination-link" aria-label="Ökobilanz modellieren">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Ökobilanz modellieren</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./model.html" class="pagination-link" aria-label="Das Quartier modellieren">
-        <span class="nav-page-text">Das Quartier modellieren</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./interfaces.html" class="pagination-link" aria-label="Daten und Schnittstellen">
+        <span class="nav-page-text">Daten und Schnittstellen</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

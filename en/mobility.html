@@ -123,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -192,8 +192,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -223,12 +229,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -263,14 +263,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -298,6 +298,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -312,12 +318,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -382,6 +382,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -543,7 +549,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <h2 class="anchored" data-anchor-id="objective-and-accounting-approach">Objective and accounting approach</h2>
 <p>PEXL translates a district’s <strong>location, use mix and statistical mobility behaviour</strong> into energy demand. A share of Austrian private motorised transport is attributed to the district as <strong>destination traffic</strong>.</p>
 <p>A nationally uniform <strong>budget reference by use</strong> connects this allocation to the Austrian system. The district’s use mix determines its mobility context factor. This provides a consistent assessment framework; it does not automatically provide physical energy to meet mobility demand.</p>
-<p>The <strong>hourly simulation</strong> complements this assessment: it calculates charging flows, average vehicle states of charge and the use of flexibility to shift electricity imports and supply district demand.</p>
+<p><a href="./mobility-analysis.html">Hourly profiles</a> show when vehicles are present and available for charging.</p>
 <p><a href="../mobility.html">Deutsch</a> · <a href="#standort">Location</a> · <a href="#rechenweg">Calculation</a> · <a href="#bilanzgrenzen">Boundaries</a> · <a href="#verschiebepotenzial">Charging flexibility</a></p>
 <div class="excel-operation">
 <p><strong>Where in PEXL?</strong> Sheet <span class="excel-menu orange">🚗</span> <strong>Mobilität</strong>. Annual results on <span class="excel-menu red">📊 Erg</span>; hourly profiles in the <a href="./excel-dashboard.html">📈 Dashboard</a>.</p>

@@ -122,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -191,8 +191,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -222,12 +228,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -262,14 +262,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -297,6 +297,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -311,12 +317,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -381,6 +381,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -521,10 +527,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#calculate-and-check-results" id="toc-calculate-and-check-results" class="nav-link" data-scroll-target="#calculate-and-check-results">4. Calculate and check results</a></li>
   <li><a href="#save-and-compare-the-variant" id="toc-save-and-compare-the-variant" class="nav-link" data-scroll-target="#save-and-compare-the-variant">5. Save and compare the variant</a></li>
   </ul></li>
-  <li><a href="#the-workflow-at-a-glance" id="toc-the-workflow-at-a-glance" class="nav-link" data-scroll-target="#the-workflow-at-a-glance">The workflow at a glance</a></li>
-  <li><a href="#your-working-file-projects-and-variants" id="toc-your-working-file-projects-and-variants" class="nav-link" data-scroll-target="#your-working-file-projects-and-variants">Your working file, projects and variants</a></li>
-  <li><a href="#inputs-profiles-and-catalogues" id="toc-inputs-profiles-and-catalogues" class="nav-link" data-scroll-target="#inputs-profiles-and-catalogues">Inputs, profiles and catalogues</a></li>
-  <li><a href="#where-next" id="toc-where-next" class="nav-link" data-scroll-target="#where-next">Where next?</a></li>
+  <li><a href="#projects-and-variants" id="toc-projects-and-variants" class="nav-link" data-scroll-target="#projects-and-variants">Projects and variants</a></li>
   </ul>
 </nav>
     </div>
@@ -556,8 +559,12 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p>PEXL is the calculation and verification tool for the klimaaktiv standard for positive energy districts. It connects building operation, energy supply, motorised private mobility and life-cycle emissions in an hourly assessment model.</p>
-<p>Use Excel to investigate and calculate project variants, compare their energy and greenhouse gas balances, and prepare the evidence for a <a href="./projekte-nachweisen.html">declaration</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/workflow/schleife.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Model → calculate → evaluate → save variant"><img src="../illustrations/workflow/schleife.svg" class="manual-figure img-fluid figure-img" alt="Model → calculate → evaluate → save variant"></a></p>
+<figcaption><strong>Model → calculate → evaluate → save variant</strong></figcaption>
+</figure>
+</div>
 <section id="five-steps-to-your-first-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="five-steps-to-your-first-evaluation">Five steps to your first evaluation</h2>
 <section id="download-and-open-the-excel-tool" class="level3">
@@ -572,7 +579,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/workflow/quick-start.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements."><img src="../illustrations/workflow/quick-start.png" class="manual-figure img-fluid figure-img" alt="Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements."></a></p>
+<p><a href="../illustrations/workflow/quick-start.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements."><img src="../illustrations/workflow/quick-start.png" class="manual-figure img-fluid figure-img" alt="Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements."></a></p>
 <figcaption>Quick Start with thematic input sheets and quick selection. Supplied v1_12 view dated 24 June 2026; example values are not project requirements.</figcaption>
 </figure>
 </div>
@@ -637,41 +644,16 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </ul>
 </section>
 </section>
-<section id="the-workflow-at-a-glance" class="level2">
-<h2 class="anchored" data-anchor-id="the-workflow-at-a-glance">The workflow at a glance</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/workflow/schleife.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Model → calculate → evaluate → save variant"><img src="../illustrations/workflow/schleife.svg" class="manual-figure img-fluid figure-img" alt="Model → calculate → evaluate → save variant"></a></p>
-<figcaption><strong>Model → calculate → evaluate → save variant</strong></figcaption>
-</figure>
-</div>
-<p>Starting from a project description, define inputs and measures, calculate and check results. Then adjust variants and compare them.</p>
-</section>
-<section id="your-working-file-projects-and-variants" class="level2">
-<h2 class="anchored" data-anchor-id="your-working-file-projects-and-variants">Your working file, projects and variants</h2>
-<p>You work in a locally saved PEXL Excel file (<code>.xlsb</code>). It holds your working state, including project inputs, saved variants and calculation results. One workbook can contain several projects, each with several variants. Project names group related variants, such as a baseline and different renovation measures.</p>
-<p><strong>Import and export</strong> support exchanging variants, combining projects, <a href="./migration.html">moving to a new tool version</a> and <a href="./python.html">further processing with Python</a>. For everyday work, simply save your PEXL workbook regularly.</p>
+<section id="projects-and-variants" class="level2">
+<h2 class="anchored" data-anchor-id="projects-and-variants">Projects and variants</h2>
+<p>The XLSB workbook contains your projects, variants and results. The project name groups related variants. Variants can share <a href="./variants.html#shared-data">profiles and catalogue data</a>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../illustrations/workbook/overview-en.svg" class="full-figure img-fluid figure-img"></p>
 <figcaption>The PEXL workbook contains inputs, projects, variants, shared data and results. Import and export transfer data between files.</figcaption>
 </figure>
 </div>
-</section>
-<section id="inputs-profiles-and-catalogues" class="level2">
-<h2 class="anchored" data-anchor-id="inputs-profiles-and-catalogues">Inputs, profiles and catalogues</h2>
-<p>Alongside individual input parameters, PEXL uses stored profiles and catalogue data, such as PV and weather profiles, construction assemblies and life-cycle assessment components. Your project inputs select which data the calculation uses.</p>
-<p>PEXL includes standard data. Where a function supports custom data, you can add your own profiles or catalogue entries. Several variants and projects in the same workbook can share these data. See <a href="./variants.html#shared-data">managing variants</a> for what happens when shared data change.</p>
-</section>
-<section id="where-next" class="level2">
-<h2 class="anchored" data-anchor-id="where-next">Where next?</h2>
-<ul>
-<li><a href="./excel-navigation.html"><strong>Finding your way around Excel</strong></a>: understand sheets, colours and input fields.</li>
-<li><a href="./model.html"><strong>Modelling</strong></a>: edit project parameters and technical systems in detail.</li>
-<li><a href="./declaration.html"><strong>Verification</strong></a>: data quality, declaration values and quality assurance.</li>
-</ul>
-<p>For existing projects, <a href="./migration.html">migration</a> describes transferring inputs between versions.</p>
-<p>Source: <a href="../downloads/schulung.pdf#page=7">PEXL training, especially slides 3, 7–8 and 24–30</a> (German).</p>
+<p><a href="./excel-navigation.html">Find your way around Excel</a> · <a href="./migration.html">Transfer a project</a> · <a href="./declaration.html">Prepare a declaration</a> · <a href="./faq.html">Troubleshooting</a></p>
 
 
 </section>

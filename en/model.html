@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./usage.html" rel="next">
-<link href="./presets.html" rel="prev">
+<link href="./migration.html" rel="prev">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -123,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -192,8 +192,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -223,12 +229,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -263,14 +263,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -298,6 +298,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -312,12 +318,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -382,6 +382,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -523,7 +529,6 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#konzeptplanung" id="toc-konzeptplanung" class="nav-link" data-scroll-target="#konzeptplanung">Model scope and applications</a>
   <ul class="collapse">
-  <li><a href="#are-variant-comparison-and-sensitivity-studies-already-available" id="toc-are-variant-comparison-and-sensitivity-studies-already-available" class="nav-link" data-scroll-target="#are-variant-comparison-and-sensitivity-studies-already-available">Are variant comparison and sensitivity studies already available?</a></li>
   <li><a href="#what-time-resolution-is-available" id="toc-what-time-resolution-is-available" class="nav-link" data-scroll-target="#what-time-resolution-is-available">What time resolution is available?</a></li>
   <li><a href="#can-grid-relief-be-assessed" id="toc-can-grid-relief-be-assessed" class="nav-link" data-scroll-target="#can-grid-relief-be-assessed">Can grid relief be assessed?</a></li>
   <li><a href="#how-are-co₂-savings-determined" id="toc-how-are-co₂-savings-determined" class="nav-link" data-scroll-target="#how-are-co₂-savings-determined">How are CO₂ savings determined?</a></li>
@@ -561,7 +566,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p>PEXL connects the physical simulation of a district with assessment of its energy and climate impacts. Describe buildings, uses and supply, calculate their interactions and compare results. PV sizing, heat supply and use affect the timing of grid electricity imports. Together with the conversion factors applied, this changes operational primary-energy and greenhouse gas balances.</p>
+<p>Start with the location, uses and reference areas. They form the basis for modelling the envelope, energy supply and mobility.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -694,10 +699,6 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </section>
 <section id="konzeptplanung" class="level2">
 <h2 class="anchored" data-anchor-id="konzeptplanung">Model scope and applications</h2>
-<section id="are-variant-comparison-and-sensitivity-studies-already-available" class="level3">
-<h3 class="anchored" data-anchor-id="are-variant-comparison-and-sensitivity-studies-already-available">Are variant comparison and sensitivity studies already available?</h3>
-<p>Yes. Save inputs as variants, calculate individually or by <a href="./variants.html#batch">batch</a>, and evaluate in <a href="./comparison.html">variant comparison</a>. For example, compare storage sizes and C-rates with the same building and PV system. Variants are deliberately specified; this is not automatic optimisation.</p>
-</section>
 <section id="what-time-resolution-is-available" class="level3">
 <h3 class="anchored" data-anchor-id="what-time-resolution-is-available">What time resolution is available?</h3>
 <p>The annual simulation uses <strong>8,760 hours</strong>. Daily, monthly and annual evaluations aggregate these results. A 15-minute model would require adapted input data and calculation methods; splitting an hourly value into four equal intervals adds no temporal information.</p>
@@ -1197,8 +1198,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./presets.html" class="pagination-link" aria-label="Quick selection with presets">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Quick selection with presets</span>
+      <a href="./migration.html" class="pagination-link" aria-label="Migrating to a new tool version">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Migrating to a new tool version</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

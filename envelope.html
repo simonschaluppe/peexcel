@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./interfaces.html" rel="next">
+<link href="./hvac.html" rel="next">
 <link href="./usage.html" rel="prev">
 <link href="./illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -233,8 +233,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Schnellauswahl mit Presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Varianten verwalten</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migration auf eine neue Toolversion</span></a>
   </div>
 </li>
       </ul>
@@ -264,12 +270,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Thermische Hülle und Wärmeflüsse</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Daten und Schnittstellen</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -304,14 +304,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Varianten verwalten</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schnellauswahl mit Presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migration auf eine neue Toolversion</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Daten und Schnittstellen</span></a>
   </div>
 </li>
       </ul>
@@ -339,6 +339,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variantenvergleich</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Flexibilität</span></a>
   </div>
@@ -353,12 +359,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ökobilanz</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Variantenvergleich</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -392,14 +392,14 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Checkliste vor der Einreichung</span></a>
+  <a href="./declaration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nachweis im Tool vorbereiten</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./declaration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Nachweis im Tool vorbereiten</span></a>
+  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste vor der Einreichung</span></a>
   </div>
 </li>
       </ul>
@@ -423,6 +423,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulationsvariablen und Parameter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Häufige Fragen und Fehlerbehebung</span></a>
   </div>
 </li>
       </ul>
@@ -602,6 +608,7 @@ window.Quarto = {
   <li><a href="#excel-bauphysik" id="toc-excel-bauphysik" class="nav-link active" data-scroll-target="#excel-bauphysik">Bauphysik eingeben</a>
   <ul class="collapse">
   <li><a href="#eingaben-im-bauphysik-blatt" id="toc-eingaben-im-bauphysik-blatt" class="nav-link" data-scroll-target="#eingaben-im-bauphysik-blatt">Eingaben im Bauphysik-Blatt</a></li>
+  <li><a href="#mean-u" id="toc-mean-u" class="nav-link" data-scroll-target="#mean-u">Wie lassen sich unterschiedliche Außenwände zusammenfassen?</a></li>
   </ul></li>
   <li><a href="#verschattung" id="toc-verschattung" class="nav-link" data-scroll-target="#verschattung">Verschattung und Sonnenschutz</a></li>
   </ul>
@@ -741,6 +748,14 @@ window.Quarto = {
 </div>
 </div>
 </div>
+</section>
+<section id="mean-u" class="level3">
+<h3 class="anchored" data-anchor-id="mean-u">Wie lassen sich unterschiedliche Außenwände zusammenfassen?</h3>
+<p>Fasse opake Teilflächen mit gleichen thermischen Randbedingungen über ihren flächengewichteten U-Wert zusammen. Verwende für jede Teilfläche <span class="math inline">\(A_i\)</span> den U-Wert <span class="math inline">\(U_i\)</span> des jeweiligen Aufbaus. Ziehe Fensterflächen vorab ab, sofern sie in den Flächen enthalten sind.</p>
+<p><span class="math display">\[
+U_\mathrm{eq}=\frac{\sum_i A_i U_i}{\sum_i A_i}
+\]</span></p>
+<p>Damit bleibt der Transmissionsleitwert erhalten. Bei einer Teilsanierung gehen gedämmte und unveränderte Flächen gemeinsam in den Mittelwert ein. Bewahre die Teilflächen für die <a href="./climate.html#partial-retrofit">Mengenermittlung im THG-Blatt</a> auf.</p>
 </section>
 </section>
 <section id="verschattung" class="level2">
@@ -1282,8 +1297,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./interfaces.html" class="pagination-link" aria-label="Daten und Schnittstellen">
-        <span class="nav-page-text">Daten und Schnittstellen</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./hvac.html" class="pagination-link" aria-label="Heizung, Kühlung, Warmwasser und Lüftung">
+        <span class="nav-page-text">Heizung, Kühlung, Warmwasser und Lüftung</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

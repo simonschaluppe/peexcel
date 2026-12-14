@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./excel-dashboard.html" rel="next">
-<link href="./migration.html" rel="prev">
+<link href="./interfaces.html" rel="prev">
 <link href="./illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -204,8 +204,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Schnellauswahl mit Presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Varianten verwalten</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migration auf eine neue Toolversion</span></a>
   </div>
 </li>
       </ul>
@@ -235,12 +241,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermische Hülle und Wärmeflüsse</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Daten und Schnittstellen</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -275,14 +275,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Varianten verwalten</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schnellauswahl mit Presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migration auf eine neue Toolversion</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Daten und Schnittstellen</span></a>
   </div>
 </li>
       </ul>
@@ -310,6 +310,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Variantenvergleich</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Flexibilität</span></a>
   </div>
@@ -324,12 +330,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Ökobilanz</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Variantenvergleich</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -363,14 +363,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Checkliste vor der Einreichung</span></a>
+  <a href="./declaration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Nachweis im Tool vorbereiten</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./declaration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Nachweis im Tool vorbereiten</span></a>
+  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkliste vor der Einreichung</span></a>
   </div>
 </li>
       </ul>
@@ -394,6 +394,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulationsvariablen und Parameter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Häufige Fragen und Fehlerbehebung</span></a>
   </div>
 </li>
       </ul>
@@ -581,6 +587,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#kennzahlen" id="toc-kennzahlen" class="nav-link" data-scroll-target="#kennzahlen">Vorhandene Kennzahlen</a>
   <ul class="collapse">
   <li><a href="#eigenverbrauch-und-energie-autonomie" id="toc-eigenverbrauch-und-energie-autonomie" class="nav-link" data-scroll-target="#eigenverbrauch-und-energie-autonomie">Eigenverbrauch und Energie-Autonomie</a></li>
+  <li><a href="#cost-scope" id="toc-cost-scope" class="nav-link" data-scroll-target="#cost-scope">Welche Kosten enthält PEXL?</a></li>
   </ul></li>
   <li><a href="#konzeptplanung" id="toc-konzeptplanung" class="nav-link" data-scroll-target="#konzeptplanung">Modellumfang</a></li>
   </ul>
@@ -609,7 +616,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><strong>Excel-Ort:</strong> Blatt <span class="excel-menu red">📊 Erg</span> (“Ergebnisse”).</p>
-<p>Hier stehen die Tabellen und Diagramme der aktuell berechneten Variante. Die Schulung unterscheidet dieses Ergebnisblatt vom internen Ergebnisspeicher <strong>OUT</strong> und vom <a href="./excel-dashboard.html">Excel-Dashboard</a> für zeitaufgelöste Analysen.</p>
+<p>Das Ergebnisblatt zeigt die aktuelle Variante. Für einzelne Stunden öffne das <a href="./excel-dashboard.html">Dashboard</a>.</p>
 <div class="excel-path">
 <p><strong>Menüband:</strong> klimaaktiv PEQ → Ergebnisse → <span class="excel-action">Ergebnisse</span></p>
 </div>
@@ -755,6 +762,11 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="eigenverbrauch-und-energie-autonomie">Eigenverbrauch und Energie-Autonomie</h3>
 <p>Der <strong>PV-Eigenverbrauchsanteil</strong> setzt die Summe aus direkter und flexibler lokaler PV-Nutzung ins Verhältnis zur PV-Erzeugung. Die <strong>Energie-Autonomie</strong> verwendet dieselbe lokale PV-Nutzung im Zähler, aber den elektrischen Gesamtbedarf als Nenner. Ein größerer PV-Ertrag kann diese beiden Anteile unterschiedlich verändern.</p>
 <p>Bei Vergleichen mit anderen Tools die Definitionen einschließlich Mobilität und Speicherladung abgleichen. Ein identischer Begriff wie „Autarkie“ garantiert keine identische Bilanzgrenze.</p>
+</section>
+<section id="cost-scope" class="level3">
+<h3 class="anchored" data-anchor-id="cost-scope">Welche Kosten enthält PEXL?</h3>
+<p>Im OUT-Katalog gehört <code>cost_total</code> zu den <strong>Stromkosten</strong>. Prüfe Bezugstarif, Einspeisevergütung und Abrechnungszeitraum. Kläre vor dem Addieren einzelner Felder, ob der flexible Bezug bereits im Netzbezug enthalten ist und mit welchem Vorzeichen die Vergütung eingeht.</p>
+<p>Für die Lebenszykluskosten eines <a href="./comparison.html#retrofit">Sanierungspakets</a> ergänze in einer externen Rechnung Investitionen, weitere Energieträger, Wartung und Ersatz. Verwende für alle Varianten denselben Preisstand und Betrachtungszeitraum.</p>
 </section>
 </section>
 <section id="konzeptplanung" class="level2">
@@ -1240,8 +1252,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./migration.html" class="pagination-link" aria-label="Migration auf eine neue Toolversion">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Migration auf eine neue Toolversion</span>
+      <a href="./interfaces.html" class="pagination-link" aria-label="Daten und Schnittstellen">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Daten und Schnittstellen</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

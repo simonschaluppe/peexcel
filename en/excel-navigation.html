@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./presets.html" rel="next">
+<link href="./variants.html" rel="next">
 <link href="./download.html" rel="prev">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -123,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -192,8 +192,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -223,12 +229,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -263,14 +263,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -298,6 +298,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -312,12 +318,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -382,6 +382,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -521,7 +527,6 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#ribbon-commands-and-indicators" id="toc-ribbon-commands-and-indicators" class="nav-link" data-scroll-target="#ribbon-commands-and-indicators">Ribbon commands and indicators</a></li>
   </ul></li>
   <li><a href="#sheet-navigator" id="toc-sheet-navigator" class="nav-link" data-scroll-target="#sheet-navigator">Sheet navigator</a></li>
-  <li><a href="#how-the-guides-are-structured" id="toc-how-the-guides-are-structured" class="nav-link" data-scroll-target="#how-the-guides-are-structured">How the guides are structured</a></li>
   <li><a href="#other-interface-versions" id="toc-other-interface-versions" class="nav-link" data-scroll-target="#other-interface-versions">Other interface versions</a></li>
   </ul>
 </nav>
@@ -554,7 +559,6 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p>PEXL is organised into input groups, calculation and evaluation. Thematic technical sheets hold the main settings; additional sheets store variants, simulate and present results.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="../illustrations/workflow/tool-workflow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Tool overview: input sheets, IN variant store, SIM2 simulation, OUT results and output views. Training slide 25; quantities describe the version shown."><img src="../illustrations/workflow/tool-workflow.png" class="manual-figure img-fluid figure-img" alt="Tool overview: input sheets, IN variant store, SIM2 simulation, OUT results and output views. Training slide 25; quantities describe the version shown."></a></p>
@@ -568,7 +572,6 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <li><strong>Calculation and variants:</strong> saved inputs, simulations and variant management.</li>
 <li><strong>Analysis and verification:</strong> results, dashboard, comparison, declaration and audit sheets.</li>
 </ul>
-<p>The overview below locates settings and links to their explanations. Original worksheet names remain visible to match the German workbook.</p>
 </section>
 <section id="menueband" class="level2">
 <h2 class="anchored" data-anchor-id="menueband">Ribbon overview</h2>
@@ -845,46 +848,6 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </tbody>
 </table>
 <p><strong>IN</strong>, <strong>OUT</strong> and <strong>SIM2</strong> are internal data areas for inputs, results and hourly simulations. Distinguish them from the visible <strong>Erg</strong> results sheet.</p>
-</section>
-<section id="how-the-guides-are-structured" class="level2">
-<h2 class="anchored" data-anchor-id="how-the-guides-are-structured">How the guides are structured</h2>
-<p>The website uses consistent notation for Excel locations, fields and actions.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Notation</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span class="excel-menu darkred">🔥H</span> <strong>Heizung</strong></td>
-<td>Worksheet or menu</td>
-</tr>
-<tr class="even">
-<td><span class="excel-field">Maximale Heizleistung</span></td>
-<td>Specific field: maximum heating capacity</td>
-</tr>
-<tr class="odd">
-<td><span class="excel-action">Aktuelle Eingabe speichern</span></td>
-<td>Action: save current inputs</td>
-</tr>
-<tr class="even">
-<td><span class="excel-value">“Fernwärme Wien”</span></td>
-<td>Selected preset: district heating</td>
-</tr>
-<tr class="odd">
-<td><span class="excel-section">Heizsysteme</span></td>
-<td>Thematic section: heating systems</td>
-</tr>
-</tbody>
-</table>
-<p>Operating instructions are highlighted as <strong>Where in PEXL?</strong> Start with <a href="./excel-overview.html">getting started</a>, then build a typical configuration using <a href="./presets.html">presets</a>.</p>
-<p>Source: <a href="../downloads/schulung.pdf#page=25">PEXL training, slides 25, 28 and 30</a> (German).</p>
 </section>
 <section id="other-interface-versions" class="level2">
 <h2 class="anchored" data-anchor-id="other-interface-versions">Other interface versions</h2>
@@ -1410,8 +1373,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./presets.html" class="pagination-link" aria-label="Quick selection with presets">
-        <span class="nav-page-text">Quick selection with presets</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./variants.html" class="pagination-link" aria-label="Managing variants">
+        <span class="nav-page-text">Managing variants</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

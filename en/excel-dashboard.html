@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./flexibility.html" rel="next">
+<link href="./comparison.html" rel="next">
 <link href="./results.html" rel="prev">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -123,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -192,8 +192,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -223,12 +229,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -263,14 +263,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -298,6 +298,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -312,12 +318,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -382,6 +382,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -517,7 +523,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#selecting-a-period-and-hourly-profiles" id="toc-selecting-a-period-and-hourly-profiles" class="nav-link active" data-scroll-target="#selecting-a-period-and-hourly-profiles">Selecting a period and hourly profiles</a></li>
   <li><a href="#electricity-demand-and-use" id="toc-electricity-demand-and-use" class="nav-link" data-scroll-target="#electricity-demand-and-use">Electricity demand and use</a></li>
   <li><a href="#electricity-supply" id="toc-electricity-supply" class="nav-link" data-scroll-target="#electricity-supply">Electricity supply</a></li>
-  <li><a href="#room-temperature-and-thermal-building-mass" id="toc-room-temperature-and-thermal-building-mass" class="nav-link" data-scroll-target="#room-temperature-and-thermal-building-mass">Room temperature and thermal building mass</a></li>
+  <li><a href="#room-temperature-and-thermal-building-mass" id="toc-room-temperature-and-thermal-building-mass" class="nav-link" data-scroll-target="#room-temperature-and-thermal-building-mass">Room temperature and thermal building mass</a>
+  <ul class="collapse">
+  <li><a href="#summer" id="toc-summer" class="nav-link" data-scroll-target="#summer">How can I assess summer overheating?</a></li>
+  </ul></li>
   <li><a href="#hot-water-storage" id="toc-hot-water-storage" class="nav-link" data-scroll-target="#hot-water-storage">Hot-water storage</a></li>
   <li><a href="#evs-and-battery" id="toc-evs-and-battery" class="nav-link" data-scroll-target="#evs-and-battery">EVs and battery</a></li>
   <li><a href="#thermal-daily-averages-and-further-views" id="toc-thermal-daily-averages-and-further-views" class="nav-link" data-scroll-target="#thermal-daily-averages-and-further-views">Thermal daily averages and further views</a></li>
@@ -588,6 +597,23 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <section id="room-temperature-and-thermal-building-mass" class="level2">
 <h2 class="anchored" data-anchor-id="room-temperature-and-thermal-building-mass">Room temperature and thermal building mass</h2>
 <p>Temperatures of cooled and uncooled areas show thermal response. Check flexible preconditioning against setpoints and permitted temperature bands. Temperature is a state indicator, not stored energy in kWh.</p>
+<section id="summer" class="level3">
+<h3 class="anchored" data-anchor-id="summer">How can I assess summer overheating?</h3>
+<p>Select a hot week and check which areas have active cooling. For the uncooled zone, compare variants with and without night ventilation. Keep weather, shading, occupancy and internal gains constant. How far does the temperature fall overnight and how high does it rise the next day?</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Check that the window openings assumed on the <a href="./hvac.html">ventilation sheet</a> are feasible at night. Individual exposed rooms can be substantially warmer than the aggregate zone temperature suggests.</p>
+</div>
+</div>
+</section>
 </section>
 <section id="hot-water-storage" class="level2">
 <h2 class="anchored" data-anchor-id="hot-water-storage">Hot-water storage</h2>
@@ -1087,8 +1113,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./flexibility.html" class="pagination-link" aria-label="Analysing flexibility">
-        <span class="nav-page-text">Analysing flexibility</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./comparison.html" class="pagination-link" aria-label="Comparing variants">
+        <span class="nav-page-text">Comparing variants</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./mobility-analysis.html" rel="next">
-<link href="./excel-dashboard.html" rel="prev">
+<link href="./comparison.html" rel="prev">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -123,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./glossary.html"> 
-<span class="menu-text">Glossary</span></a>
+<span class="menu-text">Reference</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -192,8 +192,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick selection with presets</span></a>
+  <a href="./variants.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Managing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating to a new tool version</span></a>
   </div>
 </li>
       </ul>
@@ -223,12 +229,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./envelope.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Thermal envelope and heat flows</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -263,14 +263,14 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Managing variants</span></a>
+  <a href="./presets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quick selection with presets</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating to a new tool version</span></a>
+  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data and interfaces</span></a>
   </div>
 </li>
       </ul>
@@ -298,6 +298,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparing variants</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./flexibility.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Analysing flexibility</span></a>
   </div>
@@ -312,12 +318,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Analysing life-cycle assessment</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comparing variants</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -382,6 +382,12 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Simulation variables and parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ and troubleshooting</span></a>
   </div>
 </li>
       </ul>
@@ -514,11 +520,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#setting-up-a-comparison" id="toc-setting-up-a-comparison" class="nav-link active" data-scroll-target="#setting-up-a-comparison">Setting up a comparison</a>
-  <ul class="collapse">
-  <li><a href="#weigh-flexible-import-against-additional-electricity-use" id="toc-weigh-flexible-import-against-additional-electricity-use" class="nav-link" data-scroll-target="#weigh-flexible-import-against-additional-electricity-use">Weigh flexible import against additional electricity use</a></li>
-  </ul></li>
-  <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">Why does additional charging stop before the signal ends?</a></li>
+  <li><a href="#setting-up-a-comparison" id="toc-setting-up-a-comparison" class="nav-link active" data-scroll-target="#setting-up-a-comparison">Setting up a comparison</a></li>
+  <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">How are electricity demand, the enable signal and thermal charging related?</a></li>
   <li><a href="#research-example-using-hours-with-lower-emissions" id="toc-research-example-using-hours-with-lower-emissions" class="nav-link" data-scroll-target="#research-example-using-hours-with-lower-emissions">Research example: using hours with lower emissions</a></li>
   <li><a href="#what-to-check-in-hourly-profiles" id="toc-what-to-check-in-hourly-profiles" class="nav-link" data-scroll-target="#what-to-check-in-hourly-profiles">What to check in hourly profiles</a></li>
   </ul>
@@ -552,31 +555,19 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p><strong>When energy is used changes a district’s impact.</strong> The hourly annual simulation shows how buildings, hot water, batteries and EVs respond to PV surpluses and external enable signals. Annual indicators show the overall effect; hourly profiles explain it.</p>
 <p><a href="./systems.html">Configure inputs</a> · <a href="./excel-dashboard.html">Open hourly profiles</a> · <a href="./comparison.html">Compare variants</a></p>
 <section id="setting-up-a-comparison" class="level2">
 <h2 class="anchored" data-anchor-id="setting-up-a-comparison">Setting up a comparison</h2>
 <p>Use the <a href="./comparison.html">variant-comparison workflow</a>. Change one flexibility parameter at a time: temperature band, battery capacity, C-rate or bidirectional EV use. Compare annual balances and the same winter and summer periods, including temperatures and states of charge.</p>
-<section id="weigh-flexible-import-against-additional-electricity-use" class="level3">
-<h3 class="anchored" data-anchor-id="weigh-flexible-import-against-additional-electricity-use">Weigh flexible import against additional electricity use</h3>
-<p>Compare each variant with the same building under regular operation. Keep weather, equipment, mobility demand and regular comfort requirements fixed. Each point represents a variant. Both axes show annual differences from the reference in kWh/(m² net floor area·year).</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/flexibility/signal-tradeoff.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Annual comparison in the signal lab. ① Additional electricity use. ② Additional flexible grid import. Point 1 is the reference."><img src="../illustrations/flexibility/signal-tradeoff.jpg" class="manual-figure img-fluid figure-img" alt="Annual comparison in the signal lab. ① Additional electricity use. ② Additional flexible grid import. Point 1 is the reference."></a></p>
-<figcaption>Annual comparison in the signal lab. ① Additional electricity use. ② Additional flexible grid import. Point 1 is the reference.</figcaption>
-</figure>
-</div>
-<p>Points 2 and 4 are at roughly the same height: both variants achieve a similar increase in flexible grid import. Point 2 does so with less additional electricity. To select a temperature offset, compare successive settings. How much more flexible import does the next kelvin deliver, and how much additional electricity and comfort latitude does it require?</p>
-</section>
 </section>
 <section id="signal-response" class="level2">
-<h2 class="anchored" data-anchor-id="signal-response">Why does additional charging stop before the signal ends?</h2>
+<h2 class="anchored" data-anchor-id="signal-response">How are electricity demand, the enable signal and thermal charging related?</h2>
 <div class="excel-operation">
 <p><strong>Where in PEXL?</strong> In the <a href="./excel-dashboard.html">dashboard</a>, select a winter period with heating demand. Read the enable signal, electricity demand and room temperature for the same hours.</p>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis."><img src="../illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis."></a></p>
+<p><a href="../illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis."><img src="../illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis."></a></p>
 <figcaption>January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis.</figcaption>
 </figure>
 </div>
@@ -585,7 +576,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </section>
 <section id="research-example-using-hours-with-lower-emissions" class="level2">
 <h2 class="anchored" data-anchor-id="research-example-using-hours-with-lower-emissions">Research example: using hours with lower emissions</h2>
-<p>The <strong>Quartier 4</strong> case study investigates thermal flexibility with a heat pump and thermally activated building components, supplemented by a stationary battery and bidirectional EV use. Building demand, PV generation, uses and mobility demand remain unchanged. Emission factors, enable signals and storage options vary.</p>
+<p>The <strong>Quartier 4</strong> case study investigates thermal flexibility with a heat pump and thermally activated building components, supplemented by a stationary battery and bidirectional EV use. Building demand, PV generation, uses and mobility demand remain unchanged. Emission factors, enable signals and storage options vary. <a href="https://doi.org/10.3390/designs9060123">Schneider et al.&nbsp;(2025), Declaration-Ready Climate-Neutral PEDs, section 3.3</a></p>
 <p>The monthly-assessed reference <strong>23M</strong> already uses thermal flexibility and a wind-peak signal. <strong>23H 48-10</strong> uses hourly emission factors and enables flexible use when the current factor is at least 10% below the mean of the next 48 hours. This foresight is a case-study assumption; practical control would need forecasts.</p>
 <table class="caption-top table">
 <colgroup>
@@ -632,7 +623,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p>Source: Schneider et al.&nbsp;(2025), section 3.3, table 9. The operational emissions balance includes the paper’s B6–D2 life-cycle assessment; electricity imports are annual values. Relative changes are taken from the paper.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."><img src="../illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."></a></p>
+<p><a href="../illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."><img src="../illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."></a></p>
 <figcaption>Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025).</figcaption>
 </figure>
 </div>
@@ -652,7 +643,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <div class="declaration-note">
 <p><strong>Declaration:</strong> This research example illustrates temporal assessment. Verification uses prescribed factors and assumptions; research variants do not replace them.</p>
 </div>
-<p><a href="https://doi.org/10.3390/designs9060123">Publication: Declaration-Ready Climate-Neutral PEDs, section 3.3</a> · <a href="./results.html#kennzahlen">Indicators and boundaries</a> · <a href="./mobility-analysis.html">Mobility behaviour</a></p>
+<p><a href="./results.html#kennzahlen">Indicators and boundaries</a> · <a href="./mobility-analysis.html">Mobility behaviour</a></p>
 
 
 </section>
@@ -1126,8 +1117,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./excel-dashboard.html" class="pagination-link" aria-label="Excel dashboard">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Excel dashboard</span>
+      <a href="./comparison.html" class="pagination-link" aria-label="Comparing variants">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Comparing variants</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
