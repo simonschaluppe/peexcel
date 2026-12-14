@@ -2,7 +2,7 @@
 title: "Variantenvergleich"
 ---
 
-Der Variantenvergleich stellt die Ergebnisse mehrerer gespeicherter Konfigurationen gegenüber. Einzelmaßnahmen und Maßnahmenpakete werden auf derselben Bilanzgrundlage untersucht.
+Vergleiche gespeicherte Varianten mit gleichen Bezugsflächen, Bilanzgrenzen und Zeiträumen.
 
 ## Vergleich aufbauen {#vergleich-aufbauen}
 
@@ -31,6 +31,21 @@ Wie du bestehende Projekte und Varianten in eine neuere Arbeitsmappe überträgs
 Beschränke die Diagrammbereiche bei Bedarf auf die tatsächlich auszuwertenden Varianten.
 
 ![Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website.](illustrations/examples/variant-comparison.png){.manual-figure}
+
+## Sanierungspakete vergleichen {#retrofit}
+
+Lege den Bestand als Referenz an. Halte Wetter, Nutzung, Bezugsflächen, Bilanzgrenzen und Zeitraum konstant.
+
+| Variante | Hülle | Wärmeerzeuger |
+|---|---|---|
+| Bestand | Bestand | Bestand |
+| Hülle | Saniert | Bestand |
+| Heizung | Bestand | Wärmepumpe |
+| Kombination | Saniert | Wärmepumpe, an die neue Heizlast angepasst |
+
+Vergleiche zuerst den Heizwärmebedarf, dann den Endenergieeinsatz und schließlich die [kumulierten Emissionen](climate-analysis.qmd#kumulierte-bilanz) einschließlich der baulichen Maßnahmen. Die sanierte Hülle reduziert die Wärmemenge, die die Wärmepumpe liefern muss. Berechne die Kombination deshalb separat. Der Vergleich mit „Hülle“ zeigt den zusätzlichen Effekt des Heizungswechsels im sanierten Gebäude.
+
+[Hüllpaket anlegen](presets.qmd#custom-envelope) · [Kosten einordnen](results.qmd#cost-scope)
 
 ## Bilanzen gemeinsam interpretieren
 

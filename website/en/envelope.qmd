@@ -51,6 +51,16 @@ Worked example: 100 m² of wall at 0.20 W/(m² K) and 50 m² at 0.40 W/(m² K) g
 Window U-values refer to the whole window including the frame; g-values refer to glazing. Weight g-values by glazing area and account for frame fractions and shading separately. Do not combine orientations. This simplification assumes comparable solar exposure and boundary conditions; document component areas and assumptions.
 :::
 
+### How do I combine different external wall types? {#mean-u}
+
+For opaque wall sections with the same thermal boundary conditions, calculate an area-weighted U-value. Use the U-value $U_i$ of each assembly and its area $A_i$. Deduct windows where the starting area includes them.
+
+$$
+U_\mathrm{eq}=\frac{\sum_i A_i U_i}{\sum_i A_i}
+$$
+
+This preserves the total transmission heat transfer coefficient. For a partial retrofit, include both insulated and unchanged areas. Keep the individual areas for [quantities on the THG sheet](climate.qmd#partial-retrofit).
+
 ## Shading and solar protection {#verschattung}
 
 ![Window shading by vegetation, an overhang and movable blinds.](../illustrations/shading/schema-en.svg){width=680 .manual-figure}

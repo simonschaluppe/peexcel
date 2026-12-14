@@ -2,44 +2,37 @@
 title: "Migrating to a new tool version"
 ---
 
-To move to a newer PEXL version, export saved variants from the old workbook and import them into the new version.[^migration] The [download page](download.qmd) lists available versions and release notes.
-
-The **project export file (`.xlsx`)** transfers data. Your ongoing working state remains in the **PEXL workbook (`.xlsb`)**, which you save directly during everyday work. Keep the old workbook to compare inputs and results.
-
-::: {.excel-operation}
-**Where in PEXL?** Use the **klimaaktiv PEQ** ribbon, **Projekt-Varianten** group: [Aktuelle Eingabe speichern]{.excel-action} (save current inputs), [Varianten]{.excel-action} (variants) and [Projekt-Datei importieren]{.excel-action} (import project file).
-:::
+Export the selected variants from the old version as a project file (`.xlsx`). Import them into a new [PEXL workbook](download.qmd). Keep the original XLSB file for comparison.[^migration]
 
 ## 1. Open variant management
 
-Open the project in the old version. If you recently changed inputs, first save them as a variant using **Aktuelle Eingabe speichern**. Check project and variant names so you can identify the desired state later.
+Save any recent changes with **Aktuelle Eingabe speichern** in the old workbook. Check the project and variant names.
 
-Click **Varianten** in **Projekt-Varianten** to choose which saved variants to transfer.
+Open **Projekt-Varianten → Varianten** on the ribbon.
 
 ![“Varianten” opens saved project states; “Aktuelle Eingabe speichern” first saves current inputs.](../illustrations/migration/varianten.png){#fig-migration-varianten fig-alt="Excel ribbon showing Variants and Save current inputs in the Project variants group."}
 
 ## 2. Export the required variants
 
-Tick each variant to transfer in **Varianten**. Two are selected in the example. Click [als .xlsx exportieren]{.excel-action} (export as .xlsx) to export the selection. Use [Alle exportieren]{.excel-action} (export all) for all saved variants.
+Tick the variants to transfer and select **als .xlsx exportieren**. Use **Alle exportieren** for the complete set.
 
-Save the export where you can find it easily. Include project name and date in the filename to identify its state.
+Include the project name and date in the export filename.
 
 ![Tick the required variants and choose “als .xlsx exportieren”; “Alle exportieren” exports every variant.](../illustrations/migration/export.png){#fig-migration-export fig-alt="Variants dialog with two checked variants and Export as .xlsx and Export all buttons."}
 
 ## 3. Import the project into the new version
 
-Download the desired released version from [downloads](download.qmd), save it as a separate working file and open it in Excel. Keep old and new workbooks separately.
+Open the new workbook in Excel.
 
-In the new workbook, click **Projekt-Datei importieren** in **Projekt-Varianten**, select the saved `.xlsx` export and follow the import notices.
+Choose **Projekt-Varianten → Projekt-Datei importieren** and select the exported `.xlsx` file.
 
 ![Start the transfer in the new workbook with “Projekt-Datei importieren”.](../illustrations/migration/import.png){#fig-migration-import fig-alt="Ribbon with Import project file highlighted."}
 
-
 ### Select project variants and PV profiles {#select-import}
 
-In **Projekt-Import: Varianten wählen**, tick the variants you need. **Alle** selects all entries; **Keine** clears the selection; **Auswahl umkehren** reverses it. Check the selection count and confirm with **OK**. Highlighting a row alone is not enough.
+In **Projekt-Import: Varianten wählen**, tick each required variant. Check the selection count and confirm with **OK**. Highlighting a row alone leaves it unchecked.
 
-If **PV-Import: Varianten wählen** appears, select the required **PV profiles** in the same way and confirm with **OK**. This list contains profiles even though the title mentions variants. Afterwards, check their assignment to the imported project variants. **Abbrechen** cancels the respective selection dialog without confirming.
+In **PV-Import: Varianten wählen**, select the required **PV profiles** and confirm with **OK**. Check their assignment to the imported variants.
 
 ::: {layout-ncol=2}
 ![Project variants: 1 checkboxes, 2 selection controls, 3 count, 4 OK.](../illustrations/variants/project-import.svg){width=350}
@@ -58,8 +51,6 @@ If **PV-Import: Varianten wählen** appears, select the required **PV profiles**
 The next question is **Sollen die importierten Varianten jetzt simuliert werden?** (Simulate imported variants now?). Choose **Ja** to calculate. Simulation is required to display results. **Nein** postpones calculation; run it later through variant management before evaluating results.
 
 ![After importing, you can simulate the variants immediately. Calculation is required to display results.](../illustrations/migration/simulation.png){#fig-migration-simulation fig-alt="Import complete dialog asking whether to simulate imported variants, with Yes and No buttons." width=580}
-
-Screenshots show a supplied development version and example dialogs. Export and import views use different example projects. Labels and dialogs may differ by version. Click to enlarge.
 
 ## 4. Check the transferred project and recalculate
 

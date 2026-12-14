@@ -1,0 +1,39 @@
+---
+title: "FAQ and troubleshooting"
+---
+
+## Opening and calculating {#start}
+
+**[The PEXL ribbon is missing.](download.qmd)** Open the XLSB workbook in desktop Excel with VBA support. For a trusted file, review the Excel macro notifications.
+
+**[Where is variant management?](excel-navigation.qmd#menueband)** Open the **klimaaktiv PEQ** ribbon tab. The screenshots identify commands by version.
+
+**[Why are results unchanged?](excel-overview.qmd)** Check the active variant. In manual calculation mode press **F9** after editing and wait for calculation to finish.
+
+## Projects and variants {#projects}
+
+**[What should I save?](variants.qmd#save-variant)** Save the variant in PEXL, then save the XLSB workbook. To change versions, also export the variants as a project file.
+
+**[A value is missing after import.](migration.qmd#importprotokoll)** Find the variable on **LOG**. Compare the entry with the source file and check the value in the new version.
+
+**[How do I calculate several variants?](variants.qmd#batch)** Select the saved variants for batch simulation and check each calculation status.
+
+## Buildings and systems {#inputs}
+
+**[How do I enter different external walls?](envelope.qmd#mean-u)** Weight U-values by opaque area for equivalent boundary conditions. Retain the individual areas for the [life cycle assessment](climate.qmd#partial-retrofit).
+
+**[How can I reuse an envelope specification?](presets.qmd#custom-envelope)** Create a custom preset and check the values applied after selection.
+
+**[Where do I enter hourly PV data?](pv.qmd#profilimport)** Use **PV-Import**. Check scaling and annual yield against the PV simulation.
+
+## Understanding results {#analysis}
+
+**[Why does preheating stop while enabled?](flexibility.qmd#signal-response)** Compare room temperature with the upper comfort limit. A short cooling period can leave little capacity for further charging.
+
+**[Does the building overheat in summer?](excel-dashboard.qmd#summer)** Compare the uncooled zone with and without night ventilation during the same hot week.
+
+**[What does cost_total cover?](results.qmd#cost-scope)** This field belongs to electricity costs. Life cycle costing requires additional cost items.
+
+**[Why is the GHG budget exceeded?](climate-analysis.qmd#budgetvergleich)** Compare construction, operation and mobility contributions, then check quantities and system boundaries.
+
+**[What does an AUDIT notice mean?](declaration.qmd#qualitaetssicherung)** Compare the input with the declaration requirement and resolve the discrepancy before submission.

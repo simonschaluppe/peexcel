@@ -1,0 +1,39 @@
+---
+title: "Häufige Fragen und Fehlerbehebung"
+---
+
+## Öffnen und Berechnen {#start}
+
+**[Das PEXL-Menüband fehlt.](download.qmd)** Öffne die XLSB-Datei in der Excel-Desktopanwendung mit VBA-Unterstützung. Prüfe bei vertrauenswürdiger Herkunft die Makrohinweise von Excel.
+
+**[Wo finde ich die Variantenverwaltung?](excel-navigation.qmd#menueband)** Öffne im Menüband den Reiter **klimaaktiv PEQ**. Die Abbildungen zeigen die Befehle je Toolstand.
+
+**[Warum ändern sich die Ergebnisse nicht?](excel-overview.qmd)** Prüfe die geladene Variante. Bei manueller Berechnung nach der Eingabe **F9** drücken und die Berechnung abwarten.
+
+## Projekte und Varianten {#projects}
+
+**[Was muss ich speichern?](variants.qmd#save-variant)** Speichere die Variante im Tool und anschließend die gesamte XLSB-Datei. Für den Versionswechsel exportiere die Varianten zusätzlich als Projektdatei.
+
+**[Nach dem Import fehlt ein Wert.](migration.qmd#importprotokoll)** Suche die Variable im Blatt **LOG**. Vergleiche den Eintrag mit der Quelldatei und kontrolliere den Wert in der neuen Version.
+
+**[Wie berechne ich mehrere Varianten?](variants.qmd#batch)** Wähle die gespeicherten Varianten für die gemeinsame Simulation aus und kontrolliere danach den Rechenstatus je Variante.
+
+## Gebäude und Anlagen {#inputs}
+
+**[Wie erfasse ich verschiedene Außenwände?](envelope.qmd#mean-u)** Gewichte die U-Werte nach opaker Fläche bei gleichen Randbedingungen. Behalte die Teilflächen für die [Ökobilanz](climate.qmd#partial-retrofit).
+
+**[Wie verwende ich ein Hüllpaket mehrfach?](presets.qmd#custom-envelope)** Lege die Kennwerte als eigenes Preset an. Kontrolliere nach der Auswahl die übernommenen Werte.
+
+**[Wo gebe ich eigene PV-Stundenwerte ein?](pv.qmd#profilimport)** Verwende **PV-Import**. Gleiche die Skalierung und den Jahresertrag mit der Anlagensimulation ab.
+
+## Ergebnisse verstehen {#analysis}
+
+**[Warum endet das Vorheizen trotz Freigabe?](flexibility.qmd#signal-response)** Vergleiche die Raumtemperatur mit der oberen Komfortgrenze. Nach kurzer Abkühlung bleibt wenig Spielraum für die nächste Beladung.
+
+**[Überhitzt das Gebäude im Sommer?](excel-dashboard.qmd#summer)** Vergleiche die ungekühlte Zone mit und ohne Nachtauskühlung für dieselbe heiße Woche.
+
+**[Welche Kosten enthält cost_total?](results.qmd#cost-scope)** Das Feld gehört zu den Stromkosten. Für Lebenszykluskosten sind weitere Kostenpositionen erforderlich.
+
+**[Warum ist das THG-Budget überschritten?](climate-analysis.qmd#budgetvergleich)** Vergleiche die Beiträge aus Errichtung, Betrieb und Mobilität. Kontrolliere danach die Mengen und die gewählte Systemgrenze.
+
+**[Was bedeutet ein AUDIT-Hinweis?](declaration.qmd#qualitaetssicherung)** Vergleiche den betroffenen Eingabewert mit der Deklarationsvorgabe und kläre die Abweichung vor der Einreichung.

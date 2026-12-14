@@ -4,7 +4,6 @@ title: "Schnellauswahl mit Presets"
 
 [Preset-Katalog: Standardfälle und konkrete Werte nachschlagen](simulation-variables.qmd#presetkatalog)
 
-
 **Presets** erleichtern die Eingabe typischer Gebäudekonfigurationen und technischer Systeme. Statt zahlreiche Parameter einzeln festzulegen, wird mit einer Auswahl ein zusammengehöriges **Parameterpaket** übernommen.
 
 Das ermöglicht einen schnellen Modellaufbau und vereinfacht die Untersuchung unterschiedlicher Planungsvarianten. Die übernommenen Werte können anschließend projektspezifisch angepasst werden.
@@ -59,9 +58,25 @@ Die Presets decken unterschiedliche Teile des Quartiersmodells ab.
 | Mobilität | [Standort, MIV und Elektrofahrzeuge](mobility.qmd) |
 | Ökobilanz | [Bauliche Maßnahmen und TGA](climate.qmd) |
 
-## Presets und projektspezifische Eingaben
+## Eigenes Hüllpaket anlegen {#custom-envelope}
 
-Ein Preset ist eine **Eingabehilfe, kein projektspezifischer Nachweis**. Der Preset-Name beschreibt nicht sämtliche aktiven Einstellungen. Maßgeblich sind die tatsächlich übernommenen Parameterwerte.
+Wenn mehrere Gebäude dieselbe Sanierungsqualität erhalten, kannst du die gemeinsamen Kennwerte als Preset hinterlegen. Die Bauteilflächen bleiben gebäudespezifisch.
+
+::: {.excel-operation}
+**Wo im PEXL?** Sichere die Ausgangsvariante. Öffne im Blatt **Gebäudehülle und Bauphysik** die Preset-Tabelle unterhalb der Eingaben. Die Abbildungen zeigen den Entwicklungsstand 1.14.4_dev.
+:::
+
+① **Spalte ergänzen.** Füge am rechten Tabellenrand eine Spalte mit eindeutiger Kennung und Anzeigenamen ein. Trage U-Werte, g-Werte und Wärmebrückenzuschlag gemäß den Zeilenbezeichnungen ein. Die Zahlen im Bild sind Demonstrationswerte.
+
+![① Die neue Spalte „Eigene“ enthält das Paket „Beispielhülle“.](illustrations/presets/envelope-preset.svg){.manual-figure width=540}
+
+② **Paket anwenden.** Berechne die Arbeitsmappe neu. Wähle „Beispielhülle“ in der Schnellauswahl und kontrolliere die übernommenen Werte. Speichere das Ergebnis als eigene Variante.
+
+![② Die Schnellauswahl zeigt das Paket. Darunter lässt sich der U-Wert der Außenwand prüfen.](illustrations/presets/envelope-auswahl.svg){.manual-figure}
+
+Prüfe für die [Ökobilanz](climate.qmd#partial-retrofit) zusätzlich die tatsächlich ausgeführten Maßnahmen und Mengen.
+
+## Presets und projektspezifische Eingaben
 
 Insbesondere technische Leistungen, Systemanteile, Sollwerte, Verluste und Aktivierungsschalter sind auf Plausibilität und Übereinstimmung mit dem untersuchten Projekt zu prüfen.
 

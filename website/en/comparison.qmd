@@ -32,6 +32,21 @@ Restrict chart ranges to the variants you intend to compare.
 
 ![Primary-energy comparison of individual measures and combinations. This training figure does not show the website's three Bsp refurbishment variants.](../illustrations/examples/variant-comparison.png){.manual-figure}
 
+## Compare retrofit packages {#retrofit}
+
+Use the existing building as the baseline. Keep weather, occupancy, reference areas, assessment boundaries and study period constant.
+
+| Variant | Envelope | Heat generator |
+|---|---|---|
+| Baseline | Existing | Existing |
+| Envelope | Upgraded | Existing |
+| Heating | Existing | Heat pump |
+| Combined | Upgraded | Heat pump sized for the new heating load |
+
+Compare space heating demand, final energy use and [cumulative emissions](climate-analysis.qmd#kumulierte-bilanz) including the retrofit works. The improved envelope reduces the heat the pump must deliver. Simulate the combined package separately. Comparing it with “Envelope” isolates the added effect of changing the heating system after the envelope upgrade.
+
+[Create an envelope preset](presets.qmd#custom-envelope) · [Interpret costs](results.qmd#cost-scope)
+
 ## Interpreting balances together
 
 Envelope quality changes heat demand; PV changes generation and supply timing; flexible building services and storage shift imports. Mobility measures affect an additional boundary. Read combined effects from the calculated package, not by simply adding isolated improvements.

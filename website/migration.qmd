@@ -2,44 +2,37 @@
 title: "Migration auf eine neue Toolversion"
 ---
 
-Für den Wechsel auf eine neuere PEXL-Version exportierst du gespeicherte Varianten aus der bisherigen Arbeitsmappe und importierst sie in die neue Version.[^migration] Verfügbare Versionen und ihre Änderungen findest du auf der [Downloadseite](download.qmd).
-
-Die **Projekt-Exportdatei (`.xlsx`)** dient der Übertragung. Dein laufender Arbeitsstand bleibt in der **PEXL-Arbeitsmappe (`.xlsb`)**, die du im Alltag direkt speicherst. Bewahre die bisherige Arbeitsmappe für den Vergleich der Eingaben und Ergebnisse auf.
-
-::: {.excel-operation}
-**Wo findest du die Funktionen?** Diese Anleitung führt dich durch den Export und Import im PEXL-Menüband **klimaaktiv PEQ**, Gruppe **Projekt-Varianten**. Dort findest du [Aktuelle Eingabe speichern]{.excel-action}, [Varianten]{.excel-action} und [Projekt-Datei importieren]{.excel-action}. Die folgenden Schritte zeigen dir, wann du welchen Befehl verwendest.
-:::
+Exportiere die gewünschten Varianten in der bisherigen Version als Projektdatei (`.xlsx`). Importiere sie in eine neue [PEXL-Arbeitsmappe](download.qmd). Bewahre die ursprüngliche XLSB-Datei für den Ergebnisvergleich auf.[^migration]
 
 ## 1. Die Variantenverwaltung öffnen
 
-Öffne dein Projekt in der bisherigen Toolversion. Wenn du zuletzt Eingaben geändert hast, speichere sie zunächst mit [Aktuelle Eingabe speichern]{.excel-action} als Variante. Kontrolliere dabei den Projekt- und Variantennamen, damit du den gewünschten Stand anschließend wiedererkennst.
+Sichere letzte Änderungen in der alten Arbeitsmappe mit **Aktuelle Eingabe speichern**. Kontrolliere Projekt- und Variantennamen.
 
-Klicke im Menüband in der Gruppe **Projekt-Varianten** auf [Varianten]{.excel-action}. In diesem Fenster wählst du aus, welche gespeicherten Varianten du mitnehmen möchtest.
+Öffne im Menüband **Projekt-Varianten → Varianten**.
 
 ![Über „Varianten“ öffnest du die Verwaltung deiner gespeicherten Projektstände. „Aktuelle Eingabe speichern“ sichert zuvor den aktuellen Eingabestand.](illustrations/migration/varianten.png){#fig-migration-varianten fig-alt="Excel-Menüband mit den Schaltflächen Varianten und Aktuelle Eingabe speichern in der Gruppe Projekt-Varianten."}
 
 ## 2. Die gewünschten Varianten exportieren
 
-Setze im Fenster [Varianten]{.excel-action} ein Häkchen bei jeder Variante, die du übertragen möchtest. Im abgebildeten Beispiel sind zwei Varianten ausgewählt. Klicke anschließend auf [als .xlsx exportieren]{.excel-action}, um diese Auswahl zu exportieren. Wenn du sämtliche gespeicherten Varianten mitnehmen möchtest, steht dir stattdessen [Alle exportieren]{.excel-action} zur Verfügung.
+Markiere die gewünschten Varianten per Häkchen und klicke auf **als .xlsx exportieren**. Mit **Alle exportieren** überträgst du sämtliche Varianten.
 
-Speichere die Exportdatei an einem Ort, an dem du sie für den nächsten Schritt leicht wiederfindest. Ein Dateiname mit Projektname und Datum hilft dir, den exportierten Stand später zuzuordnen.
+Gib Projektname und Datum im Dateinamen an.
 
 ![Wähle die Varianten über die Kontrollkästchen aus und klicke auf „als .xlsx exportieren“. Mit „Alle exportieren“ kannst du sämtliche Varianten exportieren.](illustrations/migration/export.png){#fig-migration-export fig-alt="Dialog Varianten: Zwei Varianten sind angehakt. Rechts stehen die Schaltflächen als .xlsx exportieren und Alle exportieren."}
 
 ## 3. Die Projektdatei in die neue Version importieren
 
-Lade die gewünschte freigegebene Toolversion von der [Downloadseite](download.qmd) herunter und speichere sie als eigene Arbeitsdatei. Öffne diese neue Datei in Excel. Deine bisherige Arbeitsmappe und die neue Arbeitsdatei bleiben damit getrennt erhalten.
+Öffne die neue Arbeitsmappe in Excel.
 
-Klicke in der neuen Arbeitsmappe in der Gruppe **Projekt-Varianten** auf [Projekt-Datei importieren]{.excel-action} und wähle die zuvor gespeicherte `.xlsx`-Exportdatei aus. Beachte die Hinweise, die das Tool während der Übernahme anzeigt.
+Wähle **Projekt-Varianten → Projekt-Datei importieren** und öffne die exportierte `.xlsx`-Datei.
 
 ![In der neuen Arbeitsmappe startest du die Übernahme mit „Projekt-Datei importieren“.](illustrations/migration/import.png){#fig-migration-import fig-alt="Excel-Menüband mit hervorgehobener Schaltfläche Projekt-Datei importieren in der Gruppe Projekt-Varianten."}
 
-
 ### Projektvarianten und PV-Profile auswählen {#select-import}
 
-Setze im Dialog **Projekt-Import: Varianten wählen** Häkchen bei den gewünschten Varianten. **Alle** wählt sämtliche Einträge, **Keine** hebt die Auswahl auf; **Auswahl umkehren** tauscht ausgewählte und nicht ausgewählte Einträge. Prüfe den Auswahlzähler und bestätige mit **OK**. Die bloße Hervorhebung einer Zeile genügt nicht.
+Setze im Dialog **Projekt-Import: Varianten wählen** die Häkchen. Eine hervorgehobene Zeile allein zählt noch nicht als Auswahl. Prüfe den Zähler und bestätige mit **OK**.
 
-Wenn **PV-Import: Varianten wählen** erscheint, wähle die benötigten **PV-Profile** auf dieselbe Weise und bestätige mit **OK**. Die Liste enthält Profile, auch wenn der Titel von Varianten spricht. Prüfe anschließend ihre Zuordnung zu den importierten Projektvarianten. **Abbrechen** beendet den jeweiligen Auswahldialog ohne Bestätigung.
+Im Dialog **PV-Import: Varianten wählen** stehen **PV-Profile** zur Auswahl. Bestätige die benötigten Profile mit **OK** und kontrolliere ihre Zuordnung zu den Varianten.
 
 ::: {layout-ncol=2}
 ![Projektvarianten: 1 Häkchen, 2 Auswahlknöpfe, 3 Auswahlzähler, 4 OK.](illustrations/variants/project-import.svg){width=350}
@@ -58,8 +51,6 @@ Die Meldung **Import abgeschlossen** bestätigt die Übernahme. Das Tool fragt a
 Anschließend fragt das Tool: **Sollen die importierten Varianten jetzt simuliert werden?** Klicke auf [Ja]{.excel-action}, um die Berechnung zu starten. Die Simulation ist notwendig, damit die Ergebnisse angezeigt werden können. Mit [Nein]{.excel-action} verschiebst du die Berechnung auf später; führe sie dann über die Variantenverwaltung aus, bevor du die Ergebnisse auswertest.
 
 ![Nach dem Import kannst du die übernommenen Varianten sofort simulieren lassen. Für die Ergebnisanzeige ist diese Berechnung erforderlich.](illustrations/migration/simulation.png){#fig-migration-simulation fig-alt="Dialog Import abgeschlossen: Sollen die importierten Varianten jetzt simuliert werden? Notwendig zur Ergebnisanzeige. Schaltflächen Ja und Nein." width=580}
-
-Die Abbildungen zeigen die vom Projektteam bereitgestellte Entwicklungsfassung und Beispieldialoge. Die Export- und Importansichten verwenden unterschiedliche Beispielprojekte. Je nach verwendeter Toolversion können Beschriftungen und Dialoge abweichen. Zum Vergrößern kannst du auf die Bilder klicken.
 
 ## 4. Das übertragene Projekt prüfen und neu berechnen
 

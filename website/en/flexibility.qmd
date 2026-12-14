@@ -2,7 +2,6 @@
 title: "Analysing flexibility"
 ---
 
-**When energy is used changes a district's impact.** The hourly annual simulation shows how buildings, hot water, batteries and EVs respond to PV surpluses and external enable signals. Annual indicators show the overall effect; hourly profiles explain it.
 
 [Configure inputs](systems.qmd) · [Open hourly profiles](excel-dashboard.qmd) · [Compare variants](comparison.qmd)
 
@@ -10,16 +9,7 @@ title: "Analysing flexibility"
 
 Use the [variant-comparison workflow](comparison.qmd). Change one flexibility parameter at a time: temperature band, battery capacity, C-rate or bidirectional EV use. Compare annual balances and the same winter and summer periods, including temperatures and states of charge.
 
-
-### Weigh flexible import against additional electricity use
-
-Compare each variant with the same building under regular operation. Keep weather, equipment, mobility demand and regular comfort requirements fixed. Each point represents a variant. Both axes show annual differences from the reference in kWh/(m² net floor area·year).
-
-![Annual comparison in the signal lab. ① Additional electricity use. ② Additional flexible grid import. Point 1 is the reference.](../illustrations/flexibility/signal-tradeoff.jpg){.manual-figure}
-
-Points 2 and 4 are at roughly the same height: both variants achieve a similar increase in flexible grid import. Point 2 does so with less additional electricity. To select a temperature offset, compare successive settings. How much more flexible import does the next kelvin deliver, and how much additional electricity and comfort latitude does it require?
-
-## Why does additional charging stop before the signal ends? {#signal-response}
+## How are electricity demand, the enable signal and thermal charging related? {#signal-response}
 
 ::: {.excel-operation}
 **Where in PEXL?** In the [dashboard](excel-dashboard.qmd), select a winter period with heating demand. Read the enable signal, electricity demand and room temperature for the same hours.
@@ -33,7 +23,7 @@ Check **the gap before the signal** as well. If the temperature reaches the regu
 
 ## Research example: using hours with lower emissions
 
-The **Quartier 4** case study investigates thermal flexibility with a heat pump and thermally activated building components, supplemented by a stationary battery and bidirectional EV use. Building demand, PV generation, uses and mobility demand remain unchanged. Emission factors, enable signals and storage options vary.
+The **Quartier 4** case study investigates thermal flexibility with a heat pump and thermally activated building components, supplemented by a stationary battery and bidirectional EV use. Building demand, PV generation, uses and mobility demand remain unchanged. Emission factors, enable signals and storage options vary. [Schneider et al. (2025), Declaration-Ready Climate-Neutral PEDs, section 3.3](https://doi.org/10.3390/designs9060123)
 
 The monthly-assessed reference **23M** already uses thermal flexibility and a wind-peak signal. **23H 48-10** uses hourly emission factors and enables flexible use when the current factor is at least 10% below the mean of the next 48 hours. This foresight is a case-study assumption; practical control would need forecasts.
 
@@ -66,4 +56,4 @@ The simulation resolves the year hourly. Subhourly peaks, grid voltages and tran
 **Declaration:** This research example illustrates temporal assessment. Verification uses prescribed factors and assumptions; research variants do not replace them.
 :::
 
-[Publication: Declaration-Ready Climate-Neutral PEDs, section 3.3](https://doi.org/10.3390/designs9060123) · [Indicators and boundaries](results.qmd#kennzahlen) · [Mobility behaviour](mobility-analysis.qmd)
+[Indicators and boundaries](results.qmd#kennzahlen) · [Mobility behaviour](mobility-analysis.qmd)

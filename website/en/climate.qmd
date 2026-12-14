@@ -29,8 +29,6 @@ Construction presets assign types by category. Project quantities and dataset va
 4. **Quantity and functional unit:** Each quantity uses its relevant unit, such as m² of external wall or number of columns.
 5. **Auswahl Typ:** A specific construction type is assigned to each entry, connecting project quantities to the underlying data.
 
-**Preset selection → assignment by category → quantity and construction type → embodied contribution.** The preset name alone does not fully describe the calculation state; the actual assignments and quantities determine it.
-
 
 ::: {.callout-warning title="Caution"}
 Estimating quantities from the thermal envelope does not provide a complete inventory. Check load-bearing and non-load-bearing internal walls and basement components in particular, and add missing quantities manually. Omitting these elements underestimates construction emissions.
@@ -52,6 +50,12 @@ On the [THG]{.excel-menu} sheet, read the assigned construction name in the **Au
 
 1. **Auswahl Typ** shows the name to use when looking up the catalogue entry.
 
+### How do I account for a partial retrofit? {#partial-retrofit}
+
+The [mean U-value](envelope.qmd#mean-u) describes the entire wall. For new insulation, use the area actually insulated. Check whether the catalogue entry covers only the added layers or a complete wall assembly.
+
+If a category contains several assemblies, use a spare “Sonstige” (other) entry where the dataset and functional unit match. Reconcile externally assessed components with the entries already included so each measure counts once. Also check the quantities of replaced building services below.
+
 ## Technical building systems {#tga}
 
 [![Building systems: 1 basic equipment, 2 additional systems with quantities and units, 3 assigned types. German interface labels.](../illustrations/climate/thg-services.svg){.manual-figure}](../illustrations/climate/thg-services.svg)
@@ -66,7 +70,7 @@ Recalculate changed variants. The [results sheet](results.qmd) and [GHG comparis
 
 The project balance covers included construction contributions, emissions from heating, cooling and electricity, and attributed everyday motorised individual mobility (EMIM). Replacements and other life-cycle contributions follow the selected calculation scope. Public transport, walking, cycling and journeys attributed to other districts lie outside this mobility boundary.
 
-The [declaration method](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html) and the paper [Declaration-Ready Climate-Neutral PEDs](https://doi.org/10.3390/designs9060123) describe the assessment framework. Building-component contributions from maintenance, repair, replacement and refurbishment (B2–B5) can be included using the “B” switch. Operational energy use (B6) is always included. See [Study period and decarbonisation](#bilanzzeitraum) for the time horizon up to the assumed decarbonisation in 2050.
+The [declaration method](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html) and the paper [Declaration-Ready Climate-Neutral PEDs](https://doi.org/10.3390/designs9060123) describe the assessment framework. See [Study period and decarbonisation](#bilanzzeitraum) for the time horizon up to the assumed decarbonisation in 2050.
 
 [![THG boundary controls: 1 life-cycle modules, 2 PV manufacturing, 3 vehicle manufacturing. German interface labels.](../illustrations/climate/thg-boundaries.svg){width=500}](../illustrations/climate/thg-boundaries.svg)
 
@@ -115,7 +119,6 @@ The [background report](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-
 
 For Eco2soft data transfer, align system boundaries, reference areas, units, fossil and biogenic contributions and replacement assumptions. CSV field mapping determines which datasets or aggregate results are transferred. Afterwards, check their assignment to constructions and coverage of existing entries.
 
-The screenshots were supplied by the project team and show an example project state; no tool version is visible. Numbered overlays identify the areas explained above and preserve the original values.
 
 []{#kumulierte-bilanz}
 

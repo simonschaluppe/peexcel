@@ -27,8 +27,6 @@ Bauweisen geben die Typzuordnung je Kategorie vor. Projektmengen und Datensatzke
 4. **Bezugsgröße und funktionelle Einheit:** Die Menge wird in der zur Position gehörenden Einheit angesetzt, beispielsweise m² Außenwand oder Stück Stützen.
 5. **Auswahl Typ:** Jeder Position wird ein konkreter Konstruktionstyp zugeordnet. Damit werden die projektspezifische Menge und die hinterlegte Datengrundlage miteinander verknüpft.
 
-**Bauweisenwahl → Zuordnung je Kategorie → Menge und Konstruktionstyp → baulicher Emissionsbeitrag.** Eine Bauweisenbezeichnung allein beschreibt den Berechnungsstand nicht vollständig; maßgeblich sind die tatsächlich zugeordneten Positionen und Mengen.
-
 
 ::: {.callout-warning title="Achtung"}
 Die Abschätzung aus der thermischen Hülle ersetzt keine vollständige Mengenerfassung. Prüfe insbesondere tragende und nichttragende Innenwände sowie Untergeschossbauteile und ergänze fehlende Mengen händisch. Fehlende Positionen führen zu einer Unterschätzung der Errichtungsemissionen.
@@ -51,6 +49,12 @@ Lies im Blatt [THG]{.excel-menu} in der Spalte **Auswahl Typ** den Namen der zug
 
 1. **Auswahl Typ** enthält die Katalogbezeichnung, über die du den Datensatz wiederfindest.
 
+### Wie bilanziere ich eine Teilsanierung? {#partial-retrofit}
+
+Der [mittlere U-Wert](envelope.qmd#mean-u) beschreibt die gesamte Wand. Für die neu aufgebrachte Dämmung zählt die tatsächlich gedämmte Fläche. Prüfe im Katalog, ob der gewählte Datensatz nur die ergänzten Schichten oder einen vollständigen Wandaufbau umfasst.
+
+Bei mehreren Aufbauten derselben Kategorie kannst du eine freie Position „Sonstige“ verwenden, wenn Datensatz und funktionale Einheit passen. Gleiche extern bilanzierte Bauteile mit den bereits erfassten Positionen ab, damit jede Maßnahme nur einmal eingeht. Prüfe auch die Mengen der erneuerten technischen Anlagen im folgenden Abschnitt.
+
 ## Technische Gebäudeausstattung {#tga}
 
 [![TGA-Eingabe: 1 Grundausstattung, 2 zusätzliche Anlagen mit Bezugsgrößen und Einheiten, 3 zugeordnete Typen.](illustrations/climate/thg-services.svg){.manual-figure}](illustrations/climate/thg-services.svg)
@@ -65,7 +69,7 @@ Nach Änderungen werden die Varianten neu berechnet. Das [Ergebnisblatt](results
 
 Zur Projektbilanz gehören die berücksichtigten baulichen Beiträge, die betrieblichen Emissionen aus Wärme, Kälte und Strom sowie die zugerechnete motorisierte Individualmobilität (EMIM). Erneuerungen und weitere Lebenszyklusbeiträge richten sich nach dem gewählten Berechnungsumfang. ÖPNV, Fuß- und Radverkehr sowie anderen Gebieten zugeordnete Fahrten liegen außerhalb dieser Mobilitätsgrenze.
 
-Die [Deklarationsmethode](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html) und das Paper [Declaration-Ready Climate-Neutral PEDs](https://doi.org/10.3390/designs9060123) beschreiben den Bewertungsrahmen. Die baulichen Beiträge aus Instandhaltung, Reparatur, Ersatz und Umbau/Erneuerung (B2–B5) können über den Schalter „B“ einbezogen werden. Der energetische Betrieb (B6) bleibt immer enthalten. Der zeitliche Ansatz bis zur angenommenen Dekarbonisierung 2050 ist unter [Bilanzzeitraum und Dekarbonisierung](#bilanzzeitraum) erläutert.
+Die [Deklarationsmethode](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html) und das Paper [Declaration-Ready Climate-Neutral PEDs](https://doi.org/10.3390/designs9060123) beschreiben den Bewertungsrahmen. Der zeitliche Ansatz bis zur angenommenen Dekarbonisierung 2050 ist unter [Bilanzzeitraum und Dekarbonisierung](#bilanzzeitraum) erläutert.
 
 [![Systemgrenzen im THG-Blatt: 1 Lebenszyklusmodule, 2 PV-Herstellung, 3 Fahrzeugherstellung.](illustrations/climate/thg-boundaries.svg){width=500}](illustrations/climate/thg-boundaries.svg)
 
@@ -114,7 +118,6 @@ Die Herleitung des THG-Budgets ist im [Hintergrundbericht](https://simonschalupp
 
 Für die Übernahme aus Eco2soft sind Systemgrenze, Bezugsfläche, Einheiten, fossile und biogene Beiträge sowie Erneuerungsannahmen abzugleichen. Die Feldzuordnung im CSV-Import legt fest, welche Datensätze beziehungsweise Sammelergebnisse übernommen werden. Anschließend die Zuordnung zu den Konstruktionen und die Abdeckung bereits vorhandener Positionen prüfen.
 
-Die Bedienansichten wurden vom Projektteam bereitgestellt und zeigen einen beispielhaften Projektstand; eine Toolversionsnummer ist darin nicht sichtbar. Die Nummern markieren die erläuterten Bereiche, die Originalwerte bleiben erhalten.
 
 []{#kumulierte-bilanz}
 

@@ -2,14 +2,9 @@
 title: "Speicher und Flexibilität"
 ---
 
-
 **Excel-Ort:** Blatt [🔋]{.excel-menu .darkred} ("Flexibilität und Speicher").
 
-Energieflexibilität verknüpft die zeitliche Verfügbarkeit erneuerbarer Energie mit dem Betrieb des Quartiers. Lokale PV-Überschüsse und externe Flexibilitätssignale können für zusätzliche Konditionierung und Speicherladung genutzt werden. Diese **flexible Überdeckung** bleibt dabei eine von der **Deckung der Mindestbedarfe** getrennte Größe.
-
-Flexible Konditionierung kann Energieaufnahme in Stunden mit erneuerbaren Überschüssen oder günstigeren Primärenergie- und CO₂-Faktoren verschieben. Vorheizen im Winter und Vorkühlen im Sommer können zugleich den Wärmeaustausch mit der Umgebung und damit den Energiebedarf erhöhen. Entscheidend ist die gemeinsame Auswertung von Energiemenge, Zeitpunkt und Bewertung.
-
-**Nutzerflexibilität** bezeichnet hier die Bereitschaft, zeitweise Abweichungen von den Heiz- und Kühlsolltemperaturen zuzulassen. Das eingestellte Komfortband begrenzt diese Abweichungen; mögliche Auswirkungen auf den Komfort sind projektspezifisch zu beurteilen.
+PV-Überschüsse und externe Signale können zusätzliche Speicherladung freigeben. Beim Vorheizen oder Vorkühlen begrenzt das vereinbarte Komfortband die Abweichung vom Sollwert. Größere Temperaturabweichungen können die Wärmeverluste oder den Kühlbedarf erhöhen.
 
 {{< include assets/preset-help-systems.qmd >}}
 
@@ -22,13 +17,9 @@ Das Modell unterscheidet zwei Signaltypen für die flexible Nutzung:
 - **Lokale PV-Überschüsse** zeigen an, dass vor Ort erzeugter PV-Strom für zusätzliche Anwendungen verfügbar ist.
 - **Ein externes Freigabesignal** erlaubt flexible Nutzung auf Grundlage einer externen Zeitreihe. Das im Tool hinterlegte Signal basiert auf Windkraftüberschüssen in Österreich. Für eigene Untersuchungen können externe Freigaben auch aus anderen Quellen abgeleitet werden, etwa aus stündlichen CO₂-Intensitäten.
 
-In der Praxis kann eine solche Freigabe aus einem Steuer- oder Regelsignal oder einem dynamischen Strompreis abgeleitet werden. Im Modell bildet eine hinterlegte Zeitreihe diese Betriebsentscheidung ab; sie ist keine direkte Anbindung an eine reale Regelung. Ein günstiger Preis bedeutet nicht automatisch geringe CO₂-Intensität oder Netzdienlichkeit. Signalquelle und Entscheidungskriterium daher getrennt dokumentieren.
-
-Die **Flexibilitätspotenziale** des Quartiers bestimmen, wie eine Freigabe genutzt werden kann. Ob tatsächlich Energie aufgenommen wird, hängt von verfügbarem Überschuss beziehungsweise Bezug, Anlagenleistung und Speicherzustand ab.
-
+Der Strompreis und die CO₂-Intensität können zu unterschiedlichen Freigabezeiten führen. Halte die Signalquelle und das Freigabekriterium fest.
 
 ![Stromflüsse: Deckungsreihenfolge, Mindestbedarfe und flexible Speicherladung. Quelle: PEXL-Schulung; die tatsächlich aktiven Pfade hängen von der Modellkonfiguration ab.](illustrations/systems/dispatch.png){.manual-figure}
-
 
 | Flexibilitätspotenzial | Was wird getan? | Was begrenzt die Nutzung? | Was zeigt die Wirkung? |
 |---|---|---|---|
@@ -112,16 +103,20 @@ Stündliche Konversionsfaktoren kannst du im Blatt **⚖️** festlegen. Die zug
 
 Für eine Untersuchung der CO₂-abhängigen Steuerung kannst du aus einer stündlichen CO₂-Intensitätsreihe ein Freigabesignal für Stunden unter einem gewählten Schwellenwert ableiten und hinterlegen. Dokumentiere Datenquelle, Einheit, Zeitbezug und Schwellenwert. Konversionsfaktoren und Freigabesignal müssen denselben Stunden zugeordnet sein.
 
-Das Freigabesignal erlaubt den flexiblen Betrieb innerhalb der eingestellten Grenzen. Die Konversionsfaktoren bewerten den resultierenden Energieeinsatz. Vergleiche eine Referenz und die signalgesteuerte Variante anhand von Energiebezug, Speicherzuständen und bewerteten Emissionen. Die Vorgaben für eine Deklaration sind gesondert zu beachten.
+Vergleiche Netzbezug, Speicherzustände und Emissionen mit der Referenz in der [Flexibilitätsanalyse](flexibility.qmd).
 :::
 
 ::: {.declaration-note}
 **Deklaration:** ausgewiesene Vorgaben für Freigaben, Leistungen und Konversionsfaktoren verwenden. Freie Modellannahmen sind möglich, begründen aber keinen automatischen Nachweisstatus.
 :::
 
-[Flexibilität Schritt für Schritt analysieren](flexibility.qmd)
+### Wie wirkt ein dynamischer Stromtarif auf die Beladung?
 
-**Ergebnisprüfung:** [Jahreskennwerte](results.qmd) und [Stundenflüsse/Speicherzustände](excel-dashboard.qmd) gemeinsam auswerten.
+Leite aus den Stundenpreisen ein Freigabesignal ab, etwa für Preise unter einem gewählten Schwellenwert. Für die Kostenrechnung multiplizierst du den stündlichen Netzbezug mit dem ursprünglichen Tarif der jeweiligen Stunde. Bewerte die Einspeisung mit der zugehörigen Vergütung. Verwende für Preise, Signale und Energieflüsse dieselbe Zeitachse.
+
+![Winterbetrieb. ① Gelbe Abschnitte geben die Beladung frei. ② Kurze Spitzen zeigen den zusätzlichen Strombedarf zum Vorheizen. ③ Die Raumtemperatur steigt bis nahe an die obere Komfortgrenze.](illustrations/flexibility/signal-response.jpg){.manual-figure}
+
+Das Gebäude kann die Temperaturgrenze bereits während der Freigabe erreichen. [Verläufe im Dashboard interpretieren](flexibility.qmd#signal-response) · [Stromkosten prüfen](results.qmd#cost-scope)
 
 Quelle: [Schulung, Folien 9, 15 und 21](downloads/schulung.pdf#page=15).
 

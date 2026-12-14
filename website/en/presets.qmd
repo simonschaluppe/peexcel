@@ -56,9 +56,25 @@ A preset does not replace project-specific system sizing.
 | Mobility | [Location, private transport and EVs](mobility.qmd) |
 | Life-cycle assessment | [Construction measures and building services](climate.qmd) |
 
-## Presets and project-specific inputs
+## Create a custom envelope preset {#custom-envelope}
 
-A preset is an **input aid, not project-specific evidence**. Its name does not describe every active setting. The actual parameter values applied are decisive.
+When several buildings share a retrofit specification, store their common properties in a preset. Each building retains its own component areas.
+
+::: {.excel-operation}
+**Where in PEXL?** Save the baseline variant. On the **Gebäudehülle und Bauphysik** sheet, scroll down to the preset table below the inputs. The screenshots show development version 1.14.4_dev.
+:::
+
+① **Add a column** at the right edge of the table. Enter a unique identifier and display name. Follow the row labels for U-values, glazing g-values and the thermal bridge allowance. The values shown are illustrative.
+
+![① The new column “Eigene” contains the preset “Beispielhülle”.](../illustrations/presets/envelope-preset.svg){.manual-figure width=540}
+
+② **Apply the preset.** Recalculate the workbook. Select “Beispielhülle” in the quick selection menu and check the resulting values. Save the result as a separate variant.
+
+![② The selected preset appears above the external wall U-value.](../illustrations/presets/envelope-auswahl.svg){.manual-figure}
+
+For the [life cycle assessment](climate.qmd#partial-retrofit), also verify the actual scope and quantities of the retrofit.
+
+## Presets and project-specific inputs
 
 Check technical capacities, system shares, setpoints, losses and activation switches for plausibility and agreement with the project.
 

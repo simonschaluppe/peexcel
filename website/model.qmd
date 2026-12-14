@@ -3,7 +3,7 @@ title: "Das Quartier modellieren"
 ---
 
 
-PEXL verbindet die physische Simulation eines Quartiers mit der Bewertung seiner Energie- und Klimawirkung. Du beschreibst Gebäude, Nutzungen und Versorgung, berechnest ihre Wechselwirkungen und vergleichst anschließend die Ergebnisse. PV-Dimensionierung, Wärmeversorgung und Nutzung verändern den zeitlichen Netzstrombezug. Zusammen mit den angesetzten Konversionsfaktoren beeinflusst dies die Primärenergie- und Treibhausgasbilanz des Betriebs.
+Beginne mit Standort, Nutzungen und Bezugsflächen. Sie bilden die Grundlage für Gebäudehülle, Versorgung und Mobilität.
 
 {{< include assets/preset-help-model.qmd >}}
 
@@ -54,10 +54,6 @@ Eine Wärmepumpe koppelt Wärmeversorgung und Strombedarf; [PV-Erzeugung](pv.qmd
 Errichtung, Betrieb und angerechnete biogene Speicherung tragen zur kumulierten THG-Bilanz bei. Die [Ökobilanz-Anleitung](climate.qmd) erklärt die Originalgrafik und die zugehörigen Eingaben.
 
 ## Modellumfang und Einsatzmöglichkeiten {#konzeptplanung}
-
-### Funktionieren Variantenvergleich und Sensitivitäten bereits?
-
-Ja. Eingaben können als Varianten gespeichert, einzeln oder per [Batch](variants.qmd#batch) berechnet und im [Variantenvergleich](comparison.qmd) ausgewertet werden. So lassen sich beispielsweise Speichergrößen und C-Raten bei gleichem Gebäude und gleicher PV-Anlage vergleichen. Die Varianten werden gezielt vorgegeben; eine automatische Optimierung ist damit nicht verbunden.
 
 ### Welche zeitliche Auflösung steht zur Verfügung?
 

@@ -2,7 +2,6 @@
 title: "Flexibilität analysieren"
 ---
 
-**Wann Energie genutzt wird, verändert die Wirkung eines Quartiers.** Die stündliche Jahressimulation zeigt, wie Gebäude, Warmwasser, Batterien und Elektrofahrzeuge auf PV-Überschüsse und externe Freigabesignale reagieren. Jahreskennzahlen machen die Gesamtwirkung sichtbar; Stundenverläufe erklären sie.
 
 [Eingaben konfigurieren](systems.qmd) · [Stundenverläufe öffnen](excel-dashboard.qmd) · [Varianten vergleichen](comparison.qmd)
 
@@ -11,16 +10,7 @@ title: "Flexibilität analysieren"
 
 Verwende den [Arbeitsablauf für Variantenvergleiche](comparison.qmd). Ändere gezielt eine Flexibilitätseinstellung: Temperaturband, Batteriekapazität, C-Rate oder bidirektionale Fahrzeugnutzung. Vergleiche Jahresbilanzen und dieselben Winter- und Sommerzeiträume einschließlich Temperaturen und Ladezuständen.
 
-
-### Flexiblen Bezug gegen Mehrbedarf abwägen
-
-Vergleiche jede Variante mit demselben Gebäude im regulären Betrieb. Halte Wetter, Ausstattung, Mobilitätsleistung und reguläre Komfortanforderungen gleich. Im Diagramm steht jeder Punkt für eine Variante. Beide Achsen zeigen Jahresdifferenzen zur Referenz in kWh/(m² NGF·a).
-
-![Jahresvergleich im Signallabor. ① Elektrischer Mehraufwand. ② Zusätzlicher flexibler Netzbezug. Punkt 1 ist die Referenz.](illustrations/flexibility/signal-tradeoff.jpg){.manual-figure}
-
-Die Punkte 2 und 4 liegen etwa auf gleicher Höhe: Beide Varianten erschließen ähnlich viel zusätzlichen flexiblen Netzbezug. Punkt 2 erreicht das bei geringerem elektrischem Mehraufwand. Um den Temperaturhub zu wählen, vergleiche anschließend benachbarte Hubstufen. Wie viel zusätzlicher flexibler Bezug entsteht je weiterem Kelvin und was kostet das an Energie und Komfortspielraum?
-
-## Warum endet die Zusatzladung vor der Freigabe? {#signal-response}
+## Wie hängen Strombedarf, Flexibilitätssignal und thermische Speicherladung zusammen? {#signal-response}
 
 ::: {.excel-operation}
 **Wo im PEXL?** Wähle im [Dashboard](excel-dashboard.qmd) einen Winterzeitraum mit Heizbetrieb. Lies das Freigabesignal, den Strombedarf und die Raumtemperatur für dieselben Stunden ab.
@@ -34,7 +24,7 @@ Prüfe deshalb **auch die Pause vor dem Signal**. Erreicht das Gebäude schon fr
 
 ## Forschungsbeispiel: emissionsärmere Stunden nutzen
 
-Die Fallstudie zu **Quartier 4** untersucht thermische Flexibilität mit Wärmepumpe und Bauteilaktivierung, ergänzt um eine stationäre Batterie und bidirektionale EV-Nutzung. Gebäudebedarf, PV-Erzeugung, Nutzungen und Mobilitätsbedarf bleiben als Grundlagen gleich. Verglichen werden unterschiedliche Emissionsfaktoren, Freigabesignale und Speicheroptionen.
+Die Fallstudie zu **Quartier 4** untersucht thermische Flexibilität mit Wärmepumpe und Bauteilaktivierung, ergänzt um eine stationäre Batterie und bidirektionale EV-Nutzung. Gebäudebedarf, PV-Erzeugung, Nutzungen und Mobilitätsbedarf bleiben als Grundlagen gleich. Verglichen werden unterschiedliche Emissionsfaktoren, Freigabesignale und Speicheroptionen. [Schneider et al. (2025), Declaration-Ready Climate-Neutral PEDs, Abschnitt 3.3](https://doi.org/10.3390/designs9060123)
 
 Die monatlich bewertete Referenz **23M** nutzt bereits thermische Flexibilität und ein Windspitzensignal. **23H 48-10** verwendet stündliche Emissionsfaktoren und gibt flexible Nutzung frei, wenn der aktuelle Faktor mindestens 10 % unter dem Mittel der kommenden 48 Stunden liegt. Dieser Blick auf zukünftige Werte ist eine Annahme der Fallstudie; eine praktische Regelung benötigt dafür Prognosen.
 
@@ -67,4 +57,4 @@ Die Simulation löst das Jahr in Stunden auf. Kurzzeitige Spitzen innerhalb eine
 **Für die Deklaration:** Das Forschungsbeispiel erläutert die Wirkung zeitlicher Bewertung. Für einen Nachweis gelten die vorgeschriebenen Faktoren und Annahmen; die untersuchten Forschungsvarianten ersetzen diese Vorgaben nicht.
 :::
 
-[Publikation: Declaration-Ready Climate-Neutral PEDs, Abschnitt 3.3](https://doi.org/10.3390/designs9060123) · [Kennzahlen und Bilanzgrenzen](results.qmd#kennzahlen) · [Mobilitätsverhalten](mobility-analysis.qmd)
+[Kennzahlen und Bilanzgrenzen](results.qmd#kennzahlen) · [Mobilitätsverhalten](mobility-analysis.qmd)
