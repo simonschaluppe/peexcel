@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="de" width="2320" height="1570" viewBox="0 0 2320 1570" role="img" aria-labelledby="title description" font-family="Segoe UI, Arial, Liberation Sans, sans-serif">
+  <title id="title">Fünf Ladefreigaben, ein gemeinsames Ziel</title>
+  <desc id="description">Elektrische Deckung in SIM2 von oben nach unten. PV, Batterie, flexibler Netzbezug, E-Autos und regulärer Netzbezug. Signal markiert die Zielstunden. Fünf Freigaben steuern die zusätzliche Netzladung.</desc>
+  <style>.code { font-family: Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace; }</style>
+  <defs>
+    <g id="plug"><path d="M-14 -7h28v6a14 14 0 0 1 -28 0zM-8 -7v-11m16 11v-11M0 13v6" /></g>
+    <g id="home"><path d="M-19 -2 0 -18 19 -2M-14 -5v21h28V-5M-7 0v9m7-9v9m7-9v9" /></g>
+    <g id="heat"><path d="M-1 -21C5 -11 17 -8 16 5A16 16 0 0 1 -16 5C-16 -2 -12 -7 -8 -9L-7 -2C-2 -6 0 -12 -1 -21Z" fill="currentColor" stroke="none"/><path d="M0 -3C0 4 -8 6 -6 13A6.3 6.3 0 0 0 6 13C8 8 4 2 0 -3Z" fill="white" stroke="none"/></g>
+    <g id="cool"><path id="arm" d="M0 -20V0M-5 -15 0 -10 5 -15"/><use xlink:href="#arm" transform="rotate(60)"/><use xlink:href="#arm" transform="rotate(120)"/><use xlink:href="#arm" transform="rotate(180)"/><use xlink:href="#arm" transform="rotate(240)"/><use xlink:href="#arm" transform="rotate(300)"/></g>
+    <g id="dhw"><path d="M0 -19C-3 -12 -14 -2 -14 5A14 14 0 0 0 14 5C14 -2 3 -12 0 -19Z M-7 5Q-7 10 -2 12" /></g>
+    <g id="car"><path d="M-17 1 -12 -12H12L17 1V12H-17ZM-18 0H18M-13 12v4M13 12v4M-13 6h3M10 6h3"/></g>
+    <g id="battery"><rect x="-12" y="-16" width="24" height="35" rx="3"/><path d="M-5 -20h10 M-6 12H6M-6 5H6M-6 -2H6"/></g>
+    <g id="pv"><path d="M-14 -3H14L19 13H-19ZM-4 -3 -5 13M4 -3 5 13M-16 5h32M0 13v5m-8 0h16M-7 -8a7 7 0 0 1 14 0M0 -19v-2m-11 5 -2 -2m24 2 2 -2"/></g>
+    <g id="flexgrid"><path d="M-15 17V-17m0 32h32M-9 5V-2M-1 5V-11M7 5v-6m8 6v-21"/></g>
+    <g id="tower"><path d="M-12 18 -3 -17H3L12 18M-16 -6H16L5 -12H-5L-16 -6ZM-19 4H19L8 -2M-19 4 -8 -2M-10 18 7 5M10 18 -7 5M-15 -6v3m30 -3v3"/></g>
+    <path id="branch" d="M-35 5H-25Q5 5 5 -20V-22H14L0 -39 -14 -22H-5V-20Q-5 -5 -25 -5H-35Z" stroke-linejoin="round" stroke-width="1.5"/>
+  </defs>
+  <rect x="0" y="0" width="2320" height="1570" rx="0" fill="white" stroke="none" stroke-width="1"/>
+  <g id="header">
+  <text x="50" y="45" text-anchor="start" font-size="22" font-weight="700" fill="#12677b" letter-spacing="2.4">PEXL    /    SIM2     •     STROMFLÜSSE</text>
+  <text x="50" y="105" text-anchor="start" font-size="54" font-weight="700" fill="#112f40">Fünf Ladefreigaben, ein gemeinsames Ziel</text>
+  <rect x="1822" y="32" width="440" height="59" rx="12" fill="#f0ebfb" stroke="none" stroke-width="1"/>
+  <text x="2042" y="71" text-anchor="middle" font-size="25" font-weight="700" fill="#5c3f98">VORSCHLAG   /   #219</text>
+  <path d="M52 150H111" stroke="#42a469" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M100 142l13 8 -13 8" stroke="#42a469" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="130" y="158" text-anchor="start" font-size="23" font-weight="500" fill="#3f5b69">Stromfluss</text>
+  <path d="M320 150h50" stroke="#5c3f98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M364 145l9 5 -9 5" stroke="#5c3f98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="389" y="158" text-anchor="start" font-size="23" font-weight="500" fill="#3f5b69">Regelung</text>
+  <text x="610" y="158" text-anchor="start" class="code" font-size="23" font-weight="700" fill="#112f40" data-sim="PV_to_user">PV_to_user</text>
+  <text x="765" y="158" text-anchor="start" font-size="23" font-weight="500" fill="#3f5b69">Spaltenname in SIM2</text>
+  <text x="2260" y="158" text-anchor="end" font-size="23" font-weight="400" fill="#3f5b69">Zuordnung je Stunde  ·  Pfade abhängig von der Variante</text>
+  </g>
+  <g id="demand-and-storage">
+  <rect x="374" y="190" width="708" height="1130" rx="10" fill="#f8fbfc" stroke="none" stroke-width="1"/>
+  <rect x="1082" y="190" width="1180" height="1130" rx="10" fill="#fffbe0" stroke="none" stroke-width="1"/>
+  <rect x="374" y="190" width="708" height="59" rx="10" fill="#e1eef2" stroke="none" stroke-width="1"/>
+  <rect x="1082" y="190" width="1180" height="59" rx="10" fill="#fbefac" stroke="none" stroke-width="1"/>
+  <text x="50" y="229" text-anchor="start" font-size="25" font-weight="700" fill="#112f40">Deckungsreihenfolge</text>
+  <path d="M337 207v28m-8 -8 8 8 8 -8" stroke="#3f5b69" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="728" y="229" text-anchor="middle" font-size="28" font-weight="700" fill="#112f40">Mindestverbrauch   ·   Ed_min</text>
+  <text x="1672" y="229" text-anchor="middle" font-size="28" font-weight="700" fill="#112f40">Zusätzliche Speicherladung   ·   Etotal_flex_potential</text>
+  <g transform="translate(492 304) scale(1.15)" color="#9c2160"><circle r="31" fill="#fae2ee"/><use xlink:href="#plug" fill="none" stroke="#9c2160" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="492" y="370" text-anchor="middle" font-size="26" font-weight="700" fill="#112f40">Geräte &amp; Licht</text>
+  <text x="492" y="406" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="E_plugAuxLight">E_plugAuxLight</text>
+  <g transform="translate(728 304) scale(1.15)" color="#175a82"><circle r="31" fill="#d9eff6"/><use xlink:href="#home" fill="none" stroke="#175a82" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="728" y="370" text-anchor="middle" font-size="26" font-weight="700" fill="#112f40">Haustechnik</text>
+  <text x="728" y="406" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Ehvac_min">Ehvac_min</text>
+  <path d="M610 260V427" stroke="#d7e1df" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(964 304) scale(1.15)" color="#a55b00"><circle r="31" fill="#ffebc5"/><use xlink:href="#car" fill="none" stroke="#a55b00" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="964" y="370" text-anchor="middle" font-size="26" font-weight="700" fill="#112f40">E-Autos</text>
+  <text x="964" y="406" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Eev_min">Eev_min</text>
+  <path d="M846 260V427" stroke="#d7e1df" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(1200 304) scale(1.15)" color="#c43b31"><circle r="31" fill="#ffe1d9"/><use xlink:href="#heat" fill="none" stroke="#c43b31" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1200" y="370" text-anchor="middle" font-size="26" font-weight="700" fill="#112f40">Heizen</text>
+  <text x="1200" y="394.5" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Eh_el1_flex_potential">Eh_el1_flex_potential</text>
+  <text x="1200" y="417.5" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Eh_el3_flex_potential">Eh_el3_flex_potential</text>
+  <path d="M1082 260V427" stroke="#aabfc4" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(1436 304) scale(1.15)" color="#2858ad"><circle r="31" fill="#dfe9ff"/><use xlink:href="#cool" fill="none" stroke="#2858ad" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1436" y="370" text-anchor="middle" font-size="26" font-weight="700" fill="#112f40">Kühlen</text>
+  <text x="1436" y="394.5" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Ec_el1_flex_potential">Ec_el1_flex_potential</text>
+  <text x="1436" y="417.5" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Ec_el3_flex_potential">Ec_el3_flex_potential</text>
+  <path d="M1318 260V427" stroke="#d7e1df" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(1672 304) scale(1.15)" color="#b4591d"><circle r="31" fill="#ffe0c5"/><use xlink:href="#dhw" fill="none" stroke="#b4591d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1672" y="370" text-anchor="middle" font-size="26" font-weight="700" fill="#112f40">Warmwasser</text>
+  <text x="1672" y="394.5" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Edhw_1_flex_potential">Edhw_1_flex_potential</text>
+  <text x="1672" y="417.5" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Edhw_2_flex_potential">Edhw_2_flex_potential</text>
+  <path d="M1554 260V427" stroke="#d7e1df" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(1908 304) scale(1.15)" color="#a55b00"><circle r="31" fill="#ffebc5"/><use xlink:href="#car" fill="none" stroke="#a55b00" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1908" y="370" text-anchor="middle" font-size="26" font-weight="700" fill="#112f40">E-Autos</text>
+  <text x="1908" y="406" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Eev_flex_potential">Eev_flex_potential</text>
+  <path d="M1790 260V427" stroke="#d7e1df" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(2144 304) scale(1.15)" color="#587c13"><circle r="31" fill="#e7efb1"/><use xlink:href="#battery" fill="none" stroke="#587c13" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="2144" y="370" text-anchor="middle" font-size="26" font-weight="700" fill="#112f40">Batterie</text>
+  <text x="2144" y="406" text-anchor="middle" class="code" font-size="17" font-weight="500" fill="#3f5b69" data-sim="Ebatt_charge_potential">Ebatt_charge_potential</text>
+  <path d="M2026 260V427" stroke="#d7e1df" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M374 440H2262" stroke="#dce6e9" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="source-pv">
+  <g transform="translate(83 513) scale(1.07)" color="#167241"><circle r="31" fill="#d5f3df"/><use xlink:href="#pv" fill="none" stroke="#167241" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="138" y="495" text-anchor="start" font-size="24" font-weight="700" fill="#112f40">Photovoltaik</text>
+  <text x="138" y="523.5" text-anchor="start" class="code" font-size="17.5" font-weight="500" fill="#3f5b69" data-sim="PV_yield">PV_yield</text>
+  <text x="138" y="546.5" text-anchor="start" class="code" font-size="17.5" font-weight="500" fill="#3f5b69" data-sim="PV_surplus">PV_surplus</text>
+  <path d="M299 579h65" stroke="#167241" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M353 572l12 7 -12 7" stroke="#167241" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M370 579H2144" stroke="#257448" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 8"/>
+  <path d="M423 573l9 6 -9 6" stroke="#257448" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="492" y="579" fill="#42a469" stroke="#257448"/>
+  <text x="492" y="493" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_user">PV_to_user</text>
+  <path d="M659 573l9 6 -9 6" stroke="#257448" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="728" y="579" fill="#42a469" stroke="#257448"/>
+  <text x="728" y="460" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Eh_min">PV_to_Eh_min</text>
+  <text x="728" y="482" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Ec_min">PV_to_Ec_min</text>
+  <text x="728" y="504" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Edhw_min">PV_to_Edhw_min</text>
+  <text x="728" y="526" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Ev_min">PV_to_Ev_min</text>
+  <path d="M895 573l9 6 -9 6" stroke="#257448" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="964" y="579" fill="#42a469" stroke="#257448"/>
+  <text x="964" y="493" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Eev_min">PV_to_Eev_min</text>
+  <path d="M1131 573l9 6 -9 6" stroke="#257448" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="1200" y="579" fill="#42a469" stroke="#257448"/>
+  <text x="1200" y="482" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Eh_flex_1el">PV_to_Eh_flex_1el</text>
+  <text x="1200" y="504" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Eh_flex_3el">PV_to_Eh_flex_3el</text>
+  <path d="M1367 573l9 6 -9 6" stroke="#257448" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="1436" y="579" fill="#42a469" stroke="#257448"/>
+  <text x="1436" y="482" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Ec_flex_1el">PV_to_Ec_flex_1el</text>
+  <text x="1436" y="504" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Ec_flex_3el">PV_to_Ec_flex_3el</text>
+  <path d="M1603 573l9 6 -9 6" stroke="#257448" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="1672" y="579" fill="#42a469" stroke="#257448"/>
+  <text x="1672" y="482" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Edhw1_flex">PV_to_Edhw1_flex</text>
+  <text x="1672" y="504" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Edhw2_flex">PV_to_Edhw2_flex</text>
+  <path d="M1839 573l9 6 -9 6" stroke="#257448" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="1908" y="579" fill="#42a469" stroke="#257448"/>
+  <text x="1908" y="493" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Eev_flex">PV_to_Eev_flex</text>
+  <path d="M2075 573l9 6 -9 6" stroke="#257448" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="2144" y="579" fill="#42a469" stroke="#257448"/>
+  <text x="2144" y="493" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="PV_to_Batt">PV_to_Batt</text>
+  </g>
+  <path d="M2150 579H2294V482" stroke="#42a469" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2286 492l8 -13 8 13" stroke="#42a469" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="2304" y="467" text-anchor="end" class="code" font-size="18" font-weight="700" fill="#1d6d42" data-sim="PV_to_Egrid">PV_to_Egrid</text>
+  <g id="source-battery">
+  <g transform="translate(83 665) scale(1.07)" color="#5e7300"><circle r="31" fill="#ebf1bf"/><use xlink:href="#battery" fill="none" stroke="#5e7300" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="138" y="647" text-anchor="start" font-size="24" font-weight="700" fill="#112f40">Batterie</text>
+  <text x="138" y="687" text-anchor="start" class="code" font-size="17.5" font-weight="500" fill="#3f5b69" data-sim="Batt_total_discharge">Batt_total_discharge</text>
+  <path d="M299 731h65" stroke="#5e7300" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M353 724l12 7 -12 7" stroke="#5e7300" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M370 731H964" stroke="#748617" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 8"/>
+  <path d="M423 725l9 6 -9 6" stroke="#748617" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="492" y="731" fill="#a5bb22" stroke="#748617"/>
+  <text x="492" y="645" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Batt_to_user">Batt_to_user</text>
+  <path d="M659 725l9 6 -9 6" stroke="#748617" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="728" y="731" fill="#a5bb22" stroke="#748617"/>
+  <text x="728" y="612" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Batt_to_Eh_min">Batt_to_Eh_min</text>
+  <text x="728" y="634" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Batt_to_Ec_min">Batt_to_Ec_min</text>
+  <text x="728" y="656" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Batt_to_Edhw_min">Batt_to_Edhw_min</text>
+  <text x="728" y="678" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Batt_to_Ev_min">Batt_to_Ev_min</text>
+  <path d="M895 725l9 6 -9 6" stroke="#748617" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="964" y="731" fill="#a5bb22" stroke="#748617"/>
+  <text x="964" y="645" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Batt_to_Eev_min">Batt_to_Eev_min</text>
+  </g>
+  <g id="discharge-control">
+  <rect x="1106" y="609" width="1132" height="120" rx="12" fill="white" stroke="#d7cde8" stroke-width="1.8"/>
+  <text x="1134" y="649" text-anchor="start" font-size="24" font-weight="700" fill="#5c3f98">Batt_discharge_potential   ·   Entladepotenzial der Batterie</text>
+  <text x="1134" y="685" text-anchor="start" font-size="22" font-weight="400" fill="#112f40">Signal_batt steuert die optionale Entladesperre. Beim Entladen bezieht die Batterie keinen Netzstrom.</text>
+  <text x="1134" y="714" text-anchor="start" class="code" font-size="19" font-weight="500" fill="#3f5b69">Batt_total_discharge &gt; 0   ⇒   VRGrid_to_Batt = 0</text>
+  <path d="M1100 709H1032" stroke="#5c3f98" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M1041 703l-10 6 10 6" stroke="#5c3f98" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="grid-control">
+  <rect x="38" y="756" width="304" height="68" rx="10" fill="#f0ebfb" stroke="none" stroke-width="1"/>
+  <text x="190" y="785" text-anchor="middle" class="code" font-size="23" font-weight="700" fill="#5c3f98" data-sim="Signal">Signal</text>
+  <text x="190" y="811" text-anchor="middle" font-size="20" font-weight="500" fill="#5c3f98">Zielprofil</text>
+  <rect x="384" y="756" width="688" height="68" rx="10" fill="#f0ebfb" stroke="none" stroke-width="1"/>
+  <text x="728" y="785" text-anchor="middle" class="code" font-size="23" font-weight="700" fill="#5c3f98" data-sim="VRGrid_potential">VRGrid_potential</text>
+  <text x="728" y="811" text-anchor="middle" font-size="20" font-weight="500" fill="#5c3f98">Flexibler Netzbezug für Mindestlasten</text>
+  <rect x="1090" y="756" width="220" height="68" rx="10" fill="#f0ebfb" stroke="#5c3f98" stroke-width="1.5"/>
+  <text x="1200" y="798" text-anchor="middle" class="code" font-size="24" font-weight="700" fill="#5c3f98" data-proposed="Signal_heat">Signal_heat</text>
+  <rect x="1326" y="756" width="220" height="68" rx="10" fill="#f0ebfb" stroke="#5c3f98" stroke-width="1.5"/>
+  <text x="1436" y="798" text-anchor="middle" class="code" font-size="24" font-weight="700" fill="#5c3f98" data-proposed="Signal_cool">Signal_cool</text>
+  <rect x="1562" y="756" width="220" height="68" rx="10" fill="#f0ebfb" stroke="#5c3f98" stroke-width="1.5"/>
+  <text x="1672" y="798" text-anchor="middle" class="code" font-size="24" font-weight="700" fill="#5c3f98" data-proposed="Signal_dhw">Signal_dhw</text>
+  <rect x="1798" y="756" width="220" height="68" rx="10" fill="#f0ebfb" stroke="#5c3f98" stroke-width="1.5"/>
+  <text x="1908" y="798" text-anchor="middle" class="code" font-size="24" font-weight="700" fill="#5c3f98" data-proposed="Signal_ev">Signal_ev</text>
+  <rect x="2034" y="756" width="220" height="68" rx="10" fill="#f0ebfb" stroke="#5c3f98" stroke-width="1.5"/>
+  <text x="2144" y="798" text-anchor="middle" class="code" font-size="24" font-weight="700" fill="#5c3f98" data-proposed="Signal_batt">Signal_batt</text>
+  <path d="M344 790h35" stroke="#5c3f98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M373 785l9 5 -9 5" stroke="#5c3f98" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M492 824v25" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M486 844l6 7 6 -7" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M728 824v25" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M722 844l6 7 6 -7" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M964 824v25" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M958 844l6 7 6 -7" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1200 824v25" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M1194 844l6 7 6 -7" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1436 824v25" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M1430 844l6 7 6 -7" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1672 824v25" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M1666 844l6 7 6 -7" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1908 824v25" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M1902 844l6 7 6 -7" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M2144 824v25" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <path d="M2138 844l6 7 6 -7" stroke="#5c3f98" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="source-flexgrid">
+  <g transform="translate(83 928) scale(1.07)" color="#697700"><circle r="31" fill="#f1f6b6"/><use xlink:href="#flexgrid" fill="none" stroke="#697700" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="138" y="910" text-anchor="start" font-size="24" font-weight="700" fill="#112f40">Flexibler Bezug</text>
+  <text x="138" y="938.5" text-anchor="start" class="code" font-size="17.5" font-weight="500" fill="#3f5b69" data-sim="VRGrid_total_min_use">VRGrid_total_min_use</text>
+  <text x="138" y="961.5" text-anchor="start" class="code" font-size="17.5" font-weight="500" fill="#3f5b69" data-sim="VRGrid_total_flex_use">VRGrid_total_flex_use</text>
+  <path d="M299 994h65" stroke="#697700" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M353 987l12 7 -12 7" stroke="#697700" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M370 994H2144" stroke="#7c8703" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 8"/>
+  <path d="M423 988l9 6 -9 6" stroke="#7c8703" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="492" y="994" fill="#d5dd27" stroke="#7c8703"/>
+  <text x="492" y="908" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_user">VRGrid_to_user</text>
+  <path d="M659 988l9 6 -9 6" stroke="#7c8703" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="728" y="994" fill="#d5dd27" stroke="#7c8703"/>
+  <text x="728" y="875" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Eh_min">VRGrid_to_Eh_min</text>
+  <text x="728" y="897" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Ec_min">VRGrid_to_Ec_min</text>
+  <text x="728" y="919" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Edhw_min">VRGrid_to_Edhw_min</text>
+  <text x="728" y="941" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Ev_min">VRGrid_to_Ev_min</text>
+  <path d="M895 988l9 6 -9 6" stroke="#7c8703" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="964" y="994" fill="#d5dd27" stroke="#7c8703"/>
+  <text x="964" y="908" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Eev_min">VRGrid_to_Eev_min</text>
+  <path d="M1131 988l9 6 -9 6" stroke="#7c8703" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="1200" y="994" fill="#d5dd27" stroke="#7c8703"/>
+  <text x="1200" y="897" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Eh_flex_1el">VRGrid_to_Eh_flex_1el</text>
+  <text x="1200" y="919" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Eh_flex_3el">VRGrid_to_Eh_flex_3el</text>
+  <path d="M1367 988l9 6 -9 6" stroke="#7c8703" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="1436" y="994" fill="#d5dd27" stroke="#7c8703"/>
+  <text x="1436" y="897" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Ec_flex_1el">VRGrid_to_Ec_flex_1el</text>
+  <text x="1436" y="919" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Ec_flex_3el">VRGrid_to_Ec_flex_3el</text>
+  <path d="M1603 988l9 6 -9 6" stroke="#7c8703" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="1672" y="994" fill="#d5dd27" stroke="#7c8703"/>
+  <text x="1672" y="897" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Edhw1_flex">VRGrid_to_Edhw1_flex</text>
+  <text x="1672" y="919" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Edhw2_flex">VRGrid_to_Edhw2_flex</text>
+  <path d="M1839 988l9 6 -9 6" stroke="#7c8703" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="1908" y="994" fill="#d5dd27" stroke="#7c8703"/>
+  <text x="1908" y="908" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Eev_flex">VRGrid_to_Eev_flex</text>
+  <path d="M2075 988l9 6 -9 6" stroke="#7c8703" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="2144" y="994" fill="#d5dd27" stroke="#7c8703"/>
+  <text x="2144" y="908" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="VRGrid_to_Batt">VRGrid_to_Batt</text>
+  </g>
+  <path d="M374 1017H2262" stroke="#dce6e9" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="source-car">
+  <g transform="translate(83 1083) scale(1.07)" color="#ab6300"><circle r="31" fill="#ffedc7"/><use xlink:href="#car" fill="none" stroke="#ab6300" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="138" y="1065" text-anchor="start" font-size="24" font-weight="700" fill="#112f40">E-Autos</text>
+  <text x="138" y="1105" text-anchor="start" class="code" font-size="17.5" font-weight="500" fill="#3f5b69" data-sim="Eev_discharge_total">Eev_discharge_total</text>
+  <path d="M299 1149h65" stroke="#ab6300" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M353 1142l12 7 -12 7" stroke="#ab6300" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M370 1149H728" stroke="#b67309" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 8"/>
+  <path d="M423 1143l9 6 -9 6" stroke="#b67309" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="492" y="1149" fill="#f2a31b" stroke="#b67309"/>
+  <text x="492" y="1063" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Eev_to_user">Eev_to_user</text>
+  <path d="M659 1143l9 6 -9 6" stroke="#b67309" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="728" y="1149" fill="#f2a31b" stroke="#b67309"/>
+  <text x="728" y="1030" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Eev_to_Eh_min">Eev_to_Eh_min</text>
+  <text x="728" y="1052" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Eev_to_Ec_min">Eev_to_Ec_min</text>
+  <text x="728" y="1074" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Eev_to_Edhw_min">Eev_to_Edhw_min</text>
+  <text x="728" y="1096" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Eev_to_Ev_min">Eev_to_Ev_min</text>
+  </g>
+  <g id="source-tower">
+  <g transform="translate(83 1230) scale(1.07)" color="#972459"><circle r="31" fill="#f7deeb"/><use xlink:href="#tower" fill="none" stroke="#972459" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="138" y="1212" text-anchor="start" font-size="24" font-weight="700" fill="#112f40">Reguläres Netz</text>
+  <text x="138" y="1252" text-anchor="start" class="code" font-size="17.5" font-weight="500" fill="#3f5b69" data-sim="E_grid">E_grid</text>
+  <path d="M299 1296h65" stroke="#972459" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M353 1289l12 7 -12 7" stroke="#972459" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M370 1296H964" stroke="#812452" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 8"/>
+  <path d="M423 1290l9 6 -9 6" stroke="#812452" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="492" y="1296" fill="#a32b64" stroke="#812452"/>
+  <text x="492" y="1210" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Grid_to_user">Grid_to_user</text>
+  <path d="M659 1290l9 6 -9 6" stroke="#812452" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="728" y="1296" fill="#a32b64" stroke="#812452"/>
+  <text x="728" y="1177" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Grid_to_Eh_min">Grid_to_Eh_min</text>
+  <text x="728" y="1199" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Grid_to_Ec_min">Grid_to_Ec_min</text>
+  <text x="728" y="1221" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Grid_to_Edhw_min">Grid_to_Edhw_min</text>
+  <text x="728" y="1243" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Grid_to_Ev_min">Grid_to_Ev_min</text>
+  <path d="M895 1290l9 6 -9 6" stroke="#812452" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use xlink:href="#branch" x="964" y="1296" fill="#a32b64" stroke="#812452"/>
+  <text x="964" y="1210" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Grid_to_Eev_min">Grid_to_Eev_min</text>
+  </g>
+  <g id="realised-charging">
+  <text x="1672" y="1068" text-anchor="middle" font-size="27" font-weight="700" fill="#112f40">Realisierte Ladung aus PV und Netz</text>
+  <rect x="1090" y="1094" width="220" height="82" rx="10" fill="white" stroke="#dfd496" stroke-width="1.3"/>
+  <text x="1200" y="1128.5" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Eh_flex_1el_final">Eh_flex_1el_final</text>
+  <text x="1200" y="1153.5" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Eh_flex_3el_final">Eh_flex_3el_final</text>
+  <rect x="1326" y="1094" width="220" height="82" rx="10" fill="white" stroke="#dfd496" stroke-width="1.3"/>
+  <text x="1436" y="1128.5" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Ec_flex_1el_final">Ec_flex_1el_final</text>
+  <text x="1436" y="1153.5" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Ec_flex_3el_final">Ec_flex_3el_final</text>
+  <rect x="1562" y="1094" width="220" height="82" rx="10" fill="white" stroke="#dfd496" stroke-width="1.3"/>
+  <text x="1672" y="1128.5" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Edhw1_flex_final">Edhw1_flex_final</text>
+  <text x="1672" y="1153.5" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Edhw2_flex_final">Edhw2_flex_final</text>
+  <rect x="1798" y="1094" width="220" height="82" rx="10" fill="white" stroke="#dfd496" stroke-width="1.3"/>
+  <text x="1908" y="1141" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Eev_flex_final">Eev_flex_final</text>
+  <rect x="2034" y="1094" width="220" height="82" rx="10" fill="white" stroke="#dfd496" stroke-width="1.3"/>
+  <text x="2144" y="1141" text-anchor="middle" class="code" font-size="17.5" font-weight="600" fill="#112f40" data-sim="Batt_total_charge">Batt_total_charge</text>
+  <text x="1672" y="1221" text-anchor="middle" font-size="22" font-weight="500" fill="#3f5b69">Eev_flex_final und Batt_total_charge berücksichtigen den jeweiligen Ladewirkungsgrad.</text>
+  <text x="1672" y="1283" text-anchor="middle" class="code" font-size="21" font-weight="600" fill="#112f40">Batt_final_Whm2 = Batt_cap_after_losses − Batt_total_discharge + Batt_total_charge</text>
+  <path d="M1082 248V693M1082 725V750M1082 830V1320" stroke="#b7c8ce" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 8"/>
+  <path d="M2262 442V200Q2262 190 2252 190H384Q374 190 374 200V1310Q374 1320 384 1320H2252Q2262 1320 2262 1310V478" stroke="#9db4be" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+  </g>
+  <g id="notes">
+  <rect x="42" y="1347" width="2220" height="165" rx="14" fill="#f6f3fc" stroke="none" stroke-width="1"/>
+  <text x="72" y="1392" text-anchor="start" font-size="28" font-weight="700" fill="#5c3f98">Fünf Freigaben, eine gemeinsame Leistungsgrenze</text>
+  <text x="72" y="1437" text-anchor="start" font-size="24" font-weight="400" fill="#112f40">Die fünf neuen Freigaben nutzen je ein eigenes Profil oder übernehmen Signal.</text>
+  <text x="72" y="1475" text-anchor="start" font-size="24" font-weight="400" fill="#112f40">Nach Abzug von VRGrid_total_min_use teilen sich die Speicher die Restleistung.</text>
+  <text x="1185" y="1392" text-anchor="start" font-size="28" font-weight="700" fill="#5c3f98">Gesamter Netzbezug nach Zielstunden</text>
+  <text x="1185" y="1437" text-anchor="start" class="code" font-size="23" font-weight="600" fill="#112f40">E_grid + VRGrid_total_min_use + VRGrid_total_flex_use</text>
+  <text x="1185" y="1475" text-anchor="start" font-size="24" font-weight="400" fill="#112f40">Bezug einschließlich E-Autos in die Zielstunden von Signal verschieben.</text>
+  <path d="M1149 1370V1490" stroke="#bacbd1" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="1549" text-anchor="start" font-size="20" font-weight="500" fill="#3f5b69">Haustechnik umfasst Heizung, Kühlung, Warmwasser und Lüftung.  ·  Die Pfeile zeigen mögliche Pfade, keine Mengen.</text>
+  <text x="2260" y="1549" text-anchor="end" font-size="20" font-weight="600" fill="#3f5b69">SIM2-Spalten  ·  1.14.5_dev</text>
+  </g>
+  </svg>
