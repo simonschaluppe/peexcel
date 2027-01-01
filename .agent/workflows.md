@@ -32,6 +32,15 @@ Der Schema-Export ist unabhängig. Ein exportiertes Schema belegt keinen VBA-Sta
 3. `data/schemas/<Version>/` enthält u. a. IN, OUT, SIM (aus SIM2), Charttabellen und `AUDIT.json`. `src/pexl/schema/generated/` enthält `excel_*`, `timeseries_*`, `reports_*` und `src/pexl/schema/generated/data/<normalisierte_Version>/`. Generatoren korrigieren, generierte Dateien nicht einzeln pflegen.
 4. `pexl schema-diff <alt> <neu>` gezielt filtern. Einheiten, `CHART_metadata` und Presetwerte separat prüfen, siehe `TABLE_KEYS` und `DEFAULT_COMPARE_COLS` in `src/pexl/validate/schema.py`. Beim bewussten Wechsel alle drei Importe in `src/pexl/schema/current.py` zusammen prüfen und in neuem Python-Prozess testen. `create` schaltet sie nicht um. Der Ordner `data/schemas/current` bestimmt die aktive Version nicht.
 
+## Variablen prüfen
+
+Vor einer Umbenennung aus der Repository-Wurzel `pexl impact PV_profile_name` ausführen. Der Befehl nutzt das aktive Schema aus `src/pexl/schema/current.py`, den zugehörigen Preset-Export, den [VBA-Auszug](#vba-auszug) und Python unter `src/pexl`. Die Offline-Prüfung benötigt `openpyxl` aus dem Extra `analysis` oder `batch`. Sie schreibt keine Dateien ins Projekt.
+
+- `pexl impact PV_profile_name --dev` ergänzt die tatsächlichen Zellziele, IN[STAGE], OUT[Live], SIM und referenzierte Hilfsspalten. Dazu öffnet der Befehl unter Windows mit Excel und dem Extra `batch` eine temporäre schreibgeschützte Kopie der gespeicherten DEV. Makros, Ereignisse und Linkupdates sind deaktiviert. Die Prüfung benötigt keinen Zugriff auf das VBA-Projekt.
+- `--json` liefert alle gefundenen Ziele mit je einem kürzesten Pfad, Fundstellen und Grenzen. In Python liefert `from pexl.validate.impact import analyze_impact` mit `analyze_impact("PV_profile_name", dev=True)` dieselben Daten. Die Textansicht zeigt eine Auswahl. Direkte Namensverweise und indirekte Rechenfolgen getrennt bewerten. Generierte Bindings über den [Schema-Ablauf](#schema) aktualisieren.
+- Der Graph zeigt mögliche Abhängigkeiten über Namen und strukturierte Tabellenverweise, auch in bedingten Formelzweigen. SIM und OUT sind getrennte Größen. Der Offline-Lauf endet im PV-Beispiel bei `IN[PV_id]`. Erst die Mappe ergänzt den Weg über `pv_profiles[Selected]` und `SIM[PV_yield]` bis `OUT[PEI_sub_PV]`. Für stündliche Tabellen zählt die erste Formel. Der DEV-Lauf vergleicht zusätzlich die Zeilenmuster der ausgewiesenen Einstiegsspalten.
+- VBA-, Python- und Menübandtreffer sind Prüfhinweise. Dynamische Aufrufe, lokale Zelladressen, unbenannte Zeilen und nicht exportierte Daten können weitere Abhängigkeiten enthalten. Hinweise unter `unresolved` beziehen sich auf den gesamten analysierten Bestand. Bei fehlenden Quellen, veraltetem VBA-Auszug oder unterschiedlichen Schemaständen zuerst den Stand klären.
+
 ## Migration
 
 [Projektmigration](../website/migration.qmd) und Schemavergleich sind getrennte Vorgänge. Alte XLSB behalten, ausgewählte Varianten als XLSX exportieren, in neuer Mappe importieren. PV-Profile separat zuordnen, Wetter, Importprotokoll und Eingaben prüfen, neu rechnen und vergleichen. Keine Berechnungsblätter übertragen.

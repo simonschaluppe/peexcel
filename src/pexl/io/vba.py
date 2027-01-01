@@ -1,6 +1,7 @@
 """Searchable, one-way VBA snapshots. Checking an existing tree needs only Python."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hashlib
 from pathlib import Path
 import re
@@ -171,16 +172,14 @@ def _read_copy(copy: Path):
         return adapter.read_vba()
 
 
-def export_vba(workbook: str | Path, *, output_dir: str | Path) -> Path:
-    """Export a saved PEExcel XLSB via a disposable copy. Return the Markdown index."""
+@contextmanager
+def inspection_copy(workbook: str | Path):
+    """Share the checked, disposable XLSB copy between read-only Excel inspections."""
     source = Path(workbook).resolve(strict=True)
-    target = Path(output_dir).absolute()
-    if source.suffix.lower() != ".xlsb" or target.is_symlink() or target.resolve() != target:
-        raise ValueError("Expected an XLSB file and a regular output directory")
-    if target.exists() and any(target.iterdir()):
-        _snapshot_hash(target)
+    if source.suffix.lower() != ".xlsb":
+        raise ValueError("Expected an XLSB file")
     digest = _sha(source)
-    with tempfile.TemporaryDirectory(prefix="pexl-vba-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="pexl-inspect-") as tmp:
         copy = Path(tmp) / "DEV_KI.xlsb"
         shutil.copyfile(source, copy)
         if _sha(copy) != digest:
@@ -189,12 +188,28 @@ def export_vba(workbook: str | Path, *, output_dir: str | Path) -> Path:
             with zipfile.ZipFile(copy) as archive:
                 if any(n.lower().startswith("xl/macrosheets/") for n in archive.namelist()):
                     raise ValueError("XLM macro sheets are not supported")
+        except zipfile.BadZipFile as exc:
+            raise ValueError("Expected a PEExcel workbook with customUI14.xml") from exc
+        yield copy, digest
+        if _sha(copy) != digest or _sha(source) != digest:
+            raise RuntimeError("Workbook changed during inspection")
+
+
+def export_vba(workbook: str | Path, *, output_dir: str | Path) -> Path:
+    """Export a saved PEExcel XLSB via a disposable copy. Return the Markdown index."""
+    source = Path(workbook).resolve(strict=True)
+    target = Path(output_dir).absolute()
+    if target.is_symlink() or target.resolve() != target:
+        raise ValueError("Expected a regular output directory")
+    if target.exists() and any(target.iterdir()):
+        _snapshot_hash(target)
+    with inspection_copy(source) as (copy, digest):
+        try:
+            with zipfile.ZipFile(copy) as archive:
                 ribbon = archive.read(f"customUI/{_RIBBON}").decode("utf-8-sig").replace("\r\n", "\n")
-        except (zipfile.BadZipFile, KeyError) as exc:
+        except KeyError as exc:
             raise ValueError("Expected a PEExcel workbook with customUI14.xml") from exc
         modules, actions = _read_copy(copy)
-        if _sha(copy) != digest:
-            raise RuntimeError("Inspection copy changed during extraction")
         files = _render(modules, actions, ribbon, digest)
 
     target.parent.mkdir(parents=True, exist_ok=True)

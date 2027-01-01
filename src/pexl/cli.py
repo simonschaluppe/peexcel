@@ -43,6 +43,11 @@ def main() -> None:
     p_vba.add_argument("--check", action="store_true", help="Check workbook and snapshot without Excel.")
     p_vba.add_argument("--output-dir", type=Path, default=Path("excel/vba"))
 
+    p_impact = sub.add_parser("impact", help="Trace a variable through the active schema and repository.")
+    p_impact.add_argument("variable", help="Exact var_name, case-insensitive.")
+    p_impact.add_argument("--dev", action="store_true", help="Inspect a read-only copy of DEV in Excel.")
+    p_impact.add_argument("--json", action="store_true", help="Print all paths and source locations as JSON.")
+
     p_create = sub.add_parser(
         "create-schema",
         help="Generate and validate schema bindings.",
@@ -80,6 +85,22 @@ def main() -> None:
     )
 
     args = parser.parse_args()
+
+    if args.cmd == "impact":
+        import json
+        import sys
+
+        try:
+            from pexl.validate.impact import analyze_impact, format_impact
+
+            report = analyze_impact(args.variable, dev=args.dev)
+        except (ImportError, OSError, RuntimeError, ValueError) as exc:
+            parser.exit(1, f"Impact analysis failed: {exc}\n")
+        # Sheet names can contain emoji on Windows, even with redirected stdout.
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
+        print(json.dumps(report, ensure_ascii=False, indent=2) if args.json else format_impact(report))
+        return
 
     if args.cmd == "export-vba":
         from pexl.io.vba import check_vba, export_vba
