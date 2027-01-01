@@ -408,10 +408,13 @@ def test_adapter_restores_external_formulas_and_does_not_save_or_close_user_book
     body = SimpleNamespace(Formula=None, ClearContents=lambda: None)
     adapter.scen = SimpleNamespace(ListRows=lambda i: SimpleNamespace(Range=body))
     adapter._restore = (2, (('=A1', 'original'),), True)
-    adapter.book = SimpleNamespace(Close=lambda **kwargs: pytest.fail('closed user workbook'))
+    book = SimpleNamespace(ReadOnly=False, ForceFullCalculation=False,
+                           Close=lambda **kwargs: pytest.fail('closed user workbook'))
+    adapter.book = book
     adapter.app = SimpleNamespace(Quit=lambda: pytest.fail('quit user Excel'))
     adapter.__exit__(RuntimeError, RuntimeError('failed run'), None)
     assert body.Formula == (('=A1', 'original'),)
+    assert not book.ForceFullCalculation
 
 
 @pytest.mark.parametrize('notebook', ['notebooks/howto_batch_simulate.ipynb', 'website/tutorial_batch.ipynb'])
@@ -713,19 +716,121 @@ def test_adapter_cleanup_preserves_primary_error_and_attempts_owned_close():
     adapter.scen = SimpleNamespace(DataBodyRange=SimpleNamespace(ClearContents=lambda: (_ for _ in ()).throw(ValueError('restore failed'))))
     calls = []
     adapter.own_app = adapter.own_book = True
-    adapter.book = SimpleNamespace(Close=lambda **k: calls.append('close'))
+    adapter.book = SimpleNamespace(ReadOnly=False, Close=lambda **k: calls.append('close'))
     adapter.app = SimpleNamespace(Quit=lambda: calls.append('quit'))
     adapter.__exit__(KeyboardInterrupt, KeyboardInterrupt(), None)
     assert calls == ['close', 'quit']
+
+
+@pytest.mark.parametrize("read_only,book_read_only", [(False, False), (True, True), (False, True)])
+def test_adapter_close_switch_is_only_for_owned_writable_books(read_only, book_read_only):
+    adapter = PEExcelAdapter("dummy.xlsb", read_only=read_only)
+    calls = []
+
+    def close(*, SaveChanges):
+        assert SaveChanges is False
+        calls.append(("close", book.ForceFullCalculation))
+
+    book = SimpleNamespace(ReadOnly=book_read_only, ForceFullCalculation=False, Close=close)
+    adapter.own_app = adapter.own_book = True
+    adapter.book = book
+    adapter.app = SimpleNamespace(Quit=lambda: calls.append("quit"))
+    adapter.__exit__(None, None, None)
+    assert calls == [("close", not book_read_only), "quit"]
+
+
+def test_adapter_close_still_runs_when_switch_fails():
+    adapter = PEExcelAdapter("dummy.xlsb")
+    calls = []
+
+    class Book:
+        ReadOnly = False
+
+        @property
+        def ForceFullCalculation(self):
+            return False
+
+        @ForceFullCalculation.setter
+        def ForceFullCalculation(self, value):
+            raise RuntimeError("switch failed")
+
+        def Close(self, *, SaveChanges):
+            calls.append(("close", SaveChanges))
+
+    adapter.own_app = adapter.own_book = True
+    adapter.book = Book()
+    adapter.app = SimpleNamespace(Quit=lambda: calls.append("quit"))
+    with pytest.raises(RuntimeError, match="switch failed"):
+        adapter.__exit__(None, None, None)
+    assert calls == [("close", False), "quit"]
+
+
+@pytest.mark.parametrize("timeout", [False, True])
+def test_adapter_checks_process_after_releasing_excel(monkeypatch, timeout):
+    import sys
+    adapter = PEExcelAdapter("dummy.xlsb")
+    calls = []
+    handle = SimpleNamespace(Close=lambda: calls.append("release"))
+
+    def wait(process, ms):
+        assert process is handle and 0 < ms < 60_000
+        assert adapter.book is adapter.app is None and "scen" not in adapter.__dict__
+        calls.append("wait")
+        return 258 if timeout else 0
+
+    monkeypatch.setitem(sys.modules, "win32event", SimpleNamespace(
+        WaitForSingleObject=wait, WAIT_OBJECT_0=0))
+    adapter.own_app = adapter.own_book = True
+    adapter.pid = 123
+    adapter.scen = object()
+    adapter._process_handle = handle
+    adapter.book = SimpleNamespace(ReadOnly=False, Close=lambda **kw: calls.append("close"))
+    adapter.app = SimpleNamespace(Quit=lambda: calls.append("quit"))
+    if timeout:
+        with pytest.raises(TimeoutError, match="PID 123"):
+            adapter.__exit__(None, None, None)
+    else:
+        adapter.__exit__(None, None, None)
+    assert calls == ["close", "quit", "wait", "release"]
+    assert adapter._process_handle is None
+
+
+def test_adapter_shutdown_warning_only_logs_and_is_disarmed(monkeypatch, caplog):
+    from pexl.io import excel_com
+    calls = []
+
+    class WarningTimer:
+        def __init__(self, delay, callback, args):
+            assert delay == 60
+            self.warn = lambda: callback(*args)
+
+        def start(self):
+            calls.append("start")
+            self.warn()
+
+        def cancel(self):
+            calls.append("cancel")
+
+    monkeypatch.setattr(excel_com, "Timer", WarningTimer)
+    adapter = PEExcelAdapter("dummy.xlsb")
+    adapter.pid = 123
+    adapter.own_app = True
+    adapter.app = SimpleNamespace(Quit=lambda: calls.append("quit"))
+    adapter.__exit__(None, None, None)
+    assert calls == ["start", "quit", "cancel"]
+    assert "shutdown still pending after 60s (owned PID 123)" in caplog.text
 
 
 def test_adapter_uncertain_cleanup_does_not_touch_running_excel():
     adapter = PEExcelAdapter('dummy.xlsb')
     adapter.own_app = adapter.own_book = True
     adapter._uncertain = True
-    adapter.book = SimpleNamespace(Close=lambda **k: pytest.fail('closed uncertain macro'))
+    book = SimpleNamespace(ReadOnly=False, ForceFullCalculation=False,
+                           Close=lambda **k: pytest.fail('closed uncertain macro'))
+    adapter.book = book
     adapter.app = SimpleNamespace(Quit=lambda: pytest.fail('quit uncertain macro'))
     adapter.__exit__(None, None, None)
+    assert not book.ForceFullCalculation
 
 
 def test_adapter_reconnects_only_after_owned_process_exit(monkeypatch):

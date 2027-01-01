@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from functools import cached_property
 import logging
 import sys
+from threading import Timer
 from time import monotonic, sleep
 from typing import Callable, TypeVar
 
@@ -29,6 +30,8 @@ from ._project_tables import load_scenario_values
 
 logger = logging.getLogger(__name__)
 _T = TypeVar("_T")
+_CLOSE_WARNING_SECONDS = 60
+_EXIT_WAIT_MS = 15_000
 
 
 class _ScenarioFailure(RuntimeError):
@@ -434,6 +437,17 @@ class PEExcelAdapter:
             raise ValueError(f"Empty {value_column} result column")
         return frame
 
+    def _prepare_close(self) -> None:
+        # #419: closing after a calculation can take minutes. Switch only at
+        # teardown because the switch itself can mark the workbook dirty.
+        if not self.book.ReadOnly:
+            self.book.ForceFullCalculation = True
+
+    def _wait_for_exit(self) -> None:
+        import win32event
+        if win32event.WaitForSingleObject(self._process_handle, _EXIT_WAIT_MS) != win32event.WAIT_OBJECT_0:
+            raise TimeoutError(f"Excel PID {self.pid} still running after Quit and COM release")
+
     def __exit__(self, exc_type, exc, tb) -> None:
         """Restore configuration and close only owned resources, preserving errors."""
         errors = []
@@ -459,25 +473,45 @@ class PEExcelAdapter:
         # call Close/Quit and risk another synchronous block. Report the PID.
         # A read-only session never executes macros. Quit its private instance
         # even after a COM error while opening the inspection copy.
+        quitting = False
+        warning = None
         if self._uncertain and self.app is not None and not self.read_only:
             logger.warning("Excel execution state uncertain; inspect PID %s manually; workbook not restored/closed", self.pid)
         else:
             attempt("restore SCEN", restore)
+            quitting = self.own_app and self.app is not None
+            if quitting:
+                started = monotonic()
+                # The timer only logs. COM stays on its owning thread.
+                warning = Timer(_CLOSE_WARNING_SECONDS, logger.warning,
+                                args=("Excel shutdown still pending after %ds (owned PID %s)",
+                                      _CLOSE_WARNING_SECONDS, self.pid))
+                warning.daemon = True
+                attempt("start Excel shutdown warning", warning.start)
             if self.own_book and self.book is not None:
+                if quitting and not self.read_only:
+                    attempt("prepare owned workbook for close", self._prepare_close)
+                logger.info("Closing owned workbook without saving (PID %s)", self.pid)
                 attempt("close owned workbook", lambda: self.book.Close(SaveChanges=False))
-            if self.own_app and self.app is not None:
-                attempt("quit owned Excel", self.app.Quit)
+            if quitting:
+                logger.info("Quitting owned Excel (PID %s)", self.pid)
+                attempt("quit owned Excel", lambda: self.app.Quit())
         for name in ("scen", "inputs", "outputs", "_control_formulas"):
             self.__dict__.pop(name, None)
         self._restore = None
         self.book = self.app = None
-        if self._process_handle is not None:
-            attempt("release process handle", self._process_handle.Close)
-            self._process_handle = None
         if self._initialized:
             import pythoncom
             attempt("uninitialize COM", pythoncom.CoUninitialize)
             self._initialized = False
+        if self._process_handle is not None:
+            if quitting:
+                attempt("confirm owned Excel exit", self._wait_for_exit)
+            attempt("release process handle", self._process_handle.Close)
+            self._process_handle = None
+        if warning is not None:
+            warning.cancel()
+            logger.info("Excel shutdown took %.1fs (owned PID %s)", monotonic() - started, self.pid)
         if errors:
             if exc_type is None:
                 raise errors[0]

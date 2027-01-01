@@ -96,6 +96,23 @@ Cache-Proxies werden verworfen. Ein noch laufender Prozess mit unklarem Makrosta
 wird nicht ersetzt, verändert oder beendet. Die PID wird zur Prüfung protokolliert.
 Fremde Excel-Instanzen werden nie geschlossen; kein Kill nach Prozessname.
 
+Nach einer Neuberechnung kann Excel beim Schließen minutenlang blockieren
+([#419](https://github.com/simonschaluppe/peexcel/issues/419)). Der Adapter
+setzt bei einer eigenen schreibbaren Mappe in der eigenen Instanz nach der
+SCEN-Wiederherstellung unmittelbar vor dem Schließen `ForceFullCalculation`
+auf `True`. Die Einstellung kann die Mappe als geändert markieren. Deshalb
+folgt direkt `Close(SaveChanges=False)`. Der Adapter speichert weder Ergebnisse
+noch den Schalter in der Arbeitsmappe. Für die Ergebnisdateien gilt weiterhin
+der separate Batch-Export. Reine VBA-Inspektion und angehängte Mappen
+bleiben von der Umschaltung ausgenommen.
+
+Nach 60 Sekunden warnt das Log bei laufender Bereinigung der eigenen Instanz.
+Nach `Quit()` und Freigabe der COM-Referenzen prüft der Adapter mit dem
+vorhandenen Prozesshandle bis zu 15 Sekunden, ob Excel wirklich beendet ist.
+Ein ausbleibendes Prozessende wird als Fehler mit PID gemeldet. Die Warnung
+unterbricht keinen blockierten COM-Aufruf. Bei unklarem Makrostatus bleibt
+die Instanz zur manuellen Prüfung offen.
+
 ## Logging, Fehler und Unterbrechung
 
 Automatische INFO-Ausgabe in Notebook und Terminal sowie appendendes `batch.log`.
@@ -167,8 +184,8 @@ allgemeiner Fehler. Fachliche Plausibilitätsgrenzen bleiben modellabhängig.
 
 Python und Excel laufen lokal in der interaktiven Windows-Sitzung des
 Simulationsrechners; RDP dient zur Bedienung. Hängende VBA-Aufrufe benötigen
-manuelle Prüfung. Prozessüberwachung/harte Timeouts und CLI-Erweiterung sind
-nicht Bestandteil dieser Implementierung.
+manuelle Prüfung. Ein harter Zeitabbruch für synchrone Aufrufe würde eine
+separate Prozessüberwachung erfordern.
 
 `notebooks/howto_batch_simulate.ipynb` ist das ausführbare How-to; das bestehende
 `website/tutorial_batch.ipynb` bleibt synchron. Tests verwenden die echten
