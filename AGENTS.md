@@ -2,6 +2,14 @@
 
 Gilt im gesamten Repository. Fachliche Korrektheit geht vor Tokenersparnis.
 
+## Beim Chatstart die Arbeitsumgebung prüfen
+
+Beim ersten Auftrag jedes Chats und nach einem Umgebungswechsel anhand der Sitzungshinweise klären, ob der Chat in ChatGPT (Work) oder in der Codex-Ansicht läuft. Ist der Modus unklar, offenlassen. Maßgeblich sind die tatsächlichen Rechte.
+
+- Bei Repository-Arbeit zuerst lokal und ohne Änderungen Projektpfad, Branch und Stand prüfen (`git rev-parse --show-toplevel`, `git status --short --branch`, `git rev-parse --short HEAD`). Schreibzugriff auf Dateien und Git-Metadaten (`.git`) sowie den Netzwerkzugriff fürs Pushen getrennt beurteilen. Keine Test-Commits.
+- Bei eingeschränktem oder unklarem lokalem Git-Zugriff für Entwicklungsarbeiten gleich zu Beginn **vor der ersten Änderung** kurz auf die Folgen hinweisen und einen lokalen Codex-Chat im selben Projekt empfehlen. Ein Commit direkt auf GitHub lässt den lokalen Branch zurück. Einen solchen Wechsel des Arbeitswegs vorab ansprechen.
+- Bei passender Umgebung oder reiner Analyse ohne Einschränkung für den Auftrag keine routinemäßige Statusmeldung. Wird Git erst später relevant, die Prüfung vor dem betreffenden Schritt nachholen.
+
 ## Einstieg pro Auftrag
 
 1. Auftrag, Zielversion und vorhandene Änderungen prüfen. Nur passende Zeilen der [Context Map](.agent/context-map.md) laden, z. B. `rg '^Ab Repository|^\| (Aufgabe|Presets)' .agent/context-map.md`. Für Fachfragen gezielt nach Thermik, HVAC oder Flexibilität suchen. In PowerShell z. B. `Select-String -Path .agent/context-map.md -Encoding utf8 -Pattern '^Ab Repository|^\| (Aufgabe|Thermik)'`.
