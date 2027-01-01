@@ -1,7 +1,7 @@
-<!-- pexl-vba-1 c95cd6830f93ef97c376791b9b67e0f5ea028736be8567be1b4127bfa3dbd865 d366df050ea1c65cb4bd94f2c93192bce57f0e1365673b58e6b216d59309ece4 -->
+<!-- pexl-vba-1 221c8fa5d550cabdf84e1f66b6d1f06cfcb9d2a6ff2931d0f9310a6bd7f01ad9 bd0a61fabf9c375337976cd9b073ccd19b0370cb6ed531277f971d5ea3e9c78b -->
 # VBA der Entwicklungsmappe
 
-SHA-256 der gespeicherten XLSB `c95cd6830f93ef97c376791b9b67e0f5ea028736be8567be1b4127bfa3dbd865`
+SHA-256 der gespeicherten XLSB `221c8fa5d550cabdf84e1f66b6d1f06cfcb9d2a6ff2931d0f9310a6bd7f01ad9`
 
 Generierte Suchhilfe. Sichtbarer VBA-Text mit Zeilennummern ab 1 und maskierten sensiblen Werten. Änderungen an der Quelle vornehmen. Kein Reimport.
 
@@ -48,7 +48,7 @@ Generierte Suchhilfe. Sichtbarer VBA-Text mit Zeilennummern ab 1 und maskierten 
 | [i10_Flexibility](i10_Flexibility.vba) | Dokument | 🔋 | 12 | 1 |
 | [i11_LCA_New](i11_LCA_New.vba) | Dokument | THG | 17 | 1 |
 | [i_compare](i_compare.vba) | Modul |  | 142 | 3 |
-| [i_UIRibbon](i_UIRibbon.vba) | Modul |  | 1588 | 89 |
+| [i_UIRibbon](i_UIRibbon.vba) | Modul |  | 1595 | 89 |
 | [mod_ScenarioSelection](mod_ScenarioSelection.vba) | Modul |  | 67 | 1 |
 | [o_Dashboard](o_Dashboard.vba) | Dokument | 📈 | 5 | 1 |
 | [o_Declaration](o_Declaration.vba) | Dokument | 🏆Deklaration | 24 | 1 |
@@ -84,7 +84,7 @@ Generierte Suchhilfe. Sichtbarer VBA-Text mit Zeilennummern ab 1 und maskierten 
 | Tabelle7 | Dokument | Settings | 0 | 0 |
 | Tabelle8 | Dokument | var2 | 0 | 0 |
 | Tabelle9 | Dokument | Wetter | 0 | 0 |
-| [ThisWorkbook](ThisWorkbook.vba) | Dokument |  | 16 | 2 |
+| [ThisWorkbook](ThisWorkbook.vba) | Dokument |  | 30 | 3 |
 | [z_Performance](z_Performance.vba) | Modul |  | 159 | 7 |
 | [z_Simulate](z_Simulate.vba) | Modul |  | 48 | 2 |
 
@@ -97,43 +97,43 @@ Zuordnung nach Namen. Mehrere Treffer und offene Ziele im Aufrufkontext prüfen.
 | Ribbon |  | onLoad | captureRibbonUI | [i_UIRibbon:24](i_UIRibbon.vba#L24) |
 | gotoDirektInput | Input | onAction | call_Goto_start | [i_UIRibbon:351](i_UIRibbon.vba#L351) |
 | sheetQuartier |  | onAction | call_Goto_district | [i_UIRibbon:356](i_UIRibbon.vba#L356) |
-| dynGeometry |  | getContent | GetMenu_Geometry | [i_UIRibbon:761](i_UIRibbon.vba#L761) |
-| dynRenovation |  | getContent | GetMenu_Renovation | [i_UIRibbon:765](i_UIRibbon.vba#L765) |
+| dynGeometry |  | getContent | GetMenu_Geometry | [i_UIRibbon:768](i_UIRibbon.vba#L768) |
+| dynRenovation |  | getContent | GetMenu_Renovation | [i_UIRibbon:772](i_UIRibbon.vba#L772) |
 | sheetWeather |  | onAction | call_Goto_weather | [i_UIRibbon:360](i_UIRibbon.vba#L360) |
-| dynWeatherDataset |  | getContent | GetMenu_WeatherDataset | [i_UIRibbon:769](i_UIRibbon.vba#L769) |
+| dynWeatherDataset |  | getContent | GetMenu_WeatherDataset | [i_UIRibbon:776](i_UIRibbon.vba#L776) |
 | sheetBauphysik |  | onAction | call_Goto_hull | [i_UIRibbon:364](i_UIRibbon.vba#L364) |
-| dynHullQuality |  | getContent | GetMenu_HullQuality | [i_UIRibbon:773](i_UIRibbon.vba#L773) |
-| dynAirTightness |  | getContent | GetMenu_AirTightness | [i_UIRibbon:777](i_UIRibbon.vba#L777) |
-| dynShadingGeometry |  | getContent | GetMenu_ShadingGeometry | [i_UIRibbon:781](i_UIRibbon.vba#L781) |
-| dynMobileShading |  | getContent | GetMenu_MobileShading | [i_UIRibbon:785](i_UIRibbon.vba#L785) |
-| dynBuildingMass |  | getContent | GetMenu_BuildingMass | [i_UIRibbon:789](i_UIRibbon.vba#L789) |
+| dynHullQuality |  | getContent | GetMenu_HullQuality | [i_UIRibbon:780](i_UIRibbon.vba#L780) |
+| dynAirTightness |  | getContent | GetMenu_AirTightness | [i_UIRibbon:784](i_UIRibbon.vba#L784) |
+| dynShadingGeometry |  | getContent | GetMenu_ShadingGeometry | [i_UIRibbon:788](i_UIRibbon.vba#L788) |
+| dynMobileShading |  | getContent | GetMenu_MobileShading | [i_UIRibbon:792](i_UIRibbon.vba#L792) |
+| dynBuildingMass |  | getContent | GetMenu_BuildingMass | [i_UIRibbon:796](i_UIRibbon.vba#L796) |
 | sheetHeating |  | onAction | call_Goto_heating | [i_UIRibbon:368](i_UIRibbon.vba#L368) |
-| dynHeatingSystem |  | getContent | GetMenu_HeatingSystem | [i_UIRibbon:793](i_UIRibbon.vba#L793) |
-| dynEmissionSystem |  | getContent | GetMenu_EmissionSystem | [i_UIRibbon:797](i_UIRibbon.vba#L797) |
+| dynHeatingSystem |  | getContent | GetMenu_HeatingSystem | [i_UIRibbon:800](i_UIRibbon.vba#L800) |
+| dynEmissionSystem |  | getContent | GetMenu_EmissionSystem | [i_UIRibbon:804](i_UIRibbon.vba#L804) |
 | sheetCooling |  | onAction | call_Goto_cooling | [i_UIRibbon:372](i_UIRibbon.vba#L372) |
-| dynCooledUsages |  | getContent | GetMenu_CooledUsages | [i_UIRibbon:801](i_UIRibbon.vba#L801) |
-| dynCoolingSystem |  | getContent | GetMenu_CoolingSystem | [i_UIRibbon:805](i_UIRibbon.vba#L805) |
+| dynCooledUsages |  | getContent | GetMenu_CooledUsages | [i_UIRibbon:808](i_UIRibbon.vba#L808) |
+| dynCoolingSystem |  | getContent | GetMenu_CoolingSystem | [i_UIRibbon:812](i_UIRibbon.vba#L812) |
 | sheetDHW |  | onAction | call_Goto_dhw | [i_UIRibbon:380](i_UIRibbon.vba#L380) |
-| dynDHW |  | getContent | GetMenu_DHW | [i_UIRibbon:809](i_UIRibbon.vba#L809) |
+| dynDHW |  | getContent | GetMenu_DHW | [i_UIRibbon:816](i_UIRibbon.vba#L816) |
 | sheetVentilation |  | onAction | call_Goto_ventilation | [i_UIRibbon:376](i_UIRibbon.vba#L376) |
-| dynDistrictVentilation |  | getContent | GetMenu_DistrictVentilation | [i_UIRibbon:813](i_UIRibbon.vba#L813) |
-| dynMechanicalVentilation |  | getContent | GetMenu_MechanicalVentilation | [i_UIRibbon:817](i_UIRibbon.vba#L817) |
-| dynWindowVentilation |  | getContent | GetMenu_WindowVentilation | [i_UIRibbon:821](i_UIRibbon.vba#L821) |
+| dynDistrictVentilation |  | getContent | GetMenu_DistrictVentilation | [i_UIRibbon:820](i_UIRibbon.vba#L820) |
+| dynMechanicalVentilation |  | getContent | GetMenu_MechanicalVentilation | [i_UIRibbon:824](i_UIRibbon.vba#L824) |
+| dynWindowVentilation |  | getContent | GetMenu_WindowVentilation | [i_UIRibbon:828](i_UIRibbon.vba#L828) |
 | sheetPV |  | onAction | call_Goto_pv | [i_UIRibbon:384](i_UIRibbon.vba#L384) |
-| dynLocalRenewables |  | getContent | GetMenu_LocalRenewables | [i_UIRibbon:825](i_UIRibbon.vba#L825) |
-| dynPVProfiles |  | getContent | GetMenu_PVProfiles | [i_UIRibbon:829](i_UIRibbon.vba#L829) |
+| dynLocalRenewables |  | getContent | GetMenu_LocalRenewables | [i_UIRibbon:832](i_UIRibbon.vba#L832) |
+| dynPVProfiles |  | getContent | GetMenu_PVProfiles | [i_UIRibbon:836](i_UIRibbon.vba#L836) |
 | sheetFlex |  | onAction | call_Goto_flex | [i_UIRibbon:388](i_UIRibbon.vba#L388) |
-| dynFlexibilityType |  | getContent | GetMenu_FlexibilityType | [i_UIRibbon:833](i_UIRibbon.vba#L833) |
-| dynThermalMassFlex |  | getContent | GetMenu_ThermalMassFlex | [i_UIRibbon:837](i_UIRibbon.vba#L837) |
-| dynBatteryStorage |  | getContent | GetMenu_BatteryStorage | [i_UIRibbon:841](i_UIRibbon.vba#L841) |
-| dynDHWBufferFlex |  | getContent | GetMenu_DHWBufferFlex | [i_UIRibbon:845](i_UIRibbon.vba#L845) |
+| dynFlexibilityType |  | getContent | GetMenu_FlexibilityType | [i_UIRibbon:840](i_UIRibbon.vba#L840) |
+| dynThermalMassFlex |  | getContent | GetMenu_ThermalMassFlex | [i_UIRibbon:844](i_UIRibbon.vba#L844) |
+| dynBatteryStorage |  | getContent | GetMenu_BatteryStorage | [i_UIRibbon:848](i_UIRibbon.vba#L848) |
+| dynDHWBufferFlex |  | getContent | GetMenu_DHWBufferFlex | [i_UIRibbon:852](i_UIRibbon.vba#L852) |
 | sheetMobility |  | onAction | call_Goto_mobility | [i_UIRibbon:392](i_UIRibbon.vba#L392) |
-| dynMobilityRegion |  | getContent | GetMenu_MobilityRegion | [i_UIRibbon:849](i_UIRibbon.vba#L849) |
-| dynBidirectionalCharging |  | getContent | GetMenu_BidirectionalCharging | [i_UIRibbon:853](i_UIRibbon.vba#L853) |
+| dynMobilityRegion |  | getContent | GetMenu_MobilityRegion | [i_UIRibbon:856](i_UIRibbon.vba#L856) |
+| dynBidirectionalCharging |  | getContent | GetMenu_BidirectionalCharging | [i_UIRibbon:860](i_UIRibbon.vba#L860) |
 | sheetGHG |  | onAction | call_Goto_emissions | [i_UIRibbon:396](i_UIRibbon.vba#L396) |
-| dynGHGBuildingMass |  | getContent | GetMenu_GHGBuildingMass | [i_UIRibbon:857](i_UIRibbon.vba#L857) |
+| dynGHGBuildingMass |  | getContent | GetMenu_GHGBuildingMass | [i_UIRibbon:864](i_UIRibbon.vba#L864) |
 | sheetUsage |  | onAction | call_Goto_usage | [i_UIRibbon:400](i_UIRibbon.vba#L400) |
-| dynUsageParameters |  | getContent | GetMenu_UsageParameters | [i_UIRibbon:861](i_UIRibbon.vba#L861) |
+| dynUsageParameters |  | getContent | GetMenu_UsageParameters | [i_UIRibbon:868](i_UIRibbon.vba#L868) |
 | saveNewVariant | save_new | onAction | OnScenarioAction | [i_UIRibbon:124](i_UIRibbon.vba#L124) |
 | createBaseComparison | base_comparison | onAction | OnScenarioAction | [i_UIRibbon:124](i_UIRibbon.vba#L124) |
 | ProjectNameLabel |  | getLabel | GetProjectName | [i_UIRibbon:410](i_UIRibbon.vba#L410) |
@@ -150,33 +150,33 @@ Zuordnung nach Namen. Mehrere Treffer und offene Ziele im Aufrufkontext prüfen.
 | exportVariants | export | onAction | OnScenarioAction | [i_UIRibbon:124](i_UIRibbon.vba#L124) |
 | importProject | import | onAction | OnScenarioAction | [i_UIRibbon:124](i_UIRibbon.vba#L124) |
 | PEQStatusButton | peq | getLabel | GetPEQStatus | [i_UIRibbon:520](i_UIRibbon.vba#L520) |
-| PEQStatusButton | peq | onAction | OnProofAction | [i_UIRibbon:681](i_UIRibbon.vba#L681) |
+| PEQStatusButton | peq | onAction | OnProofAction | [i_UIRibbon:688](i_UIRibbon.vba#L688) |
 | PEQMStatusButton | peqm | getLabel | GetPEQMStatus | [i_UIRibbon:527](i_UIRibbon.vba#L527) |
-| PEQMStatusButton | peqm | onAction | OnProofAction | [i_UIRibbon:681](i_UIRibbon.vba#L681) |
+| PEQMStatusButton | peqm | onAction | OnProofAction | [i_UIRibbon:688](i_UIRibbon.vba#L688) |
 | KNPEQStatusButton | knpeq | getLabel | GetKNPEQStatus | [i_UIRibbon:534](i_UIRibbon.vba#L534) |
-| KNPEQStatusButton | knpeq | onAction | OnProofAction | [i_UIRibbon:681](i_UIRibbon.vba#L681) |
+| KNPEQStatusButton | knpeq | onAction | OnProofAction | [i_UIRibbon:688](i_UIRibbon.vba#L688) |
 | PEIBalanceButton | pei | getLabel | GetPEIBalance | [i_UIRibbon:506](i_UIRibbon.vba#L506) |
-| PEIBalanceButton | pei | onAction | OnProofAction | [i_UIRibbon:681](i_UIRibbon.vba#L681) |
+| PEIBalanceButton | pei | onAction | OnProofAction | [i_UIRibbon:688](i_UIRibbon.vba#L688) |
 | GWPBalanceButton | gwp | getLabel | GetGWPBalance | [i_UIRibbon:513](i_UIRibbon.vba#L513) |
-| GWPBalanceButton | gwp | onAction | OnProofAction | [i_UIRibbon:681](i_UIRibbon.vba#L681) |
-| auditDiscrepancies | audit | onAction | OnProofAction | [i_UIRibbon:681](i_UIRibbon.vba#L681) |
-| traceError | trace_error | onAction | OnExpertAction | [i_UIRibbon:1572](i_UIRibbon.vba#L1572) |
-| checkModel | check_model | onAction | OnExpertAction | [i_UIRibbon:1572](i_UIRibbon.vba#L1572) |
-| toggleDeveloper | developer | getPressed | GetExpertSheetPressed | [i_UIRibbon:1440](i_UIRibbon.vba#L1440) |
-| toggleDeveloper | developer | onAction | OnExpertSheetToggle | [i_UIRibbon:1468](i_UIRibbon.vba#L1468) |
-| toggleBatch | batch | getPressed | GetExpertSheetPressed | [i_UIRibbon:1440](i_UIRibbon.vba#L1440) |
-| toggleBatch | batch | onAction | OnExpertSheetToggle | [i_UIRibbon:1468](i_UIRibbon.vba#L1468) |
-| toggleLog | log | getPressed | GetExpertSheetPressed | [i_UIRibbon:1440](i_UIRibbon.vba#L1440) |
-| toggleLog | log | onAction | OnExpertSheetToggle | [i_UIRibbon:1468](i_UIRibbon.vba#L1468) |
-| toggleLCA | lca | getPressed | GetExpertSheetPressed | [i_UIRibbon:1440](i_UIRibbon.vba#L1440) |
-| toggleLCA | lca | onAction | OnExpertSheetToggle | [i_UIRibbon:1468](i_UIRibbon.vba#L1468) |
+| GWPBalanceButton | gwp | onAction | OnProofAction | [i_UIRibbon:688](i_UIRibbon.vba#L688) |
+| auditDiscrepancies | audit | onAction | OnProofAction | [i_UIRibbon:688](i_UIRibbon.vba#L688) |
+| traceError | trace_error | onAction | OnExpertAction | [i_UIRibbon:1579](i_UIRibbon.vba#L1579) |
+| checkModel | check_model | onAction | OnExpertAction | [i_UIRibbon:1579](i_UIRibbon.vba#L1579) |
+| toggleDeveloper | developer | getPressed | GetExpertSheetPressed | [i_UIRibbon:1447](i_UIRibbon.vba#L1447) |
+| toggleDeveloper | developer | onAction | OnExpertSheetToggle | [i_UIRibbon:1475](i_UIRibbon.vba#L1475) |
+| toggleBatch | batch | getPressed | GetExpertSheetPressed | [i_UIRibbon:1447](i_UIRibbon.vba#L1447) |
+| toggleBatch | batch | onAction | OnExpertSheetToggle | [i_UIRibbon:1475](i_UIRibbon.vba#L1475) |
+| toggleLog | log | getPressed | GetExpertSheetPressed | [i_UIRibbon:1447](i_UIRibbon.vba#L1447) |
+| toggleLog | log | onAction | OnExpertSheetToggle | [i_UIRibbon:1475](i_UIRibbon.vba#L1475) |
+| toggleLCA | lca | getPressed | GetExpertSheetPressed | [i_UIRibbon:1447](i_UIRibbon.vba#L1447) |
+| toggleLCA | lca | onAction | OnExpertSheetToggle | [i_UIRibbon:1475](i_UIRibbon.vba#L1475) |
 
 ## Dynamische Menüaktionen
 
 - [i_UIRibbon:80](i_UIRibbon.vba#L80) → OnVariantMenuClick → [i_UIRibbon:98](i_UIRibbon.vba#L98)
-- [i_UIRibbon:1040](i_UIRibbon.vba#L1040) → OnRibbonPresetChoice → [i_UIRibbon:1113](i_UIRibbon.vba#L1113)
-- [i_UIRibbon:1045](i_UIRibbon.vba#L1045) → OnRibbonPresetChoice → [i_UIRibbon:1113](i_UIRibbon.vba#L1113)
-- [i_UIRibbon:1082](i_UIRibbon.vba#L1082) → OnRibbonPresetChoice → [i_UIRibbon:1113](i_UIRibbon.vba#L1113)
+- [i_UIRibbon:1047](i_UIRibbon.vba#L1047) → OnRibbonPresetChoice → [i_UIRibbon:1120](i_UIRibbon.vba#L1120)
+- [i_UIRibbon:1052](i_UIRibbon.vba#L1052) → OnRibbonPresetChoice → [i_UIRibbon:1120](i_UIRibbon.vba#L1120)
+- [i_UIRibbon:1089](i_UIRibbon.vba#L1089) → OnRibbonPresetChoice → [i_UIRibbon:1120](i_UIRibbon.vba#L1120)
 
 ## Blatt-Schaltflächen
 
@@ -593,52 +593,52 @@ Per Textmuster ermittelt. Leere Module stehen nur in der Übersicht.
 - [i_UIRibbon:542](i_UIRibbon.vba#L542) Function **FormatProofValue**
 - [i_UIRibbon:569](i_UIRibbon.vba#L569) Function **ProofStatusLabel**
 - [i_UIRibbon:622](i_UIRibbon.vba#L622) Function **ReadStageVariable**
-- [i_UIRibbon:656](i_UIRibbon.vba#L656) Function **TryReadBoolean**
-- [i_UIRibbon:681](i_UIRibbon.vba#L681) Sub **OnProofAction**
-- [i_UIRibbon:726](i_UIRibbon.vba#L726) Sub **GoToOutVariable**
-- [i_UIRibbon:749](i_UIRibbon.vba#L749) Sub **ShowAuditSheet**
-- [i_UIRibbon:761](i_UIRibbon.vba#L761) Sub **GetMenu_Geometry**
-- [i_UIRibbon:765](i_UIRibbon.vba#L765) Sub **GetMenu_Renovation**
-- [i_UIRibbon:769](i_UIRibbon.vba#L769) Sub **GetMenu_WeatherDataset**
-- [i_UIRibbon:773](i_UIRibbon.vba#L773) Sub **GetMenu_HullQuality**
-- [i_UIRibbon:777](i_UIRibbon.vba#L777) Sub **GetMenu_AirTightness**
-- [i_UIRibbon:781](i_UIRibbon.vba#L781) Sub **GetMenu_ShadingGeometry**
-- [i_UIRibbon:785](i_UIRibbon.vba#L785) Sub **GetMenu_MobileShading**
-- [i_UIRibbon:789](i_UIRibbon.vba#L789) Sub **GetMenu_BuildingMass**
-- [i_UIRibbon:793](i_UIRibbon.vba#L793) Sub **GetMenu_HeatingSystem**
-- [i_UIRibbon:797](i_UIRibbon.vba#L797) Sub **GetMenu_EmissionSystem**
-- [i_UIRibbon:801](i_UIRibbon.vba#L801) Sub **GetMenu_CooledUsages**
-- [i_UIRibbon:805](i_UIRibbon.vba#L805) Sub **GetMenu_CoolingSystem**
-- [i_UIRibbon:809](i_UIRibbon.vba#L809) Sub **GetMenu_DHW**
-- [i_UIRibbon:813](i_UIRibbon.vba#L813) Sub **GetMenu_DistrictVentilation**
-- [i_UIRibbon:817](i_UIRibbon.vba#L817) Sub **GetMenu_MechanicalVentilation**
-- [i_UIRibbon:821](i_UIRibbon.vba#L821) Sub **GetMenu_WindowVentilation**
-- [i_UIRibbon:825](i_UIRibbon.vba#L825) Sub **GetMenu_LocalRenewables**
-- [i_UIRibbon:829](i_UIRibbon.vba#L829) Sub **GetMenu_PVProfiles**
-- [i_UIRibbon:833](i_UIRibbon.vba#L833) Sub **GetMenu_FlexibilityType**
-- [i_UIRibbon:837](i_UIRibbon.vba#L837) Sub **GetMenu_ThermalMassFlex**
-- [i_UIRibbon:841](i_UIRibbon.vba#L841) Sub **GetMenu_BatteryStorage**
-- [i_UIRibbon:845](i_UIRibbon.vba#L845) Sub **GetMenu_DHWBufferFlex**
-- [i_UIRibbon:849](i_UIRibbon.vba#L849) Sub **GetMenu_MobilityRegion**
-- [i_UIRibbon:853](i_UIRibbon.vba#L853) Sub **GetMenu_BidirectionalCharging**
-- [i_UIRibbon:857](i_UIRibbon.vba#L857) Sub **GetMenu_GHGBuildingMass**
-- [i_UIRibbon:861](i_UIRibbon.vba#L861) Sub **GetMenu_UsageParameters**
-- [i_UIRibbon:876](i_UIRibbon.vba#L876) Sub **PresetConfig**
-- [i_UIRibbon:1011](i_UIRibbon.vba#L1011) Sub **BuildPresetMenu**
-- [i_UIRibbon:1113](i_UIRibbon.vba#L1113) Sub **OnRibbonPresetChoice**
-- [i_UIRibbon:1224](i_UIRibbon.vba#L1224) Function **GetNamedRangeFlexible**
-- [i_UIRibbon:1253](i_UIRibbon.vba#L1253) Function **GetValidationValues**
-- [i_UIRibbon:1297](i_UIRibbon.vba#L1297) Function **ResolveRangeExpression**
-- [i_UIRibbon:1331](i_UIRibbon.vba#L1331) Sub **AddRangeValues**
-- [i_UIRibbon:1346](i_UIRibbon.vba#L1346) Sub **AddVariantValues**
-- [i_UIRibbon:1390](i_UIRibbon.vba#L1390) Sub **AddCsvValues**
-- [i_UIRibbon:1415](i_UIRibbon.vba#L1415) Function **ExpertSheetNames**
-- [i_UIRibbon:1440](i_UIRibbon.vba#L1440) Sub **GetExpertSheetPressed**
-- [i_UIRibbon:1468](i_UIRibbon.vba#L1468) Sub **OnExpertSheetToggle**
-- [i_UIRibbon:1528](i_UIRibbon.vba#L1528) Function **IsExpertGroupSheet**
-- [i_UIRibbon:1549](i_UIRibbon.vba#L1549) Function **XmlAttr**
-- [i_UIRibbon:1559](i_UIRibbon.vba#L1559) Function **DisabledMenu**
-- [i_UIRibbon:1572](i_UIRibbon.vba#L1572) Sub **OnExpertAction**
+- [i_UIRibbon:663](i_UIRibbon.vba#L663) Function **TryReadBoolean**
+- [i_UIRibbon:688](i_UIRibbon.vba#L688) Sub **OnProofAction**
+- [i_UIRibbon:733](i_UIRibbon.vba#L733) Sub **GoToOutVariable**
+- [i_UIRibbon:756](i_UIRibbon.vba#L756) Sub **ShowAuditSheet**
+- [i_UIRibbon:768](i_UIRibbon.vba#L768) Sub **GetMenu_Geometry**
+- [i_UIRibbon:772](i_UIRibbon.vba#L772) Sub **GetMenu_Renovation**
+- [i_UIRibbon:776](i_UIRibbon.vba#L776) Sub **GetMenu_WeatherDataset**
+- [i_UIRibbon:780](i_UIRibbon.vba#L780) Sub **GetMenu_HullQuality**
+- [i_UIRibbon:784](i_UIRibbon.vba#L784) Sub **GetMenu_AirTightness**
+- [i_UIRibbon:788](i_UIRibbon.vba#L788) Sub **GetMenu_ShadingGeometry**
+- [i_UIRibbon:792](i_UIRibbon.vba#L792) Sub **GetMenu_MobileShading**
+- [i_UIRibbon:796](i_UIRibbon.vba#L796) Sub **GetMenu_BuildingMass**
+- [i_UIRibbon:800](i_UIRibbon.vba#L800) Sub **GetMenu_HeatingSystem**
+- [i_UIRibbon:804](i_UIRibbon.vba#L804) Sub **GetMenu_EmissionSystem**
+- [i_UIRibbon:808](i_UIRibbon.vba#L808) Sub **GetMenu_CooledUsages**
+- [i_UIRibbon:812](i_UIRibbon.vba#L812) Sub **GetMenu_CoolingSystem**
+- [i_UIRibbon:816](i_UIRibbon.vba#L816) Sub **GetMenu_DHW**
+- [i_UIRibbon:820](i_UIRibbon.vba#L820) Sub **GetMenu_DistrictVentilation**
+- [i_UIRibbon:824](i_UIRibbon.vba#L824) Sub **GetMenu_MechanicalVentilation**
+- [i_UIRibbon:828](i_UIRibbon.vba#L828) Sub **GetMenu_WindowVentilation**
+- [i_UIRibbon:832](i_UIRibbon.vba#L832) Sub **GetMenu_LocalRenewables**
+- [i_UIRibbon:836](i_UIRibbon.vba#L836) Sub **GetMenu_PVProfiles**
+- [i_UIRibbon:840](i_UIRibbon.vba#L840) Sub **GetMenu_FlexibilityType**
+- [i_UIRibbon:844](i_UIRibbon.vba#L844) Sub **GetMenu_ThermalMassFlex**
+- [i_UIRibbon:848](i_UIRibbon.vba#L848) Sub **GetMenu_BatteryStorage**
+- [i_UIRibbon:852](i_UIRibbon.vba#L852) Sub **GetMenu_DHWBufferFlex**
+- [i_UIRibbon:856](i_UIRibbon.vba#L856) Sub **GetMenu_MobilityRegion**
+- [i_UIRibbon:860](i_UIRibbon.vba#L860) Sub **GetMenu_BidirectionalCharging**
+- [i_UIRibbon:864](i_UIRibbon.vba#L864) Sub **GetMenu_GHGBuildingMass**
+- [i_UIRibbon:868](i_UIRibbon.vba#L868) Sub **GetMenu_UsageParameters**
+- [i_UIRibbon:883](i_UIRibbon.vba#L883) Sub **PresetConfig**
+- [i_UIRibbon:1018](i_UIRibbon.vba#L1018) Sub **BuildPresetMenu**
+- [i_UIRibbon:1120](i_UIRibbon.vba#L1120) Sub **OnRibbonPresetChoice**
+- [i_UIRibbon:1231](i_UIRibbon.vba#L1231) Function **GetNamedRangeFlexible**
+- [i_UIRibbon:1260](i_UIRibbon.vba#L1260) Function **GetValidationValues**
+- [i_UIRibbon:1304](i_UIRibbon.vba#L1304) Function **ResolveRangeExpression**
+- [i_UIRibbon:1338](i_UIRibbon.vba#L1338) Sub **AddRangeValues**
+- [i_UIRibbon:1353](i_UIRibbon.vba#L1353) Sub **AddVariantValues**
+- [i_UIRibbon:1397](i_UIRibbon.vba#L1397) Sub **AddCsvValues**
+- [i_UIRibbon:1422](i_UIRibbon.vba#L1422) Function **ExpertSheetNames**
+- [i_UIRibbon:1447](i_UIRibbon.vba#L1447) Sub **GetExpertSheetPressed**
+- [i_UIRibbon:1475](i_UIRibbon.vba#L1475) Sub **OnExpertSheetToggle**
+- [i_UIRibbon:1535](i_UIRibbon.vba#L1535) Function **IsExpertGroupSheet**
+- [i_UIRibbon:1556](i_UIRibbon.vba#L1556) Function **XmlAttr**
+- [i_UIRibbon:1566](i_UIRibbon.vba#L1566) Function **DisabledMenu**
+- [i_UIRibbon:1579](i_UIRibbon.vba#L1579) Sub **OnExpertAction**
 
 ### mod_ScenarioSelection
 
@@ -683,6 +683,7 @@ Per Textmuster ermittelt. Leere Module stehen nur in der Übersicht.
 
 - [ThisWorkbook:2](ThisWorkbook.vba#L2) Sub **Workbook_Calculate**
 - [ThisWorkbook:9](ThisWorkbook.vba#L9) Sub **Workbook_SheetCalculate**
+- [ThisWorkbook:18](ThisWorkbook.vba#L18) Sub **Workbook_BeforeClose**
 
 ### z_Performance
 

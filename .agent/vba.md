@@ -21,4 +21,5 @@
 
 - Für Analysen zuerst Text lesen. Auch Prüfmakros können LOG leeren, Zellen färben oder Blätter aktivieren. `b_log`, `CLogScope`, `b_AppState` und `CAppStateGuard` bei Seiteneffekten mitprüfen.
 - Änderungen nur an einer getrennten KI-Kopie und nach Auftrag. Vorlagenbereinigung, Variantenlöschung und Deployment wirken auf Daten der Arbeitsmappe. Für die Übernahme in DEV gesonderte Freigabe abwarten.
+- Die KI-Kopie dient der internen Prüfung. Für neue Arbeiten vom aktuellen DEV-Stand ausgehen. Nach freigegebener Übernahme nur die geprüfte DEV zur Ansicht verlinken und den Git-Stand für eine mögliche Rücknahme nennen. Eine manuelle Vorprüfung der KI-Kopie ist dafür nicht erforderlich.
 - Der Auszug ist generiert. Leere Komponenten stehen nur im Index. Enthalten sind sichtbare Codezeilen, keine vollständigen Formularentwürfe, Binärdaten oder Projektverweise. Zeilen und Menüzielnamen sind Suchhilfen, keine Laufzeitnachweise. Keine Änderungen aus dem Auszug zurückimportieren.

@@ -617,7 +617,7 @@ End Function
 
 
 ' Liest eine Variable anhand von IN/OUT[var_name]
-' und gibt den STAGE-Wert zurück.
+' und gibt den aktuellen Wert aus IN[STAGE] bzw. OUT[Live] zurück.
 
 Private Function ReadStageVariable( _
     ByVal tableName As String, _
@@ -635,7 +635,14 @@ Private Function ReadStageVariable( _
 
     Set tbl = getTable(tableName)
     Set namesCol = tbl.ListColumns("var_name").DataBodyRange
-    Set valueCol = tbl.ListColumns("STAGE").DataBodyRange
+    Select Case UCase$(tableName)
+        Case "IN"
+            Set valueCol = tbl.ListColumns("STAGE").DataBodyRange
+        Case "OUT"
+            Set valueCol = tbl.ListColumns("Live").DataBodyRange
+        Case Else
+            Exit Function
+    End Select
 
     For i = 1 To namesCol.Rows.count
 
