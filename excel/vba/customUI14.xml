@@ -1,0 +1,372 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="captureRibbonUI">
+  <ribbon>
+    <tabs>
+      <tab id="peexcel" label="klimaaktiv PEQ">
+
+        <group id="inputs" label="Schnellauswahl">
+
+          <button id="gotoDirektInput"
+                  label="Start"
+                  supertip="Beginnen Sie hier, die Basisvariante des Quartiers zu beschreiben"
+                  tag="Input"
+                  size="large"
+                  onAction="call_Goto_start"
+                  imageMso="OpenStartPage" />
+
+          <splitButton id="splitQuartier">
+            <button id="sheetQuartier" label="🏙" onAction="call_Goto_district" />
+            <menu id="menuQuartier">
+              <dynamicMenu id="dynGeometry"
+                           label="Geometrietyp"
+                           getContent="GetMenu_Geometry" />
+              <dynamicMenu id="dynRenovation"
+                           label="Neubau bzw. Sanierung im Quartier (NGF-Anteil)"
+                           getContent="GetMenu_Renovation" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitWeather">
+            <button id="sheetWeather" label="🌧" onAction="call_Goto_weather" />
+            <menu id="menuWeather">
+              <dynamicMenu id="dynWeatherDataset"
+                           label="Wetterdatensatz"
+                           getContent="GetMenu_WeatherDataset" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitBauphysik">
+            <button id="sheetBauphysik" label="🧱" onAction="call_Goto_hull" />
+            <menu id="menuBauphysik">
+              <dynamicMenu id="dynHullQuality"
+                           label="Qualität der thermischen Hülle"
+                           getContent="GetMenu_HullQuality" />
+              <dynamicMenu id="dynAirTightness"
+                           label="Luftdichtheit"
+                           getContent="GetMenu_AirTightness" />
+              <dynamicMenu id="dynShadingGeometry"
+                           label="Verschattung"
+                           getContent="GetMenu_ShadingGeometry" />
+              <dynamicMenu id="dynMobileShading"
+                           label="Mobiler Sonnenschutz"
+                           getContent="GetMenu_MobileShading" />
+              <dynamicMenu id="dynBuildingMass"
+                           label="Bauweise"
+                           getContent="GetMenu_BuildingMass" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitHeating">
+            <button id="sheetHeating" label="🔥" onAction="call_Goto_heating" />
+            <menu id="menuHeating">
+              <dynamicMenu id="dynHeatingSystem"
+                           label="Heizsystem"
+                           getContent="GetMenu_HeatingSystem" />
+              <dynamicMenu id="dynEmissionSystem"
+                           label="Abgabesystem"
+                           getContent="GetMenu_EmissionSystem" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitCooling">
+            <button id="sheetCooling" label="❄" onAction="call_Goto_cooling" />
+            <menu id="menuCooling">
+              <dynamicMenu id="dynCooledUsages"
+                           label="Welche Nutzungen werden gekühlt?"
+                           getContent="GetMenu_CooledUsages" />
+              <dynamicMenu id="dynCoolingSystem"
+                           label="Kühlsystem"
+                           getContent="GetMenu_CoolingSystem" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitDHW">
+            <button id="sheetDHW" label="💧" onAction="call_Goto_dhw" />
+            <menu id="menuDHW">
+              <dynamicMenu id="dynDHW"
+                           label="Warmwasser"
+                           getContent="GetMenu_DHW" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitVentilation">
+            <button id="sheetVentilation" label="💨" onAction="call_Goto_ventilation" />
+            <menu id="menuVentilation">
+              <dynamicMenu id="dynDistrictVentilation"
+                           label="Art der Lüftungen im Quartier"
+                           getContent="GetMenu_DistrictVentilation" />
+              <dynamicMenu id="dynMechanicalVentilation"
+                           label="Art der Mechanischen Lüftung"
+                           getContent="GetMenu_MechanicalVentilation" />
+              <dynamicMenu id="dynWindowVentilation"
+                           label="Art der Fenster-Lüftung"
+                           getContent="GetMenu_WindowVentilation" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitPV">
+            <button id="sheetPV" label="🌞" onAction="call_Goto_pv" />
+            <menu id="menuPV">
+              <dynamicMenu id="dynLocalRenewables"
+                           label="Lokale Erneuerbare (PV, Solarthermie, etc.)"
+                           getContent="GetMenu_LocalRenewables" />
+              <dynamicMenu id="dynPVProfiles"
+                           label="Stündliche Zeitreihen von PV-Ertragsprofilen"
+                           getContent="GetMenu_PVProfiles" />
+            </menu>
+          </splitButton>
+
+
+
+          <splitButton id="splitFlex">
+            <button id="sheetFlex" label="🔋" onAction="call_Goto_flex" />
+            <menu id="menuFlex">
+              <dynamicMenu id="dynFlexibilityType"
+                           label="Art der Flexibilität im Quartier"
+                           getContent="GetMenu_FlexibilityType" />
+              <dynamicMenu id="dynThermalMassFlex"
+                           label="Flexible Nutzung der thermischen Speichermasse"
+                           getContent="GetMenu_ThermalMassFlex" />
+              <dynamicMenu id="dynBatteryStorage"
+                           label="Batteriespeicher"
+                           getContent="GetMenu_BatteryStorage" />
+              <dynamicMenu id="dynDHWBufferFlex"
+                           label="Flexible WW-Pufferspeicherung"
+                           getContent="GetMenu_DHWBufferFlex" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitMobility">
+            <button id="sheetMobility" label="🚗" onAction="call_Goto_mobility" />
+            <menu id="menuMobility">
+              <dynamicMenu id="dynMobilityRegion"
+                           label="Mobilitätsregion"
+                           getContent="GetMenu_MobilityRegion" />
+              <dynamicMenu id="dynBidirectionalCharging"
+                           label="Bidirektionales Laden"
+                           getContent="GetMenu_BidirectionalCharging" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitGHG">
+            <button id="sheetGHG" label="☁" onAction="call_Goto_emissions" />
+            <menu id="menuGHG">
+              <dynamicMenu id="dynGHGBuildingMass"
+                           label="Bauweise"
+                           getContent="GetMenu_GHGBuildingMass" />
+            </menu>
+          </splitButton>
+
+          <splitButton id="splitUsage">
+            <button id="sheetUsage" label="👥" onAction="call_Goto_usage" />
+            <menu id="menuUsage">
+              <dynamicMenu id="dynUsageParameters"
+                           label="(optional) Anpassen von Nutzungsparametern"
+                           getContent="GetMenu_UsageParameters" />
+            </menu>
+          </splitButton>
+
+        </group>
+
+<!-- 1. NEUES PROJEKT -->
+
+<group id="newVariant" label="Neues Projekt">
+
+    <button id="saveNewVariant"
+            label="Neues Projekt anlegen"
+            size="large"
+            imageMso="FileSaveAs"
+            screentip="Neues Projekt anlegen"
+            supertip="Aktuelle Eingaben als neue Projektvariante speichern."
+            tag="save_new"
+            onAction="OnScenarioAction"/>
+
+    <button id="createBaseComparison"
+            label="Basisvergleich anlegen"
+            size="large"
+            imageMso="TableInsert"
+            screentip="Vier Energieversorgungskonzepte vergleichen"
+            supertip="Erstellt aus der aktuellen Variante einen automatisierten Vergleich von Gas, Fernwärme und Wärmepumpe mit bzw. ohne Flexibilität."
+            tag="base_comparison"
+            onAction="OnScenarioAction"/>
+
+</group>
+
+       
+
+<!-- 2. AKTUELLE VARIANTE -->
+<group id="currentScenario" label="Aktuelle Variante">
+
+  <labelControl id="ProjectNameLabel"
+                getLabel="GetProjectName"/>
+
+  <dynamicMenu id="ddLoadVariant"
+               getLabel="GetCurrentVariantLabel"
+               imageMso="FileOpen"
+               screentip="Aktuelle Variante"
+               supertip="Gespeicherte Variante auswählen und laden"
+               getContent="BuildVariantLoadMenuV2"/>
+
+  <button id="saveCurrentVariant"
+          label="Änderungen speichern"
+          imageMso="FileSave"
+          tag="save_current"
+          onAction="OnScenarioAction"/>
+
+  <labelControl id="CreationDateLabel"
+                getLabel="GetCreationDateLabel"/>
+
+  <labelControl id="ToolVersionLabel"
+                getLabel="GetToolVersionLabel"/>
+
+  <button id="exportCurrentTimeseries"
+        label="Zeitreihen exportieren"
+        imageMso="FileSaveAs"
+        screentip="Stündliche Simulation exportieren"
+        supertip="Exportiert die aktuelle Variante mit Eingaben, Ergebnissen und stündlichen Simulationsdaten als Excel-Datei."
+        tag="export_timeseries"
+        onAction="OnScenarioAction"/>
+
+</group>
+
+<!-- 3. VARIANTENVERWALTUNG -->
+<group id="scenarioManagement" label="Variantenverwaltung">
+
+  <button id="simulateVariants"
+          label="Simulieren"
+          imageMso="CalculateFull"
+          tag="simulate"
+          onAction="OnScenarioAction"/>
+
+  <button id="compareVariants"
+          label="Vergleichen"
+          imageMso="Copy"
+          tag="compare"
+          onAction="OnScenarioAction"/>
+
+  <button id="applyInputToVariants"
+          label="Eingabe übernehmen"
+          imageMso="Copy"
+          tag="apply_input"
+          onAction="OnScenarioAction"/>
+
+  <button id="deleteVariants"
+          label="Löschen"
+          imageMso="Delete"
+          tag="delete"
+          onAction="OnScenarioAction"/>
+
+  <button id="exportVariants"
+          label="Exportieren"
+          imageMso="FileSaveAs"
+          tag="export"
+          onAction="OnScenarioAction"/>
+
+  <button id="importProject"
+          label="Importieren"
+          imageMso="FileOpen"
+          tag="import"
+          onAction="OnScenarioAction"/>
+
+</group>
+
+
+<!-- 4. NACHWEIS -->
+<group id="proof" label="Nachweis">
+
+
+  <button id="PEQStatusButton"
+          getLabel="GetPEQStatus"
+          screentip="Plus-Energie-Quartier"
+          tag="peq"
+          onAction="OnProofAction"/>
+
+  <button id="PEQMStatusButton"
+          getLabel="GetPEQMStatus"
+          screentip="Plus-Energie-Quartier mit Mobilität"
+          tag="peqm"
+          onAction="OnProofAction"/>
+
+  <button id="KNPEQStatusButton"
+          getLabel="GetKNPEQStatus"
+          screentip="Klimaneutrales Plus-Energie-Quartier"
+          tag="knpeq"
+          onAction="OnProofAction"/>
+
+          
+  <button id="PEIBalanceButton"
+          getLabel="GetPEIBalance"
+          screentip="Primärenergiebilanz"
+          tag="pei"
+          onAction="OnProofAction"/>
+
+  <button id="GWPBalanceButton"
+          getLabel="GetGWPBalance"
+          screentip="Treibhausgasbilanz"
+          tag="gwp"
+          onAction="OnProofAction"/>
+
+  <button id="auditDiscrepancies"
+          label="Deklarationsabweichungen"
+          imageMso="FindDialog"
+          screentip="Deklarationsabweichungen"
+          tag="audit"
+          onAction="OnProofAction"/>
+
+</group>
+
+<group id="grpExpertDiagnostics" label="Diagnose">
+
+    <button id="traceError"
+            label="Fehler zurückverfolgen"
+            imageMso="TraceError"
+            screentip="Fehlerursache zurückverfolgen"
+            onAction="OnExpertAction"
+            tag="trace_error"/>
+
+    <button id="checkModel"
+            label="Modell prüfen"
+            imageMso="ReviewAcceptChange"
+            screentip="Modellkonsistenz prüfen"
+            onAction="OnExpertAction"
+            tag="check_model"/>
+
+</group>
+
+<group id="grpExpertSheets" label="Expertenmodus">
+
+  <toggleButton id="toggleDeveloper"
+                label="Entwicklerblätter"
+                imageMso="VisualBasic"
+                tag="developer"
+                getPressed="GetExpertSheetPressed"
+                onAction="OnExpertSheetToggle"/>
+
+  <toggleButton id="toggleBatch"
+                label="Batchsimulation"
+                imageMso="TableInsert"
+                tag="batch"
+                getPressed="GetExpertSheetPressed"
+                onAction="OnExpertSheetToggle"/>
+
+  <toggleButton id="toggleLog"
+                label="Protokoll"
+                imageMso="FileProperties"
+                tag="log"
+                getPressed="GetExpertSheetPressed"
+                onAction="OnExpertSheetToggle"/>
+
+  <toggleButton id="toggleLCA"
+                label="THG-Komponenten"
+                imageMso="TableInsert"
+                tag="lca"
+                getPressed="GetExpertSheetPressed"
+                onAction="OnExpertSheetToggle"/>
+
+</group>
+
+
+
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

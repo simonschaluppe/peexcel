@@ -4,8 +4,6 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from pexl.validate.schema import diff_schema_dirs, schema_diff_to_markdown
-
 
 def _resolve_schema_dir(value: str) -> Path:
     """Resolve a version name or explicit schema dataset directory."""
@@ -31,7 +29,7 @@ def _version_from_source(path: Path) -> str:
 
 
 def main() -> None:
-    """Run PEExcel schema creation and diff commands."""
+    """Run PEExcel commands from the repository root."""
     parser = argparse.ArgumentParser(prog="pexl")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
@@ -39,6 +37,11 @@ def main() -> None:
         "dashboard",
         help="Launch the PEExcel Streamlit dashboard.",
     )
+
+    p_vba = sub.add_parser("export-vba", help="Export or check the searchable DEV VBA snapshot.")
+    p_vba.add_argument("--dev", action="store_true", required=True, help="Use the saved DEV workbook.")
+    p_vba.add_argument("--check", action="store_true", help="Check workbook and snapshot without Excel.")
+    p_vba.add_argument("--output-dir", type=Path, default=Path("excel/vba"))
 
     p_create = sub.add_parser(
         "create-schema",
@@ -77,6 +80,22 @@ def main() -> None:
     )
 
     args = parser.parse_args()
+
+    if args.cmd == "export-vba":
+        from pexl.io.vba import check_vba, export_vba
+
+        source = Path("excel/development/ka_PEQ_Nachweistool_DEV.xlsb")
+        if args.check:
+            if not check_vba(source, output_dir=args.output_dir):
+                parser.exit(1, "VBA snapshot absent, modified or stale. Check the source and Git diff.\n")
+            print(f"VBA snapshot current: {args.output_dir}")
+        else:
+            try:
+                index = export_vba(source, output_dir=args.output_dir)
+            except (OSError, RuntimeError, ValueError) as exc:
+                parser.exit(1, f"VBA export failed: {exc}\n")
+            print(f"VBA index: {index}")
+        return
 
     if args.cmd == "dashboard":
         import subprocess
@@ -142,6 +161,8 @@ def main() -> None:
         return
 
     if args.cmd == "schema-diff":
+        from pexl.validate.schema import diff_schema_dirs, schema_diff_to_markdown
+
         report = diff_schema_dirs(
             _resolve_schema_dir(args.old),
             _resolve_schema_dir(args.new),

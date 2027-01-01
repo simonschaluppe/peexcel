@@ -50,15 +50,19 @@ class PEExcelAdapter:
     This internal IO boundary keeps COM objects out of workflow APIs. It can
     capture the current model without configuring or executing a batch.
     """
-    def __init__(self, workbook: str | Path, *, reuse_existing: bool = True) -> None:
+    def __init__(self, workbook: str | Path, *, reuse_existing: bool = True,
+                 read_only: bool = False) -> None:
         """Create a lazy session for a saved workbook.
 
         ``reuse_existing=True`` preserves attachment to a caller-owned workbook.
         False requires an owned session and rejects an already-open/read-only
         workbook. Neither mode saves the workbook or changes macro security.
+        Read-only inspection always starts an isolated Excel instance with
+        macros and events disabled, regardless of reuse_existing.
         """
         self.path = Path(workbook).resolve()
-        self.reuse_existing = reuse_existing
+        self.read_only = read_only
+        self.reuse_existing = reuse_existing and not read_only
         self.pid: int | None = None
         self.version: str | None = None
         self._process_handle = None
@@ -108,7 +112,8 @@ class PEExcelAdapter:
         try:
             app = None
             try:
-                app = win32.GetActiveObject("Excel.Application")
+                if not self.read_only:
+                    app = win32.GetActiveObject("Excel.Application")
             except pythoncom.com_error as exc:
                 # MK_E_UNAVAILABLE means no running object; other errors must not
                 # trigger a second instance while the first is inaccessible.
@@ -128,10 +133,25 @@ class PEExcelAdapter:
                 self.own_app = True
                 self._track_process()
                 logger.info("Opening workbook %s...", self.path)
-                self.book = self._call("open workbook", lambda: self.app.Workbooks.Open(
-                    str(self.path), UpdateLinks=0, ReadOnly=False), safe=False)
+                if self.read_only:
+                    if self.app.Visible or self.app.Workbooks.Count:
+                        raise RuntimeError("Expected an empty private Excel instance")
+                    self.app.EnableEvents = False
+                    self.app.DisplayAlerts = False
+                    self.app.AutomationSecurity = 3  # msoAutomationSecurityForceDisable
+                    if self.app.EnableEvents or self.app.AutomationSecurity != 3:
+                        raise RuntimeError("Cannot disable macros and events")
+                    self.book = self._call("open inspection copy", lambda: self.app.Workbooks.Open(
+                        str(self.path), UpdateLinks=0, ReadOnly=True,
+                        IgnoreReadOnlyRecommended=True, AddToMru=False), safe=False)
+                else:
+                    self.book = self._call("open workbook", lambda: self.app.Workbooks.Open(
+                        str(self.path), UpdateLinks=0, ReadOnly=False), safe=False)
                 self.own_book = True
-                if self.book.ReadOnly:
+                if self.read_only:
+                    if not self.book.ReadOnly or Path(self.book.FullName).resolve() != self.path:
+                        raise RuntimeError("Excel did not open the expected read-only copy")
+                elif self.book.ReadOnly:
                     raise ValueError("Workbook opened read-only; another Excel instance may own it")
             try:
                 self.version = str(self._call("read Excel version", lambda: self.app.Version))
@@ -142,6 +162,44 @@ class PEExcelAdapter:
         except BaseException:
             self.__exit__(*sys.exc_info())
             raise
+
+    def read_vba(self) -> tuple[dict[str, tuple[int, str, str]], list[tuple[str, str, str]]]:
+        """Return visible code and worksheet actions without exposing any COM objects."""
+        if not self.read_only or not self.own_book:
+            raise RuntimeError("VBA extraction requires an isolated read-only session")
+        try:
+            project = self.book.VBProject
+            if project is None or project.Protection:
+                raise RuntimeError("Protected project")
+            components = project.VBComponents
+            count = components.Count
+        except Exception as exc:
+            raise RuntimeError("VBA project unavailable. Check project protection and Excel VBA access.") from exc
+        sheets = {}
+        actions = []
+        for sheet in self.book.Worksheets:
+            code_name = sheet.CodeName
+            sheets[code_name] = sheet.Name
+            for shape in sheet.Shapes:
+                action = shape.OnAction
+                if action:
+                    actions.append((code_name, shape.Name, action.rsplit("!", 1)[-1]))
+        modules = {}
+        for i in range(1, count + 1):
+            component = components.Item(i)
+            name = component.Name
+            module = component.CodeModule
+            size = module.CountOfLines
+            source = module.Lines(1, size) if size else ""
+            source = source.replace("\r\n", "\n").replace("\r", "\n")
+            if size and source.count("\n") == size - 1:
+                source += "\n"
+            if source.count("\n") != size or name in modules:
+                raise ValueError(f"Inconsistent VBA component: {name}")
+            modules[name] = (component.Type, sheets.get(name, ""), source)
+        if not modules or not sheets.keys() <= modules.keys():
+            raise ValueError("Incomplete VBA project")
+        return modules, sorted(actions)
 
     def _track_process(self) -> None:
         # A process handle guards against PID reuse during reconnection checks.
@@ -399,7 +457,9 @@ class PEExcelAdapter:
 
         # An uncertain macro may still be running: never mutate its state or
         # call Close/Quit and risk another synchronous block. Report the PID.
-        if self._uncertain and self.app is not None:
+        # A read-only session never executes macros. Quit its private instance
+        # even after a COM error while opening the inspection copy.
+        if self._uncertain and self.app is not None and not self.read_only:
             logger.warning("Excel execution state uncertain; inspect PID %s manually; workbook not restored/closed", self.pid)
         else:
             attempt("restore SCEN", restore)

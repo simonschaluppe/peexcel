@@ -1,0 +1,5 @@
+# The generated snapshot is hashed byte-for-byte, also on Windows.
+excel/vba/* text eol=lf
+# Preserve whitespace from the VBA editor and the embedded Ribbon XML.
+excel/vba/*.vba -whitespace
+excel/vba/customUI14.xml whitespace=-blank-at-eol

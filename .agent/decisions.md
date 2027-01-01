@@ -13,6 +13,6 @@
 - Für den Variablenkatalog haben `website/_quarto.yml` und `scripts/output_catalog.py` Vorrang. `docs/development/output_catalog.md` nennt einen älteren Schemastand und beschreibt den Pre-Render-Schritt noch als deaktiviert.
 - `docs/development/issue_schema_export_com.md` beschreibt einen Vorschlag für `ExportSchema` über COM. Der belegte CLI-Weg in `src/pexl/cli.py` beginnt mit dem vorliegenden Export oder Datensatz.
 - `TSD_index` ist im Projektleser `src/pexl/io/excel.py` ausdrücklich nicht unterstützt. Mehrere Stundenexporte getrennt einlesen, siehe `Project.from_files`.
-- Die VBA-Module liegen eingebettet vor. Ein separat versionierter Modulbaum und ein durchgängig automatisierter Excel-Release sind im Repository nicht belegt. Bei fehlendem Zugriff auf die Zielmappe die Prüflücke benennen.
+- Maßgeblich bleibt das eingebettete VBA der Ziel-XLSB. Der [versionierte Auszug](../excel/vba/index.md) zeigt den sichtbaren Code der gespeicherten DEV-Mappe mit maskierten Werten. [Aktualität prüfen](workflows.md#vba-auszug). Für abweichende Stände und Laufzeitverhalten die Prüflücke benennen.
 
 Nur bei dauerhaft geänderten Zuständigkeiten oder Verträgen anpassen. Fachliche Beschlüsse zum jeweiligen Issue gehören dorthin.

@@ -16,6 +16,15 @@ Für größere Änderungen oder neue öffentliche Funktionen. Kleine lokale Korr
 2. `src/pexl/presets.py` (`apply`) nimmt den Spaltenkopf, z. B. `Hol`. Leerzellen lassen Werte bestehen. `version` wählt Paketdaten, die Prüfung der IN-Namen erfolgt gegen das aktive Schema. SCEN verwendet dagegen `dropdown_name`, für `Custom *` gilt der [VBA-Vertrag](../docs/development/batch_api.md).
 3. Für die Website liest `src/pexl/schema/_presets.py` direkt die Schema-XLSX. Python lädt paketierte Tabellen mit `schema.load_data`. Standardauswahl in `src/pexl/io/converter.py` ist `LCA_Komponenten` und `construction_type`, soweit vorhanden. `data_sheets` ersetzt diese Auswahl. Katalogsichtbarkeit garantiert keine paketierte Tabelle.
 
+## VBA-Auszug
+
+1. Aus der Repository-Wurzel `pexl export-vba --dev --check` ausführen. Die Prüfung vergleicht die SHA-256 der gespeicherten DEV-XLSB und den Inhalt des gesamten Auszugs einschließlich Index. Sie benötigt weder Excel noch COM. Exitcode 1 bedeutet fehlende, abweichende oder nicht lesbare Daten. Zuerst `git diff -- excel/vba` und `git status --short -- excel/vba` prüfen.
+2. Für einen neuen Auszug unter Windows mit Excel, `peexcel[batch]` und freigegebenem VBA-Projektzugriff `pexl export-vba --dev` verwenden. Der Befehl liest eine temporäre Kopie ohne Makros, Ereignisse oder Linkaktualisierung und schließt sie ohne Speichern. Die DEV-Datei und die eigene KI-Arbeitskopie bleiben geschlossen. Für eine Probe `--output-dir` mit einem frischen Verzeichnis angeben.
+3. Der Export ersetzt nur leere oder intakte generierte Verzeichnisse. Bei lokal veränderten Dateien getrennt exportieren und Unterschiede klären. Der Generator maskiert die bekannte Blattschutzkonstante. Weitere verdächtige Fundstellen stoppen den Export. Inhalte vor dem Commit auch manuell auf sensible Angaben prüfen. Keine Rohkopie ins Repository übernehmen.
+4. Erneut `pexl export-vba --dev --check` ausführen. Änderungen an DEV und zugehörigem Auszug gemeinsam versionieren. Bei geändertem Ablauf [Wegweiser](vba.md) kontrollieren. Für den Exporter `python -m pytest -q tests/test_vba.py tests/test_batch.py` ausführen.
+
+Der Schema-Export ist unabhängig. Ein exportiertes Schema belegt keinen VBA-Stand. Bei einem Release die tatsächlich ausgelieferte XLSB gesondert prüfen.
+
 ## Schema
 
 1. Export und Zielversion abgleichen. CLI aus der Repository-Wurzel, Platzhalter ersetzen. Den vollständigen relativen XLSX-Pfad verwenden, da die Kurzform in `src/pexl/cli.py` direkt unter `data/exports` sucht.
