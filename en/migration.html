@@ -675,18 +675,19 @@ Figure&nbsp;5: After importing, you can simulate the variants immediately. Calcu
 <p>Load an imported variant and inspect inputs, especially new or changed parameters. If you use custom weather or PV profiles, check that they exist in the new tool and are assigned correctly. This ensures the next calculation uses the intended project state.</p>
 <section id="importprotokoll" class="level3">
 <h3 class="anchored" data-anchor-id="importprotokoll">Checking the import log</h3>
-<p>Open the <span class="excel-menu">LOG</span> sheet and find the entries for your variant. If the sheet is hidden, right-click a visible sheet tab and select <strong>Unhide → LOG</strong>. Use the result column to identify which inputs need checking after the import.</p>
+<p>Open the <span class="excel-menu">LOG</span> sheet after importing. If the sheet is hidden, right-click a visible sheet tab and select <strong>Unhide → LOG</strong>. Find the variable name in column D and read the message in column E.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="../illustrations/migration/import-protokoll.png" class="manual-figure img-fluid figure-img" alt="The import log marks a value imported despite a difference, an imported error value and a missing variable."></p>
+<p><img src="../illustrations/migration/import-protokoll.png" class="manual-figure img-fluid figure-img" alt="The highlighted messages show a change in ka from 2 to 6 for GWP_storage_name, an imported error value and a missing variable."></p>
 <figcaption>Three common messages in the import log.</figcaption>
 </figure>
 </div>
 <ol type="1">
-<li><strong>Value imported despite a difference.</strong> Check the affected input, such as a construction type or GWP parameter.</li>
+<li><strong>ka-Abweichung (different classification).</strong> The numbers after <code>Quelle</code> (source) and <code>Ziel</code> (target) show how the two workbook versions classify the variable. <strong>Importing</strong> copies the value into the variant column. <strong>Loading</strong> the variant applies only inputs with <code>ka</code> = 1 or 2 in the target workbook. In the example, <code>GWP_storage_name</code> changes from 2 to 6, so PEXL skips this value when loading the variant.</li>
 <li><strong>Error value imported.</strong> Check the source value and correct the affected input in the new workbook.</li>
 <li><strong>Variable missing from the source file.</strong> If the log says the target remains blank, check whether the variant needs an input there.</li>
 </ol>
+<p><strong>Which value is active?</strong> <a href="./variants.html#load-variant">Load the imported variant</a> and check the corresponding input field. For a closer look, select <strong>Expertenmodus → Entwicklerblätter</strong> on the ribbon and open the <span class="excel-menu">IN</span> sheet. Find the name from the log in <code>var_name</code> and read the <code>STAGE</code> column in the same row. For inputs with <code>ka</code> = 1 or 2, PEXL uses the <code>Default</code> value when loading a blank or an error value. Leave the formulas in <code>STAGE</code> unchanged.</p>
 </section>
 <section id="recalculating-variants" class="level3">
 <h3 class="anchored" data-anchor-id="recalculating-variants">Recalculating variants</h3>

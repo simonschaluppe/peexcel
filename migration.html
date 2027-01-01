@@ -725,18 +725,19 @@ Abbildung&nbsp;5: Nach dem Import kannst du die übernommenen Varianten sofort s
 <p>Lade nach dem Import eine übertragene Variante und kontrolliere ihre Eingaben. Achte besonders auf neue oder geänderte Parameter. Wenn du eigene Wetter- oder PV-Profile verwendest, prüfe auch, ob diese im neuen Tool verfügbar und richtig zugeordnet sind. So stellst du sicher, dass die nächste Berechnung auf dem beabsichtigten Projektstand aufbaut.</p>
 <section id="importprotokoll" class="level3">
 <h3 class="anchored" data-anchor-id="importprotokoll">Das Importprotokoll prüfen</h3>
-<p>Öffne nach dem Import das Blatt <span class="excel-menu">LOG</span> und suche nach den Einträgen zur betreffenden Variante. Falls der Reiter ausgeblendet ist, klicke mit der rechten Maustaste auf einen sichtbaren Blattreiter und wähle <strong>Einblenden → LOG</strong>. Die Meldung in der Ergebnisspalte zeigt, was mit dem jeweiligen Wert passiert ist. Nutze diese Information, um die importierten Eingaben in der neuen Arbeitsmappe gezielt zu prüfen.</p>
+<p>Öffne nach dem Import das Blatt <span class="excel-menu">LOG</span>. Falls der Reiter ausgeblendet ist, klicke mit der rechten Maustaste auf einen sichtbaren Blattreiter und wähle <strong>Einblenden → LOG</strong>. Suche nach dem Variablennamen in Spalte D und lies die Meldung in Spalte E.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="illustrations/migration/import-protokoll.png" class="manual-figure img-fluid figure-img" alt="Ausschnitt aus dem Importprotokoll mit den Spalten für Variable und Meldung. Drei markierte Zeilen zeigen einen trotz Abweichung importierten Wert, einen übernommenen Fehlerwert und eine in der Quelldatei fehlende Variable."></p>
-<figcaption>Ausschnitt aus dem Importprotokoll mit den Spalten für Variable und Meldung. Drei markierte Zeilen zeigen einen trotz Abweichung importierten Wert (bei “ka-Abweichungen” unbedenklich), einen übernommenen Fehlerwert und eine in der Quelldatei fehlende Variable.</figcaption>
+<p><img src="illustrations/migration/import-protokoll.png" class="manual-figure img-fluid figure-img" alt="Markiert sind die ka-Abweichung für GWP_storage_name von 2 auf 6, ein übernommener Fehlerwert und eine fehlende Variable."></p>
+<figcaption>Drei Meldungen im Importprotokoll.</figcaption>
 </figure>
 </div>
 <ol type="1">
-<li><strong>Wert trotz Abweichung importiert.</strong> Prüfe die betroffene Eingabe, besonders bei Flächen, Konstruktionstypen und GWP-Parametern. (bei “ka-Abweichung” unbedenklich, das sind nur interne Meta-Daten)</li>
+<li><strong>ka-Abweichung.</strong> Die Zahlen bei <code>Quelle</code> und <code>Ziel</code> geben an, wie die beiden Toolversionen die Variable einstufen. Beim <strong>Import</strong> übernimmt PEXL den Wert in die Variantenspalte. Beim <strong>Laden</strong> setzt PEXL nur Eingaben mit <code>ka</code> = 1 oder 2 in der Zielmappe. Im Bild wechselt <code>GWP_storage_name</code> von 2 auf 6. PEXL überspringt diesen Wert beim Laden.</li>
 <li><strong>Fehlerwert übernommen.</strong> Prüfe den Wert in der Quelldatei und korrigiere die betroffene Eingabe in der neuen Arbeitsmappe.</li>
 <li><strong>Variable fehlt in der Quelldatei.</strong> Wenn der Zielwert laut Protokoll leer bleibt, kontrolliere, ob die neue Version für deine Variante an dieser Stelle eine Eingabe benötigt.</li>
 </ol>
+<p><strong>Welcher Wert ist aktiv?</strong> <a href="./variants.html#load-variant">Lade die importierte Variante</a> und prüfe das zugehörige Eingabefeld. Für die genaue Kontrolle öffne über <strong>Expertenmodus → Entwicklerblätter</strong> das Blatt <span class="excel-menu">IN</span>. Suche den Namen aus dem Protokoll in <code>var_name</code> und lies in derselben Zeile die Spalte <code>STAGE</code> ab. Bei <code>ka</code> = 1 oder 2 verwendet PEXL für leere oder fehlerhafte Variantenwerte beim Laden den Wert aus <code>Default</code>. Lass die Formeln in <code>STAGE</code> unverändert.</p>
 </section>
 <section id="varianten-neu-berechnen" class="level3">
 <h3 class="anchored" data-anchor-id="varianten-neu-berechnen">Varianten neu berechnen</h3>
@@ -905,7 +906,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

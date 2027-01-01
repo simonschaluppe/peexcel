@@ -1,10 +1,10 @@
 ```{=html}
 <section id="out-catalog" class="schema-catalog" data-source="OUT" aria-label="OUT-Katalog">
-<p><strong>441 OUT-Variablen</strong> aus Schema <code>1_14_3_dev</code>.
+<p><strong>450 OUT-Variablen</strong> aus Schema <code>1_14_5_dev</code>.
 Vollständiger Definitionsbestand, keine Projektwerte. Auch Hilfsgrößen sind enthalten.</p>
-<p class="catalog-note">Metadatenlücken: 36 ohne Domäne,
-32 ohne Einheit, 0 ohne deutsches Label und
-441 ohne zusätzliche Beschreibung. „Nicht hinterlegt“ bedeutet nicht „dimensionslos“.</p>
+<p class="catalog-note">Metadatenlücken: 43 ohne Domäne,
+23 ohne Einheit, 0 ohne deutsches Label und
+450 ohne zusätzliche Beschreibung. „Nicht hinterlegt“ bedeutet nicht „dimensionslos“.</p>
 <form class="catalog-controls" hidden>
 <div class="catalog-search"><label for="out-query">Kennzahl suchen</label>
 <input id="out-query" type="search" placeholder="z. B. PV, Batterie oder Variablenname" aria-describedby="out-search-help"></div>
@@ -26,9 +26,9 @@ Vollständiger Definitionsbestand, keine Projektwerte. Auch Hilfsgrößen sind e
 <option value="electricity_dispatch">Stromflüsse (50)</option>
 <option value="GWP">Treibhausgasbilanz (88)</option>
 <option value="dhw">Warmwasser (32)</option>
-<option value="weather">Wetter (4)</option>
+<option value="weather">Wetter (6)</option>
 <option value="heat_balance">Wärmebilanz (96)</option>
-<option value="">Ohne Domänenzuordnung (36)</option>
+<option value="">Ohne Domänenzuordnung (43)</option>
 </select></div><div><label for="out-entity">Entity Group</label><select id="out-entity"><option value="*">Alle Gruppen</option><option value="">Ohne Zuordnung</option>
 <option value="component">component</option>
 <option value="context_factor">context_factor</option>
@@ -256,15 +256,15 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <th scope="col">Zuordnung und Beschreibung</th></tr></thead><tbody>
 <tr id="out-test_flex_building_and_miv" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_flex_building_and_miv">Flexible Deckung Gebäude + MIV = Quartier</a><br><code>test_flex_building_and_miv</code></th>
-<td>Nicht hinterlegt</td><td><span class="catalog-measure">test</span>
+<td>True</td><td><span class="catalog-measure">test</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(VRGrid_to_min+VRGrid_to_flex)-(VRGrid_to_building+VRGrid_to_Eev_flex+VRGrid_to_Eev_min)</dd></dl></details></td></tr>
 <tr id="out-test_flex_direct_use" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_flex_direct_use">Flexibler Netzstrom vollständig</a><br><code>test_flex_direct_use</code></th>
-<td>Nicht hinterlegt</td><td><span class="catalog-measure">test</span>
+<td>True</td><td><span class="catalog-measure">test</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(VRGrid_to_min*1000-SUMME(sim[VRGrid_total_min_use]))</dd></dl></details></td></tr>
 <tr id="out-test_flex_storage" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_flex_storage">Flexibler Netzstrom vollständig</a><br><code>test_flex_storage</code></th>
-<td>Nicht hinterlegt</td><td><span class="catalog-measure">test</span>
+<td>True</td><td><span class="catalog-measure">test</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(VRGrid_to_flex*1000-SUMME(sim[VRGrid_total_flex_use]))</dd></dl></details></td></tr>
 </tbody></table></div></details>
 <details class="out-domain" id="out-domain-6" data-domain="heating">
@@ -351,35 +351,35 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-Tc_avg_summer" data-entity="">
 <th scope="row"><a href="#out-Tc_avg_summer">Mitteltemperatur gekühlt</a><br><code>Tc_avg_summer</code></th>
 <td>°C</td><td><span class="catalog-measure">temperature</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>cooled</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(MITTELWERTWENNS(sim[Ti_final_cooled];month;summer_months))</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>cooled</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(FILTER(sim[Ti_final_cooled];is_summer))</dd></dl></details></td></tr>
 <tr id="out-Tc_avg_winter" data-entity="">
 <th scope="row"><a href="#out-Tc_avg_winter">Mitteltemperatur gekühlt</a><br><code>Tc_avg_winter</code></th>
 <td>°C</td><td><span class="catalog-measure">temperature</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>cooled</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(MITTELWERTWENNS(sim[Ti_final_cooled];month;winter_months))</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>cooled</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(FILTER(sim[Ti_final_cooled];is_winter))</dd></dl></details></td></tr>
 <tr id="out-Tu_avg_summer" data-entity="">
 <th scope="row"><a href="#out-Tu_avg_summer">Mitteltemperatur ungekühlt</a><br><code>Tu_avg_summer</code></th>
 <td>°C</td><td><span class="catalog-measure">temperature</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>uncooled</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(MITTELWERTWENNS(sim[Ti_final_uncooled];month;summer_months))</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>uncooled</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(FILTER(sim[Ti_final_uncooled];is_summer))</dd></dl></details></td></tr>
 <tr id="out-Tu_avg_winter" data-entity="">
 <th scope="row"><a href="#out-Tu_avg_winter">Mitteltemperatur ungekühlt</a><br><code>Tu_avg_winter</code></th>
 <td>°C</td><td><span class="catalog-measure">temperature</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>uncooled</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(MITTELWERTWENNS(sim[Ti_final_uncooled];month;winter_months))</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>uncooled</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(FILTER(sim[Ti_final_uncooled];is_winter))</dd></dl></details></td></tr>
 <tr id="out-dTc_summer" data-entity="">
 <th scope="row"><a href="#out-dTc_summer">Mittlere Temperaturunterschreitung gekühlt</a><br><code>dTc_summer</code></th>
 <td>°C</td><td><span class="catalog-measure">temperature_difference</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature_difference</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>cooled</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Tsetcool_max- MITTELWERT(MITTELWERTWENNS(sim[Ti_final_cooled];month;summer_months))</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature_difference</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>cooled</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Tsetcool_max-Tc_avg_summer</dd></dl></details></td></tr>
 <tr id="out-dTu_summer" data-entity="">
 <th scope="row"><a href="#out-dTu_summer">Mittlere Temperaturunterschreitung ungekühlt</a><br><code>dTu_summer</code></th>
 <td>°C</td><td><span class="catalog-measure">temperature_difference</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature_difference</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>uncooled</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Tsetcool_max - MITTELWERT(MITTELWERTWENNS(sim[Ti_final_uncooled];month;summer_months))</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature_difference</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>uncooled</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Tsetcool_max-Tu_avg_summer</dd></dl></details></td></tr>
 <tr id="out-dTc_winter" data-entity="">
 <th scope="row"><a href="#out-dTc_winter">Mittlere Temperaturüberschreitung gekühlt</a><br><code>dTc_winter</code></th>
 <td>K</td><td><span class="catalog-measure">temperature_difference</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature_difference</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>cooled</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(MITTELWERTWENNS(sim[Ti_final_cooled];month;winter_months))-Tsetheat_min</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature_difference</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>cooled</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Tc_avg_winter-Tsetheat_min</dd></dl></details></td></tr>
 <tr id="out-dTu_winter" data-entity="">
 <th scope="row"><a href="#out-dTu_winter">Mittlere Temperaturüberschreitung ungekühlt</a><br><code>dTu_winter</code></th>
 <td>K</td><td><span class="catalog-measure">temperature_difference</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature_difference</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>uncooled</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(MITTELWERTWENNS(sim[Ti_final_uncooled];month;winter_months))-Tsetheat_min</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature_difference</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>uncooled</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Tu_avg_winter-Tsetheat_min</dd></dl></details></td></tr>
 </tbody></table></div></details>
 <details class="out-domain" id="out-domain-8" data-domain="cooling">
 <summary>Kühlung <span class="out-domain-count">(14)</span></summary>
@@ -453,7 +453,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-mob_annual_milage_district" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-mob_annual_milage_district">Gesamtverkehr</a><br><code>mob_annual_milage_district</code></th>
 <td>km/a</td><td><span class="catalog-measure">mileage</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mileage</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Jkm</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K419:K422)</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mileage</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Jkm</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K430:K433)</dd></dl></details></td></tr>
 <tr id="out-mob_annual_mileage_PAX" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-mob_annual_mileage_PAX">Gesamtverkehr pro STATPAX</a><br><code>mob_annual_mileage_PAX</code></th>
 <td>km/PAX/a</td><td><span class="catalog-measure">mileage</span>
@@ -461,7 +461,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-StatPAX" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-StatPAX">Quartier</a><br><code>StatPAX</code></th>
 <td>StatPAX</td><td><span class="catalog-measure">occupancy</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>occupancy</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>StatPAX</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>K415+K411+K410</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>occupancy</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>StatPAX</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>K426+K422+K421</dd></dl></details></td></tr>
 </tbody></table></div></details>
 <details class="out-domain" id="out-domain-10" data-domain="useful_energy">
 <summary>Nutzenergie <span class="out-domain-count">(9)</span></summary>
@@ -645,12 +645,12 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>balance</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>annual</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>PEI_cf_renovation+PEI_cf_mobility+PEI_cf_density+PEI_sub_flex+PEI_sub_PV-PEI_demand-PEI_mob_total-PEI_storage_losses</dd></dl></details></td></tr>
 <tr id="out-test_PEI_virtual_balance" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_PEI_virtual_balance">PE-Bilanz Summe = Virtuelle Deckung - Virtueller Bedarf</a><br><code>test_PEI_virtual_balance</code></th>
-<td>Nicht hinterlegt</td><td><span class="catalog-measure">test</span>
+<td>True</td><td><span class="catalog-measure">test</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(PEI_balance)-(PEI_virtual_supply-PEI_virtual_demand)</dd></dl></details></td></tr>
 <tr id="out-test_PEI_importexport_balance" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_PEI_importexport_balance">PE-Bilanz Virtuell = Import/Export</a><br><code>test_PEI_importexport_balance</code></th>
-<td>Nicht hinterlegt</td><td><span class="catalog-measure">test</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(PEI_balance)-(K272-K273)</dd></dl></details></td></tr>
+<td>False</td><td><span class="catalog-measure">test</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(PEI_balance)-(K283-K284)</dd></dl></details></td></tr>
 <tr id="out-PEI_virtual_supply" data-entity="">
 <th scope="row"><a href="#out-PEI_virtual_supply">PE-Deckung (inkl. Kontextfaktoren)</a><br><code>PEI_virtual_supply</code></th>
 <td>kWhPEges./m²NGFa</td><td><span class="catalog-measure">demand</span>
@@ -688,7 +688,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>plugloads</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>annual</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(sim[E_plugAuxLight])/1000-EUI_auxiliary-EUI_lighting</dd></dl></details></td></tr>
 <tr id="out-test_user_electricity" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_user_electricity">Nutzerstrom Bilanz</a><br><code>test_user_electricity</code></th>
-<td>Nicht hinterlegt</td><td><span class="catalog-measure">test</span>
+<td>True</td><td><span class="catalog-measure">test</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>EUI_plugAuxLight-SUMME(sim[E_plugAuxLight])/1000</dd></dl></details></td></tr>
 <tr id="out-EUI_el_total" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">O</span> <a href="#out-EUI_el_total">Quartier</a><br><code>EUI_el_total</code></th>
@@ -716,7 +716,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-Batt_to_HVAC" data-entity="">
 <th scope="row"><a href="#out-Batt_to_HVAC">Batterie → HKLS</a><br><code>Batt_to_HVAC</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">battery_use</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>battery_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>flexible</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K176:K179)</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>battery_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>flexible</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K187:K190)</dd></dl></details></td></tr>
 <tr id="out-Batt_to_Ec_min" data-entity="energy_use">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🔋</span> <a href="#out-Batt_to_Ec_min">Batterie → Kühlung</a><br><code>Batt_to_Ec_min</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">battery_use</span>
@@ -736,7 +736,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-Eev_discharge_loss" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-Eev_discharge_loss">E-Car Entladeverluste</a><br><code>Eev_discharge_loss</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">ev2b_use</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>ev2b_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>static</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(sim[Eev_discharge_total])/1000-K207</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>ev2b_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>static</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(sim[Eev_discharge_total])/1000-K218</dd></dl></details></td></tr>
 <tr id="out-Eev_to_Eh_min" data-entity="energy_use">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-Eev_to_Eh_min">E-Car Entladung → Heizung</a><br><code>Eev_to_Eh_min</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">ev2b_use</span>
@@ -744,7 +744,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-Eev_to_HVAC" data-entity="">
 <th scope="row"><a href="#out-Eev_to_HVAC">E-Car Entladung → HKLS</a><br><code>Eev_to_HVAC</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">ev2b_use</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>ev2b_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>static</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K202:K205)</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>ev2b_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>static</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K213:K216)</dd></dl></details></td></tr>
 <tr id="out-Eev_to_Ec_min" data-entity="energy_use">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-Eev_to_Ec_min">E-Car Entladung → Kühlung</a><br><code>Eev_to_Ec_min</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">ev2b_use</span>
@@ -843,11 +843,11 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>grid_use</dd><dt>Entity Group</dt><dd>energy_use</dd><dt>Entity Key</dt><dd>dhw_demand</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>static</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(sim[Grid_to_Edhw_min])/1000</dd></dl></details></td></tr>
 <tr id="out-test_grid_to_min_is_sum" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_grid_to_min_is_sum">Netzstrombilanz</a><br><code>test_grid_to_min_is_sum</code></th>
-<td>Nicht hinterlegt</td><td><span class="catalog-measure">test</span>
+<td>True</td><td><span class="catalog-measure">test</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(Grid_to_min)-SUMME(sim[E_grid])/1000</dd></dl></details></td></tr>
 <tr id="out-test_grid_import_is_GridToEV_plus_GridToBuilding" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_grid_import_is_GridToEV_plus_GridToBuilding">Netzstrombilanz Gebäude + MIV = Insgesamt</a><br><code>test_grid_import_is_GridToEV_plus_GridToBuilding</code></th>
-<td>Nicht hinterlegt</td><td><span class="catalog-measure">test</span>
+<td>True</td><td><span class="catalog-measure">test</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Grid_to_min-Grid_to_Eev_min-Grid_to_building_min</dd></dl></details></td></tr>
 <tr id="out-PV_total" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🌞</span> <a href="#out-PV_total">PV Ertrag</a><br><code>PV_total</code></th>
@@ -915,7 +915,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-GWP_oe_building" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☁</span> <a href="#out-GWP_oe_building">Betrieb Gebäude</a><br><code>GWP_oe_building</code></th>
 <td>GWP pro Jahr (kgCO2equiv/m²BGFa)</td><td><span class="catalog-measure">operational_emissions</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>operational_emissions</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>pro Jahr</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K343:K349)</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>operational_emissions</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>pro Jahr</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K354:K360)</dd></dl></details></td></tr>
 <tr id="out-GWP_oe_flex_build" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☁</span> <a href="#out-GWP_oe_flex_build">Betrieb Gebäude Flexibler Netzbezug</a><br><code>GWP_oe_flex_build</code></th>
 <td>GWP pro Jahr (kgCO2equiv/m²BGFa)</td><td><span class="catalog-measure">operational_emissions</span>
@@ -995,7 +995,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-GWP_oe_mob_fossile" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☁</span> <a href="#out-GWP_oe_mob_fossile">GWP MIV fossil</a><br><code>GWP_oe_mob_fossile</code></th>
 <td>GWP pro Jahr (kgCO2equiv/m²BGFa)</td><td><span class="catalog-measure">operational_emissions</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>operational_emissions</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>pro Jahr</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*K427*GWP_mobility_car_gpPKm/1000/GFA_total</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>operational_emissions</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>pro Jahr</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*K438*GWP_mobility_car_gpPKm/1000/GFA_total</dd></dl></details></td></tr>
 <tr id="out-GWP_oe" data-entity="">
 <th scope="row"><a href="#out-GWP_oe">GWP Quartier (Gebäude+MIV)</a><br><code>GWP_oe</code></th>
 <td>GWP pro Jahr (kgCO2equiv/m²BGFa)</td><td><span class="catalog-measure">operational_emissions</span>
@@ -1015,11 +1015,11 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-GWP_oe_lc_building" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☁</span> <a href="#out-GWP_oe_lc_building">LZ Betrieb Gebäude</a><br><code>GWP_oe_lc_building</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">operational_emissions</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>operational_emissions</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>2025-2050</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K360:K366)</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>operational_emissions</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>2025-2050</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K371:K377)</dd></dl></details></td></tr>
 <tr id="out-GWP_oe_lc_emission" data-entity="">
 <th scope="row"><a href="#out-GWP_oe_lc_emission">LZ Betrieb Gebäude Emissionen</a><br><code>GWP_oe_lc_emission</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">operational_emissions</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>operational_emissions</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K360:K365)</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>operational_emissions</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(K371:K376)</dd></dl></details></td></tr>
 <tr id="out-GWP_oe_lc_flex_build" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☁</span> <a href="#out-GWP_oe_lc_flex_build">LZ Betrieb Gebäude Flexibler Netzbezug</a><br><code>GWP_oe_lc_flex_build</code></th>
 <td>GWP 100S (kgCO2equiv/m²BGF)</td><td><span class="catalog-measure">operational_emissions</span>
@@ -1397,19 +1397,19 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Qdhw_2_tap*(DHW_2_incl_distribution_factor-1)</dd></dl></details></td></tr>
 </tbody></table></div></details>
 <details class="out-domain" id="out-domain-17" data-domain="weather">
-<summary>Wetter <span class="out-domain-count">(4)</span></summary>
+<summary>Wetter <span class="out-domain-count">(6)</span></summary>
 <p>Schema-Domäne: <code>weather</code></p>
 <div class="catalog-table" role="region" aria-label="Kennzahl: weather" tabindex="0">
 <table><thead><tr><th scope="col">Kennzahl / Variablenname</th><th scope="col">Einheit</th>
 <th scope="col">Zuordnung und Beschreibung</th></tr></thead><tbody>
 <tr id="out-Ta_annual_avg" data-entity="">
 <th scope="row"><a href="#out-Ta_annual_avg">Außentemperatur Jahresmittel</a><br><code>Ta_annual_avg</code></th>
-<td>°C</td><td><span class="catalog-measure">Wetter</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Wetter</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(sim[Ta])</dd></dl></details></td></tr>
+<td>°C</td><td><span class="catalog-measure">temperature</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERT(sim[Ta])</dd></dl></details></td></tr>
 <tr id="out-heating_degree_days" data-entity="">
 <th scope="row"><a href="#out-heating_degree_days">Heizgradtage dynamisch</a><br><code>heating_degree_days</code></th>
 <td>Kd</td><td><span class="catalog-measure">Nicht hinterlegt</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(sim[is_heating_period];--(sim[Ta]&lt;Tsetheat_min);Tsetheat_min-sim[Ta])/24</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(is_winter;--(sim[Ta]&lt;Tsetheat_min);Tsetheat_min-sim[Ta])/24</dd></dl></details></td></tr>
 <tr id="out-Ta_avg_heating_period" data-entity="">
 <th scope="row"><a href="#out-Ta_avg_heating_period">Mittelaußentemperatur Heizperiode</a><br><code>Ta_avg_heating_period</code></th>
 <td>°C</td><td><span class="catalog-measure">temperature</span>
@@ -1418,6 +1418,14 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <th scope="row"><a href="#out-Ta_avg_cooling_period">Mittelaußentemperatur Kühlperiode</a><br><code>Ta_avg_cooling_period</code></th>
 <td>°C</td><td><span class="catalog-measure">temperature</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERTWENN(is_cooling_period;1;sim[Ta])</dd></dl></details></td></tr>
+<tr id="out-Ta_avg_summer" data-entity="">
+<th scope="row"><a href="#out-Ta_avg_summer">Mittelaußentemperatur Sommer</a><br><code>Ta_avg_summer</code></th>
+<td>°C</td><td><span class="catalog-measure">temperature</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERTWENN(is_summer;1;sim[Ta])</dd></dl></details></td></tr>
+<tr id="out-Ta_avg_winter" data-entity="">
+<th scope="row"><a href="#out-Ta_avg_winter">Mittelaußentemperatur Winter</a><br><code>Ta_avg_winter</code></th>
+<td>°C</td><td><span class="catalog-measure">temperature</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>temperature</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>MITTELWERTWENN(is_winter;1;sim[Ta])</dd></dl></details></td></tr>
 </tbody></table></div></details>
 <details class="out-domain" id="out-domain-18" data-domain="heat_balance">
 <summary>Wärmebilanz <span class="out-domain-count">(96)</span></summary>
@@ -1480,8 +1488,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QH_flex_summer" data-entity="">
 <th scope="row"><a href="#out-QH_flex_summer">Heizwärmebedarf Flexibel</a><br><code>QH_flex_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heating_demand</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heating_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[Qh_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_cooling_period]; sim[Qh_c]) * NFAfrac_c) * 0,001 - QH_min_summer</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heating_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[Qh_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_summer; sim[Qh_c]) * NFAfrac_c) * 0,001 - QH_min_summer</dd></dl></details></td></tr>
 <tr id="out-QH_flex_u" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">♨</span> <a href="#out-QH_flex_u">Heizwärmebedarf Flexibel</a><br><code>QH_flex_u</code></th>
 <td>kWh/m²NGFungekühlta</td><td><span class="catalog-measure">heating_demand</span>
@@ -1489,8 +1497,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QH_flex_winter" data-entity="">
 <th scope="row"><a href="#out-QH_flex_winter">Heizwärmebedarf Flexibel</a><br><code>QH_flex_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heating_demand</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heating_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[Qh_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_heating_period]; sim[Qh_c]) * NFAfrac_c) * 0,001 - QH_min_winter</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heating_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[Qh_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_winter; sim[Qh_c]) * NFAfrac_c) * 0,001 - QH_min_winter</dd></dl></details></td></tr>
 <tr id="out-QH_min_c" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">♨</span> <a href="#out-QH_min_c">Heizwärmebedarf Statisch</a><br><code>QH_min_c</code></th>
 <td>kWh/m²NGFgekühlta</td><td><span class="catalog-measure">heating_demand</span>
@@ -1498,8 +1506,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QH_min_summer" data-entity="">
 <th scope="row"><a href="#out-QH_min_summer">Heizwärmebedarf Statisch</a><br><code>QH_min_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heating_demand</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heating_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[Qh_to_room_uncooled_min]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_cooling_period]; sim[Qh_to_room_cooled_min]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heating_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[Qh_to_room_uncooled_min]) * NFAfrac_u +
+  SUMMENPRODUKT(is_summer; sim[Qh_to_room_cooled_min]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
 <tr id="out-QH_min_u" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">♨</span> <a href="#out-QH_min_u">Heizwärmebedarf Statisch</a><br><code>QH_min_u</code></th>
 <td>kWh/m²NGFungekühlta</td><td><span class="catalog-measure">heating_demand</span>
@@ -1507,8 +1515,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QH_min_winter" data-entity="">
 <th scope="row"><a href="#out-QH_min_winter">Heizwärmebedarf Statisch</a><br><code>QH_min_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heating_demand</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heating_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[Qh_to_room_uncooled_min]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_heating_period]; sim[Qh_to_room_cooled_min]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heating_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[Qh_to_room_uncooled_min]) * NFAfrac_u +
+  SUMMENPRODUKT(is_winter; sim[Qh_to_room_cooled_min]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
 <tr id="out-QV_inf_c" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">💨</span> <a href="#out-QV_inf_c">Infiltration</a><br><code>QV_inf_c</code></th>
 <td>kWh/m²NGFgekühlta</td><td><span class="catalog-measure">heat_loss</span>
@@ -1516,8 +1524,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QV_inf_summer" data-entity="">
 <th scope="row"><a href="#out-QV_inf_summer">Infiltration</a><br><code>QV_inf_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[Qvinf_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_cooling_period]; sim[Qvinf_c]) * NFAfrac_c ) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[Qvinf_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_summer; sim[Qvinf_c]) * NFAfrac_c ) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QV_inf_u" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">💨</span> <a href="#out-QV_inf_u">Infiltration</a><br><code>QV_inf_u</code></th>
 <td>kWh/m²NGFungekühlta</td><td><span class="catalog-measure">heat_loss</span>
@@ -1525,8 +1533,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QV_inf_winter" data-entity="">
 <th scope="row"><a href="#out-QV_inf_winter">Infiltration</a><br><code>QV_inf_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[Qvinf_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_heating_period]; sim[Qvinf_c]) * NFAfrac_c ) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[Qvinf_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_winter; sim[Qvinf_c]) * NFAfrac_c ) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QI" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">👤</span> <a href="#out-QI">Innere Wärmen</a><br><code>QI</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_gain</span>
@@ -1538,8 +1546,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QI_summer" data-entity="">
 <th scope="row"><a href="#out-QI_summer">Innere Wärmen</a><br><code>QI_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_gain</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_gain</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[QI_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_cooling_period]; sim[QI_c]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_gain</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[QI_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_summer; sim[QI_c]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
 <tr id="out-QI_u" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">👤</span> <a href="#out-QI_u">Innere Wärmen</a><br><code>QI_u</code></th>
 <td>kWh/m²NGFungekühlta</td><td><span class="catalog-measure">heat_gain</span>
@@ -1547,8 +1555,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QI_winter" data-entity="">
 <th scope="row"><a href="#out-QI_winter">Innere Wärmen</a><br><code>QI_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_gain</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_gain</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[QI_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_heating_period]; sim[QI_c]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_gain</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[QI_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_winter; sim[QI_c]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
 <tr id="out-QC" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">❄</span> <a href="#out-QC">Kühlbedarf (KB)</a><br><code>QC</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">cooling_demand</span>
@@ -1572,11 +1580,11 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QC_flex_summer" data-entity="">
 <th scope="row"><a href="#out-QC_flex_summer">Kühlbedarf Flexibel</a><br><code>QC_flex_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">cooling_demand</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>cooling_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[Qc_flex_excl_losses]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>cooling_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[Qc_flex_excl_losses]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QC_flex_winter" data-entity="">
 <th scope="row"><a href="#out-QC_flex_winter">Kühlbedarf Flexibel</a><br><code>QC_flex_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">cooling_demand</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>cooling_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[Qc_flex_excl_losses]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>cooling_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[Qc_flex_excl_losses]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QC_min_c" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">❄</span> <a href="#out-QC_min_c">Kühlbedarf Statisch</a><br><code>QC_min_c</code></th>
 <td>kWh/m²NGFgekühlta</td><td><span class="catalog-measure">cooling_demand</span>
@@ -1584,11 +1592,11 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QC_min_summer" data-entity="">
 <th scope="row"><a href="#out-QC_min_summer">Kühlbedarf Statisch</a><br><code>QC_min_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">cooling_demand</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>cooling_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[Qc_min_excl_losses]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>cooling_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[Qc_min_excl_losses]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QC_min_winter" data-entity="">
 <th scope="row"><a href="#out-QC_min_winter">Kühlbedarf Statisch</a><br><code>QC_min_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">cooling_demand</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>cooling_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[Qc_min_excl_losses]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>cooling_demand</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[Qc_min_excl_losses]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QV_window_c" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">💨</span> <a href="#out-QV_window_c">Lüftung Fenster</a><br><code>QV_window_c</code></th>
 <td>kWh/m²NGFgekühlta</td><td><span class="catalog-measure">heat_loss</span>
@@ -1596,8 +1604,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QV_window_summer" data-entity="">
 <th scope="row"><a href="#out-QV_window_summer">Lüftung Fenster</a><br><code>QV_window_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[Qvwindow_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_cooling_period]; sim[Qvwindow_c]) * NFAfrac_c ) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[Qvwindow_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_summer; sim[Qvwindow_c]) * NFAfrac_c ) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QV_window_u" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">💨</span> <a href="#out-QV_window_u">Lüftung Fenster</a><br><code>QV_window_u</code></th>
 <td>kWh/m²NGFungekühlta</td><td><span class="catalog-measure">heat_loss</span>
@@ -1605,8 +1613,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QV_window_winter" data-entity="">
 <th scope="row"><a href="#out-QV_window_winter">Lüftung Fenster</a><br><code>QV_window_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[Qvwindow_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_heating_period]; sim[Qvwindow_c]) * NFAfrac_c ) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[Qvwindow_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_winter; sim[Qvwindow_c]) * NFAfrac_c ) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QV" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">💨</span> <a href="#out-QV">Lüftungswärmeverluste</a><br><code>QV</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
@@ -1634,8 +1642,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QV_mechvent_summer" data-entity="">
 <th scope="row"><a href="#out-QV_mechvent_summer">Mechanische Lüftung</a><br><code>QV_mechvent_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[Qvmechvent_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_cooling_period]; sim[Qvmechvent_c]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[Qvmechvent_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_summer; sim[Qvmechvent_c]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QV_mechvent_u" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">💨</span> <a href="#out-QV_mechvent_u">Mechanische Lüftung</a><br><code>QV_mechvent_u</code></th>
 <td>kWh/m²NGFungekühlta</td><td><span class="catalog-measure">heat_loss</span>
@@ -1643,8 +1651,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QV_mechvent_winter" data-entity="">
 <th scope="row"><a href="#out-QV_mechvent_winter">Mechanische Lüftung</a><br><code>QV_mechvent_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[Qvmechvent_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_heating_period]; sim[Qvmechvent_c]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[Qvmechvent_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_winter; sim[Qvmechvent_c]) * NFAfrac_c) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QV_heatrecovery" data-entity="">
 <th scope="row"><a href="#out-QV_heatrecovery">ML Wärmerückgewinnung</a><br><code>QV_heatrecovery</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_recovery</span>
@@ -1660,13 +1668,13 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QV_heatrecovery_winter" data-entity="">
 <th scope="row"><a href="#out-QV_heatrecovery_winter">ML Wärmerückgewinnung</a><br><code>QV_heatrecovery_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_recovery</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_recovery</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(sim[is_heating_period]; sim[dT_uncooled]; sim[ACH_mechvent_u]-sim[ACH_mechvent_therm_u])*cp_air*per_NFA_uncooled * -0,001 * NFAfrac_u +
- SUMMENPRODUKT(sim[is_heating_period]; sim[dT_cooled];   sim[ACH_mechvent_c]-sim[ACH_mechvent_therm_c])*cp_air*per_NFA_cooled   * -0,001 * NFAfrac_c</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_recovery</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(is_winter; sim[dT_uncooled]; sim[ACH_mechvent_u]-sim[ACH_mechvent_therm_u])*cp_air*per_NFA_uncooled * -0,001 * NFAfrac_u +
+ SUMMENPRODUKT(is_winter; sim[dT_cooled];   sim[ACH_mechvent_c]-sim[ACH_mechvent_therm_c])*cp_air*per_NFA_cooled   * -0,001 * NFAfrac_c</dd></dl></details></td></tr>
 <tr id="out-QV_heatrecovery_summer" data-entity="">
 <th scope="row"><a href="#out-QV_heatrecovery_summer">ML Wärmerückgewinnung 2</a><br><code>QV_heatrecovery_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_recovery</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_recovery</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(sim[is_cooling_period]; sim[dT_uncooled]; sim[ACH_mechvent_u]-sim[ACH_mechvent_therm_u])*cp_air*per_NFA_uncooled * -0,001 * NFAfrac_u +
- SUMMENPRODUKT(sim[is_cooling_period]; sim[dT_cooled];   sim[ACH_mechvent_c]-sim[ACH_mechvent_therm_c])*cp_air*per_NFA_cooled   * -0,001 * NFAfrac_c</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_recovery</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(is_summer; sim[dT_uncooled]; sim[ACH_mechvent_u]-sim[ACH_mechvent_therm_u])*cp_air*per_NFA_uncooled * -0,001 * NFAfrac_u +
+ SUMMENPRODUKT(is_summer; sim[dT_cooled];   sim[ACH_mechvent_c]-sim[ACH_mechvent_therm_c])*cp_air*per_NFA_cooled   * -0,001 * NFAfrac_c</dd></dl></details></td></tr>
 <tr id="out-QVn" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🌒</span> <a href="#out-QVn">Nachtlüftung</a><br><code>QVn</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
@@ -1678,7 +1686,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QVn_winter" data-entity="">
 <th scope="row"><a href="#out-QVn_winter">Nachtlüftung</a><br><code>QVn_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(sim[is_heating_period]; sim[Qv_nightvent]) * NFAfrac_u * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(is_winter; sim[Qv_nightvent]) * NFAfrac_u * -0,001</dd></dl></details></td></tr>
 <tr id="out-QVn_c" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🌒</span> <a href="#out-QVn_c">Nachtlüftung gekühlt</a><br><code>QVn_c</code></th>
 <td>kWh/m²NGFgekühlta</td><td><span class="catalog-measure">heat_loss</span>
@@ -1686,7 +1694,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QVn_summer" data-entity="">
 <th scope="row"><a href="#out-QVn_summer">Nachtlüftung gekühlt</a><br><code>QVn_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(sim[is_cooling_period]; sim[Qv_nightvent]) * NFAfrac_u * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(is_summer; sim[Qv_nightvent]) * NFAfrac_u * -0,001</dd></dl></details></td></tr>
 <tr id="out-QS" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🌞</span> <a href="#out-QS">Solare Gewinne</a><br><code>QS</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_gain</span>
@@ -1698,8 +1706,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QS_summer" data-entity="">
 <th scope="row"><a href="#out-QS_summer">Solare Gewinne</a><br><code>QS_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_gain</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_gain</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[QS_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_cooling_period]; sim[QS_c]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_gain</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[QS_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_summer; sim[QS_c]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
 <tr id="out-QS_u" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🌞</span> <a href="#out-QS_u">Solare Gewinne</a><br><code>QS_u</code></th>
 <td>kWh/m²NGFungekühlta</td><td><span class="catalog-measure">heat_gain</span>
@@ -1707,8 +1715,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QS_winter" data-entity="">
 <th scope="row"><a href="#out-QS_winter">Solare Gewinne</a><br><code>QS_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_gain</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_gain</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[QS_u]) * NFAfrac_u +
-  SUMMENPRODUKT(sim[is_heating_period]; sim[QS_c]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_gain</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[QS_u]) * NFAfrac_u +
+  SUMMENPRODUKT(is_winter; sim[QS_c]) * NFAfrac_c) * 0,001</dd></dl></details></td></tr>
 <tr id="out-QT_wall_c" data-entity="hull">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🧱</span> <a href="#out-QT_wall_c">Transmission AW</a><br><code>QT_wall_c</code></th>
 <td>kWh/m²NGFgekühlta</td><td><span class="catalog-measure">heat_loss</span>
@@ -1800,8 +1808,8 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QT_summer" data-entity="">
 <th scope="row"><a href="#out-QT_summer">Transmissionswärmeverl.</a><br><code>QT_summer</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_cooling_period]; sim[QT_u])*NFAfrac_u +
-  SUMMENPRODUKT(sim[is_cooling_period]; sim[QT_c])*NFAfrac_c  ) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_summer; sim[QT_u])*NFAfrac_u +
+  SUMMENPRODUKT(is_summer; sim[QT_c])*NFAfrac_c  ) * -0,001</dd></dl></details></td></tr>
 <tr id="out-QT_u" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🧱</span> <a href="#out-QT_u">Transmissionswärmeverl.</a><br><code>QT_u</code></th>
 <td>kWh/m²NGFungekühlta</td><td><span class="catalog-measure">heat_loss</span>
@@ -1809,16 +1817,16 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-QT_winter" data-entity="">
 <th scope="row"><a href="#out-QT_winter">Transmissionswärmeverl.</a><br><code>QT_winter</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">heat_loss</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(sim[is_heating_period]; sim[QT_u])*NFAfrac_u +
-  SUMMENPRODUKT(sim[is_heating_period]; sim[QT_c])*NFAfrac_c  ) * -0,001</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>heat_loss</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>winter</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(SUMMENPRODUKT(is_winter; sim[QT_u])*NFAfrac_u +
+  SUMMENPRODUKT(is_winter; sim[QT_c])*NFAfrac_c  ) * -0,001</dd></dl></details></td></tr>
 <tr id="out-test_heat_balance" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_heat_balance">Wärmebilanz</a><br><code>test_heat_balance</code></th>
 <td>True</td><td><span class="catalog-measure">test</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>annual</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(QT+QV+QVn+QC)-(QS+QI+QH)</dd></dl></details></td></tr>
 <tr id="out-test_heat_balance_seasonal_mismatch" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_heat_balance_seasonal_mismatch">Wärmebilanz Diff Sommer Winter</a><br><code>test_heat_balance_seasonal_mismatch</code></th>
-<td>True</td><td><span class="catalog-measure">test</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>annual</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>test_heat_balance_winter+test_heat_balance_summer</dd></dl></details></td></tr>
+<td>False</td><td><span class="catalog-measure">test</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>annual</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>test_heat_balance_winter+test_heat_balance_summer-test_heat_balance</dd></dl></details></td></tr>
 <tr id="out-test_heat_balance_winter" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_heat_balance_winter">Wärmebilanz Heizperiode</a><br><code>test_heat_balance_winter</code></th>
 <td>False</td><td><span class="catalog-measure">test</span>
@@ -1829,10 +1837,18 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>test</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>district</dd><dt>Zeitlicher Bezug</dt><dd>summer</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(QT_summer+QV_summer+QVn_summer+QC_summer) - (QS_summer+QI_summer+QH_summer)</dd></dl></details></td></tr>
 </tbody></table></div></details>
 <details class="out-domain" id="out-domain-19" data-domain="">
-<summary>Ohne Domänenzuordnung <span class="out-domain-count">(36)</span></summary>
+<summary>Ohne Domänenzuordnung <span class="out-domain-count">(43)</span></summary>
 <div class="catalog-table" role="region" aria-label="Kennzahl: Nicht hinterlegt" tabindex="0">
 <table><thead><tr><th scope="col">Kennzahl / Variablenname</th><th scope="col">Einheit</th>
 <th scope="col">Zuordnung und Beschreibung</th></tr></thead><tbody>
+<tr id="out-thermal_charge_duration_heating_avg" data-entity="">
+<th scope="row"><span class="catalog-icon" aria-hidden="true">🔥</span> <a href="#out-thermal_charge_duration_heating_avg">Aktive Vorheizdauer bis Flex-Sollwert</a><br><code>thermal_charge_duration_heating_avg</code></th>
+<td>h</td><td><span class="catalog-measure">Nicht hinterlegt</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>WENN(Tsetheat_flex=Tsetheat_min;0;WENN(Teq_heating_active&lt;=Tsetheat_flex;NV();thermal_time_constant_h*LN((Teq_heating_active-Tsetheat_min)/(Teq_heating_active-Tsetheat_flex))))</dd></dl></details></td></tr>
+<tr id="out-thermal_charge_duration_cooling_avg" data-entity="">
+<th scope="row"><span class="catalog-icon" aria-hidden="true">❄</span> <a href="#out-thermal_charge_duration_cooling_avg">Aktive Vorkühldauer bis Flex-Sollwert</a><br><code>thermal_charge_duration_cooling_avg</code></th>
+<td>h</td><td><span class="catalog-measure">Nicht hinterlegt</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>WENN(Tsetcool_flex=Tsetcool_max;0;WENN(Teq_cooling_active&gt;=Tsetcool_flex;NV();thermal_time_constant_h*LN((Tsetcool_max-Teq_cooling_active)/(Tsetcool_flex-Teq_cooling_active))))</dd></dl></details></td></tr>
 <tr id="out-Batt_total_charge" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🔋</span> <a href="#out-Batt_total_charge">Batterie Jährliche Beladung</a><br><code>Batt_total_charge</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">battery</span>
@@ -1844,11 +1860,11 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-UED_mob_el_target" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-UED_mob_el_target">EE-Bedarf Zielverkehr Elektrisch</a><br><code>UED_mob_el_target</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">mobility</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Statistisch</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*K426*EV_demand_kWhpkm*per_NFA</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Statistisch</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*K437*EV_demand_kWhpkm*per_NFA</dd></dl></details></td></tr>
 <tr id="out-EUI_mob_fossile" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-EUI_mob_fossile">EE-Bedarf Zielverkehr Fossil</a><br><code>EUI_mob_fossile</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">mobility</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Statistisch</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*K427*fossile_demand_kWhpkm*per_NFA</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Statistisch</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*K438*fossile_demand_kWhpkm*per_NFA</dd></dl></details></td></tr>
 <tr id="out-EUI_self_sufficiency" data-entity="">
 <th scope="row"><a href="#out-EUI_self_sufficiency">Energie-Autonomie</a><br><code>EUI_self_sufficiency</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">PV</span>
@@ -1860,11 +1876,11 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-EV_FEC" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-EV_FEC">EV Volladezyklen</a><br><code>EV_FEC</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">mobility</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Real</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>WENNFEHLER(SUMME(sim[Eev_Cmin];sim[Eev_flex_final])/K437;0)</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Real</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>WENNFEHLER(SUMME(sim[Eev_Cmin];sim[Eev_flex_final])/K448;0)</dd></dl></details></td></tr>
 <tr id="out-flex_GSR" data-entity="">
 <th scope="row"><a href="#out-flex_GSR">Flex GSR</a><br><code>flex_GSR</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">flexible_grid_use</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>flexible_grid_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>K392+K393</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>flexible_grid_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>K403+K404</dd></dl></details></td></tr>
 <tr id="out-flex_GSRI" data-entity="">
 <th scope="row"><a href="#out-flex_GSRI">Flex GSRI</a><br><code>flex_GSRI</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">flexible_grid_use</span>
@@ -1876,11 +1892,11 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-flex_signal_ratio_summer" data-entity="">
 <th scope="row"><a href="#out-flex_signal_ratio_summer">Freigabesignal Anteil  Sommer</a><br><code>flex_signal_ratio_summer</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">flexible_grid_use</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>flexible_grid_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT( (sim[Signal]=1) * ISTZAHL(VERGLEICH(month;summer_months;0)) ) / 8760 * 2</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>flexible_grid_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(--(sim[Signal]=1);is_summer)/SUMME(is_summer)</dd></dl></details></td></tr>
 <tr id="out-flex_signal_ratio_winter" data-entity="">
 <th scope="row"><a href="#out-flex_signal_ratio_winter">Freigabesignal Anteil  Winter</a><br><code>flex_signal_ratio_winter</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">flexible_grid_use</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>flexible_grid_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT( (sim[Signal]=1) * ISTZAHL(VERGLEICH(month;winter_months;0)) ) / 8760 * 2</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>flexible_grid_use</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMMENPRODUKT(--(sim[Signal]=1);is_winter)/SUMME(is_winter)</dd></dl></details></td></tr>
 <tr id="out-flex_signal_ratio" data-entity="">
 <th scope="row"><a href="#out-flex_signal_ratio">Freigabesignal Anteil Jahr</a><br><code>flex_signal_ratio</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">flexible_grid_use</span>
@@ -1892,7 +1908,23 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-UED_mob_el_total" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-UED_mob_el_total">Gesamtverkehr elektrisch</a><br><code>UED_mob_el_total</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">mobility</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Real</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*K432*EV_share*EV_demand_kWhpkm*per_NFA</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Real</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*K443*EV_share*EV_demand_kWhpkm*per_NFA</dd></dl></details></td></tr>
+<tr id="out-Teq_heating_active" data-entity="">
+<th scope="row"><span class="catalog-icon" aria-hidden="true">🔥</span> <a href="#out-Teq_heating_active">Gleichgewichtstemperatur Heizperiode, mit Heizleistung</a><br><code>Teq_heating_active</code></th>
+<td>°C</td><td><span class="catalog-measure">Nicht hinterlegt</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Teq_heating_passive+QHmax_Wm2/heat_loss_Wm2</dd></dl></details></td></tr>
+<tr id="out-Teq_heating_passive" data-entity="">
+<th scope="row"><span class="catalog-icon" aria-hidden="true">🔥</span> <a href="#out-Teq_heating_passive">Gleichgewichtstemperatur Heizperiode, ohne Heizung</a><br><code>Teq_heating_passive</code></th>
+<td>°C</td><td><span class="catalog-measure">Nicht hinterlegt</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Ta_avg_heating_period+1000*(QS_winter+QI_winter)/(SUMME(sim[is_heating_period])*heat_loss_Wm2)</dd></dl></details></td></tr>
+<tr id="out-Teq_cooling_active" data-entity="">
+<th scope="row"><span class="catalog-icon" aria-hidden="true">❄</span> <a href="#out-Teq_cooling_active">Gleichgewichtstemperatur Kühlperiode, mit Kühlleistung</a><br><code>Teq_cooling_active</code></th>
+<td>°C</td><td><span class="catalog-measure">Nicht hinterlegt</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Teq_cooling_passive-QCmax_Wm2/heat_loss_Wm2</dd></dl></details></td></tr>
+<tr id="out-Teq_cooling_passive" data-entity="">
+<th scope="row"><span class="catalog-icon" aria-hidden="true">❄</span> <a href="#out-Teq_cooling_passive">Gleichgewichtstemperatur Kühlperiode, ohne Kühlung</a><br><code>Teq_cooling_passive</code></th>
+<td>°C</td><td><span class="catalog-measure">Nicht hinterlegt</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>Ta_avg_cooling_period+1000*(QS_summer+QI_summer)/(SUMME(sim[is_cooling_period])*heat_loss_Wm2)</dd></dl></details></td></tr>
 <tr id="out-Heating_degree_days_20_12" data-entity="">
 <th scope="row"><a href="#out-Heating_degree_days_20_12">HGT20/12</a><br><code>Heating_degree_days_20_12</code></th>
 <td>Kd</td><td><span class="catalog-measure">Nicht hinterlegt</span>
@@ -1916,21 +1948,22 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <th scope="row"><span class="catalog-icon" aria-hidden="true">💸</span> <a href="#out-cost_PV_to_Egrid">Kosten Netzeinspeisung</a><br><code>cost_PV_to_Egrid</code></th>
 <td>€</td><td><span class="catalog-measure">Stromkosten</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Stromkosten</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>SUMME(sim[cost_PV_to_Egrid])*GFA_total</dd></dl></details></td></tr>
-<tr id="out-thermal_discharge_duration_avg" data-entity="">
-<th scope="row"><a href="#out-thermal_discharge_duration_avg">Mittlere Entladedauer</a><br><code>thermal_discharge_duration_avg</code></th>
-<td>h</td><td><span class="catalog-measure">Nicht hinterlegt</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>thermal_time_constant_h*LN(
-    (Tsetheat_flex-Ta_avg_heating_period)/
-    (Tsetheat_min-Ta_avg_heating_period)
-)</dd></dl></details></td></tr>
 <tr id="out-test_ghg_oe_plus_ee_is_total" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">☑</span> <a href="#out-test_ghg_oe_plus_ee_is_total">OE + EE = LCA</a><br><code>test_ghg_oe_plus_ee_is_total</code></th>
-<td>Nicht hinterlegt</td><td><span class="catalog-measure">THG-Bilanz</span>
+<td>True</td><td><span class="catalog-measure">THG-Bilanz</span>
 <details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>THG-Bilanz</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>test</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(GWP_lc_EE_total+GWP_lc_OE_total)-GWP_lc_total</dd></dl></details></td></tr>
+<tr id="out-thermal_discharge_duration_heating_avg" data-entity="">
+<th scope="row"><span class="catalog-icon" aria-hidden="true">🔥</span> <a href="#out-thermal_discharge_duration_heating_avg">Passive Auskühldauer (Heizfall)</a><br><code>thermal_discharge_duration_heating_avg</code></th>
+<td>h</td><td><span class="catalog-measure">Nicht hinterlegt</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>WENN(Tsetheat_flex=Tsetheat_min;0;WENN(Teq_heating_passive&gt;=Tsetheat_min;NV();thermal_time_constant_h*LN((Tsetheat_flex-Teq_heating_passive)/(Tsetheat_min-Teq_heating_passive))))</dd></dl></details></td></tr>
+<tr id="out-thermal_discharge_duration_cooling_avg" data-entity="">
+<th scope="row"><span class="catalog-icon" aria-hidden="true">❄</span> <a href="#out-thermal_discharge_duration_cooling_avg">Passive Wiedererwärmungsdauer (Kühlfall)</a><br><code>thermal_discharge_duration_cooling_avg</code></th>
+<td>h</td><td><span class="catalog-measure">Nicht hinterlegt</span>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>WENN(Tsetcool_flex=Tsetcool_max;0;WENN(Teq_cooling_passive&lt;=Tsetcool_max;NV();thermal_time_constant_h*LN((Teq_cooling_passive-Tsetcool_flex)/(Teq_cooling_passive-Tsetcool_max))))</dd></dl></details></td></tr>
 <tr id="out-fPE_eff" data-entity="">
 <th scope="row"><a href="#out-fPE_eff">PE Faktor Netzstrom Effektiv</a><br><code>fPE_eff</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">Nicht hinterlegt</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(K265+K266+K267)/(Grid_to_min+VRGrid_to_min+VRGrid_to_flex+Eev_ext_charge)</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>Nicht hinterlegt</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>(K276+K277+K278)/(Grid_to_min+VRGrid_to_min+VRGrid_to_flex+Eev_ext_charge)</dd></dl></details></td></tr>
 <tr id="out-fPE_grid" data-entity="">
 <th scope="row"><a href="#out-fPE_grid">PE Faktor Netzstrom Statistisch</a><br><code>fPE_grid</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">Nicht hinterlegt</span>
@@ -1958,7 +1991,7 @@ E-Stab</a><br><code>EUIdhwdirect_el</code></th>
 <tr id="out-UED_mob_el_other" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🚗</span> <a href="#out-UED_mob_el_other">Quell- und anderer Verkehr elektrisch</a><br><code>UED_mob_el_other</code></th>
 <td>kWh/m²NGFa</td><td><span class="catalog-measure">mobility</span>
-<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Real</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*(K439-UED_mob_el_target)</dd></dl></details></td></tr>
+<details class="out-meta"><summary>Metadaten anzeigen</summary><dl><dt>Größentyp (measure)</dt><dd>mobility</dd><dt>Entity Group</dt><dd>Nicht hinterlegt</dd><dt>Entity Key</dt><dd>Nicht hinterlegt</dd><dt>Räumlicher Bezug</dt><dd>Real</dd><dt>Zeitlicher Bezug</dt><dd>Nicht hinterlegt</dd><dt>Zusätzliche Beschreibung</dt><dd>Nicht hinterlegt</dd><dt>Formel / Zellreferenz</dt><dd>mobility_is_included*(K450-UED_mob_el_target)</dd></dl></details></td></tr>
 <tr id="out-Batt_RTE" data-entity="">
 <th scope="row"><span class="catalog-icon" aria-hidden="true">🔋</span> <a href="#out-Batt_RTE">Round-Trip- Efficiency</a><br><code>Batt_RTE</code></th>
 <td>Nicht hinterlegt</td><td><span class="catalog-measure">battery</span>
