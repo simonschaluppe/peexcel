@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 474" fill="none">
+  <title>PEXL</title>
+  <defs>
+    <linearGradient id="glass" x2="0.2" y2="1"><stop stop-color="#104969"/><stop offset="1" stop-color="#69cdeb"/></linearGradient>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf6f6"/></linearGradient>
+    <linearGradient id="shade" x2="0.4" y2="1"><stop stop-color="#c5e1e4"/><stop offset="1" stop-color="#91bfc9"/></linearGradient>
+    <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse"><path d="M0 0 72 36M0 36 72 0" stroke="#bfdde4" stroke-width=".8"/></pattern>
+    <pattern id="solar" width="16" height="20" patternUnits="userSpaceOnUse"><rect width="16" height="20" fill="#125674" stroke="#d7f4fb" stroke-width="1.5"/><path stroke="#518ea8" d="M8 0v20M0 10h16"/></pattern>
+    <g id="tree">
+      <ellipse cx="9" rx="20" ry="7" fill="#296678" opacity=".14"/>
+      <path d="M0 0v-31" stroke="#13574d" stroke-width="3"/>
+      <path d="M0-12C-26-12-13-57 0-57S26-12 0-12" fill="currentColor"/>
+      <path d="M0-12C22-12 16-43 4-55Q12-30-8-14Z" fill="#095047" opacity=".26"/>
+      <path d="M0-6v-30m0 14-7-8m7 4 5-6" stroke="#154d42" stroke-width="1.5"/>
+    </g>
+    <g id="row">
+      <rect x="7" width="19" height="17" rx=".8" fill="url(#glass)"/>
+      <rect x="34" width="14" height="17" rx=".8" fill="url(#glass)"/>
+      <rect x="57" width="27" height="17" rx=".8" fill="url(#glass)"/>
+      <path d="M16 0v17M70 0v17" stroke="white" stroke-width="1.6"/>
+    </g>
+    <g id="storey">
+      <use xlink:href="#row"/><use xlink:href="#row" x="90"/>
+      <path d="M0 20H180" stroke="#accbd4" stroke-width="2"/>
+      <path d="M51 18h39v3H51zm90 0h39v3h-39z" fill="#057c82"/>
+      <path d="M52 18v-7h36v7m54 0v-7h36v7" stroke="#0a8489" stroke-width="1.6"/>
+    </g>
+    <g id="block">
+      <path d="M0 0 180 90v140L0 140Z" fill="url(#wall)" stroke="#97bec7"/>
+      <path d="M180 90 270 45v140l-90 45Z" fill="url(#shade)"/>
+      <g transform="matrix(1 .5 0 1 0 0)">
+        <use xlink:href="#storey" y="7"/><use xlink:href="#storey" y="34"/><use xlink:href="#storey" y="61"/>
+        <use xlink:href="#storey" y="88"/><use xlink:href="#storey" y="115"/>
+        <path d="M54 140v-25h28v25" fill="#0b4556" stroke="#cbe2e2" stroke-width="2"/><path d="M68 115v25" stroke="#5ac6d5"/>
+      </g>
+      <g transform="matrix(1 -.5 0 1 180 90)">
+        <use xlink:href="#row" y="7"/><use xlink:href="#row" y="34"/><use xlink:href="#row" y="61"/><use xlink:href="#row" y="88"/><use xlink:href="#row" y="115"/>
+        <rect x="49" width="6" height="140" fill="currentColor"/>
+      </g>
+      <g transform="matrix(1 .5 -1 .5 90 -45)">
+        <rect width="180" height="90" fill="#f3fbfb" stroke="#87b2ba" stroke-width="1.5"/>
+        <rect x="6" y="6" width="168" height="78" fill="currentColor"/>
+        <path d="M16 18h144v24H16zm0 35h144v24H16z" fill="#123545" opacity=".45"/>
+        <path d="M16 14h144v24H16zm0 35h144v24H16z" fill="url(#solar)" stroke="white"/>
+      </g>
+    </g>
+    <g id="bus">
+      <path d="M0 0v-29l67 33v30Z" fill="#f59c00"/><path d="M67 4 86-6v29L67 34Z" fill="#db6800"/>
+      <path d="M0-29 19-39 86-6 67 4Z" fill="#ffe1a3"/>
+      <path d="M3-24 64 6v14L3-10zm67 30 14-7v14l-14 7Z" fill="#143a50"/>
+      <path stroke="#ffb02d" stroke-width="2" d="M16-19v16m13-9V4M42-5v16M55 1v16"/>
+      <path stroke="#fff" stroke-width="3" d="m70 28 4-2m6-3 4-2"/>
+      <g transform="skewY(26.565)"><circle cx="13" cy="-1" r="6" fill="#113947"/><circle cx="53" cy="-1" r="6" fill="#113947"/><circle cx="13" cy="-1" r="2" fill="#ddd"/><circle cx="53" cy="-1" r="2" fill="#ddd"/></g>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M0 177 320 17l320 160v139L320 474 0 316Z"/>
+  <circle cx="496" cy="72" r="42" fill="#ffb522"/>
+  <path d="M457 72 308 146M481 85 332 159M509 97 360 172" stroke="#f59c00" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M23 294 318 146 615 294v13L318 456 23 307Z" fill="#7fa8b4"/>
+  <path d="M23 294 318 146 615 294 318 443Z" fill="#e1f3eb" stroke="#a2cacf"/>
+  <path d="M91 260 391 409M205 387 500 239" stroke="#a3bbc4" stroke-width="37"/>
+  <path d="M91 260 391 409M205 387 500 239" stroke="#fff" stroke-width="2" stroke-dasharray="12 9"/>
+  <path d="M39 285 316 423l267-133-221-111" stroke="#00b0f0" stroke-width="3" stroke-dasharray="5 6"/>
+  <g stroke="#245968" stroke-width="3" stroke-linejoin="round">
+    <path d="M74 267 95 131l21 136m-36-44 30-42H87l22 42H80l34 42H74l36-42M68 176h54L95 149Zm8-25h38l-19-24Z"/>
+    <path d="M0 161Q50 181 68 176q83 31 159 0M0 136q45 21 76 15 80 37 148 2" stroke-width="1.5"/>
+  </g>
+  <use xlink:href="#tree" x="142" y="240" color="#51b262"/>
+  <use xlink:href="#tree" x="174" y="224" color="#b4d223"/>
+  <path d="M178 218 293 163 498 246 388 302Z" fill="#2e566a" opacity=".14"/>
+  <use xlink:href="#block" transform="translate(178 73)" color="#5fb564"/>
+  <use xlink:href="#tree" x="155" y="270" color="#5fb564"/>
+  <use xlink:href="#tree" x="186" y="265" color="#a9cf13"/>
+  <use xlink:href="#tree" x="297" y="296" color="#5fb564"/>
+  <use xlink:href="#tree" x="334" y="316" color="#b8d730"/>
+  <use xlink:href="#block" transform="translate(424 223) scale(.61)" color="#00b0f0"/>
+  <use xlink:href="#tree" x="569" y="318" color="#5fb564"/>
+  <use xlink:href="#tree" x="535" y="343" color="#a9cf13"/>
+  <use xlink:href="#tree" x="427" y="347" color="#51b262"/>
+  <use xlink:href="#tree" x="395" y="360" color="#b8d730"/>
+  <use xlink:href="#bus" transform="translate(207 332) scale(1.05)"/>
+  <use xlink:href="#tree" x="119" y="328" color="#5fb564"/>
+  <use xlink:href="#tree" x="151" y="345" color="#a9cf13"/>
+  <path d="M308 393h13v23h-13z" fill="#0f6455"/><path d="M321 398q9 0 5 10t6 6" stroke="#0f6455" stroke-width="2"/><path d="M315 396l-4 7h6l-4 8" stroke="#bcf300" stroke-width="2"/>
+  <g fill="#fff" stroke="#00b0f0" stroke-width="3"><circle cx="64" cy="298" r="5"/><circle cx="243" cy="387" r="5"/><circle cx="512" cy="325" r="5"/></g>
+</svg>

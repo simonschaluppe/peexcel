@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Beispiele – PEXL</title>
+<title>Praxisbeispiele – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -37,7 +37,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./assessment-explained.html" rel="next">
-<link href="./climate-analysis.html" rel="prev">
 <link href="./illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -48,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1af0856486747bfcff0efdf602c982d8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -94,9 +93,12 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="farben.css">
+<link rel="stylesheet" href="fachseiten.css">
+<link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite thema-wohnhaus quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -118,7 +120,23 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="./excel-overview.html" aria-current="page"> 
+    <a class="nav-link active" href="./assessment-explained.html" aria-current="page"> 
+<span class="menu-text">Mein Gebäude</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./wissen.html"> 
+<span class="menu-text">Wissensplattform</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://simonschaluppe.github.io/peq-higrube/"> 
+<span class="menu-text">Hintergrundbericht</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://simonschaluppe.github.io/pexl-gis/"> 
+<span class="menu-text">PEXL GIS</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./excel-overview.html"> 
 <span class="menu-text">Starten</span></a>
   </li>  
   <li class="nav-item">
@@ -134,8 +152,13 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Deklarieren</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./glossary.html"> 
+    <a class="nav-link" href="./nachschlagen.html"> 
 <span class="menu-text">Nachschlagen</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./examples.html"> <i class="bi bi-collection" role="img">
+</i> 
+<span class="menu-text">Beispiele</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -146,7 +169,7 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="./download.html"> <i class="bi bi-download" role="img">
 </i> 
-<span class="menu-text">Download</span></a>
+<span class="menu-text">Excel</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./en/index.html"> 
@@ -163,7 +186,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./results.html">Analysieren</a></li><li class="breadcrumb-item"><a href="./examples.html">Beispiele</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./examples.html">Praxisbeispiele</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -175,403 +198,20 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Starten</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./excel-overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Erste Schritte</span></a>
+  <a href="./examples.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-bar-chart" role="img">
+</i> 
+ <span class="menu-text">Praxisbeispiele</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
+        <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./download.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Download und Voraussetzungen</span></a>
+  <a href="./assessment-explained.html" class="sidebar-item-text sidebar-link"><i class="bi bi-buildings" role="img">
+</i> 
+ <span class="menu-text">Mein Gebäude</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./excel-navigation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Orientierung im Excel-Tool</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./variants.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Varianten verwalten</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./migration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migration auf eine neue Toolversion</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Modellieren</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./model.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Das Quartier modellieren</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./usage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Nutzungsparameter</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./envelope.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Thermische Hülle und Wärmeflüsse</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./hvac.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Heizung, Kühlung, Warmwasser und Lüftung</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PV-Eingabe</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./systems.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Speicher und Flexibilität</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./mobility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mobilität modellieren</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./climate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ökobilanz modellieren</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./presets.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Schnellauswahl mit Presets</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./interfaces.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Daten und Schnittstellen</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Analysieren</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./results.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ergebnisse und Kennzahlen</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./excel-dashboard.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Excel-Dashboard</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./comparison.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Variantenvergleich</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./flexibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Flexibilität</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./mobility-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mobilitätsverhalten</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./climate-analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ökobilanz</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./examples.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Beispiele</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./assessment-explained.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Typologien-Explorer</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Deklarieren</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./projekte-nachweisen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Deklarationsablauf</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./declaration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Nachweis im Tool vorbereiten</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Checkliste vor der Einreichung</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Nachschlagen</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Glossar</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./simulation-variables.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Simulationsvariablen und Parameter</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./faq.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Häufige Fragen und Fehlerbehebung</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Python &amp; Automatisierung</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Übersicht und Einstieg</span></a>
-  </div>
-</li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Einstieg und Daten</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_excel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Excel-Projekte mit Python bearbeiten</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_zeitreihen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Zeitreihenexporte zu einem Projekt verbinden</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_baubook.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Baubook-Daten importieren</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
- <span class="menu-text">Simulieren und analysieren</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./demo_usecase_web.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PEXL verstehen: von Excel-Presets zu Parquet und Diagrammen</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_batch.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Batchsimulation mit Python</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_bewertung.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Primärenergie und Treibhausgase bewerten</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_stromprofile.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Elektrische Flussprofile untersuchen</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_netzlast.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Netzbezug und PV-Einspeisung analysieren</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_sankey.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Energieflüsse als Sankey-Diagramm lesen</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
- <span class="menu-text">Visualisieren und weitergeben</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_gebaeudeschnitt.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Gebäudeschnitte und Lehransichten erstellen</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_grafikexport.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Grafiken mit Datenherkunft exportieren</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./dashboard.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python-Szenarioexplorer</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
- <span class="menu-text">Entwicklung und Dokumentation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth2 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_schema.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Ein neues Excel-Schema prüfen</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./tutorial_website.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tutorials und Website mit Quarto pflegen</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
- <span class="menu-text">Über das Projekt</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./research.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Methodik und Forschung</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./about.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Projekt, Kontakt und Nutzung</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
     </ul>
     </div>
 </nav>
@@ -581,27 +221,25 @@ ul.task-list li input[type="checkbox"] {
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Auf dieser Seite</h2>
    
-  <ul>
-  <li><a href="#datengrundlage-der-beispiele" id="toc-datengrundlage-der-beispiele" class="nav-link active" data-scroll-target="#datengrundlage-der-beispiele">Datengrundlage der Beispiele</a></li>
+  <ul class="collapse">
+  <li><a href="#wohnhaus-wien" id="toc-wohnhaus-wien" class="nav-link active" data-scroll-target="#wohnhaus-wien">Wien · 5 Geschosse <span class="fallname">2.479,5 m² NGF · Baualtersklasse 1960–1979</span></a></li>
+  <li><a href="#varianten" id="toc-varianten" class="nav-link" data-scroll-target="#varianten">Varianten laden</a></li>
+  <li><a href="#sechs" id="toc-sechs" class="nav-link" data-scroll-target="#sechs">Sechsgeschosser · Flexibilität</a></li>
   <li><a href="#wärmebilanz" id="toc-wärmebilanz" class="nav-link" data-scroll-target="#wärmebilanz">Wärmebilanz</a></li>
   <li><a href="#endenergiebilanz" id="toc-endenergiebilanz" class="nav-link" data-scroll-target="#endenergiebilanz">Endenergiebilanz</a></li>
   <li><a href="#primärenergiebilanz" id="toc-primärenergiebilanz" class="nav-link" data-scroll-target="#primärenergiebilanz">Primärenergiebilanz</a></li>
   <li><a href="#thg-bilanz" id="toc-thg-bilanz" class="nav-link" data-scroll-target="#thg-bilanz">THG-Bilanz</a></li>
   <li><a href="#ergebnisprüfung-und-datenherkunft" id="toc-ergebnisprüfung-und-datenherkunft" class="nav-link" data-scroll-target="#ergebnisprüfung-und-datenherkunft">Ergebnisprüfung und Datenherkunft</a></li>
-  <li><a href="#aspern-f7" id="toc-aspern-f7" class="nav-link" data-scroll-target="#aspern-f7">Aspern F7: zeitaufgelöste elektrische Flüsse</a>
-  <ul class="collapse">
-  <li><a href="#saisonale-mittlere-tagesprofile" id="toc-saisonale-mittlere-tagesprofile" class="nav-link" data-scroll-target="#saisonale-mittlere-tagesprofile">Saisonale mittlere Tagesprofile</a></li>
-  <li><a href="#chronologische-stundenwerte" id="toc-chronologische-stundenwerte" class="nav-link" data-scroll-target="#chronologische-stundenwerte">Chronologische Stundenwerte</a></li>
-  </ul></li>
+  <li><a href="#aspern-f7" id="toc-aspern-f7" class="nav-link" data-scroll-target="#aspern-f7">Aspern F7: zeitaufgelöste elektrische Flüsse</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./results.html">Analysieren</a></li><li class="breadcrumb-item"><a href="./examples.html">Beispiele</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Beispiele</h1>
+<h1 class="title">Praxisbeispiele</h1>
 </div>
 
 
@@ -618,7 +256,67 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Wie verändern Flexibilitätseinstellungen die jährlichen Energie- und THG-Bilanzen? Das erste Beispiel vergleicht drei Sanierungsvarianten. Ein eigenständiges Beispiel aus Aspern F7 zeigt anschließend die stündlichen Stromflüsse.</p>
+<section id="wohnhaus-wien" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="wohnhaus-wien">Wien · 5 Geschosse <span class="fallname">2.479,5 m² NGF · Baualtersklasse 1960–1979</span></h2>
+<p><strong>Wie verändert der Heizungswechsel den Netzbezug?</strong></p>
+<p>22. März · 70 kWp Ost-West · Gas oder Wärmepumpe</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Bestandshülle</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Sanierte Hülle</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/wohnhaus/netz-B-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Mit Wärmepumpe bezieht das Gebäude von 9 bis 15 Uhr keinen Netzstrom. Mit Gasheizung reicht der PV-Ertrag von 7 bis 17 Uhr aus."><img src="illustrations/wohnhaus/netz-B-de.svg" class="img-fluid figure-img" alt="Strombezug bei Gasheizung und Wärmepumpe in der Bestandshülle. Von 16 bis 17 Uhr benötigt die Wärmepumpenvariante 14,3 kWh aus dem Netz."></a></p>
+<figcaption>Mit Wärmepumpe bezieht das Gebäude von 9 bis 15 Uhr keinen Netzstrom. Mit Gasheizung reicht der PV-Ertrag von 7 bis 17 Uhr aus.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>86,2 kWh</strong> Netz mit Gas</span> <span class="messwert"><strong>387,2 kWh</strong> Netz mit WP</span> <span class="messwert"><strong>+116,5 kWh</strong> PV direkt</span> <span class="messwert"><strong>+301,0 kWh</strong> Netzbezug</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/wohnhaus/netz-H-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Von 7 bis 16 Uhr deckt die PV-Anlage den Strombedarf mit beiden Heizsystemen. Mit Wärmepumpe verbleiben zwischen 16 und 17 Uhr 0,7 kWh Netzbezug."><img src="illustrations/wohnhaus/netz-H-de.svg" class="img-fluid figure-img" alt="Strombezug mit sanierter Hülle. Mit Wärmepumpe bleiben zwischen 16 und 17 Uhr nur 0,7 kWh Netzbezug."></a></p>
+<figcaption>Von 7 bis 16 Uhr deckt die PV-Anlage den Strombedarf mit beiden Heizsystemen. Mit Wärmepumpe verbleiben zwischen 16 und 17 Uhr 0,7 kWh Netzbezug.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>74,1 kWh</strong> Netz mit Gas</span> <span class="messwert"><strong>135,2 kWh</strong> Netz mit WP</span> <span class="messwert"><strong>+24,2 kWh</strong> PV direkt</span> <span class="messwert"><strong>+61,1 kWh</strong> Netzbezug</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>Stundenwerte und Tagessummen für das ganze Gebäude. Die Differenzen beziehen sich auf die Gasheizung im jeweiligen Reiter. <a href="#varianten">Varianten laden</a></p>
+</div>
+<p>Von 16 bis 17 Uhr liefert die PV-Anlage in beiden Fällen 9,2 kWh. Mit Wärmepumpe benötigt der Bestand zusätzlich 14,3 kWh aus dem Netz. Nach der Sanierung bleiben in derselben Stunde 0,7 kWh Netzbezug.</p>
+</section>
+<section id="varianten" class="level2">
+<h2 class="anchored" data-anchor-id="varianten">Varianten laden</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> 1.14.2 · <span class="excel-menu">Variantenverwaltung</span> → <span class="excel-action">Importieren</span> → Projekt <em>Wien 5G</em></p>
+</div>
+<p><a href="beispiele/Wien-5G-1.14.2.xlsx" class="btn btn-outline-success" download="">Projektdatei Wien 5G herunterladen</a></p>
+<p>Die Datei enthält sieben Varianten und die zugehörigen Jahreswerte. Öffne zum Rechnen <a href="./download.html">PEXL 1.14.2</a> und importiere dort die Datei.</p>
+<details>
+<summary>
+Wo finde ich die Befehle im Menüband?
+</summary>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/ribbon/variants.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Variantenverwaltung mit Simulieren (8), Vergleichen (9) und Importieren (13)."><img src="illustrations/ribbon/variants.png" class="manual-figure img-fluid figure-img" alt="Menüband mit den Befehlen Importieren, Simulieren und Vergleichen."></a></p>
+<figcaption>Variantenverwaltung mit Simulieren (8), Vergleichen (9) und Importieren (13).</figcaption>
+</figure>
+</div>
+<p>Zuerst <strong>Importieren (13)</strong>, anschließend <strong>Simulieren (8)</strong> und <strong>Vergleichen (9)</strong>. Die Abbildung zeigt das Menüband aus 1.14.1_dev. Die drei Befehle gibt es auch in 1.14.2. Die <a href="./migration.html#select-import">Dialoge zur Auswahl</a> zeigen, wie du einzelne Varianten übernimmst.</p>
+</details>
+<ol type="1">
+<li><p><strong>Importieren.</strong> Wähle die <a href="./variants.html#import-variants">Projektvarianten</a> <strong>B</strong>, <strong>H</strong>, <strong>W</strong> und <strong>HW</strong>. Für den Dachvergleich und das Vorheizen kannst du <strong>S</strong>, <strong>OW50</strong> und <strong>F</strong> gleich mit übernehmen.</p></li>
+<li><p><strong>Laden.</strong> <a href="./variants.html#load-variant">Lade B</a> und kontrolliere das aktive Modell. Es hat fünf Geschosse, 2.479,5 m² Nutzfläche, eine Gasheizung und 70 kWp Ost-West. Prüfe bei Abweichungen die <a href="./migration.html#importprotokoll">wirksamen Eingaben</a>.</p></li>
+<li><p><strong>Nachrechnen.</strong> Berechne die vier Grundvarianten. Wähle im <a href="./excel-dashboard.html#strom-deckung">Dashboard</a> den 22. März. Vergleiche <strong>B mit W</strong> und anschließend <strong>H mit HW</strong>. In der <a href="./results.html#endenergiebilanz">Endenergiebilanz</a> findest du die Jahreswerte.</p></li>
+<li><p><strong>Eingaben nachvollziehen.</strong> Vergleiche die <a href="./hvac.html#heizung">Raumheizung</a> in B und W und die <a href="./envelope.html#excel-bauphysik">thermische Hülle</a> in W und HW. Die Wärmepumpe versorgt nur die Raumheizung. Für Warmwasser bleibt die Gasheizung aktiv.</p></li>
+</ol>
+</section>
+<section id="sechs" class="level2">
+<h2 class="anchored" data-anchor-id="sechs">Sechsgeschosser · Flexibilität</h2>
+<p>Wie verändern Flexibilitätseinstellungen die jährlichen Energie- und THG-Bilanzen? Dieses Beispiel vergleicht drei Sanierungsvarianten. Ein eigenständiges Beispiel aus Aspern F7 zeigt anschließend die stündlichen Stromflüsse.</p>
 <section id="datengrundlage-der-beispiele" class="level3">
 <h3 class="anchored" data-anchor-id="datengrundlage-der-beispiele">Datengrundlage der Beispiele</h3>
 <p>Die drei Exporte zeigen denselben Flächenbezug: <strong>1.175,8 m² NGF</strong> und <strong>1.469,75 m² BGF</strong>, Toolstand <strong>1.13.1_dev</strong>. Die Referenz enthält bereits PV. Die Varianten unterscheiden sich in den exportierten Flexibilitätseinstellungen, nicht in einer pauschalen Gegenüberstellung „ohne/mit PV“.</p>
@@ -660,6 +358,7 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>Die Vorauswahlbezeichnung und die tatsächlich exportierten Aktivierungsschalter sind getrennt angegeben. Maßgeblich für die Einordnung sind die gespeicherten Eingaben und Ergebnisse. <a href="assets/results/input_differences.csv">Abweichende IN-Werte als CSV</a>.</p>
 </section>
+</section>
 <section id="wärmebilanz" class="level2">
 <h2 class="anchored" data-anchor-id="wärmebilanz">Wärmebilanz</h2>
 <p>Transmissions- und Lüftungswärmeverluste, Nachtlüftung und Kühlbedarf stehen den solaren und internen Wärmegewinnen sowie dem Heizwärmebedarf gegenüber. Alle Beiträge sind Jahresenergien bezogen auf die NGF. Die Wärmebilanz schließt in allen drei Exporten innerhalb der numerischen Genauigkeit.</p>
@@ -668,7 +367,7 @@ ul.task-list li input[type="checkbox"] {
 -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="assets/results/heat_balance.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Wärmebilanz der drei Varianten"><img src="assets/results/heat_balance.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Wärmebilanz der drei Varianten"></a></p>
+<p><a href="assets/results/heat_balance.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Wärmebilanz der drei Varianten"><img src="assets/results/heat_balance.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Wärmebilanz der drei Varianten"></a></p>
 <figcaption>Wärmebilanz der drei Varianten</figcaption>
 </figure>
 </div>
@@ -683,7 +382,7 @@ ul.task-list li input[type="checkbox"] {
 -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="assets/results/final_energy_balance.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Elektrische Endenergiebilanz der lokalen Nutzung"><img src="assets/results/final_energy_balance.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Elektrische Endenergiebilanz der lokalen Nutzung"></a></p>
+<p><a href="assets/results/final_energy_balance.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Elektrische Endenergiebilanz der lokalen Nutzung"><img src="assets/results/final_energy_balance.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Elektrische Endenergiebilanz der lokalen Nutzung"></a></p>
 <figcaption>Elektrische Endenergiebilanz der lokalen Nutzung</figcaption>
 </figure>
 </div>
@@ -697,7 +396,7 @@ ul.task-list li input[type="checkbox"] {
 -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="assets/results/primary_energy_balance.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Primärenergiebilanz der drei Varianten"><img src="assets/results/primary_energy_balance.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Primärenergiebilanz der drei Varianten"></a></p>
+<p><a href="assets/results/primary_energy_balance.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Primärenergiebilanz der drei Varianten"><img src="assets/results/primary_energy_balance.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Primärenergiebilanz der drei Varianten"></a></p>
 <figcaption>Primärenergiebilanz der drei Varianten</figcaption>
 </figure>
 </div>
@@ -712,7 +411,7 @@ ul.task-list li input[type="checkbox"] {
 -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="assets/results/gwp_ee.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Lebenszyklus-THG-Bilanz der drei Varianten"><img src="assets/results/gwp_ee.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Lebenszyklus-THG-Bilanz der drei Varianten"></a></p>
+<p><a href="assets/results/gwp_ee.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Lebenszyklus-THG-Bilanz der drei Varianten"><img src="assets/results/gwp_ee.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Lebenszyklus-THG-Bilanz der drei Varianten"></a></p>
 <figcaption>Lebenszyklus-THG-Bilanz der drei Varianten</figcaption>
 </figure>
 </div>
@@ -736,7 +435,7 @@ ul.task-list li input[type="checkbox"] {
 -->
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="assets/results/f7_seasons.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Aspern F7: saisonale elektrische Flussprofile"><img src="assets/results/f7_seasons.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Aspern F7: saisonale elektrische Flussprofile"></a></p>
+<p><a href="assets/results/f7_seasons.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Aspern F7: saisonale elektrische Flussprofile"><img src="assets/results/f7_seasons.svg" class="full-figure img-fluid figure-img" loading="lazy" alt="Aspern F7: saisonale elektrische Flussprofile"></a></p>
 <figcaption>Aspern F7: saisonale elektrische Flussprofile</figcaption>
 </figure>
 </div>
@@ -799,7 +498,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
 
   const page = location.pathname.split("/").pop() || "index.html";
 
-  const tutorial = page.startsWith("tutorial_") || ["assessment.html", "batch-python.html"].includes(page);
+  const tutorial = page.startsWith("tutorial_") || ["assessment.html", "batch-python.html", "demo_usecase_web.html"].includes(page);
 
   link.setAttribute("href", "en/" + (tutorial ? "python.html" : page));
 
@@ -903,7 +602,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1232,13 +931,10 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./climate-analysis.html" class="pagination-link" aria-label="Ökobilanz">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Ökobilanz</span>
-      </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./assessment-explained.html" class="pagination-link" aria-label="Typologien-Explorer">
-        <span class="nav-page-text">Typologien-Explorer</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./assessment-explained.html" class="pagination-link" aria-label="Mein Gebäude">
+        <span class="nav-page-text">Mein Gebäude</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1253,6 +949,16 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="./wissen.html">
+<p>Wissensplattform</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://simonschaluppe.github.io/peq-higrube/">
+<p>PEQ-Hintergrundbericht</p>
+</a>
+  </li>  
     <li class="nav-item">
     <a class="nav-link" href="./about.html">
 <p>Kontakt &amp; Nutzung</p>

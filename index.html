@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Gebäudebetrieb, Flexibilität, graue Energie und Mobilität gemeinsam bewerten. Varianten vergleichen und Projekte nach dem klimaaktiv Plus-Energie-Standard bilanzieren.">
 
-<title>Quartiere mit Zukunft gestalten – PEXL</title>
+<title>Energie und Klimabilanz von Gebäuden und Quartieren – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -46,10 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b3823c75023f904726feb58f86ef1250.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-1af0856486747bfcff0efdf602c982d8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -92,9 +90,12 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="farben.css">
+<link rel="stylesheet" href="fachseiten.css">
+<link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed portal dach quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -116,6 +117,22 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
+    <a class="nav-link" href="./assessment-explained.html"> 
+<span class="menu-text">Mein Gebäude</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./wissen.html"> 
+<span class="menu-text">Wissensplattform</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://simonschaluppe.github.io/peq-higrube/"> 
+<span class="menu-text">Hintergrundbericht</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://simonschaluppe.github.io/pexl-gis/"> 
+<span class="menu-text">PEXL GIS</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./excel-overview.html"> 
 <span class="menu-text">Starten</span></a>
   </li>  
@@ -132,8 +149,13 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Deklarieren</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./glossary.html"> 
+    <a class="nav-link" href="./nachschlagen.html"> 
 <span class="menu-text">Nachschlagen</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./examples.html"> <i class="bi bi-collection" role="img">
+</i> 
+<span class="menu-text">Beispiele</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./python.html"> 
@@ -144,7 +166,7 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="./download.html"> <i class="bi bi-download" role="img">
 </i> 
-<span class="menu-text">Download</span></a>
+<span class="menu-text">Excel</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./en/index.html"> 
@@ -163,81 +185,68 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><h1 class="title display-7">Quartiere mit Zukunft gestalten</h1></header>
-
-<header id="title-block-header">
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
-</header>
 
 
-<div class="hero">
-<div>
-<div class="eyebrow">
-PEXL · Plus-Energie-Quartiere
+<div class="auftakt">
+<div class="botschaft">
+<p><span class="rubrik">Klimaneutralität 2040 · FH Technikum Wien</span></p>
+<section id="wie-wird-ein-quartier-klimaneutral" class="level1 unlisted unanchored">
+<h1 class="unlisted unanchored">Wie wird ein Quartier klimaneutral?</h1>
+<p>PEXL simuliert den Energiebedarf und die lokale Erzeugung für jede Stunde des Jahres. So lassen sich <strong>flexibler Betrieb, graue Energie und Mobilität</strong> in einer gemeinsamen Energie- und Treibhausgasbilanz bewerten.</p>
+<div class="aktion">
+<p><a href="./assessment-explained.html" class="btn btn-primary">Mein Gebäude untersuchen →</a></p>
 </div>
-<h1>
-Ein Jahr simulieren. Varianten verstehen.
-</h1>
-<p class="lead">
-Gebäude, PV, Speicher und Mobilität in 8.760 Stunden verknüpfen. Energieflüsse, Flexibilität und Klimawirkung gemeinsam bewerten.
-</p>
-<div class="actions">
-<a href="excel-overview.html">Mit Excel starten</a><a class="secondary" href="results.html">Ergebnisse verstehen</a>
-</div>
-</div>
-<img src="illustrations/branding/logo.png" alt="PEXL – Plus-Energie-Quartiere">
-</div>
-<section id="was-du-untersuchen-kannst" class="level2">
-<h2 class="anchored" data-anchor-id="was-du-untersuchen-kannst">Was du untersuchen kannst</h2>
-<div class="feature-grid">
-<div class="feature">
-<span class="icon" aria-hidden="true">📊</span>
-<h3 class="anchored">
-Varianten vergleichen
-</h3>
-<p>
-Einzelmaßnahmen und Maßnahmenpakete mit denselben Bilanzgrenzen bewerten. <a href="comparison.html">Zum Variantenvergleich →</a>
-</p>
-</div>
-<div class="feature">
-<span class="icon" aria-hidden="true">🔋</span>
-<h3 class="anchored">
-Flexibilität nutzen
-</h3>
-<p>
-Gebäudemasse, Warmwasser, Batterie und EVs im Stundenverlauf untersuchen. <a href="flexibility.html">Flexibilität analysieren →</a>
-</p>
-</div>
-<div class="feature">
-<span class="icon" aria-hidden="true">🚗</span>
-<h3 class="anchored">
-Mobilität einbeziehen
-</h3>
-<p>
-Anwesenheit, Laden und Fahrbedarf nach Nutzung und Jahreszeit verstehen. <a href="mobility-analysis.html">Mobilitätsverhalten analysieren →</a>
-</p>
-</div>
-</div>
-<p><a href="./assessment-explained.html">Typologien erkunden</a> · <a href="./examples.html">Jahresbilanzen vergleichen</a> · <a href="./examples.html#aspern-f7">Stundenprofile untersuchen</a> · <a href="./faq.html">Häufige Fragen</a></p>
+<p><span class="erlaeuterung">Im Typologien-Explorer ein ähnliches Gebäude auswählen und vorberechnete Varianten vergleichen.</span></p>
 </section>
-<section id="drei-stufen-des-plus-energie-standards" class="level2">
-<h2 class="anchored" data-anchor-id="drei-stufen-des-plus-energie-standards">Drei Stufen des Plus-Energie-Standards</h2>
-<ol type="1">
-<li><strong>Plus-Energie-Quartier:</strong> Betriebsenergie der Gebäude und quartiersbezogene Versorgung.</li>
-<li><strong>Plus-Energie-Quartier mit Mobilität:</strong> zusätzlich Energiebedarf des motorisierten Individualverkehrs.</li>
-<li><strong>Klimaneutrales Plus-Energie-Quartier:</strong> zusätzlich Lebenszyklus-Treibhausgasemissionen, insbesondere graue Emissionen der Gebäude.</li>
-</ol>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="illustrations/standard/peq-stufen.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Die drei Bewertungsstufen im Überblick"><img src="illustrations/standard/peq-stufen.png" class="full-figure img-fluid figure-img" alt="Die drei Bewertungsstufen im Überblick"></a></p>
-<figcaption>Die drei Bewertungsstufen im Überblick</figcaption>
-</figure>
 </div>
-<p><a href="./research.html">Standard und Hintergrund</a> · <a href="./declaration.html">Was zählt für die Deklaration?</a></p>
-
-
+<div class="quartier">
+<p><img src="illustrations/branding/quartier.svg" class="nolightbox img-fluid" alt="Quartier mit Photovoltaik, Wohngebäuden, Stromnetz und öffentlichem Verkehr."></p>
+</div>
+</div>
+<div class="wege">
+<div class="weg praxis">
+<p><span class="rubrik">Werkzeug und Beispiele</span></p>
+<section id="wissensplattform" class="level2 unanchored">
+<h2 class="unanchored anchored" data-anchor-id="wissensplattform"><a href="./wissen.html">Wissensplattform</a></h2>
+<p>Ein Projekt in Excel aufbauen, Varianten simulieren und die Ergebnisse prüfen.</p>
 </section>
+</div>
+<div class="weg methodik">
+<p><span class="rubrik">Wissenschaftliche Grundlagen</span></p>
+<section id="hintergrundbericht" class="level2 unanchored">
+<h2 class="unanchored anchored" data-anchor-id="hintergrundbericht"><a href="https://simonschaluppe.github.io/peq-higrube/">Hintergrundbericht</a></h2>
+<p>Bilanzgrenzen, Rechenverfahren und die Herleitung der Zielwerte nachvollziehen.</p>
+</section>
+</div>
+<div class="weg karte">
+<p><span class="rubrik">Gebäude im Bestand</span></p>
+<section id="pexl-gis" class="level2 unanchored">
+<h2 class="unanchored anchored" data-anchor-id="pexl-gis"><a href="https://simonschaluppe.github.io/pexl-gis/">PEXL GIS</a></h2>
+<p>Gebäude auf der Karte auswählen und Sanierungsvarianten im Quartier vergleichen.</p>
+</section>
+</div>
+</div>
+<div class="vertiefung">
+<div class="rahmen">
+<p><span class="rubrik">klimaaktiv Plus-Energie-Quartiere</span></p>
+<section id="was-zählt-zur-bilanz" class="level2 unanchored">
+<h2 class="unanchored anchored" data-anchor-id="was-zählt-zur-bilanz">Was zählt zur Bilanz?</h2>
+<p>Für Planung, Forschung und Lehre verbindet PEXL die stündliche Gebäudesimulation mit der Ökobilanz. Die gewählte <a href="./declaration.html">Bewertungsstufe</a> legt fest, welche Beiträge in den Nachweis eingehen.</p>
+<p><a href="./research.html">Zur Forschung an der FH Technikum Wien →</a></p>
+</section>
+</div>
+<div class="fragen">
+<p><a href="./excel-dashboard.html#strom-deckung" class="betrieb"><strong>Betrieb</strong> Wann deckt die Photovoltaik den Strombedarf im Quartier?</a></p>
+<p><a href="./flexibility.html" class="flex"><strong>Flexibilität</strong> Wie verändert das Vorheizen mit PV-Strom den Netzbezug?</a></p>
+<p><a href="./climate.html" class="bau"><strong>Errichtung</strong> Wie wirken sich Baustoffe und Sanierungsmaßnahmen auf die grauen Emissionen aus?</a></p>
+<p><a href="./mobility.html" class="mobil"><strong>Mobilität</strong> Wie verändern Fahrleistung und Verkehrsmittelwahl die Bilanz?</a></p>
+</div>
+</div>
+
+
 
 </main> <!-- /main -->
 <script>
@@ -282,7 +291,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
 
   const page = location.pathname.split("/").pop() || "index.html";
 
-  const tutorial = page.startsWith("tutorial_") || ["assessment.html", "batch-python.html"].includes(page);
+  const tutorial = page.startsWith("tutorial_") || ["assessment.html", "batch-python.html", "demo_usecase_web.html"].includes(page);
 
   link.setAttribute("href", "en/" + (tutorial ? "python.html" : page));
 
@@ -386,7 +395,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/simonschaluppe\.github\.io\/peexcel\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -725,6 +734,16 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
+    <a class="nav-link" href="./wissen.html">
+<p>Wissensplattform</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://simonschaluppe.github.io/peq-higrube/">
+<p>PEQ-Hintergrundbericht</p>
+</a>
+  </li>  
+    <li class="nav-item">
     <a class="nav-link" href="./about.html">
 <p>Kontakt &amp; Nutzung</p>
 </a>
@@ -738,38 +757,6 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 
