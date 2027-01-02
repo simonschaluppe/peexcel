@@ -1,8 +1,70 @@
 ---
-title: "Examples"
+title: "Worked examples"
+body-classes: fachseite thema-wohnhaus
+toc-depth: 2
 ---
 
-How do flexibility settings change annual energy and GHG balances? The first example compares three renovation variants. A separate Aspern F7 example shows hourly electricity flows.
+## Vienna · 5 storeys [2,479.5 m² NFA · Built 1960–1979]{.fallname} {#wohnhaus-wien .praxisbeispiel}
+
+**How does switching to a heat pump affect grid imports?**
+
+22 March · 70 kWp east–west · Gas or heat pump
+
+:::: {.panel-tabset}
+
+### Original envelope
+
+![The heat pump variant needs no grid electricity from 09:00 to 15:00. With gas heating, PV covers demand from 07:00 to 17:00.](../illustrations/wohnhaus/netz-B-en.svg){.lightbox fig-alt="Grid imports with gas heating and a heat pump in the original building. From 16:00 to 17:00 the heat pump variant imports 14.3 kWh."}
+
+[**86.2 kWh** Grid with gas]{.messwert} [**387.2 kWh** Grid with heat pump]{.messwert} [**+116.5 kWh** Direct PV use]{.messwert} [**+301.0 kWh** Grid imports]{.messwert}
+
+### Retrofitted envelope
+
+![PV covers demand from 07:00 to 16:00 with both systems. From 16:00 to 17:00 the heat pump variant imports 0.7 kWh.](../illustrations/wohnhaus/netz-H-en.svg){.lightbox fig-alt="Grid imports after the retrofit. With the heat pump, the building imports just 0.7 kWh from 16:00 to 17:00."}
+
+[**74.1 kWh** Grid with gas]{.messwert} [**135.2 kWh** Grid with heat pump]{.messwert} [**+24.2 kWh** Direct PV use]{.messwert} [**+61.1 kWh** Grid imports]{.messwert}
+
+::::
+
+::: {.bildquelle}
+Hourly values and daily totals for the building. Changes are relative to gas heating in the selected tab. [Load variants](#varianten)
+:::
+
+From 16:00 to 17:00 the PV system supplies 9.2 kWh in both cases. With the heat pump, the original building draws another 14.3 kWh from the grid. After the retrofit it imports just 0.7 kWh in the same hour.
+
+## Load variants {#varianten}
+
+::: {.excel-operation}
+**Where in PEXL?** 1.14.2 · [Variantenverwaltung]{.excel-menu} → [Importieren]{.excel-action} → *Wien 5G*
+:::
+
+[Download Wien 5G project file](../beispiele/Wien-5G-1.14.2.xlsx){.btn .btn-outline-success download=""}
+
+The file contains seven variants and their annual results. Open [PEXL 1.14.2](download.qmd) and import the file to run the simulations.
+
+<details>
+<summary>Where are the ribbon commands?</summary>
+
+![Variant management with Simulieren (8), Vergleichen (9) and Importieren (13).](../illustrations/ribbon/variants.png){.manual-figure .lightbox fig-alt="Ribbon controls for importing, simulating and comparing variants."}
+
+Use **Importieren (13)**, then **Simulieren (8)** and **Vergleichen (9)**. The screenshot shows the ribbon in 1.14.1_dev. All three commands are also available in 1.14.2. The [selection dialogs](migration.qmd#select-import) show how to import individual variants.
+
+</details>
+
+1. **Import.** Select [project variants](variants.qmd#import-variants) **B**, **H**, **W** and **HW**. Include **S**, **OW50** and **F** to explore the PV and preheating cases.
+2. **Load.** [Load B](variants.qmd#load-variant) and check the active model. It has five storeys, 2,479.5 m² of net floor area, gas heating and 70 kWp of east–west PV. Check the [active inputs](migration.qmd#importprotokoll) if the values differ.
+3. **Recalculate.** Run the four main variants. Select 22 March in the [dashboard](excel-dashboard.qmd#electricity-supply). Compare **B with W** and then **H with HW**. Check annual values in the [final-energy balance](results.qmd#endenergiebilanz).
+
+4. **Inspect the inputs.** Compare [space heating](hvac.qmd#heizung) in B and W and the [envelope](envelope.qmd#excel-bauphysik) in W and HW. The heat pump supplies space heating only. Gas still provides hot water.
+
+### Two more comparisons with the same building
+
+- [PV layout](pv.qmd#dachbelegung) · Compare **HW** (70 kWp east–west) and **S** (50 kWp south). Use **OW50** to compare both profiles at 50 kWp.
+- [PV preheating](flexibility.qmd#stromdeckung) · Compare **HW** and **F**. Both use 70 kWp east–west. Only **F** enables preheating with surplus PV.
+
+## Six-storey building · Flexibility {#sechs}
+
+How do flexibility settings change annual energy and GHG balances? This example compares three renovation variants. A separate Aspern F7 example shows hourly electricity flows.
 
 ### Data used in the examples
 

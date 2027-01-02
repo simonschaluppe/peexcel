@@ -1,48 +1,45 @@
 ---
-title: "Quick selection with presets"
+title: "Presets"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-[Preset catalogue: look up standard cases and their values](simulation-variables.qmd#presetkatalog)
-
-**Presets** simplify entering typical building configurations and technical systems. Instead of setting many parameters individually, select a related **parameter package**.
-
-This speeds up model creation and comparison of design variants. Adapt the applied values to your project afterwards.
-
-::: {.excel-operation}
-**Where in PEXL?** [▶]{.excel-menu .darkred} **Quick Start** → [Schnellauswahl]{.excel-section} (quick selection).
-
-Alternatively, select presets on individual technical sheets or the **klimaaktiv PEQ** ribbon.
+::: {.intro}
+A preset changes several inputs at once. Check the catalogue to see which fields it populates and which values carry over from the original variant.
 :::
 
-![Preset selection and assignment to input variables. Presets_xx tables contain presets in columns and targeted input variables in rows. Training slide 34.](../illustrations/presets/presets.png){.manual-figure}
+## Worked example [Vienna · 5 storeys]{.fallname} {#heizsystem-pruefen .praxisbeispiel}
+
+**Why does “Erdgas” still appear after selecting a heat pump?**
+
+The [Wärmepumpe (Luft-Wasser) preset](simulation-variables.html?version=1_14_2#preset-heating_system-b976dafd2e17) sets the capacity of system 2 to 0 W/m². It leaves the energy carrier field (*Energieträger*) unchanged. Starting from H therefore leaves natural gas listed there, as in the saved HW variant.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Load variants](examples.qmd#varianten) · [Gas use after switching heating systems](hvac.qmd#heizungswechsel)
+:::
 
 ## Applying a preset
 
-Select a preset, check the adopted values in the relevant sheet and recalculate. For a comparison, follow the [variant workflow](variants.qmd).
+::: {.excel-operation}
+**Where in PEXL?** Open [▶ Quick Start]{.excel-menu} → *Schnellauswahl* or select a preset directly on the relevant sheet. Check the values for your version in the [preset catalogue](simulation-variables.qmd#presetkatalog).
+:::
 
 ::: {.callout-warning title="Caution"}
-Presets can overwrite current inputs. Save the original variant before selection. Check system capacities, shares and activation switches for your project.
+Save the original variant before applying a preset. Reapplying it overwrites manual changes in the fields populated by the preset.
 :::
 
 ## Example: changing the heating system
 
-This example investigates a variant with a different heat supply.
+1. Load H and choose *klimaaktiv PEQ → Heizung → Auswahl Heizsystem → Wärmepumpe (Luft-Wasser)* on the ribbon.
+2. Check system 1 on **Heizung**. Maximum capacity is 150 W/m² and generation efficiency reads 300% (seasonal performance factor 3.0). Check the capacity limit of system 2 as well.
+3. Adjust the capacity to the project and save a [separate variant](variants.qmd). Recalculate and check the active inputs after [loading it](variants.qmd#load-variant).
+4. For a comparison with *Fernwärme Wien*, start again from H. Compare energy carriers in the [final-energy balance](results.qmd#endenergiebilanz).
 
-::: {.excel-path}
-**Ribbon:** klimaaktiv PEQ → Heizung → Auswahl Heizsystem
-:::
+![Preset selection and assignment to input variables. Presets_xx tables contain presets in columns and targeted input variables in rows. Training slide 34.](../illustrations/presets/presets.png){.manual-figure}
 
-1. Select [“Fernwärme Wien”]{.excel-value} (district heating).
-2. On [🔥H]{.excel-menu .darkred} **Heizung**, check the applied parameters, especially energy carrier, [Maximale Heizleistung]{.excel-field} (maximum heating capacity) and generation efficiency.
-3. Recalculate.
-4. Check final-energy carriers and primary-energy balance on the [results sheet](results.qmd).
-5. Save the result as a separate variant.
+### Hot water and OIB options {#oib-warmwasser}
 
-The comparison shows the effects of supply concepts within the model assumptions.
-
-::: {.callout-warning title="Caution"}
-A preset does not replace project-specific system sizing.
-:::
+In 1.14.2 both *OIB RL6 v2023* and *OIB RL6 v2025* still carry the label “noch nicht hinterlegt” (pending). The [hot water demand table](simulation-variables.html?version=1_14_2#preset-dhw_demand) already contains values for both. The residential entries round to 12.775 and 12.750 kWh per m² of net floor area per year respectively. Check the applied value on **WW** and independently document the guideline edition used for your project.
 
 ## Available input groups
 

@@ -8,9 +8,7 @@ title: "Erste Schritte mit PEXL"
 
 ### 1. Excel-Tool herunterladen und öffnen
 
-Lade das aktuelle [Excel-Tool](download.qmd) herunter, speichere es lokal und öffne es in Microsoft Excel. Für die erweiterten Bedien- und Variantenfunktionen müssen Makros zugelassen sein.
-
-Bewahre für eigene Projekte eine unveränderte Ausgangsdatei auf.
+Wähle die [Stable-Version](download.qmd) und bereite die Arbeitsmappe wie dort beschrieben vor. Für das Praxisbeispiel [importiere das Wiener Wohnhaus und lade Variante B](examples.qmd#varianten). Steige dann direkt bei der [Auswertung](#erste-auswertung) ein.
 
 ### 2. Projekt und Ausgangsvariante festlegen
 
@@ -34,7 +32,7 @@ Presets übernehmen mehrere zusammengehörige Parameter. Die resultierenden Eing
 
 Projektspezifische Änderungen erfolgen in den jeweiligen Fachblättern.
 
-### 4. Berechnen und Ergebnisse prüfen
+### 4. Berechnen und Ergebnisse prüfen {#erste-auswertung}
 
 ::: {.excel-operation}
 **Wo im PEXL?**
@@ -51,15 +49,13 @@ Projektspezifische Änderungen erfolgen in den jeweiligen Fachblättern.
 
 ### 5. Variante speichern und vergleichen
 
-Speichere den bearbeiteten Projektstand als eindeutig benannte [Variante](variants.qmd).
+[Speichere die Ausgangsvariante](variants.qmd#save-variant). Ändere für eine zweite Variante eine Eingabe, berechne neu und speichere sie unter einem eigenen Namen. Öffne den [Variantenvergleich](comparison.qmd), um die Ergebnisse gegenüberzustellen.
 
-Anschließend kannst du einzelne Maßnahmen ändern, neu berechnen und die Ergebnisse im [Variantenvergleich](comparison.qmd) gegenüberstellen.
+### Arbeitsmappe speichern und schließen {#schliessen}
 
+Das Speichern einer Variante hält ihre Eingaben in PEXL fest. Speichere nach der Simulation auch die **gesamte XLSB-Arbeitsmappe** in Excel. Warte, bis der Speichervorgang abgeschlossen ist, und schließe die Mappe. Das Schließen kann einige Zeit dauern.
 
-Zwei Speicherschritte haben unterschiedliche Aufgaben:
-
-- **Variante speichern** hält einen benannten Eingabestand innerhalb des Tools fest. Die zugehörigen Ergebnisse stammen aus der letzten Simulation.
-- **Exceldatei speichern** sichert den gesamten Arbeitsstand auf dem Datenträger.
+Fragt Excel erneut nach, wähle **Nicht speichern** nur, wenn du zuvor erfolgreich gespeichert und seither nichts geändert hast. Brich im Zweifel das Schließen ab und prüfe den Speicherstand.
 
 ## Projekte und Varianten
 

@@ -1,17 +1,36 @@
 ---
-title: "Modelling the district"
+title: "District and model"
+body-classes: fachseite
+toc-depth: 2
 ---
 
+::: {.intro}
+Define the buildings and uses within the project boundary on **Quartier**. Check the reference area before transferring specific values from the energy performance certificate.
+:::
 
-Start with the location, uses and reference areas. They form the basis for modelling the envelope, energy supply and mobility.
+## Worked example [Vienna · 5 storeys]{.fallname} {#bezugsflaechen .praxisbeispiel}
 
-{{< include _includes/preset-help-model.qmd >}}
+**Which floor area does the heating demand refer to?**
+
+The five storeys have a combined gross floor area of 3,099.375 m² (BGF). At a net-to-gross ratio of 80%, PEXL uses 2,479.5 m² of net floor area (NGF) for housing.
+
+The [heat balance](results.qmd#waermebilanz) for HW gives 39.39 kWh per m² of net floor area per year. Multiplying by the net area gives 97.67 MWh/year for the building. Using the gross area would overstate this by 25%.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Load variants](examples.qmd#varianten) · [Net floor area in the catalogue](simulation-variables.html?version=1_14_2#in-NFA_total)
+:::
 
 ## Entering the district {#quartier-eingeben}
 
 ::: {.excel-operation}
-**Where in PEXL?** Open [🏙]{.excel-menu .darkred} **Quartier**. Define project, location and floor areas by use. The subsequent sheets build on these inputs.
+**Where in PEXL?** On [🏙 Quartier]{.excel-menu}, enter the total gross area of all floors under *Bruttogrundfläche*. Set the clear height (*Nettoraumhöhe*) and net-to-gross ratio (*Verhältnis NGF/BGF*) for each use. HW uses 3.00 m and 80% for housing.
 :::
+
+![HW · Gross and net floor areas by use on Quartier. Excel rounds the displayed areas.](../illustrations/model/wien-flaechen.png){.lightbox .manual-figure fig-alt="HW · Gross and net floor areas by use on Quartier. Excel rounds the displayed areas."}
+
+Each of the five identical floors has a gross area of 619.875 m². Here this equals the roof area on [Bauphysik](envelope.qmd#excel-bauphysik). For setbacks or multiple roofs, use the actual geometry from the plans.
+
+{{< include _includes/preset-help-model.qmd >}}
 
 | Section | What you define |
 |---|---|

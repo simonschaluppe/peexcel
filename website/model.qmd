@@ -1,17 +1,36 @@
 ---
-title: "Das Quartier modellieren"
+title: "Quartier und Modell"
+body-classes: fachseite
+toc-depth: 2
 ---
 
+::: {.intro}
+Lege im Blatt **Quartier** fest, welche Gebäude und Nutzungen du gemeinsam bilanzierst. Prüfe den Flächenbezug, bevor du Kennwerte aus dem Energieausweis übernimmst.
+:::
 
-Beginne mit Standort, Nutzungen und Bezugsflächen. Sie bilden die Grundlage für Gebäudehülle, Versorgung und Mobilität.
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#bezugsflaechen .praxisbeispiel}
 
-{{< include assets/preset-help-model.qmd >}}
+**Auf welche Fläche bezieht PEXL den Heizwärmebedarf?**
+
+Das Wohnhaus hat 3.099,375 m² Bruttogrundfläche (BGF). Mit 80 % NGF/BGF rechnet PEXL für *Wohnen* mit 2.479,5 m² Nettogrundfläche (NGF).
+
+In Variante HW weist die [Wärmebilanz](results.qmd#waermebilanz) 39,39 kWh/(m² NGF a) aus. Multipliziert mit der NGF ergibt das 97,67 MWh/a für das Haus. Mit der BGF läge das Ergebnis um 25 % zu hoch.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Varianten laden](examples.qmd#varianten) · [NGF im Katalog](simulation-variables.html?version=1_14_2#in-NFA_total)
+:::
 
 ## Quartier eingeben {#quartier-eingeben}
 
 ::: {.excel-operation}
-**Wo beginnst du?** Öffne das Blatt [🏙]{.excel-menu .darkred} **Quartier**. Hier legst du Projekt, Standort und Nutzungsflächen fest. Die folgenden Fachblätter bauen auf diesen Angaben auf.
+**Wo im PEXL?** Gib unter [🏙 Quartier]{.excel-menu} die *Bruttogrundfläche* für alle Geschosse zusammen ein. Stelle daneben für jede Nutzung *Nettoraumhöhe* und *Verhältnis NGF/BGF* ein. In HW sind es 3,00 m und 80 % für Wohnen.
 :::
+
+![HW · Brutto- und Nettogrundflächen nach Nutzung im Blatt Quartier. Excel rundet die angezeigten Flächen.](illustrations/model/wien-flaechen.png){.lightbox .manual-figure fig-alt="HW · Brutto- und Nettogrundflächen nach Nutzung im Blatt Quartier. Excel rundet die angezeigten Flächen."}
+
+Die fünf gleich großen Geschosse haben je 619,875 m² BGF. Im Beispiel entspricht das der Dachfläche in [Bauphysik](envelope.qmd#excel-bauphysik). Bei Rücksprüngen oder unterschiedlichen Dachflächen übernimmst du die tatsächliche Geometrie aus dem Plan.
+
+{{< include assets/preset-help-model.qmd >}}
 
 | Abschnitt | Was du festlegst |
 |---|---|

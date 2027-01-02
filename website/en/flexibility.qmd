@@ -1,59 +1,142 @@
 ---
-title: "Analysing flexibility"
+title: "Flexibility"
+body-classes: fachseite thema-flex
+toc-depth: 2
 ---
 
+::: {.intro}
+In the [Vienna apartment building](examples.qmd#wohnhaus-wien), the heat pump uses surplus PV to preheat the building. Compare grid imports and room temperature with the same [PV system](pv.qmd#dachbelegung) and weather.
+:::
 
-[Configure inputs](systems.qmd) · [Open hourly profiles](excel-dashboard.qmd) · [Compare variants](comparison.qmd)
+## Worked example [Vienna · 5 storeys]{.fallname} {#stromdeckung .praxisbeispiel}
 
-## Setting up a comparison
+**How much grid electricity does preheating save?**
 
-Use the [variant-comparison workflow](comparison.qmd). Change one flexibility parameter at a time: temperature band, battery capacity, C-rate or bidirectional EV use. Compare annual balances and the same winter and summer periods, including temperatures and states of charge.
+22 March · 70 kWp · East–west 15°
 
-## How are electricity demand, the enable signal and thermal charging related? {#signal-response}
+:::: {.panel-tabset}
+
+### PV flexibility off
+
+![The zone stays at 21 °C. Imports rise again in the evening.](../illustrations/flexibility/wien-HW-en.svg){.lightbox fig-alt="The zone stays at 21 °C. Imports rise again in the evening."}
+
+[**135.2 kWh** Grid import]{.messwert} [**107.0 kWh** Direct PV]{.messwert} [**0.0 kWh** Flexible PV]{.messwert} [**134.6 kWh** Export]{.messwert}
+
+### PV flexibility on
+
+![Surplus PV powers preheating. The residential zone reaches 23 °C at 14:00.](../illustrations/flexibility/wien-F-en.svg){.lightbox fig-alt="Surplus PV powers preheating. The residential zone reaches 23 °C at 14:00."}
+
+[**70.4 kWh** Grid import]{.messwert} [**81.3 kWh** Direct PV]{.messwert} [**129.7 kWh** Flexible PV]{.messwert} [**30.5 kWh** Export]{.messwert}
+
+::::
+
+::: {.bildquelle}
+Hourly values and daily totals for the whole building. [Annual balance](#jahresvergleich) · [Data and time period](#stundenwerte) · [Load HW and F](examples.qmd#varianten)
+:::
+
+**Why are imports already lower before sunrise?** PEXL carries the thermal state over from the previous day. At midnight the room temperature is 22.8 °C with preheating and 21.0 °C without it. With preheating the zone reaches 23.0 °C again at 14:00.
+
+## Configure preheating {#setting-up-a-comparison}
 
 ::: {.excel-operation}
-**Where in PEXL?** In the [dashboard](excel-dashboard.qmd), select a winter period with heating demand. Read the enable signal, electricity demand and room temperature for the same hours.
+**Where in PEXL?** Open [🔋 Energieflexibilität]{.excel-menu}. Check [Lokale PV Überschüsse verwenden]{.excel-field} (use local PV surplus) and [Signal verwenden]{.excel-field} (use external signal) separately.
 :::
 
-![January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis.](../illustrations/flexibility/signal-response.jpg){.manual-figure}
+:::: {.bedienfolge}
 
-In this building, one enable window lasts about six hours. Additional electricity use for preheating is visible for only about one to two hours. The room has cooled only slightly since the previous window and soon reaches the upper comfort limit again. Little thermal storage capacity remains for the rest of the window.
+::: {.bedienschritt}
 
-Check **the gap before the signal** as well. If the temperature reaches the regular setpoint early, regular heating may resume before the next enable period. For precooling, read the same traces with the temperature change reversed. [Match the signal to the building](systems.qmd#signal-timing).
+**1. Disable the external signal**
 
-## Research example: using hours with lower emissions
+![External signal disabled.](../illustrations/flexibility/wien-signal.png){.lightbox fig-alt="External signal disabled."}
 
-The **Quartier 4** case study investigates thermal flexibility with a heat pump and thermally activated building components, supplemented by a stationary battery and bidirectional EV use. Building demand, PV generation, uses and mobility demand remain unchanged. Emission factors, enable signals and storage options vary. [Schneider et al. (2025), Declaration-Ready Climate-Neutral PEDs, section 3.3](https://doi.org/10.3390/designs9060123)
+Keep *Signal verwenden* off. Set the [east–west system](pv.qmd#dachflaechen-skalierung) to 70 kWp. Leave the battery, flexible hot water and mobility off.
 
-The monthly-assessed reference **23M** already uses thermal flexibility and a wind-peak signal. **23H 48-10** uses hourly emission factors and enables flexible use when the current factor is at least 10% below the mean of the next 48 hours. This foresight is a case-study assumption; practical control would need forecasts.
+:::
 
-| Variant | Change in operational emissions balance relative to 23M | Change in electricity imports | Effective emissions intensity of imports |
-|---|---:|---:|---:|
-| 23M: monthly factors, thermal flexibility | Reference | Reference | 188.9 g CO₂e/kWh |
-| 23H 48-10: hourly factors and GHG signal | −9.0% | +0.9% | 160.6 g CO₂e/kWh |
-| Plus stationary battery | −10.4% | +2.3% | 154.2 g CO₂e/kWh |
-| Plus stationary battery and bidirectional EV use | −10.0% | +5.1% | 151.3 g CO₂e/kWh |
+::: {.bedienschritt}
 
-Source: Schneider et al. (2025), section 3.3, table 9. The operational emissions balance includes the paper's B6–D2 life-cycle assessment; electricity imports are annual values. Relative changes are taken from the paper.
+**2. Set the temperature limit**
 
-![Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al. (2025).](../illustrations/flexibility/flexibility-study.png){.manual-figure}
+![Heating allowance of 2 K and System 1 with a capacity limit of 150 W/m².](../illustrations/flexibility/wien-band.png){.lightbox fig-alt="Heating allowance of 2 K and System 1 with a capacity limit of 150 W/m²."}
 
-**The result:** Lower emissions do not necessarily require lower electricity imports. Storage losses and additional charging can increase imports while shifting use to lower-emission hours improves assessed climate impact. Additional EV use does not achieve the lowest operational emissions balance here, even though import intensity falls further.
+Select the air-to-water heat pump in **System 1**. Under *Heizfall*, set a **2 K** increase. The 21 °C setpoint gives an upper limit of 23 °C. Keep this setting for both variants.
 
-Assessment factors and control signals change together. Differences therefore cannot be attributed solely to storage. The paper sometimes calls the last variant V2G; here, the described supply to the building or district is termed bidirectional EV use.
+:::
 
-## What to check in hourly profiles
+::: {.bedienschritt}
 
-- **Enablement and charging:** Does additional use actually occur during enabled hours?
-- **Comfort:** Do room temperatures remain within the chosen band?
-- **Storage use:** Does useful discharge follow charging, or do losses and high residual charge dominate?
-- **Grid exchange:** Are imports and feed-in shifted in time? A better GHG balance does not prove a lower grid peak.
-- **Annual effect:** How do self-consumption, imports, losses, full cycles and GHG balance change together?
+**3. Enable PV preheating in the copy**
 
-The simulation resolves the year hourly. Subhourly peaks, grid voltages and transformer loading require finer or additional analysis.
+![Use of local PV surplus enabled for the second variant.](../illustrations/flexibility/wien-pv.png){.lightbox fig-alt="Use of local PV surplus enabled for the second variant."}
+
+Save the reference with *Lokale PV Überschüsse verwenden* off. Duplicate it and enable only this setting, as shown. Recalculate both [variants](comparison.qmd).
+
+:::
+
+::::
+
+::: {.callout-warning title="Caution"}
+If *Signal verwenden* is also enabled, PEXL can draw additional electricity from the grid for flexible loads. This changes two control settings at once. [Enable settings and sources](systems.qmd#excel-flexibilitaet)
+:::
+
+## Annual balance {#jahresvergleich}
+
+| Annual total | Preheating off | Preheating on |
+|:--|--:|--:|
+| PV yield | 71.08 MWh | 71.08 MWh |
+| Direct PV use | 28.27 MWh | 27.26 MWh |
+| Flexible PV use | 0.00 MWh | 7.37 MWh |
+| Export | 42.82 MWh | 36.45 MWh |
+| Electricity demand | 92.20 MWh | 94.00 MWh |
+| **Grid import** | **63.93 MWh** | **59.37 MWh** |
+
+**Preheating cuts annual grid imports by 4.56 MWh.** The heat pump uses 7.37 MWh of surplus PV for preheating. Direct use falls by 1.01 MWh. Overall, on-site PV use rises by 6.37 MWh while electricity demand increases by 1.81 MWh. All differences use unrounded annual values.
+
+::: {.callout-note collapse=true title="Research / Expert"}
+This simulation uses a constant heat pump COP of 3. Space heating demand rises from 39.39 to 41.35 kWh/(m² NFA·yr). Gas continues to supply domestic hot water. All flexible PV use in this case goes to space heating.
+
+```text
+PV_surplus = PV_yield - PV_total_direct_use
+PV_to_Eh_flex_1el = FLEX_PV_is_used
+                    * MIN(PV_surplus, Eh_el1_flex_potential)
+Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min
+```
+
+[Total grid import](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) includes signal-controlled grid electricity, which is zero in this case. [Electrical flexibility potential](simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential) limits how much surplus the heat pump can use.
+:::
+
+## Check hourly values []{#what-to-check-in-hourly-profiles} {#stundenwerte}
+
+**Excel** · Select 22 March in the [dashboard](excel-dashboard.qmd#electricity-supply). From 11:00 to noon the building uses **8.3 kWh** directly. The heat pump uses the remaining **27.5 kWh** for preheating. At noon the room temperature is 22.9 °C. Then check the [annual results](results.qmd#endenergiebilanz).
+
+**Python** · In the [hourly export](../tutorial_stromprofile.html), `PV_total_direct_use`, `PV_total_flex_use` and `PV_to_Egrid` show how PV generation is allocated. To obtain kWh per hour for the building, multiply the values in Wh/m² by 2,479.5 m² of net floor area and divide by 1,000.
+
+::: {.bildquelle}
+PEXL 1.14.2 · Weather profile “Wien 2020” · 8,760 consecutive hours. We use 22 March, the same day as in the [PV comparison](pv.qmd#dachbelegung), to show how the heat pump uses midday surplus and when the zone reaches the temperature limit.
+:::
+
+## Assess an external signal {#signal-response}
+
+With [signal-based control](systems.qmd#signal-timing), check the enable window and the hours preceding it. This winter extract shows a **separate example with an external signal**.
+
+![January in the dashboard. Enable signal (1), electricity use (2) and room temperature (3) on the same time axis.](../illustrations/flexibility/signal-response.jpg){.manual-figure}
+
+1. **Enable signal** · The window lasts about six hours.
+2. **Power input** · The heat pump draws additional power for only one to two hours.
+3. **Temperature** · Room temperature has fallen only slightly since the previous window. It soon reaches the upper limit again.
+
+::: {#research-example-using-hours-with-lower-emissions}
+::: {.callout-note collapse=true title="Research / Expert"}
+[Schneider et al. (2025), section 3.3](https://doi.org/10.3390/designs9060123) compare emission factors, signals and storage in Quartier 4. The **23H 48-10** strategy enables additional consumption when the current emission factor is at least 10% below the mean of the next 48 hours. Practical control would require forecasts.
+
+![Quartier 4. Electricity contributions and emission intensities for different signals and storage options. Schneider et al. (2025), Fig. 11.](../illustrations/flexibility/flexibility-study.png){.manual-figure}
+:::
+
+:::
 
 ::: {.declaration-note}
-**Declaration:** This research example illustrates temporal assessment. Verification uses prescribed factors and assumptions; research variants do not replace them.
-:::
+**Declaration**
 
-[Indicators and boundaries](results.qmd#kennzahlen) · [Mobility behaviour](mobility-analysis.qmd)
+Use the specified factors and signals for [project documentation](declaration.qmd). The two Vienna variants compare operating strategies.
+:::

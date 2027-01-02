@@ -8,7 +8,7 @@ title: "Getting started with PEXL"
 
 ### 1. Download and open the Excel tool
 
-Download the current [Excel tool](download.qmd), save it locally and open it in Microsoft Excel. Enable macros for advanced operation and variant functions. Keep an unchanged starting file for your own projects.
+Use the [Stable download](download.qmd) and follow the setup instructions there. To work through the example, [import the Vienna apartment block and load variant B](examples.qmd#varianten). You can then go straight to [checking the results](#erste-auswertung).
 
 ### 2. Define the project and baseline variant
 
@@ -32,7 +32,7 @@ Presets apply several related parameters together. Check whether the resulting i
 
 Make project-specific changes on the relevant technical sheets.
 
-### 4. Calculate and check results
+### 4. Calculate and check results {#erste-auswertung}
 
 ::: {.excel-operation}
 **Where in PEXL?**
@@ -49,13 +49,13 @@ Make project-specific changes on the relevant technical sheets.
 
 ### 5. Save and compare the variant
 
-Save the project state as a clearly named [variant](variants.qmd). Change individual measures, recalculate and compare results in the [variant comparison](comparison.qmd).
+[Save the baseline variant](variants.qmd#save-variant). For a second variant, change one setting, recalculate and save it under a new name. Open the [variant comparison](comparison.qmd) to compare the results.
 
+### Save and close the workbook {#schliessen}
 
-Two save operations serve different purposes:
+Saving a variant records its inputs in PEXL. After the simulation, save the **entire XLSB workbook** in Excel and wait for saving to finish. Then close it. Excel may take some time to close.
 
-- **Save a variant** records a named input configuration within the tool. Its associated results come from the last simulation.
-- **Save the Excel file** saves the entire working state to disk.
+If Excel prompts you again, choose **Don’t Save** only if the previous save succeeded and you have made no further changes. If in doubt, cancel and check the saved file.
 
 ## Projects and variants
 

@@ -262,3 +262,30 @@ Quarto-Quellen gemeinsam aktualisieren.
 Die Ausschnitte in flexibility/signal-selection.jpg (21:13), signal-response.jpg (24:18) und signal-tradeoff.jpg (33:40) stammen aus der Aufzeichnung »2026-12-12 NDK Signale«. Signalblatt und Dashboard zeigen PEXL 1.14.4_dev, der Jahresvergleich das Signallabor-Notebook. Bei Änderungen der Signalauswahl oder Diagrammachsen die nummerierten Ausschnitte und die Bildlegenden beider Sprachfassungen gemeinsam prüfen.
 
 Die SVGs presets/envelope-preset.svg und presets/envelope-auswahl.svg enthalten nummerierte Originalausschnitte der MidSklin-Aufzeichnung vom 14.12.2026 (01:13:22 und 01:14:08, PEXL 1.14.4_dev). Bei Änderungen der Preset-Tabelle oder Schnellauswahl beide Sprachfassungen prüfen. Der Signallabor-Jahresvergleich signal-tradeoff.jpg ist aus der Anleitung entfernt.
+
+
+Die schematische Quartiersansicht in branding/quartier.svg ist eine sprachneutrale Vektorgrafik für beide Startseiten des PEXL-Portals. Sie zeigt keine Rechenergebnisse. Die Diagramme wohnhaus/netz-{B,H}-{de,en}.svg zeigen dagegen den simulierten Netzbezug des Wiener Fünfgeschossers am 22. März, Wetter Wien 2020. Die Downloadkopie enthält die unveränderten Tabellen des geprüften Excel-Exports ohne lokale Speicherpfade, persönliche Autorenfelder oder Office-Add-ins. Bei Aktualisierungen die Stundenwerte aus PEXL Stable 1.14.2 für B/W und H/HW mit beispiele/Wien-5G-1.14.2.xlsx erneut berechnen, Diagramme und Werte in wissen.qmd und examples.qmd in beiden Sprachen prüfen.
+
+
+### Photovoltaik und Flexibilität am Wiener Fünfgeschosser
+
+Die Stundenprofile in pv/wien-{HW,S}-{de,en}.svg und flexibility/wien-{HW,F}-{de,en}.svg zeigen den 22. März im Modelljahr „Wien 2020“. pv/profilvergleich-{de,en}.svg zeigt den monatlichen Netzbezug S abzüglich HW. Für eine Aktualisierung die Varianten HW, S, OW50 und F aus beispiele/Wien-5G-1.14.2.xlsx mit Stable 1.14.2 rechnen. Die 8.760 Stundenwerte in Wh/m² NGF mit 2,4795 auf kWh für das Gebäude umrechnen. Die Achsen und Zeitbereiche in beiden Reitern gleich halten. Mischprofil und normierter Import sind separate Rechenkontrollen.
+
+Die sieben Bedienansichten pv/wien-{modus,flaeche,sued,ertrag}.png und flexibility/wien-{signal,band,pv}.png sind Ausschnitte der Excel-Blätter PV und Energieflexibilität aus diesen Vergleichen. Bei Layoutwechseln am geprüften Toolstand neu aufnehmen. Die Grafik zum externen Signal gehört zum eigenständigen Winterbeispiel.
+
+### Bedienansichten der Modellierung am Wiener Wohnhaus
+
+Die zehn PNG-Dateien unter model/wien-*.png zeigen Variante HW aus beispiele/Wien-5G-1.14.2.xlsx in PEXL Stable 1.14.2. Beide Sprachen verwenden dieselben Excel-Ansichten. Zur Aktualisierung HW in einer Arbeitskopie laden, berechnen und die Jahreswerte mit dem Referenzexport abgleichen. Nur die jeweiligen Eingabebereiche als PDF ausgeben und daraus PNG-Ausschnitte ohne Zeilen- und Spaltenköpfe erstellen. Die Zahlen in Excel sind je nach Feld unterschiedlich gerundet.
+
+| Excel-Blatt | Ausschnitte |
+|---|---|
+| Quartier | standort, flaechen, sanierung |
+| Nutzungsparameter | nutzung, gleichzeitig |
+| Bauphysik | bauteile, kapazitaet, lux |
+| Heizung und Warmwasser | erzeuger, warmwasser |
+
+Für den Vergleich B/H die Hüllparameter gemeinsam prüfen, für B/W und H/HW die Heizsysteme. Die Mobilitätsansichten zeigen einen gesonderten Fall. Der MIV bleibt im Wiener Beispiel ausgeschaltet.
+
+### Gebäudevergleich
+
+Die Originalplaketten v7-peq.webp, v7-peqm.webp und v7-knpeq.webp in branding/ stammen aus dem freigegebenen Gebäudevergleich. Die Gebäudeskizzen entstehen in gebaeude/gebaeude.js für die gewählte Modellgeometrie. Der dargestellte PV-Anteil dient zur Orientierung. Für die Bilanzen zählen die vorberechneten Werte. Die Diagrammfarben werden in farben.css gepflegt.

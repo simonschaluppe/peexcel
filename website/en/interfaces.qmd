@@ -1,22 +1,40 @@
 ---
-title: "Data and interfaces"
+title: "Data and weather"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-Transfer inputs traceably. The tool provides interfaces for energy performance certificates, weather, hourly PV generation and component data. Exact import fields and units depend on the tool version.
+::: {.intro}
+Choose weather and PV data for the same site and period. PEXL matches them to demand hour by hour. A shift of one hour can change the amount of PV electricity used directly.
+:::
 
-## Energy performance certificate
+## Worked example [Vienna · 5 storeys]{.fallname} {#wetter-pv .praxisbeispiel}
 
-Transfer building and envelope properties from project documents. Align reference areas, uses, component areas and units with the certificate. Aggregating multiple buildings requires documented consolidation; sums and specific indicators are not interchangeable.
+**Are PV generation and demand aligned in time?**
 
-**Workflow:** Record source and version → align reference areas → transfer intended properties → check envelope and demand plausibility → save variant.
+On [22 March](pv.qmd#dachbelegung), HW and S compare two layouts on the same roof. Both use *Wien 2020*. The east–west system generates 35.8 kWh from 11:00 to 12:00. After importing a profile, check on the dashboard that generation and load refer to the same interval.
+
+The export contains 8,760 hours. The name *Wien 2020* alone establishes neither the year of observation nor how 29 February was handled. Check the source calendar before matching the series to measurements.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Load variants](examples.qmd#varianten) · [Electricity supply on the dashboard](excel-dashboard.qmd#electricity-supply)
+:::
 
 ## Weather {#wetter}
 
-The dataset must match the location and study objective. The training names Helios-PC as a data source; the repository contains additional weather files. In future-weather comparisons, document assessment requirements separately.
+::: {.excel-operation}
+**Where in PEXL?** Enter custom hourly series on [🌦 Wetter]{.excel-menu}. On [🏙 Quartier]{.excel-menu}, select the series to use under *Wetterdatensatz*.
+:::
 
-**Where in PEXL?** [🌦]{.excel-menu .darkred} **Wetter** stores data; [🏙]{.excel-menu .darkred} **Quartier** selects the dataset.
+![HW · Weather dataset selected on Quartier.](../illustrations/model/wien-standort.png){.lightbox .manual-figure fig-alt="HW · Weather dataset selected on Quartier."}
 
-**Workflow:** Record location and weather year → check hourly sequence and completeness → transfer into the intended weather area → check the calculation. Keep weather unchanged when isolating a system measure.
+1. **Record the source.** Note the site, provider, reference period and any climate scenario. When changing datasets, check the [name stored](simulation-variables.html?version=1_14_2#in-weather_name) in the variant.
+2. **Align time axes.** Check temperature, irradiance and the [PV profile](pv.qmd#profilimport) for time zone, daylight saving, leap days and interval start or end. Compare one daily profile before and after import.
+3. **Check shading assumptions.** Establish whether the yield profile accounts for the local horizon and self-shading. Record this separately from [window shading](envelope.qmd#verschattung).
+
+## Energy performance certificate
+
+Transfer [reference areas](model.qmd#bezugsflaechen) by use and [component areas and U-values](envelope.qmd#mean-u). For several buildings, sum areas within each component category. Weight U-values by the corresponding areas.
 
 ## Other input routes
 

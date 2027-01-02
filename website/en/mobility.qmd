@@ -1,24 +1,34 @@
 ---
 title: "Modelling mobility"
-page-layout: full
-toc: false
+body-classes: fachseite
+toc-depth: 2
 ---
+
+::: {.intro}
+On **Mobilität**, define travel demand attributed to the district and which vehicles can charge on site. Check travel energy and on-site charging within their [respective boundaries](#bilanzgrenzen).
+:::
+
+## Worked example [Vienna · 5 storeys]{.fallname} {#miv-aktiv .praxisbeispiel}
+
+**Why is charging power zero with a 70% EV share?**
+
+The Vienna example stores a 70% EV share. [MIV simulieren](simulation-variables.html?version=1_14_2#in-mobility_is_included) is off in all seven variants. PEXL therefore sets the residential EV count to zero. The grid profiles of HW and F exclude vehicle charging.
+
+To compare charging strategies, create two new variants with mobility enabled. The screenshots below show a separate setup with mobility enabled.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Load variants](examples.qmd#varianten) · [Evaluate your own mobility variant](mobility-analysis.qmd#evaluating-your-own-mobility-variant)
+:::
 
 ::: {.mobility-story}
 
 ## Objective and accounting approach
 
-PEXL translates a district's **location, use mix and statistical mobility behaviour** into energy demand. A share of Austrian private motorised transport is attributed to the district as **destination traffic**.
-
-A nationally uniform **budget reference by use** connects this allocation to the Austrian system. The district's use mix determines its mobility context factor. This provides a consistent assessment framework; it does not automatically provide physical energy to meet mobility demand.
-
-[Hourly profiles](mobility-analysis.qmd) show when vehicles are present and available for charging.
-
-[Deutsch](../mobility.html) · [Location](#standort) · [Calculation](#rechenweg) · [Boundaries](#bilanzgrenzen) · [Charging flexibility](#verschiebepotenzial)
-
 ::: {.excel-operation}
-**Where in PEXL?** Sheet [🚗]{.excel-menu .orange} **Mobilität**. Annual results on [📊 Erg]{.excel-menu .red}; hourly profiles in the [📈 Dashboard](excel-dashboard.qmd).
+**Where in PEXL?** Copy HW. Enable private motorised transport on [🚗 Mobilität]{.excel-menu}. Check location, calculation method, vehicle density, EV share and charging points before saving this copy as the reference.
 :::
+
+PEXL attributes a share of Austrian private motorised transport to the district as destination traffic. National budgets by use and the local mix of uses determine the mobility context factor. The [hourly profiles](mobility-analysis.qmd) show when vehicles can charge on site.
 
 ## Location and statistical mobility demand {#standort}
 
@@ -42,7 +52,7 @@ A nationally uniform **budget reference by use** connects this allocation to the
 
 [Open full-size SVG](../illustrations/mobility/calculation-en.svg). Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.
 
-Variable names, units and recorded formulas are available under [Simulation variables and parameters – schema 1.14.1_dev](simulation-variables.html?version=1_14_1_dev#parameterkatalog). Diagram colours identify the functional role of each quantity.
+Variable names, units and recorded formulas are available under [Simulation variables and parameters – schema 1.14.2](simulation-variables.html?version=1_14_2#parameterkatalog). Diagram colours identify the functional role of each quantity.
 
 Statistical occupancy, regional travel distances, destination shares and location profiles form the data basis. [Hourly e-mobility modelling methodology](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
 
@@ -96,7 +106,7 @@ Departing vehicles are still present during the current hour. Arriving vehicles 
 **Usable storage capacity depends on vehicle presence, state of charge and minimum charge thresholds.** Charging power and available time windows limit the energy transferred.
 
 ::: {.callout-note collapse=true title="Research / Expert"}
-On-site charging, off-site charging and discharging have different minimum charge levels. In schema 1.14.1_dev, bidirectional discharging can be enabled for the residential group; it is disabled for work and retail. The formulas are available in the [SIM catalogue](simulation-variables.html?version=1_14_1_dev#sim-Eev_Dflex_pot_res). Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.
+On-site charging, off-site charging and discharging have different minimum charge levels. In schema 1.14.2, bidirectional discharging can be enabled for the residential group; it is disabled for work and retail. The formulas are available in the [SIM catalogue](simulation-variables.html?version=1_14_2#sim-Eev_Dflex_pot_res). Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.
 :::
 
 ![On-site and off-site minimum charge levels, bidirectional use and simultaneity.](../illustrations/mobility/inputs-thresholds.svg){.mobility-input-figure}
@@ -126,7 +136,7 @@ The evaluation covers daily profiles, annual balances, losses and equivalent EV 
 | Annual imports and hourly grid exchange | No resolution of quarter-hour or shorter power peaks |
 | Battery throughput and equivalent full cycles | No calculation of battery service life |
 
-::: {.callout-warning title="Attention"}
+::: {.callout-warning title="Caution"}
 Less on-site charging may mean more off-site charging. More flexible charging guarantees neither lower electricity demand nor lower emissions. Keep assessment boundaries and factors consistent.
 :::
 

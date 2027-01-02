@@ -1,9 +1,30 @@
 ---
-title: "Modelling life-cycle assessment"
-body-classes: climate-document
+title: "Life cycle assessment"
+body-classes: fachseite climate-document
+toc-depth: 2
 ---
 
-Life-cycle assessment combines construction, operation and user-induced mobility into a cumulative district GHG balance. For verification, the result is expressed per gross floor area (GFA) and compared with the [GHG budget](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html), derived from the national assessment of how to meet the Paris climate target.
+::: {.intro}
+On **THG**, link component quantities to construction types. PEXL accounts for construction, operation and user-induced mobility over the study period. Use gross floor area to compare the result with the [GHG budget](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html).
+:::
+
+## Worked example [Vienna · 5 storeys]{.fallname} {#sanierungsanteil .praxisbeispiel}
+
+**Is the upgraded envelope already counted as a retrofit?**
+
+In H and HW the wall U-value drops from 1.31 to 0.134 W/(m² K). The [residential retrofit share](simulation-variables.html?version=1_14_2#in-renovation_ratio_residential) on *Quartier* remains at 0%. These variants support a heating demand comparison. A retrofit life-cycle assessment still needs the actual measures and quantities.
+
+![HW · Residential retrofit share on Quartier.](../illustrations/model/wien-sanierung.png){.lightbox .manual-figure fig-alt="HW · Residential retrofit share on Quartier."}
+
+1. **Quartier.** In a copy, enter the share of gross floor area undergoing retrofit by use under *Sanierung oder Neubau*.
+2. **Bauphysik.** The [1,477.85 m² of external wall](envelope.qmd#wandflaeche) describe the full opaque area. Use the plans to determine how many square metres will receive insulation.
+3. **THG.** Choose an appropriate [assembly type](#konstruktionstyp-pruefen) for that area. Check the layers included and the functional unit. For HW also identify any [building services](#tga) being replaced.
+
+The example also omits [mobility](mobility.qmd#miv-aktiv). Complete those inputs before [comparing the district with its budget](climate-analysis.qmd#budgetvergleich).
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Load variants](examples.qmd#varianten) · [Accounting rules in the background report, German](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html)
+:::
 
 ## How the balance is calculated
 

@@ -1,6 +1,7 @@
 from dataclasses import replace
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import sys
 
 import pytest
@@ -72,25 +73,39 @@ def test_build_is_deterministic_and_writes_only_one_fragment(tmp_path):
     assert list(tmp_path.rglob('*.*')) == [target]
 
 
-def test_navigation_separates_excel_python_and_project():
-    config = yaml.safe_load((ROOT / 'website/_quarto.yml').read_text(encoding='utf-8'))
+@pytest.mark.parametrize("language", ["", "en"])
+def test_navigation_separates_excel_python_and_project(language):
+    directory = ROOT / 'website' / language
+    config = yaml.safe_load((directory / '_quarto.yml').read_text(encoding='utf-8'))
     navbar = config['website']['navbar']['left']
     assert {'href': 'python.qmd', 'text': 'Python'} in navbar
     assert all(link['href'] != 'research.qmd' for link in navbar)
-    sections = config['website']['sidebar']['contents']
-    start = next(s for s in sections if s.get('section') == 'Starten')
-    assert all(x.get('href') != 'glossary.qmd' for x in start['contents'])
-    assert {'href': 'glossary.qmd', 'text': 'Glossar'} in navbar
-    glossary = next(i for i, s in enumerate(sections) if s.get('section') == 'Nachschlagen')
-    assert {s['href'] for s in sections[glossary]['contents']} == {'glossary.qmd', 'simulation-variables.qmd'}
-    assert sections[glossary - 1]['section'] == 'Deklarieren'
-    assert sections[glossary + 1]['section'] == 'Python & Automatisierung'
-    assert any(s.get('section') == 'Python & Automatisierung' for s in sections)
-    about = next(s for s in sections if s.get('section') == 'Über das Projekt')
-    assert 'research.qmd' in about['contents']
+    targets = [link['href'] for link in navbar]
+    assert {'wissen.qmd', 'nachschlagen.qmd', 'examples.qmd', 'assessment-explained.qmd'} <= set(targets)
+    assert all((directory / page).exists() for page in targets if page.endswith('.qmd'))
+    sections = config['website']['sidebar']
+    pages = {
+        section['id']: {item if isinstance(item, str) else item.get('href')
+                        for item in section['contents']}
+        for section in sections
+    }
+    assert list(pages) == ['starten', 'modellieren', 'analysieren', 'deklarieren',
+                           'nachschlagen', 'beispiele', 'python', 'projekt']
+    assert pages['nachschlagen'] == {'nachschlagen.qmd', 'glossary.qmd',
+                                     'simulation-variables.qmd', 'faq.qmd'}
+    assert pages['starten'].isdisjoint(pages['nachschlagen'])
+    assert 'pv.qmd' in pages['modellieren']
+    assert 'flexibility.qmd' in pages['analysieren']
+    assert pages['analysieren'].isdisjoint(pages['beispiele'])
+    assert 'research.qmd' in pages['projekt']
+
+
+def test_website_stages_demo_and_catalog_before_rendering():
+    config = yaml.safe_load((ROOT / 'website/_quarto.yml').read_text(encoding='utf-8'))
     assert '!assets/**' in config['project']['render']
     assert 'output-catalog.js' in config['project']['resources']
-    assert config['project']['pre-render'] == ['python ../scripts/output_catalog.py']
+    assert config['project']['pre-render'] == ['python ../scripts/stage_web_demo.py',
+                                               'python ../scripts/output_catalog.py']
 
 
 def test_preset_catalog_defaults_to_current_and_renders_historical_exports(tmp_path):
@@ -103,6 +118,9 @@ def test_preset_catalog_defaults_to_current_and_renders_historical_exports(tmp_p
     catalog = output_catalog.build_presets(tmp_path).read_text(encoding='utf-8')
     assert f'data-current="{current.SCHEMA_VERSION}"' in catalog
     assert f'Stand: {active["tool_version"]}' in catalog
+    stable, = re.findall(r'<option value="[^"]+">v?([\d.]+) · Stable</option>', catalog)
+    for page in ('website/download.qmd', 'website/en/download.qmd'):
+        assert f'/releases/download/v{stable}/ka_PEQ_Nachweistool.xlsb' in (ROOT / page).read_text(encoding='utf-8')
     for data in historical:
         key = data['version_key']
         assert f'value="{key}"' in catalog

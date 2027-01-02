@@ -1,31 +1,49 @@
 ---
-title: "Thermal envelope and heat flows"
+title: "Building envelope"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-
-::: {.lead}
-Two thermally decoupled model zones
+::: {.intro}
+Enter areas at the thermal boundary on **Bauphysik**. Check whether each area from the plans already excludes windows and frames.
 :::
 
-The model distinguishes an **actively cooled zone and a zone without active cooling, thermally decoupled from one another**.[^rc-modell]
+## Worked example [Vienna · 5 storeys]{.fallname} {#wandflaeche .praxisbeispiel}
 
-Solar gains enter through windows; internal heat gains arise inside the room.
+**Which area goes into “Außenwände (exkl. Fenster)”?**
 
-![Thermal energy model with two thermally decoupled zones, heat flows and example balances.](../illustrations/model/thermisches_modell.svg){.manual-figure}
+The Vienna building has 1,477.85 m² of opaque wall. This area already excludes the 260.80 m² of windows and frames. Excel displays the wall area rounded to 1,478 m².
 
-::: {.callout-warning title="Caution"}
-[LCA](climate.qmd) also includes constructions inside and outside the thermal boundary. Thermal envelope area and component quantities recorded for LCA are not interchangeable.
+B and H share the same geometry and gas heating. The full envelope upgrade reduces [space heating demand](results.qmd#waermebilanz) from 164.45 to 39.39 kWh per m² of net floor area per year. Glazing g-values and airtightness change alongside the U-values.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Load variants](examples.qmd#varianten) · [Heating demand in the catalogue](simulation-variables.html?version=1_14_2#out-QH)
 :::
-
-{{< include _includes/preset-help-envelope.qmd >}}
 
 ## Entering building-physics inputs {#excel-bauphysik}
 
-Describe the areas and properties of components that determine the district's heat exchange.
-
 ::: {.excel-operation}
-**Where in PEXL?** Open [🧱]{.excel-menu .darkred} **Bauphysik** (building physics).
+**Where in PEXL?** On [🧱 Bauphysik]{.excel-menu}, enter wall area excluding windows under *Opake Bauteile*. Under *Transluzente Bauteile*, allocate windows including frames by orientation.
 :::
+
+![HW · Opaque areas and U-values for the same upgraded envelope as in H.](../illustrations/model/wien-bauteile.png){.lightbox .manual-figure fig-alt="HW · Opaque areas and U-values for the same upgraded envelope as in H."}
+
+| Input | Existing B | Upgraded H |
+|---|---:|---:|
+| Wall U-value in W/(m² K) | 1.310 | 0.134 |
+| Roof U-value in W/(m² K) | 0.940 | 0.104 |
+| Slab U-value in W/(m² K) | 1.230 | 0.203 |
+| Window U-value in W/(m² K) | 1.14 | 1.10 |
+| Glazing g-value | 0.65 | 0.55 |
+| Air changes at 50 Pa in h⁻¹ | 4.5 | 1.5 |
+
+### Effective thermal mass {#speichermasse}
+
+Under *Thermisch wirksame Speichermasse Gebäude*, both B and H use 204 Wh/(m² K). Check the value after applying a preset. It also stays constant in the [PV preheating comparison](systems.qmd#vorheizen).
+
+![HW · Specific effective heat capacity on Bauphysik.](../illustrations/model/wien-kapazitaet.png){.lightbox .manual-figure fig-alt="HW · Specific effective heat capacity on Bauphysik."}
+
+{{< include _includes/preset-help-envelope.qmd >}}
 
 ### Inputs on the building-physics sheet
 
@@ -39,18 +57,6 @@ Describe the areas and properties of components that determine the district's he
 
 Apply [presets](presets.qmd), then check project-specific areas and properties. After calculation, check the heat balance on the [results sheet](results.qmd#waermebilanz).
 
-::: {.declaration-note}
-**Declaration:** Internal heat gains and user electricity can in principle be modelled freely. For a declaration, use the designated values of the tool version in use.
-:::
-
-::: {.callout-note collapse=true title="Research / Expert"}
-**Combining different component areas:** Inputs are aggregated by component group and orientation. Add only areas with the same boundary condition. For U-values, use $U_\mathrm{eq}=\sum_i A_i U_i/\sum_i A_i$, preserving the transmission conductance $\sum_i A_i U_i$.
-
-Worked example: 100 m² of wall at 0.20 W/(m² K) and 50 m² at 0.40 W/(m² K) give 150 m² at approximately 0.267 W/(m² K). Treat windows and opaque walls separately.
-
-Window U-values refer to the whole window including the frame; g-values refer to glazing. Weight g-values by glazing area and account for frame fractions and shading separately. Do not combine orientations. This simplification assumes comparable solar exposure and boundary conditions; document component areas and assumptions.
-:::
-
 ### How do I combine different external wall types? {#mean-u}
 
 For opaque wall sections with the same thermal boundary conditions, calculate an area-weighted U-value. Use the U-value $U_i$ of each assembly and its area $A_i$. Deduct windows where the starting area includes them.
@@ -60,6 +66,22 @@ U_\mathrm{eq}=\frac{\sum_i A_i U_i}{\sum_i A_i}
 $$
 
 This preserves the total transmission heat transfer coefficient. For a partial retrofit, include both insulated and unchanged areas. Keep the individual areas for [quantities on the THG sheet](climate.qmd#partial-retrofit).
+
+For 100 m² at 0.20 W/(m² K) and 50 m² at 0.40 W/(m² K), the equivalent U-value of the 150 m² wall is 0.267 W/(m² K).
+
+::: {.callout-note collapse=true title="Research / Expert"}
+Window U-values include the frame. Weight g-values by glazed area within each orientation. Account for frames and shading separately. Combine only areas with comparable solar exposure.
+:::
+
+### Thermal zones
+
+PEXL models two thermally decoupled zones, one with active cooling and one without.[^rc-modell]
+
+![Thermal energy model with two thermally decoupled zones, heat flows and example balances.](../illustrations/model/thermisches_modell.svg){.manual-figure}
+
+::: {.callout-warning title="Caution"}
+[LCA](climate.qmd) also includes constructions inside and outside the thermal boundary. Thermal envelope area and component quantities recorded for LCA are not interchangeable.
+:::
 
 ## Shading and solar protection {#verschattung}
 

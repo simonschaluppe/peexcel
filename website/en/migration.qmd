@@ -54,17 +54,19 @@ The next question is **Sollen die importierten Varianten jetzt simuliert werden?
 
 ## 4. Check the transferred project and recalculate
 
-Load an imported variant and inspect inputs, especially new or changed parameters. If you use custom weather or PV profiles, check that they exist in the new tool and are assigned correctly. This ensures the next calculation uses the intended project state.
+[Load an imported variant](variants.qmd#load-variant) and check the [active inputs](#importprotokoll). Check that custom weather and PV profiles are available and correctly assigned.
 
 ### Checking the import log {#importprotokoll}
 
-Open the [LOG]{.excel-menu} sheet and find the entries for your variant. If the sheet is hidden, right-click a visible sheet tab and select **Unhide → LOG**. Use the result column to identify which inputs need checking after the import.
+Open the [LOG]{.excel-menu} sheet after importing. If the sheet is hidden, right-click a visible sheet tab and select **Unhide → LOG**. Find the variable name in column D and read the message in column E.
 
-[![Three common messages in the import log.](../illustrations/migration/import-protokoll.png){.manual-figure fig-alt="The import log marks a value imported despite a difference, an imported error value and a missing variable."}](../illustrations/migration/import-protokoll.png)
+[![Three common messages in the import log.](../illustrations/migration/import-protokoll.png){.manual-figure fig-alt="The highlighted messages show a change in ka from 2 to 6 for GWP_storage_name, an imported error value and a missing variable."}](../illustrations/migration/import-protokoll.png)
 
-1. **Value imported despite a difference.** Check the affected input, such as a construction type or GWP parameter.
+1. **ka-Abweichung (different classification).** The numbers after `Quelle` (source) and `Ziel` (target) show how the two workbook versions classify the variable. **Importing** copies the value into the variant column. **Loading** the variant applies only inputs with `ka` = 1 or 2 in the target workbook. In the example, `GWP_storage_name` changes from 2 to 6, so PEXL skips this value when loading the variant.
 2. **Error value imported.** Check the source value and correct the affected input in the new workbook.
 3. **Variable missing from the source file.** If the log says the target remains blank, check whether the variant needs an input there.
+
+**Which value is active?** [Load the imported variant](variants.qmd#load-variant) and check the corresponding input field. For a closer look, select **Expertenmodus → Entwicklerblätter** on the ribbon and open the [IN]{.excel-menu} sheet. Find the name from the log in `var_name` and read the `STAGE` column in the same row. For inputs with `ka` = 1 or 2, PEXL uses the `Default` value when loading a blank or an error value. Leave the formulas in `STAGE` unchanged.
 
 ### Recalculating variants
 

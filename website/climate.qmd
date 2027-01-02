@@ -1,9 +1,30 @@
 ---
 title: "Ökobilanz modellieren"
-body-classes: climate-document
+body-classes: fachseite climate-document
+toc-depth: 2
 ---
 
-Die Ökobilanz führt die Emissionen aus Errichtung, Betrieb und nutzerinduzierter Mobilität zu einer kumulierten Quartiersbilanz zusammen. Für den Nachweis wird dieser Wert auf die Bruttogrundfläche (BGF) bezogen und dem [THG-Budget](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html) gegenübergestellt, das aus der nationalen Betrachtung zur Erreichung des Pariser Klimaziels abgeleitet ist.
+::: {.intro}
+Im Blatt **THG** verknüpfst du Bauteilmengen mit Konstruktionen. PEXL bilanziert Errichtung, Betrieb und nutzerinduzierte Mobilität über den Betrachtungszeitraum. Für den Vergleich mit dem [THG-Budget](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html) zählt die Bruttogrundfläche.
+:::
+
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#sanierungsanteil .praxisbeispiel}
+
+**Ist die verbesserte Hülle schon als Sanierung erfasst?**
+
+In H und HW sinkt der U-Wert der Außenwand von 1,31 auf 0,134 W/(m² K). Im Blatt *Quartier* steht der [Sanierungsanteil für Wohnen](simulation-variables.html?version=1_14_2#in-renovation_ratio_residential) dennoch auf 0 %. Mit diesen Varianten lässt sich der Heizwärmebedarf vergleichen. Für eine Ökobilanz der Sanierung fehlen die projektbezogenen Maßnahmen und Mengen.
+
+![HW · Sanierungsanteil der Wohnfläche im Blatt Quartier.](illustrations/model/wien-sanierung.png){.lightbox .manual-figure fig-alt="HW · Sanierungsanteil der Wohnfläche im Blatt Quartier."}
+
+1. **Quartier.** Lege in einer Kopie unter *Sanierung oder Neubau* den Sanierungsanteil an der BGF je Nutzung fest.
+2. **Bauphysik.** Die [1.477,85 m² Außenwand](envelope.qmd#wandflaeche) beschreiben die gesamte opake Wand. Ermittle aus dem Plan, wie viele Quadratmeter tatsächlich gedämmt werden.
+3. **THG.** Wähle für diese Fläche einen passenden [Konstruktionstyp](#konstruktionstyp-pruefen). Gleiche die enthaltenen Schichten und die funktionale Einheit ab. Prüfe bei HW zusätzlich, welche [technischen Anlagen](#tga) ersetzt werden.
+
+Für die Quartiersbilanz fehlt im Beispiel auch die [Mobilität](mobility.qmd#miv-aktiv). Ergänze diese Eingaben vor dem [Budgetvergleich](climate-analysis.qmd#budgetvergleich).
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Varianten laden](examples.qmd#varianten) · [Bilanzregeln im Hintergrundbericht](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html)
+:::
 
 ## So entsteht die Ökobilanz
 

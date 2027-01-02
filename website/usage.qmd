@@ -1,29 +1,51 @@
 ---
 title: "Nutzungsparameter"
+body-classes: fachseite
+toc-depth: 2
 ---
 
+::: {.intro}
+Im Blatt **Nutzungsparameter** legst du den Jahresstrombedarf und die Gleichzeitigkeit der inneren Wärmen je Nutzung fest. PEXL übernimmt die zugehörigen Flächen aus **Quartier**.
+:::
 
-**Excel-Ort:** Blatt [👤]{.excel-menu .darkred} ("Nutzungsparameter").
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#nutzerstrom .praxisbeispiel}
 
-Lege je Nutzung fest, wie viel Strom Geräte und Beleuchtung verbrauchen und welche Wärmegewinne daraus entstehen.
+**Woher kommen die 50,90 MWh Nutzerstrom pro Jahr?**
+
+Für *Wohnen* sind in HW 20,529 kWh/(m² NGF a) hinterlegt. Bei [2.479,5 m² NGF](model.qmd#bezugsflaechen) ergibt das rund 50,90 MWh/a. Der Allgemeinstrom für gemeinschaftliche Verbraucher kommt mit 1,752 kWh/(m² NGF a) bzw. 4,34 MWh/a hinzu.
+
+PEXL skaliert das hinterlegte Stundenprofil auf den Jahreswert. Willst du bei gleichem Verbrauch die zeitliche Überlagerung mit der PV-Erzeugung untersuchen, ändere die Verteilung im Profil und kontrolliere anschließend die Jahressumme.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Varianten laden](examples.qmd#varianten) · [Profilskalierung](simulation-variables.html?version=1_14_2#in-Plugloads_scale_residential)
+:::
+
+## Strombedarf je Nutzung {#im-excel-tool}
 
 ::: {.excel-operation}
-
-### Im Excel-Tool
-| Eingabebereich | Bearbeitung und Kontrolle |
-|---|---|
-| Nutzerstrom | Jahresverbrauch beziehungsweise Skalierung je Nutzung prüfen; zeitliches Profil und Jahresmenge unterscheiden |
-| Interne Lasten und innere Wärmen | Annahmen für Heiz- und Kühlfall prüfen; Wirkung auf Heizwärme- und Kühlbedarf kontrollieren |
-| Allgemeinstrom | Ansatz für gemeinschaftliche Verbraucher prüfen |
-| Beleuchtung und Tageslichtsteuerung | Nutzung, Skalierung und Regelungsannahmen prüfen; Doppelzählung mit Nutzerstrom vermeiden |
-
-Neu berechnen und Nutzerstrom sowie interne Gewinne im [Ergebnisblatt](results.qmd) vergleichen. Die zugrunde liegenden Flächen werden im Blatt [🏙]{.excel-menu .darkred} ("Quartier") eingestellt.
+**Wo im PEXL?** Öffne [👤 Nutzungsparameter]{.excel-menu}. Trage in der Zeile *Wohnen* die Jahreswerte für *Nutzerstrom* und *Allgemeinstrom* getrennt ein. Das zeitliche Nutzerstromprofil findest du unter **ZR**.
 :::
+
+![HW · Jahreswerte im Blatt Nutzungsparameter, auf zwei Dezimalstellen gerundet.](illustrations/model/wien-nutzung.png){.lightbox .manual-figure fig-alt="HW · Jahreswerte im Blatt Nutzungsparameter, auf zwei Dezimalstellen gerundet."}
+
+Prüfe bei gemessenen Verbräuchen, ob der Zähler auch Allgemeinstrom oder Beleuchtung erfasst. Ordne jede Teilmenge nur einmal zu. Vergleiche nach dem Rechnen die [Endenergiebilanz](results.qmd#endenergiebilanz) und die [stündliche Stromdeckung](excel-dashboard.qmd#strom-deckung).
+
+## Innere Wärmen und Sonnenschutz
+
+Unter *Interne Lasten und Innere Wärmen* stellst du die Gleichzeitigkeit für Winter und Sommer getrennt ein. In HW stehen beide Werte für Wohnen auf 100 %. Kontrolliere nach einer Änderung die internen Gewinne und den Heiz- und Kühlbedarf in der [Wärmebilanz](results.qmd#waermebilanz).
+
+![HW · Gleichzeitigkeit und berechnete innere Wärmen nach Jahreszeit.](illustrations/model/wien-gleichzeitig.png){.lightbox .manual-figure fig-alt="HW · Gleichzeitigkeit und berechnete innere Wärmen nach Jahreszeit."}
+
+Die [300 lx für Wohnen](simulation-variables.html?version=1_14_2#in-illuminance_min_residential) findest du in **Bauphysik → Mobiler Sonnenschutz** unter *Maximale Beleuchtungsstärke für mobilen Sonnenschutz*. Den [Warmwasser-Wärmebedarf](hvac.qmd#warmwasser) gibst du im Blatt **WW** ein.
+
+![HW · Beleuchtungsstärke und Strahlungsdurchlass für den mobilen Sonnenschutz.](illustrations/model/wien-lux.png){.lightbox .manual-figure fig-alt="HW · Beleuchtungsstärke und Strahlungsdurchlass für den mobilen Sonnenschutz."}
 
 ::: {.declaration-note}
-**Für die Deklaration:** Nutzerstrom und interne Wärmegewinne dürfen für Modellstudien verändert werden. Für die Nachweisführung gelten die ausgewiesenen Deklarationswerte. [AUDIT](declaration.qmd#qualitaetssicherung) unterstützt das Erkennen von Abweichungen.
+**Deklaration**
+
+Die Werte stammen aus dem Beispielprojekt. Gleiche die Eingaben mit den Deklarationswerten deiner Version ab und prüfe Abweichungen in [AUDIT](declaration.qmd#qualitaetssicherung).
 :::
 
-Fachlicher Zusammenhang: [Schulung, Folien 11, 30 und 35](downloads/schulung.pdf#page=35). Feldreferenz: Handbuch S. 72–73.
+[Schulung, Folien 11, 30 und 35](downloads/schulung.pdf#page=35) · [Handbuch, S. 72–73](downloads/handbuch.pdf)
 
 {{< include assets/preset-help-usage.qmd >}}

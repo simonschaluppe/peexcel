@@ -1,48 +1,45 @@
 ---
-title: "Schnellauswahl mit Presets"
+title: "Presets"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-[Preset-Katalog: Standardfälle und konkrete Werte nachschlagen](simulation-variables.qmd#presetkatalog)
-
-**Presets** erleichtern die Eingabe typischer Gebäudekonfigurationen und technischer Systeme. Statt zahlreiche Parameter einzeln festzulegen, wird mit einer Auswahl ein zusammengehöriges **Parameterpaket** übernommen.
-
-Das ermöglicht einen schnellen Modellaufbau und vereinfacht die Untersuchung unterschiedlicher Planungsvarianten. Die übernommenen Werte können anschließend projektspezifisch angepasst werden.
-
-::: {.excel-operation}
-**Excel-Ort:** Blatt [▶]{.excel-menu .darkred} ("Quick Start") → [Schnellauswahl]{.excel-section}
-
-Alternativ können Presets in den jeweiligen Fachblättern oder über das Menüband **klimaaktiv PEQ** ausgewählt werden.
+::: {.intro}
+Ein Preset ändert mehrere Eingaben gemeinsam. Prüfe im Katalog, welche Felder es belegt und welche Werte aus deiner Ausgangsvariante erhalten bleiben.
 :::
 
-![Excel-Bedienung: Preset-Auswahl und Zuordnung zu Eingabevariablen. Die Presets_xx-Tabellen enthalten spaltenweise Presets und zeilenweise die angesteuerten Inputvariablen. Schulungsfolie 34.](illustrations/presets/presets.png){.manual-figure}
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#heizsystem-pruefen .praxisbeispiel}
+
+**Warum steht nach der Auswahl der Wärmepumpe noch „Erdgas“ im Heizungsblatt?**
+
+Das [Preset Wärmepumpe (Luft-Wasser)](simulation-variables.html?version=1_14_2#preset-heating_system-b976dafd2e17) setzt die Leistung von System 2 auf 0 W/m². Das Feld *Energieträger* lässt es unverändert. Wenn du von H ausgehst, bleibt dort Erdgas eingetragen. Das gilt auch für die gespeicherte Variante HW.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Varianten laden](examples.qmd#varianten) · [Gasbezug nach dem Heizungswechsel](hvac.qmd#heizungswechsel)
+:::
 
 ## Preset anwenden
 
-Preset auswählen, übernommene Werte im Fachblatt prüfen und neu berechnen. Für einen Vergleich dem [Variantenablauf](variants.qmd) folgen.
+::: {.excel-operation}
+**Wo im PEXL?** Öffne [▶ Quick Start]{.excel-menu} → *Schnellauswahl* oder wähle das Preset direkt im Fachblatt. Im [Preset-Katalog](simulation-variables.qmd#presetkatalog) findest du die Belegung für deine Version.
+:::
 
 ::: {.callout-warning title="Achtung"}
-Presets können aktuelle Eingaben überschreiben. Sichere die Ausgangsvariante vor der Auswahl. Prüfe Leistungen, Anteile und Aktivierungsschalter für dein Projekt.
+Speichere die Ausgangsvariante vor der Auswahl. Beim erneuten Anwenden des Presets überschreibt PEXL auch manuell angepasste Werte in den belegten Feldern.
 :::
 
 ## Beispiel: Heizsystem ändern
 
-Im folgenden Beispiel wird eine Variante mit einer anderen Wärmeversorgung untersucht.
+1. Lade H und wähle im Menüband *klimaaktiv PEQ → Heizung → Auswahl Heizsystem → Wärmepumpe (Luft-Wasser)*.
+2. Prüfe in **Heizung** die Werte für System 1. Die maximale Heizleistung beträgt 150 W/m², der Wirkungsgrad der Erzeugung 300 % (JAZ 3,0). Kontrolliere auch die Leistungsgrenze von System 2.
+3. Passe die Leistung an die Projektdaten an und speichere eine [eigene Variante](variants.qmd). Berechne sie neu und prüfe die wirksamen Eingaben nach dem [Laden](variants.qmd#load-variant).
+4. Für einen Vergleich mit *Fernwärme Wien* gehst du erneut von H aus. Vergleiche die Energieträger in der [Endenergiebilanz](results.qmd#endenergiebilanz).
 
-::: {.excel-path}
-**Menüband:** klimaaktiv PEQ → Heizung → Auswahl Heizsystem
-:::
+![Excel-Bedienung: Preset-Auswahl und Zuordnung zu Eingabevariablen. Die Presets_xx-Tabellen enthalten spaltenweise Presets und zeilenweise die angesteuerten Inputvariablen. Schulungsfolie 34.](illustrations/presets/presets.png){.manual-figure}
 
-1. Das Preset [„Fernwärme Wien“]{.excel-value} auswählen.
-2. Im Blatt [🔥H]{.excel-menu .darkred} ("Heizung") die übernommenen Parameter kontrollieren, insbesondere den Energieträger, die [Maximale Heizleistung]{.excel-field} und die Erzeugungseffizienz.
-3. Neu berechnen.
-4. Im [Ergebnisblatt](results.qmd) die Verteilung der Endenergieträger und die Primärenergiebilanz prüfen.
-5. Das Ergebnis als eigene Variante sichern.
+### Warmwasser und OIB-Auswahl {#oib-warmwasser}
 
-Der Vergleich zeigt die Auswirkungen unterschiedlicher Wärmeversorgungskonzepte innerhalb der Modellannahmen.
-
-::: {.callout-important title="Achtung"}
-Ein Preset ersetzt keine projektspezifische Anlagendimensionierung.
-:::
+In 1.14.2 tragen die beiden Optionen *OIB RL6 v2023* und *OIB RL6 v2025* noch den Zusatz „noch nicht hinterlegt“. Die [Tabelle für den Warmwasserbedarf](simulation-variables.html?version=1_14_2#preset-dhw_demand) enthält für beide bereits Zahlen. Für Wohnen sind es gerundet 12,775 bzw. 12,750 kWh/(m² NGF a). Prüfe den übernommenen Wert im Blatt **WW** und belege den verwendeten Richtlinienstand für dein Projekt separat.
 
 ## Verfügbare Eingabegruppen
 

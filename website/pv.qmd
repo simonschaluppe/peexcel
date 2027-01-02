@@ -1,52 +1,190 @@
 ---
-title: "PV-Eingabe"
+title: "Photovoltaik"
+body-classes: fachseite thema-pv
+toc-depth: 2
 ---
 
-Für eine erste Abschätzung skaliere die Dachfläche. Liegt eine Anlagensimulation vor, verwende das [stündliche Erzeugungsprofil](#profilimport).
-
-::: {.excel-operation}
-**Wo findest du die Funktionen?** Im Blatt [🌞 PV]{.excel-menu .darkred} ("Photovoltaik") wählst und dimensionierst du die Anlage. Eigene Stundenprofile hinterlegst du im Blatt [PV-Import]{.excel-menu .darkred}. Die Schnellauswahl erreichst du auch über das Menüband **klimaaktiv PEQ**.
+::: {.intro}
+Im Blatt **PV** wählst du ein [Standardprofil](#dachflaechen-skalierung) und dimensionierst die Anlage über die Dachfläche. Für eine projektspezifische Ertragsreihe verwendest du den [detaillierten Modus](#profilimport).
 :::
 
-{{< include assets/preset-help-pv.qmd >}}
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#dachbelegung .praxisbeispiel}
 
-## Vereinfachte Eingabe: Dachflächen-Skalierung {#dachflaechen-skalierung}
+**Welche Dachbelegung spart mehr Netzstrom?**
 
-Wähle im Feld [PV Modus]{.excel-field} die Einstellung **Vereinfacht**. Wähle anschließend das passende Erzeugungsprofil, beispielsweise eine Ost-West-Anlage. Die verfügbare Dachfläche und der für PV genutzte Anteil bestimmen die Dimensionierung. Kontrolliere danach die resultierende PV-Fläche, die Gesamtleistung und den Ertrag.
+Um die Eigenverschattung zu begrenzen, nehmen wir für Süd (30°) größere Reihenabstände an als für Ost-West (15°).
 
-![PV vereinfacht dimensionieren: 1 Modus, 2 Profil und Dimensionierung, 3 verfügbare Presets.](illustrations/pv/skalierung.svg){#fig-pv-skalierung fig-alt="Ausschnitt des PV-Blatts mit drei markierten Bereichen: PV-Simulation und Modus, Profilauswahl mit Flächen und Gesamtleistung sowie Liste der PV-Presets."}
+22\. März · gleiches Dach · identische Last
 
-1. **Modus wählen:** Über die PV-Simulation und den Modus legst du fest, wie die Erzeugung angesetzt wird.
-2. **Dimensionierung prüfen:** Das gewählte Profil beschreibt den zeitlichen Verlauf. Der angesetzte Dachflächenanteil skaliert die Anlage; die Felder darunter zeigen die resultierende Fläche, Leistung und den Ertrag. Maßgeblich sind die aktuellen Eingabewerte. Eine zuvor gewählte Preset-Bezeichnung kann nach manuellen Änderungen vom eingestellten Anteil abweichen, wie im Screenshot zu sehen.
-3. **Schnell einsteigen:** Presets erleichtern den Vergleich verschiedener Dachflächenanteile. Du kannst mit einer Vorgabe starten und die Eingaben anschließend an dein Projekt anpassen.
+:::: {.panel-tabset}
 
-Berechne die Variante neu und prüfe im [Ergebnisblatt](results.qmd#endenergiebilanz), wie viel PV-Strom direkt genutzt, gespeichert oder eingespeist wird. Ein größerer Jahresertrag allein sagt noch nicht, ob die zusätzliche Erzeugung zeitlich zum Bedarf passt.
+### 70 kWp · Ost-West
 
-## Detaillierte Eingabe: stündliches Erzeugungsprofil {#profilimport}
+![Ost-West mit 15° Neigung erzeugt von 11 bis 12 Uhr 35,8 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 6,8 kWh aus dem Netz.](illustrations/pv/wien-HW-de.svg){.lightbox fig-alt="Ost-West mit 15° Neigung erzeugt von 11 bis 12 Uhr 35,8 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 6,8 kWh aus dem Netz."}
 
-Wenn die Anlage projektspezifisch simuliert wurde, kannst du ihr Stundenprofil übernehmen. Dokumentiere dazu Standort, Ausrichtung, installierte Leistung und bereits berücksichtigte Verluste. Im Blatt **PV-Import** stehen Standardprofile und ein eigener Bereich **Import User Profil PV** nebeneinander.
+[**241,6 kWh** PV-Ertrag]{.messwert} [**107,0 kWh** PV direkt]{.messwert} [**134,6 kWh** Einspeisung]{.messwert} [**135,2 kWh** Netzbezug]{.messwert}
 
-![Eigene PV-Profile eintragen: 1 vorhandene Standardprofile, 2 Spalten für eigene Profile, 3 zugehörige Stundenwerte.](illustrations/pv/profile.svg){#fig-pv-profile fig-alt="Ausschnitt von PV-Import. Links sind Standardprofile, rechts ist der orange Bereich Import User Profil PV mit Profilnamen und Stundenwerten markiert."}
+### 50 kWp · Süd
 
-1. **Vorhandene Profile:** Die linke Gruppe enthält bereits hinterlegte Profile für unterschiedliche Ausrichtungen und Anlagenarten.
-2. **Eigene Profile benennen:** Verwende die Spalten im orange gekennzeichneten Bereich für deine eigenen Profile und gib ihnen eindeutige Namen.
-3. **Stundenwerte hinterlegen:** Übernimm die Jahresreihe mit 8.760 Stunden in die zugehörige Spalte. Der Ausschnitt zeigt nur die ersten Stunden. Prüfe Einheit und Zeitbezug: Eine mittlere Stundenleistung in kW entspricht bei genau einer Stunde numerisch der Energie in kWh dieses Intervalls. Normierte und absolute Profile müssen entsprechend ihrer Bezugsleistung behandelt werden.
+![Süd mit 30° Neigung erzeugt von 11 bis 12 Uhr 38,5 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 9,0 kWh aus dem Netz.](illustrations/pv/wien-S-de.svg){.lightbox fig-alt="Süd mit 30° Neigung erzeugt von 11 bis 12 Uhr 38,5 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 9,0 kWh aus dem Netz."}
 
-Wähle das hinterlegte Profil anschließend im PV-Blatt aus und kontrolliere Skalierung und Verlustfaktoren. Verluste, die bereits in der externen Simulation berücksichtigt wurden, dürfen nicht erneut abgezogen werden. Wetter- und PV-Zeitreihe müssen zeitlich zusammenpassen; fehlende Stunden oder abweichende Kalender müssen vor der Übernahme geklärt werden.
+[**233,5 kWh** PV-Ertrag]{.messwert} [**99,3 kWh** PV direkt]{.messwert} [**134,1 kWh** Einspeisung]{.messwert} [**142,8 kWh** Netzbezug]{.messwert}
 
-Berechne die Variante neu. Vergleiche die Jahressumme und typische Tagesverläufe im [Excel-Dashboard](excel-dashboard.qmd) mit der externen PV-Simulation. Damit prüfst du sowohl die Größenordnung als auch die zeitliche Zuordnung der Erzeugung.
+::::
 
+::: {.bildquelle}
+Stundenwerte und Tagessummen für das gesamte Gebäude. [Jahresbilanz](#jahresvergleich) · [Daten und Zeitraum](#stundenwerte) · [HW und S laden](examples.qmd#varianten)
+:::
 
-## PV-Profile aus einer Projektdatei übernehmen
+Von 11 bis 12 Uhr liefert Süd trotz geringerer Leistung mehr Strom als Ost-West (38,5 gegenüber 35,8 kWh). Beide decken die benötigten 9,9 kWh vollständig. Von 17 bis 18 Uhr bezieht das Gebäude mit Ost-West 6,8 kWh aus dem Netz, mit Süd 9,0 kWh.
 
-Beim [Import einer Projektdatei](variants.qmd#import-variants) kann der Dialog **PV-Import: Varianten wählen** erscheinen. Wähle dort die benötigten Profile über die Häkchen und bestätige mit **OK**. Die [Migrationsanleitung](migration.qmd#select-import) zeigt den Dialog und erklärt die Auswahlknöpfe.
+## Anlage dimensionieren {#dachflaechen-skalierung}
 
-Dieser Schritt übernimmt bereits exportierte Profile. Das Eintragen einer extern simulierten Stundenreihe im Blatt **PV-Import** ist oben unter [Detaillierte Eingabe](#profilimport) beschrieben. Prüfe nach der Übernahme Profilauswahl, Skalierung und Verlustfaktoren und berechne die betroffenen Varianten neu.
+::: {.excel-operation}
+**Wo im PEXL?** Blatt [🌞 PV]{.excel-menu} → [PV Simulation]{.excel-field} aktivieren → [PV Modus]{.excel-field} auf [Vereinfacht]{.excel-value} setzen.
+:::
 
-Die Bedienansichten stammen aus einer bereitgestellten Entwicklungsfassung und zeigen Beispielwerte. Zum Vergrößern kannst du die Bilder anklicken.[^pv]
+:::: {.bedienfolge}
 
-[Wetterdaten](interfaces.qmd#wetter) · [Speicher und Flexibilität](systems.qmd) · [PV-LCA und Bewertungsgrenze](climate.qmd)
+::: {.bedienschritt}
 
-[^pv]: Bedienansichten und Erläuterungen des Projektteams; ergänzend [PEXL-Schulung, Folien 9, 15 und 31](downloads/schulung.pdf#page=31).
+**1. PV aktivieren**
 
-[Stundenbeispiel Aspern F7 ansehen](examples.qmd#aspern-f7) · [Exportierte Profile mit Python auswerten](tutorial_stromprofile.ipynb).
+![Die PV-Simulation ist im vereinfachten Modus aktiviert.](illustrations/pv/wien-modus.png){.lightbox fig-alt="Die PV-Simulation ist im vereinfachten Modus aktiviert."}
+
+Prüfe *PV Simulation* und wähle für beide Varianten unter *PV Modus* die Einstellung **Vereinfacht**.
+
+:::
+
+::: {.bedienschritt}
+
+**2. Ost-West mit 70 kWp anlegen**
+
+![Ost-West 15° mit 56,5 % angezeigtem Dachanteil, 350 m² PV-Fläche und 70 kWp.](illustrations/pv/wien-flaeche.png){.lightbox fig-alt="Ost-West 15° mit 56,5 % angezeigtem Dachanteil, 350 m² PV-Fläche und 70 kWp."}
+
+Wähle unter *Auswahl* das Wiener Profil **Dach Ost-West 15°**. Bei 5 m²/kWp belegst du 350 m² der 619,875 m² Dachfläche. Gib als Dachanteil `=350/619,875` ein. Excel zeigt gerundet **56,5 %** an. Speichere diese Variante.
+
+:::
+
+::: {.bedienschritt}
+
+**3. Süd mit 50 kWp anlegen**
+
+![Süd 30° high performance mit 40,3 % angezeigtem Dachanteil, 250 m² PV-Fläche und 50 kWp.](illustrations/pv/wien-sued.png){.lightbox fig-alt="Süd 30° high performance mit 40,3 % angezeigtem Dachanteil, 250 m² PV-Fläche und 50 kWp."}
+
+Wähle in einer Kopie **Dach Süd 30° high performance** und gib für 250 m² Modulfläche `=250/619,875` ein. Excel zeigt **40,3 %** an. Belasse die Effizienz in beiden [Varianten](comparison.qmd) bei **90 %** und berechne sie neu.
+
+:::
+
+::: {.bedienschritt}
+
+**4. Jahresertrag abgleichen**
+
+![Das Blatt PV zeigt für Ost-West 31,85 kWh/m² NGF und 78,98 MWh/a vor Anwendung des Effizienzfaktors.](illustrations/pv/wien-ertrag.png){.lightbox fig-alt="Das Blatt PV zeigt für Ost-West 31,85 kWh/m² NGF und 78,98 MWh/a vor Anwendung des Effizienzfaktors."}
+
+Im Blatt **PV** steht unter *Ertrag absolut* für Ost-West **78,98 MWh/a**, für Süd **68,55 MWh/a**. PEXL wendet die Effizienz in der Stundenrechnung an. Auf dem Ergebnisblatt stehen daher **71,08** bzw. **61,69 MWh/a**.
+
+:::
+
+::::
+
+Die Reihenabstände sind eine Planungsannahme. Im vereinfachten Modus gibst du die daraus abgeleitete Modulfläche über den Dachanteil vor. PEXL berechnet hier keine gegenseitige Verschattung der Modulreihen.
+
+::: {.callout-note collapse=true title="Noch keine eigenen Werte? Standardfälle nutzen"}
+Eine Vorauswahl der [PV-Presets](simulation-variables.html?version=1_14_2#preset-PV_system) setzt den Dachanteil. Kontrolliere die übernommene Fläche und das tatsächlich ausgewählte Profil. [Presets anwenden](presets.qmd)
+:::
+
+## Jahresbilanz {#jahresvergleich}
+
+Der Strombedarf beträgt in beiden Rechnungen **92,20 MWh im Jahr**. Der Stundenverlauf ist identisch. PV-Flexibilität, Batterie und Mobilität bleiben aus.
+
+| Jahressumme | Ost-West · 70 kWp | Süd · 50 kWp |
+|:--|--:|--:|
+| PV-Ertrag | 71,08 MWh | 61,69 MWh |
+| Eigenverbrauch | 28,27 MWh | 26,55 MWh |
+| Eigenverbrauchsanteil | 39,8 % | 43,0 % |
+| Einspeisung | 42,82 MWh | 35,15 MWh |
+| **Netzbezug** | **63,93 MWh** | **65,65 MWh** |
+
+**Ost-West spart 1,72 MWh Netzbezug im Jahr.** Von 9,39 MWh zusätzlichem Ertrag nutzt das Gebäude 1,72 MWh selbst und speist 7,67 MWh zusätzlich ein. Nur im Dezember und Jänner bezieht es mit Süd weniger Netzstrom.
+
+![Netzbezug der Südvariante abzüglich Ost-West, monatsweise aus ungerundeten Stundenwerten.](illustrations/pv/profilvergleich-de.svg){.lightbox}
+
+::: {.callout-note collapse=true title="Wie fällt der Vergleich bei jeweils 50 kWp aus?"}
+Übernimm für Ost-West den Dachanteil der Südvariante. Bei gleicher Leistung bezieht das Gebäude mit **Süd 736 kWh weniger** aus dem Netz. Die Wiener Profile unterscheiden sich in Ausrichtung, Neigung und Anlagenspezifikation.
+
+| Jahreswerte bei 50 kWp | Ost-West 15° | Süd 30° |
+|:--|--:|--:|
+| PV-Ertrag | 50,77 MWh | 61,69 MWh |
+| Eigenverbrauch | 25,81 MWh | 26,55 MWh |
+| Einspeisung | 24,96 MWh | 35,15 MWh |
+| Netzbezug | 66,38 MWh | 65,65 MWh |
+
+Erhöhst du die Ost-West-Leistung von 50 auf 70 kWp, sinkt der Netzbezug um **2.457 kWh**. Damit kehrt sich die Reihenfolge um. Alle Differenzen beruhen auf ungerundeten Stundenwerten.
+:::
+
+[Mit 70 kWp Ost-West das Vorheizen untersuchen →](flexibility.qmd#stromdeckung)
+
+## Eigenes Profil importieren {#profilimport}
+
+![Standardprofile (1), Namen der Nutzerprofile (2) und Stundenwerte (3) im Blatt PV-Import.](illustrations/pv/profile.svg){#fig-pv-profile .manual-figure}
+
+1. **Zielspalte wählen.** Öffne [PV-Import]{.excel-menu}. Rechts neben den Standardprofilen liegt der Bereich *Import User Profil PV*.
+2. **Profil benennen.** Gib der freien Spalte einen eindeutigen Namen. Dokumentiere Bezugsleistung, Standort, Zeitraum und bereits berücksichtigte Verluste.
+3. **8.760 Stunden einfügen.** Vergleiche Zeitbasis, erste und letzte Stunde mit den [Wetterdaten](interfaces.qmd#wetter). Wähle im Blatt **PV** den Modus *Detailliert (mit Ertragsprofil)* und unter *Importiertes PV Profil* den neuen Namen.
+
+### Skalierung kontrollieren
+
+| Eingangsdaten | Einstellung für 70 kWp Ost-West |
+|:--|:--|
+| Vereinfacht | 350 m² Modulfläche bei 5 m²/kWp |
+| Detailliert, Ertragsreihe für 1 kWp | Skalierungsfaktor 70 |
+| Detailliert, Ertragsreihe für die gesamte Anlage | Skalierungsfaktor 1 |
+
+Bei identischer normierter Ost-West-Reihe und 90 % Effizienz stimmen der [Stundenertrag](simulation-variables.html?version=1_14_2#sim-PV_yield), die Direktnutzung, die Einspeisung und der Netzbezug in beiden Modi in allen 8.760 Stunden überein.
+
+::: {.callout-warning title="Achtung"}
+PEXL wendet die eingestellte Effizienz auch im detaillierten Modus an. Sind sämtliche Verluste bereits im Importprofil berücksichtigt, setze die Effizienz auf **100 %**. Mit 90 % würdest du den Ertrag erneut um 10 % reduzieren.
+:::
+
+### Zwei Teilanlagen als gemeinsames Profil
+
+Teilst du die **Dachfläche** zu gleichen Teilen auf, entfallen unter denselben Annahmen **35 kWp auf Ost-West** und **25 kWp auf Süd**. Gewichte die beiden 1-kWp-Reihen je Stunde mit ihrer Leistung. Trage `(35 × Ost-West + 25 × Süd) / 60` in *PV-Import* ein und setze den Skalierungsfaktor auf **60**.
+
+| Modellvariante | Ertrag | Eigenverbrauch | Netzbezug |
+|:--|--:|--:|--:|
+| Je 50 % der Dachfläche | 66,39 MWh | 27,74 MWh | **64,46 MWh** |
+
+PEXL verrechnet die gemeinsame Erzeugung jeder Stunde mit dem Bedarf. Der Netzbezug liegt zwischen beiden Einzelvarianten. Die Rechnung kombiniert die Wiener Standardprofile. Eine externe Simulation der konkreten Dachgeometrie liegt dafür nicht vor.
+
+### Gespeicherte Profile übernehmen {#pv-profile-aus-einer-projektdatei-übernehmen}
+
+Wähle beim [Projektimport](variants.qmd#import-variants) die benötigten Profile im [Auswahldialog](migration.qmd#select-import). Lade die Variante und kontrolliere Profilname, Skalierung und Effizienz im Blatt **PV**.
+
+## Stundenwerte prüfen {#stundenwerte}
+
+Der [Wiener Wohnbau](examples.qmd#wohnhaus-wien) hat 2.479,5 m² NGF, eine verbesserte Hülle und eine Luft-Wasser-Wärmepumpe. Die Warmwasserbereitung bleibt bei Erdgas. Der 22. März zeigt Mittagsspitze und Abendlast und ist zugleich der Vergleichstag für die [PV-Flexibilität](flexibility.qmd#stromdeckung).
+
+**Excel** · Vergleiche im [Dashboard](excel-dashboard.qmd#strom-deckung) die Stunden des 22. März und im [Ergebnisblatt](results.qmd#endenergiebilanz) die Jahressummen.
+
+**Python** · Im [Stundenexport](tutorial_stromprofile.ipynb) rechnest du `PV_yield` von Wh/m² NGF auf kWh je Stunde für das Gebäude um. Multipliziere mit `NFA_total` und dividiere durch 1.000.
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+**PEXL 1.14.2** verwendet im vereinfachten Modus den berechneten Leistungsfaktor, im detaillierten Modus den eingetragenen Faktor. [PV_id](simulation-variables.html?version=1_14_2#in-PV_id) bestimmt jeweils die ausgewählte Reihe.
+
+```text
+PV_module_area = hull_roof_m2 * PV_roof_share
+PV_kWp = PV_module_area / PV_m2_per_kWp
+PV_yield = PV_is_used * PV_scale_sim * PV_efficiency
+           * pv_profiles[@Selected] * 1000 * per_NFA
+PV_total = PV_total_direct + PV_total_flex + PV_to_Egrid
+```
+
+Der [Eigenverbrauchsanteil](simulation-variables.html?version=1_14_2#out-PV_own_consumption) umfasst die direkte und die flexible Nutzung. Hier ist nur die Direktnutzung aktiv. [Bilanzierungsregeln im Hintergrundbericht](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#sec-energie-bewertung)
+:::
+
+::: {.declaration-note}
+**Deklaration**
+
+„Wien 2020“ und die beiden Wiener PV-Profile in PEXL 1.14.2 sind Beispieldaten. Bezugszeitraum und zeitliche Zuordnung sind ungeklärt. Importiere für den [Projektnachweis](declaration.qmd) standortbezogene [Wetterdaten](interfaces.qmd#wetter) und [PV-Profile](#profilimport). Prüfe die [Bilanzgrenze](climate.qmd).
+:::

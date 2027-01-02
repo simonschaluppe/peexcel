@@ -1,22 +1,40 @@
 ---
-title: "Daten und Schnittstellen"
+title: "Daten und Wetter"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-Eingaben nachvollziehbar übernehmen. Das Tool bietet Schnittstellen für Energieausweis, Wetter, stündliche PV-Erzeugung und Bauteildaten. Exakte Importfelder und Einheiten richten sich nach der verwendeten Toolversion.
+::: {.intro}
+Wähle Wetter und PV-Profil für denselben Standort und Zeitraum. PEXL führt die Reihen stündlich mit dem Verbrauch zusammen. Eine Stunde Versatz kann die direkt genutzte PV-Energie verändern.
+:::
 
-## Energieausweis
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#wetter-pv .praxisbeispiel}
 
-Gebäude- und Hüllkennwerte werden aus den Projektunterlagen übernommen. Bezugsflächen, Nutzungen, Bauteilflächen und Einheiten sind gegen den Energieausweis abzugleichen. Ein Aggregat aus mehreren Gebäuden braucht eine dokumentierte Zusammenführung; Summen und spezifische Kennwerte sind nicht austauschbar.
+**Passen die Stundenwerte von PV-Erzeugung und Verbrauch zusammen?**
 
-**Arbeitsablauf:** Quelle und Stand notieren → Bezugsflächen abgleichen → vorgesehene Kennwerte übernehmen → Hüll- und Bedarfswerte auf Plausibilität prüfen → Variante speichern.
+Am [22. März](pv.qmd#dachbelegung) vergleichen HW und S zwei Belegungen desselben Dachs. Beide rechnen mit *Wien 2020*. Von 11 bis 12 Uhr liefert Ost-West 35,8 kWh. Prüfe nach dem Profilimport im Dashboard, ob Erzeugung und Gebäudelast demselben Zeitintervall zugeordnet sind.
+
+Der Export umfasst 8.760 Stunden. Der Name *Wien 2020* allein belegt weder ein Messjahr noch die Behandlung des 29. Februar. Eine Zuordnung zu Messdaten erfordert die Zeitdefinition der Quelldatei.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Varianten laden](examples.qmd#varianten) · [Stromdeckung im Dashboard](excel-dashboard.qmd#strom-deckung)
+:::
 
 ## Wetter {#wetter}
 
-Der Wetterdatensatz muss zu Standort und Untersuchungsziel passen. Die Schulung nennt Helios-PC als Datenzugang; im Repository liegen weitere Wetterdateien. Bei Zukunftswettervergleichen bleibt die Bewertungsvorgabe separat dokumentiert.
+::: {.excel-operation}
+**Wo im PEXL?** Hinterlege eigene Stundenreihen im Blatt [🌦 Wetter]{.excel-menu}. Wähle im Blatt [🏙 Quartier]{.excel-menu} unter *Wetterdatensatz* die Reihe aus, mit der PEXL rechnen soll.
+:::
 
-**Excel-Orte:** Blatt [🌦]{.excel-menu .darkred} ("Wetter") für die Hinterlegung; Blatt [🏙]{.excel-menu .darkred} ("Quartier") für die Auswahl des Datensatzes.
+![HW · Auswahl des Wetterdatensatzes im Blatt Quartier.](illustrations/model/wien-standort.png){.lightbox .manual-figure fig-alt="HW · Auswahl des Wetterdatensatzes im Blatt Quartier."}
 
-**Arbeitsablauf:** Standort und Wetterjahr festhalten → Stundenreihenfolge und Vollständigkeit prüfen → im vorgesehenen Wetterbereich übernehmen → Rechenlauf prüfen. Bei isolierter Untersuchung einer Anlagenmaßnahme bleibt der Wetterdatensatz unverändert.
+1. **Quelle festhalten.** Dokumentiere Standort, Anbieter, Bezugsperiode und gegebenenfalls das Klimaszenario. Prüfe bei einem Datensatzwechsel den [gespeicherten Namen](simulation-variables.html?version=1_14_2#in-weather_name) in der Variante.
+2. **Zeitachsen abgleichen.** Prüfe Temperatur, Einstrahlung und [PV-Profil](pv.qmd#profilimport) auf Zeitzone, Sommerzeit, Schaltjahr und Stundenbeginn oder Stundenende. Vergleiche einen Tagesgang vor und nach dem Import.
+3. **Verschattung zuordnen.** Kläre, ob das Ertragsprofil den lokalen Horizont und die Eigenverschattung bereits berücksichtigt. Dokumentiere die Annahmen getrennt von der [Fensterverschattung](envelope.qmd#verschattung).
+
+## Energieausweis
+
+Übernimm [Bezugsflächen](model.qmd#bezugsflaechen) je Nutzung sowie [Bauteilflächen und U-Werte](envelope.qmd#mean-u). Addiere bei mehreren Gebäuden die Flächen je Bauteilgruppe. Gewichte die U-Werte mit den zugehörigen Teilflächen.
 
 ## Weitere Eingabewege
 

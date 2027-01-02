@@ -1,0 +1,235 @@
+/* Ergänzung zu styles.css und Quarto Cosmo. Keine eigene Navigation.
+   Farben nach PEXL-Ergebnisblatt und Dashboard. */
+:root {
+  --tinte: #122734;
+  --sekundaer: #48606e;
+  --linie: #d7e0e5;
+  --akzent: var(--pv);
+  --akzenttext: #10683c;
+  --bs-link-color: #00684f;
+  --bs-link-hover-color: var(--tinte);
+  --peq-ink: var(--tinte);
+}
+body.thema-flex,body:has(#quarto-sidebar .active .bi-battery-full) {--akzent:var(--flex);--akzenttext:#526200}
+body:has(#quarto-sidebar .active .bi-car-front) {--akzent:var(--mobil);--akzenttext:#904400}
+body:has(#quarto-sidebar .active .bi-cloud) {--akzent:var(--thg);--akzenttext:#076977}
+body {font-family:"Segoe UI", "Source Sans Pro", sans-serif; color:var(--tinte)}
+main.content {min-width:0; overflow-wrap:break-word}
+main p, main li {line-height:1.6}
+main a:not(.nav-link,.anchorjs-link,.glightbox,.btn) {color:#00684f;text-decoration-thickness:1px;text-underline-offset:.17em}
+main a:not(.btn):hover {color:var(--akzenttext)}
+main :not(pre)>code {font-size:.87em;color:#224c5a;background:#edf3f5;overflow-wrap:anywhere}
+
+/* Seitenkopf, Kapitel und Inhaltsverzeichnis bleiben Quarto-Komponenten. */
+#quarto-header .navbar {
+  border:none; background:white;
+  --bs-navbar-color:var(--tinte); --bs-navbar-active-color:var(--tinte);
+  --bs-navbar-brand-color:var(--tinte); --bs-navbar-brand-hover-color:var(--akzenttext);
+  --bs-navbar-hover-color:var(--akzenttext);
+  --bs-navbar-toggler-border-color:var(--linie);
+}
+#quarto-header::after {
+  content:"";display:block;height:4px;
+  background:linear-gradient(90deg,var(--peq) 0 33.333%,var(--kn-peq) 33.333% 66.667%,var(--peq-m) 66.667%);
+}
+.navbar .navbar-brand {color:var(--tinte);font-size:1.46rem;font-weight:800;letter-spacing:-.055em}
+.navbar .navbar-logo {max-height:42px;width:42px}
+.navbar .nav-link {font-size:.91rem;font-weight:600;color:var(--tinte);white-space:nowrap}
+.navbar .nav-link:is(:hover,:focus-visible),.navbar #quarto-search svg {color:var(--akzenttext)}
+.navbar .nav-link[href$="/examples.html"] {color:var(--tinte);font-weight:700}
+.navbar .nav-link[href$="/examples.html"] i {color:var(--akzenttext)}
+.navbar .nav-link.active .menu-text {border-bottom:3px solid var(--akzent);padding-bottom:3px}
+.navbar .nav-link[href$="/download.html"] {color:#00684f}
+.navbar .navbar-toggler-icon {filter:brightness(.2)}
+#quarto-sidebar {background:white;border-right:1px solid var(--linie);padding-right:1rem}
+#quarto-sidebar .sidebar-item-section>.sidebar-item-container {padding:.37rem 0}
+#quarto-sidebar .sidebar-item-section>.sidebar-item-container .sidebar-link {font-weight:650;font-size:.95rem;color:var(--tinte)}
+#quarto-sidebar .sidebar-item-section .sidebar-section {padding-left:0!important;margin-left:0!important}
+#quarto-sidebar .sidebar-item:not(.sidebar-item-section) .sidebar-link {
+  display:flex;align-items:center;gap:.56rem;width:100%;padding:.4rem .55rem;
+  font-size:.86rem;color:#344b58;line-height:1.3;border-radius:5px;
+}
+#quarto-sidebar .sidebar-link i {font-size:1rem;color:#415763}
+#quarto-sidebar .sidebar-link .bi-cloud {color:#116e82}
+#quarto-sidebar .sidebar-link .bi-fire {color:#ce4319}
+#quarto-sidebar .sidebar-link .bi-car-front {color:color-mix(in srgb,var(--mobil) 78%,black)}
+#quarto-sidebar .sidebar-link .bi-sun {color:color-mix(in srgb,var(--pv) 70%,black)}
+#quarto-sidebar .sidebar-link .bi-battery-full {color:color-mix(in srgb,var(--flex) 63%,black)}
+#quarto-sidebar .sidebar-item:not(.sidebar-item-section) .sidebar-link:hover {background:#f0f3f5}
+#quarto-sidebar .sidebar-item:not(.sidebar-item-section) .sidebar-link.active {color:#102518;background:var(--akzent);font-weight:700}
+#quarto-sidebar .sidebar-link.active i {color:inherit}
+#quarto-sidebar .sidebar-title {color:var(--tinte);font-size:1.04rem;font-weight:700}
+#quarto-margin-sidebar #toc-title {color:var(--tinte);font-size:.85rem;font-weight:700;margin-bottom:.75rem}
+#quarto-margin-sidebar #TOC .nav-link {font-size:.84rem;line-height:1.36;padding:.38rem 0 .38rem .76rem;color:var(--sekundaer)}
+#quarto-margin-sidebar #TOC .nav-link:is(.active,:hover) {color:var(--akzenttext)!important;border-color:var(--akzenttext)!important;font-weight:600}
+@media(min-width:992px) {
+  .navbar .navbar-container {max-width:1510px;margin:auto;padding-block:.28rem}
+  .navbar .navbar-brand-container {margin-right:1.6vw!important}
+  .navbar .nav-link {padding-inline:clamp(.42rem,.82vw,1.1rem)!important}
+  .navbar .nav-link.active {color:var(--akzenttext);font-weight:700}
+  #quarto-sidebar, #quarto-margin-sidebar {padding-top:2rem}
+}
+@media(min-width:992px) and (max-width:1170px) {
+  .navbar .nav-link {font-size:.807rem;padding-inline:.35rem!important}
+  .navbar .navbar-brand-container {margin-right:.5rem!important}
+  .navbar .navbar-logo {width:34px}
+}
+
+/* Fachseite. Text, Werte, Beschriftungen und Sprungziele stehen nur in der QMD. */
+.fachseite main.content {font-size:1rem}
+.fachseite main #title-block-header {margin-bottom:.65rem}
+.fachseite .quarto-title-breadcrumbs {margin:0 0 .7rem}
+.fachseite main h1.title {font-size:clamp(2.35rem,4vw,3.35rem);font-weight:760;letter-spacing:-.045em;line-height:1.04}
+.fachseite .intro p {font-size:1.09rem;line-height:1.52;color:#2d4857}
+.fachseite main h2 {margin-top:2.25rem;font-size:1.66rem;font-weight:720;letter-spacing:-.026em;border-bottom:1px solid var(--linie);padding-bottom:.52rem}
+.fachseite main h3 {font-weight:670;font-size:1.19rem;letter-spacing:-.01em}
+.fachseite main .praxisbeispiel {margin:1.25rem 0 .8rem;border-top:3px solid var(--akzent);padding-top:.98rem}
+.fachseite main .praxisbeispiel h2 {margin:0 0 .6rem;padding:0;border:0;line-height:1.56;font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:var(--akzenttext)}
+.fachseite .praxisbeispiel>p {margin:0 0 .45rem}
+.fachseite #TOC .fallname {display:none}
+.fachseite .fallname {font-weight:400;text-transform:none;letter-spacing:normal;font-size:.85rem;color:var(--sekundaer);border-left:1px solid #b1bfc5;padding-left:.72rem;margin-left:.5rem}
+.fachseite .praxisbeispiel>p>strong {font-size:1.33rem;letter-spacing:-.025em}
+.fachseite .panel-tabset {margin:.75rem 0 .5rem}
+.fachseite .panel-tabset .nav-tabs {gap:4px;border:0}
+.fachseite .panel-tabset .nav-link {border-radius:5px 5px 0 0;border:1px solid var(--linie);border-bottom:0;font-size:.86rem;padding:.53rem 1rem;font-weight:600;background:white;color:#435563}
+.fachseite .panel-tabset .nav-link.active {background:var(--akzent);border-color:var(--akzent);color:#102518;font-weight:700}
+.fachseite .tab-content {border:1px solid var(--linie);border-top:2px solid var(--akzent);padding:.88rem .9rem .7rem;background:white}
+.fachseite .tab-content :is(figure,.quarto-figure) {margin:0}
+.fachseite .tab-content figcaption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fachseite .tab-content img {display:block;width:100%;height:auto}
+.fachseite .tab-pane>p:last-child {font-size:.85rem;color:#354958;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.4rem;border-top:1px solid var(--linie);margin:.35rem 0 0;padding-top:.45rem}
+.fachseite .messwert {white-space:nowrap}
+.fachseite .messwert strong {font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--akzenttext)}
+.fachseite .messwert+.messwert {margin-left:1.2rem}
+.thema-flex .messwert:first-child strong {color:var(--netz)}
+.thema-flex .messwert+.messwert strong {color:#13783c}
+.thema-pv .panel-tabset .nav-link {min-width:5.7rem}
+.thema-pv .tab-pane>p:last-child {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:0}
+.thema-pv .messwert {margin:0}
+.thema-pv .messwert+.messwert {border-left:1px solid var(--linie);margin:0}
+.thema-pv .messwert strong {display:block;font-size:1.18rem;line-height:1.23}
+.thema-pv .messwert:last-child strong {color:var(--akzenttext)}
+.fachseite .bildquelle p,.fachseite figcaption {font-size:.84rem;color:var(--sekundaer);line-height:1.44}
+.fachseite .excel-operation {background:#f0f9f1;border-left:4px solid #18a450;padding:.83rem 1rem;color:#113720;display:flex;gap:.6rem;align-items:flex-start}
+.fachseite .excel-operation:before {margin-top:.1rem}
+.fachseite .excel-operation p,.fachseite .declaration-note p {margin:0}
+.fachseite .declaration-note p+p {margin-top:.21rem}
+.fachseite .callout pre code {white-space:pre-wrap;overflow-wrap:anywhere}
+.fachseite .excel-menu {background:var(--akzenttext);color:white}
+.fachseite .excel-field {background:#d3efd5}
+.fachseite .excel-value {background:#e8f4eb}
+.fachseite .declaration-note {background:color-mix(in srgb,var(--peq) 5%,white);border-left-color:var(--peq)}
+.fachseite .manual-figure {border:1px solid var(--linie);padding:.6rem}
+.fachseite main ol>li {padding-left:.2rem;margin:.5rem 0}
+.fachseite main ol>li::marker {color:var(--akzenttext);font-weight:700}
+.fachseite .callout-note {border-left-color:var(--thg)}
+.fachseite .callout-warning {border-left-color:var(--mobil)}
+.fachseite table td {font-variant-numeric:tabular-nums}
+.fachseite pre code {font-size:.88rem}
+@media(max-width:720px) {
+  .fachseite main.content {font-size:.97rem}
+  .thema-pv .panel-tabset .nav-link {min-width:0}
+  .thema-pv .messwert {font-size:.72rem}
+  .thema-pv .messwert strong {font-size:clamp(.72rem,3.8vw,1.04rem)}
+  .fachseite .intro p {font-size:1rem}
+  .fachseite main h2 {font-size:1.47rem}
+  .fachseite .praxisbeispiel>p>strong {font-size:1.12rem}
+  .fachseite .panel-tabset .nav-link {font-size:.8rem;padding:.55rem .65rem}
+  .fachseite .tab-content {padding:.65rem .28rem}
+  .fachseite .tab-pane>p:last-child {display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:.79rem}
+  .fachseite .messwert strong {font-size:.96rem;display:block}
+  .fachseite .messwert+.messwert {margin:0}
+  .fachseite .fallname {font-size:.78rem;white-space:nowrap}
+  .fachseite main .praxisbeispiel h2 {font-size:.68rem;padding-top:0!important;margin-top:0!important}
+  .fachseite .panel-tabset .nav-item {flex:1}
+  .fachseite .panel-tabset .nav-link {width:100%;text-align:center;white-space:nowrap;padding-inline:0}
+  .fachseite .excel-operation {padding:.7rem}
+  .fachseite .excel-operation::before {display:none}
+  .fachseite pre {white-space:pre-wrap;overflow-wrap:anywhere}
+  .fachseite table {font-size:.87rem}
+}
+
+@media(max-width:420px) {
+  .fachseite main.content {margin-inline:-.75rem}
+  .thema-pv .messwert {font-size:.67rem}
+  .fachseite .fallname {margin-left:.25rem;padding-left:.5rem}
+  .fachseite .panel-tabset .nav-link {font-size:.75rem}
+}
+
+/* Freier Quarto-Text, zwei Reiter und vier Kennwerte je Versuch. */
+.fachseite .praxisbeispiel>p:nth-of-type(2) {color:var(--sekundaer);font-size:.92rem;margin:0 0 .45rem}
+.fachseite .praxisbeispiel>p:first-of-type {margin-bottom:.1rem}
+.fachseite .praxisbeispiel .panel-tabset {margin-top:.55rem}
+.fachseite .praxisbeispiel .tab-pane>p:last-child {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:0;text-align:center;padding-top:.65rem}
+.fachseite .praxisbeispiel .messwert {margin:0;font-size:.81rem;line-height:1.55;white-space:normal}
+.fachseite .praxisbeispiel .messwert+.messwert {border-left:1px solid var(--linie);margin:0}
+.fachseite .praxisbeispiel .messwert strong {white-space:nowrap;display:block;font-size:clamp(.97rem,1.45vw,1.22rem);line-height:1.3;color:#10683c}
+.thema-pv .praxisbeispiel .messwert:last-child strong,.thema-flex .praxisbeispiel .messwert:first-child strong {color:var(--netz)}
+.thema-flex .praxisbeispiel .messwert:nth-child(3) strong {color:var(--akzenttext)}
+.thema-flex .excel-operation {background:#f6fae8;border-left-color:#98b400}
+.thema-flex .excel-field {background:#ebf3c6}
+.fachseite main .excel-operation {margin:1rem 0 1.15rem;display:block}
+.fachseite main .excel-operation:before {float:left;margin-right:.65rem}
+.fachseite .praxisbeispiel .bildquelle p {font-size:.82rem;margin-bottom:.62rem}
+.fachseite .praxisbeispiel .bildquelle+p {margin-top:.5rem}
+.fachseite .panel-tabset .nav-link:focus-visible {outline:3px solid #264a59;outline-offset:2px}
+.fachseite main a:focus-visible {outline:2px solid currentColor}
+.fachseite .table {font-size:.95rem;line-height:1.41}
+.fachseite .table thead {color:var(--tinte);background:#f1f5f6}
+.fachseite main table td:not(:first-child) {font-variant-numeric:tabular-nums}
+.fachseite .quarto-figure img {max-width:100%}
+.fachseite .cell-output,.fachseite pre {max-width:100%}
+.fachseite .praxisbeispiel .tab-content {padding:.78rem .93rem .67rem}
+.fachseite .excel-operation .excel-menu {color:white!important;background:var(--akzenttext)!important}
+.fachseite .tab-content .quarto-float {margin:0}
+@media(min-width:992px) and (max-width:1230px) {
+  .fachseite .praxisbeispiel .messwert strong {font-size:.92rem}
+  .fachseite .praxisbeispiel .messwert {font-size:.75rem}
+}
+@media(max-width:720px) {
+  .fachseite .praxisbeispiel .tab-pane>p:last-child {grid-template-columns:1fr 1fr;gap:.45rem 0}
+  .fachseite .praxisbeispiel .messwert {font-size:.76rem}
+  .fachseite .praxisbeispiel .messwert strong {font-size:1.03rem}
+  .fachseite .praxisbeispiel .messwert:nth-child(3) {border-left:none}
+  .fachseite .praxisbeispiel .tab-content {padding:.56rem .25rem .52rem}
+  .fachseite .praxisbeispiel>p:nth-of-type(2) {font-size:.85rem}
+  .fachseite .table {font-size:.82rem}
+  .fachseite table :is(th,td) {padding:.42rem .25rem}
+  .fachseite main .excel-operation {padding:.72rem .8rem}
+  .fachseite .praxisbeispiel .panel-tabset .nav-link {white-space:normal}
+}
+@media(max-width:370px) {
+   .fachseite .praxisbeispiel .panel-tabset .nav-link {font-size:.72rem}
+}
+
+/* Nummerierte Ansichten aus der Arbeitsmappe. QMD enthält Nummer und Beschreibung. */
+.fachseite .bedienfolge {container-type:inline-size;margin:.45rem 0 1.15rem}
+.fachseite .bedienschritt {display:grid;grid-template-columns: minmax(0, .98fr) minmax(0, 1.12fr);gap:.22rem 1.4rem;grid-template-areas:"titel bild" "text bild";align-items:start;border-bottom:1px solid var(--linie);padding:1.04rem 0}
+.fachseite .bedienschritt:first-child {padding-top:.3rem}
+.fachseite .bedienschritt>p {font-size:.94rem;margin:0}
+.fachseite .bedienschritt>p:first-child {grid-area:titel;font-size:1.02rem;color:var(--akzenttext)}
+.fachseite .bedienschritt>p:last-child {grid-area:text}
+.fachseite .bedienschritt>.quarto-figure,.fachseite .bedienschritt>figure {grid-area:bild;align-self:center;border:1px solid var(--linie);padding:.8rem .52rem;margin:0;border-radius:4px;background:white}
+.fachseite .bedienschritt :is(figure,p:has(img)) {margin:0}
+.fachseite .bedienschritt figcaption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fachseite .bedienschritt :is(img,a:has(img)) {width:100%;height:auto;display:block}
+.fachseite .excel-value {color:#185132}
+@container (max-width:735px) {
+  .fachseite .bedienschritt {grid-template-columns:1fr;grid-template-areas:"titel" "bild" "text";gap:.52rem}
+  .fachseite .bedienschritt>.quarto-figure {width:100%;max-width:540px}
+}
+/* Wien 5G */
+.thema-wohnhaus .praxisbeispiel .messwert strong {color:var(--tinte)}
+.thema-wohnhaus .praxisbeispiel .messwert:nth-child(3) strong {color:#10683c}
+.thema-wohnhaus .praxisbeispiel .messwert:is(:nth-child(2),:last-child) strong {color:var(--netz)}
+@media (max-width:520px) {
+  .thema-wohnhaus .fallname {display:block;border:0;margin:0;padding:0}
+  .thema-wohnhaus #wohnhaus-wien h2 .anchorjs-link {display:none}
+}
+.thema-wohnhaus #varianten a[download] {
+  background:var(--akzenttext);color:white;border-color:var(--akzenttext);
+  font-weight:600;line-height:1.35;padding:.58rem .85rem;border-radius:.28rem;
+}
+.thema-wohnhaus #varianten a[download]:is(:focus-visible,:hover) {
+  background:var(--tinte);border-color:var(--tinte);text-decoration:underline;
+}

@@ -1,14 +1,53 @@
 ---
-title: "Storage and flexibility"
+title: "Storage and control"
+body-classes: fachseite thema-flex
+toc-depth: 2
 ---
 
-::: {.excel-operation}
-**Where in PEXL?** Sheet [🔋]{.excel-menu .darkred} (**Flexibilität und Speicher**).
+::: {.intro}
+On **Energieflexibilität**, choose when additional charging is allowed. Set the power, capacity or temperature limits for each storage option.
 :::
 
-PV surpluses and external signals can enable additional charging. During preheating or precooling, the agreed comfort band limits deviations from the setpoint. Wider offsets can increase heat loss or cooling demand.
+## Worked example [Vienna · 5 storeys]{.fallname} {#vorheizen .praxisbeispiel}
+
+**Which setting changes HW into F?**
+
+For F, enable only *Lokale PV Überschüsse verwenden* (use local PV surplus). With surplus PV, the heat pump may preheat up to 2 K above the 21 °C heating setpoint. HW already contains this limit.
+
+| Setting | HW | F |
+|---|---:|---:|
+| Local PV surplus | off | on |
+| External signal | off | off |
+| Heating system for flexible operation | System 1 | System 1 |
+| Battery and flexible hot water heating | off | off |
+
+Even with *Wind AT 2020* selected, the external signal remains disabled in both variants.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Load variants](examples.qmd#varianten) · [Compare electricity supply](flexibility.qmd#stromdeckung) · [Annual balance](flexibility.qmd#jahresvergleich)
+:::
+
+## Enable settings and sources {#excel-flexibilitaet}
+
+::: {.excel-operation}
+**Where in PEXL?** Load HW and open [🔋 Energieflexibilität]{.excel-menu}. Under *Heizfall*, check the maximum setpoint offset and heating system. Enable PV surplus use in a copy and recalculate both variants.
+:::
+
+![F · Local PV surplus is enabled for flexible operation.](../illustrations/flexibility/wien-pv.png){.lightbox .manual-figure fig-alt="F · Local PV surplus is enabled for flexible operation."}
+
+[All three settings in Excel](flexibility.qmd#setting-up-a-comparison) · [Set PV generation](pv.qmd#dachflaechen-skalierung) · [Check thermal mass](envelope.qmd#speichermasse)
 
 {{< include _includes/preset-help-systems.qmd >}}
+
+### Use a custom enable signal
+
+For price-, wind- or emissions-based control, first convert the source series into an hourly enable profile. In this example **1** enables additional charging and **0** disables it. The system can still meet regular demand.
+
+::: {.excel-operation}
+**Where in PEXL?** Enter the 8,760 hourly values in chronological order in a free custom column on the signal sheet. Check that Excel reads the entries as numbers. Give the column a unique name and select it in the dropdown above. On the **Energieflexibilität** sheet, enable signal use for the intended application and save the settings as a variant.
+:::
+
+![Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name.](../illustrations/flexibility/signal-selection.jpg){.manual-figure}
 
 ## How storage options work together
 
@@ -30,24 +69,6 @@ Electricity prices and carbon intensity can favour different hours. Record the s
 | Electric vehicles | Flexible charging; district supply when enabled | Presence, charging points, power and minimum SoC | Charging flows and SoC by use |
 
 Minimum supply remains part of the simulation. Flexible charging uses additional available headroom. A high enabled-time share alone says little about the energy actually shifted.
-
-## Enable settings and sources {#excel-flexibilitaet}
-
-::: {.excel-operation}
-**Where in PEXL?** Check PV-surplus use and [Signal verwenden]{.excel-field} (use signal) separately. Specify which applications may use the signal and their power limits. [Presets](presets.qmd) provide an initial selection; actual switches and parameters are decisive.
-:::
-
-Configure generation on the [PV page](pv.qmd). Track conventional grid import, flexible grid import and self-consumption separately in the results.
-
-### Use a custom enable signal
-
-For price-, wind- or emissions-based control, first convert the source series into an hourly enable profile. In this example **1** enables additional charging and **0** disables it. The system can still meet regular demand.
-
-::: {.excel-operation}
-**Where in PEXL?** Enter the 8,760 hourly values in chronological order in a free custom column on the signal sheet. Check that Excel reads the entries as numbers. Give the column a unique name and select it in the dropdown above. On the **Flexibility and storage** sheet, enable signal use for the intended application and save the settings as a variant.
-:::
-
-![Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name.](../illustrations/flexibility/signal-selection.jpg){.manual-figure}
 
 ## Thermal building mass
 

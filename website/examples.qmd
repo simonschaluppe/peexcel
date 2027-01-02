@@ -1,8 +1,70 @@
 ---
-title: "Beispiele"
+title: "Praxisbeispiele"
+body-classes: fachseite thema-wohnhaus
+toc-depth: 2
 ---
 
-Wie verändern Flexibilitätseinstellungen die jährlichen Energie- und THG-Bilanzen? Das erste Beispiel vergleicht drei Sanierungsvarianten. Ein eigenständiges Beispiel aus Aspern F7 zeigt anschließend die stündlichen Stromflüsse.
+## Wien · 5 Geschosse [2.479,5 m² NGF · Baualtersklasse 1960–1979]{.fallname} {#wohnhaus-wien .praxisbeispiel}
+
+**Wie verändert der Heizungswechsel den Netzbezug?**
+
+22\. März · 70 kWp Ost-West · Gas oder Wärmepumpe
+
+:::: {.panel-tabset}
+
+### Bestandshülle
+
+![Mit Wärmepumpe bezieht das Gebäude von 9 bis 15 Uhr keinen Netzstrom. Mit Gasheizung reicht der PV-Ertrag von 7 bis 17 Uhr aus.](illustrations/wohnhaus/netz-B-de.svg){.lightbox fig-alt="Strombezug bei Gasheizung und Wärmepumpe in der Bestandshülle. Von 16 bis 17 Uhr benötigt die Wärmepumpenvariante 14,3 kWh aus dem Netz."}
+
+[**86,2 kWh** Netz mit Gas]{.messwert} [**387,2 kWh** Netz mit WP]{.messwert} [**+116,5 kWh** PV direkt]{.messwert} [**+301,0 kWh** Netzbezug]{.messwert}
+
+### Sanierte Hülle
+
+![Von 7 bis 16 Uhr deckt die PV-Anlage den Strombedarf mit beiden Heizsystemen. Mit Wärmepumpe verbleiben zwischen 16 und 17 Uhr 0,7 kWh Netzbezug.](illustrations/wohnhaus/netz-H-de.svg){.lightbox fig-alt="Strombezug mit sanierter Hülle. Mit Wärmepumpe bleiben zwischen 16 und 17 Uhr nur 0,7 kWh Netzbezug."}
+
+[**74,1 kWh** Netz mit Gas]{.messwert} [**135,2 kWh** Netz mit WP]{.messwert} [**+24,2 kWh** PV direkt]{.messwert} [**+61,1 kWh** Netzbezug]{.messwert}
+
+::::
+
+::: {.bildquelle}
+Stundenwerte und Tagessummen für das ganze Gebäude. Die Differenzen beziehen sich auf die Gasheizung im jeweiligen Reiter. [Varianten laden](#varianten)
+:::
+
+Von 16 bis 17 Uhr liefert die PV-Anlage in beiden Fällen 9,2 kWh. Mit Wärmepumpe benötigt der Bestand zusätzlich 14,3 kWh aus dem Netz. Nach der Sanierung bleiben in derselben Stunde 0,7 kWh Netzbezug.
+
+## Varianten laden {#varianten}
+
+::: {.excel-operation}
+**Wo im PEXL?** 1.14.2 · [Variantenverwaltung]{.excel-menu} → [Importieren]{.excel-action} → Projekt *Wien 5G*
+:::
+
+[Projektdatei Wien 5G herunterladen](beispiele/Wien-5G-1.14.2.xlsx){.btn .btn-outline-success download=""}
+
+Die Datei enthält sieben Varianten und die zugehörigen Jahreswerte. Öffne zum Rechnen [PEXL 1.14.2](download.qmd) und importiere dort die Datei.
+
+<details>
+<summary>Wo finde ich die Befehle im Menüband?</summary>
+
+![Variantenverwaltung mit Simulieren (8), Vergleichen (9) und Importieren (13).](illustrations/ribbon/variants.png){.manual-figure .lightbox fig-alt="Menüband mit den Befehlen Importieren, Simulieren und Vergleichen."}
+
+Zuerst **Importieren (13)**, anschließend **Simulieren (8)** und **Vergleichen (9)**. Die Abbildung zeigt das Menüband aus 1.14.1_dev. Die drei Befehle gibt es auch in 1.14.2. Die [Dialoge zur Auswahl](migration.qmd#select-import) zeigen, wie du einzelne Varianten übernimmst.
+
+</details>
+
+1. **Importieren.** Wähle die [Projektvarianten](variants.qmd#import-variants) **B**, **H**, **W** und **HW**. Für den Dachvergleich und das Vorheizen kannst du **S**, **OW50** und **F** gleich mit übernehmen.
+2. **Laden.** [Lade B](variants.qmd#load-variant) und kontrolliere das aktive Modell. Es hat fünf Geschosse, 2.479,5 m² Nutzfläche, eine Gasheizung und 70 kWp Ost-West. Prüfe bei Abweichungen die [wirksamen Eingaben](migration.qmd#importprotokoll).
+3. **Nachrechnen.** Berechne die vier Grundvarianten. Wähle im [Dashboard](excel-dashboard.qmd#strom-deckung) den 22. März. Vergleiche **B mit W** und anschließend **H mit HW**. In der [Endenergiebilanz](results.qmd#endenergiebilanz) findest du die Jahreswerte.
+
+4. **Eingaben nachvollziehen.** Vergleiche die [Raumheizung](hvac.qmd#heizung) in B und W und die [thermische Hülle](envelope.qmd#excel-bauphysik) in W und HW. Die Wärmepumpe versorgt nur die Raumheizung. Für Warmwasser bleibt die Gasheizung aktiv.
+
+### Zwei weitere Vergleiche am selben Wohnhaus
+
+- [Dachbelegung](pv.qmd#dachbelegung) · Vergleiche **HW** (70 kWp Ost-West) mit **S** (50 kWp Süd). Mit **OW50** kannst du beide Profile bei 50 kWp gegenüberstellen.
+- [PV-geführtes Vorheizen](flexibility.qmd#stromdeckung) · Vergleiche **HW** und **F**. Beide nutzen 70 kWp Ost-West. Nur in **F** ist das Vorheizen mit PV-Überschüssen freigegeben.
+
+## Sechsgeschosser · Flexibilität {#sechs}
+
+Wie verändern Flexibilitätseinstellungen die jährlichen Energie- und THG-Bilanzen? Dieses Beispiel vergleicht drei Sanierungsvarianten. Ein eigenständiges Beispiel aus Aspern F7 zeigt anschließend die stündlichen Stromflüsse.
 
 ### Datengrundlage der Beispiele
 

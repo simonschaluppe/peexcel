@@ -1,12 +1,53 @@
 ---
-title: "Speicher und Flexibilität"
+title: "Speicher und Regelung"
+body-classes: fachseite thema-flex
+toc-depth: 2
 ---
 
-**Excel-Ort:** Blatt [🔋]{.excel-menu .darkred} ("Flexibilität und Speicher").
+::: {.intro}
+Im Blatt **Energieflexibilität** wählst du die Freigabe für eine zusätzliche Beladung. Lege für jeden Speicher anschließend Leistung, Kapazität oder Temperaturgrenze fest.
+:::
 
-PV-Überschüsse und externe Signale können zusätzliche Speicherladung freigeben. Beim Vorheizen oder Vorkühlen begrenzt das vereinbarte Komfortband die Abweichung vom Sollwert. Größere Temperaturabweichungen können die Wärmeverluste oder den Kühlbedarf erhöhen.
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#vorheizen .praxisbeispiel}
+
+**Welcher Schalter macht aus HW die Variante F?**
+
+Für F aktivierst du ausschließlich *Lokale PV Überschüsse verwenden*. Die Wärmepumpe darf bei PV-Überschuss bis zu 2 K über den Heizsollwert von 21 °C vorheizen. Diese Grenze ist bereits in HW eingetragen.
+
+| Einstellung | HW | F |
+|---|---:|---:|
+| Lokale PV Überschüsse verwenden | aus | ein |
+| Signal verwenden | aus | aus |
+| Heizsystem für flexible Nutzung | System 1 | System 1 |
+| Batterie und flexible Warmwasserbereitung | aus | aus |
+
+Auch wenn *Wind AT 2020* ausgewählt ist, bleibt die externe Freigabe in beiden Varianten ausgeschaltet.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Varianten laden](examples.qmd#varianten) · [Stromdeckung vergleichen](flexibility.qmd#stromdeckung) · [Jahresbilanz](flexibility.qmd#jahresvergleich)
+:::
+
+## Freigaben und Quellen []{#im-excel-tool} {#excel-flexibilitaet}
+
+::: {.excel-operation}
+**Wo im PEXL?** Lade HW und öffne [🔋 Energieflexibilität]{.excel-menu}. Prüfe im *Heizfall* die maximale Sollwertüberschreitung und die Systemwahl. Aktiviere die PV-Nutzung in einer Kopie und berechne beide Varianten.
+:::
+
+![F · Lokale PV-Überschüsse sind für die flexible Nutzung freigegeben.](illustrations/flexibility/wien-pv.png){.lightbox .manual-figure fig-alt="F · Lokale PV-Überschüsse sind für die flexible Nutzung freigegeben."}
+
+[Alle drei Einstellungen im Bild](flexibility.qmd#einen-vergleich-aufbauen) · [PV-Erzeugung festlegen](pv.qmd#dachflaechen-skalierung) · [Speichermasse prüfen](envelope.qmd#speichermasse)
 
 {{< include assets/preset-help-systems.qmd >}}
+
+### Eigenes Freigabesignal verwenden
+
+Für eine preis-, wind- oder emissionsabhängige Steuerung leite aus der Ausgangsreihe zuerst ein stündliches Freigabeprofil ab. Im gezeigten Beispiel gibt **1** die signalgeführte Zusatzladung frei, **0** sperrt sie. Die reguläre Bedarfsdeckung bleibt möglich.
+
+::: {.excel-operation}
+**Wo im PEXL?** Trage im Signalblatt die 8.760 Stundenwerte in zeitlicher Reihenfolge in eine freie Custom-Spalte ein. Prüfe, ob Excel die Werte als Zahlen erkennt. Gib der Spalte einen eindeutigen Namen und wähle ihn oben im Auswahlfeld. Aktiviere im Blatt **Energieflexibilität** die Signalnutzung für die gewünschte Anwendung und speichere die Einstellungen als Variante.
+:::
+
+![Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen.](illustrations/flexibility/signal-selection.jpg){.manual-figure}
 
 ## Wie die Speicher zusammenwirken
 
@@ -29,26 +70,6 @@ Der Strompreis und die CO₂-Intensität können zu unterschiedlichen Freigabeze
 | Elektrofahrzeuge | Flexible Ladung; bei Freigabe auch Versorgung des Quartiers | Anwesenheit, Ladepunkte, Leistung und Mindest-SoC | Ladeflüsse und SoC nach Nutzung |
 
 Die Mindestversorgung bleibt Bestandteil der Simulation. Flexible Beladung nutzt den darüber hinaus verfügbaren Spielraum. Ein hoher Freigabeanteil allein sagt deshalb wenig über die tatsächlich verschobene Energiemenge aus.
-
-## Freigaben und Quellen {#excel-flexibilitaet}
-
-::: {.excel-operation}
-
-### Im Excel-Tool
-PV-Überschussnutzung und [Signal verwenden]{.excel-field} getrennt prüfen. Festlegen, welche Anwendungen das Signal nutzen dürfen und welche Leistungsgrenzen gelten. [Presets](presets.qmd) dienen der Vorauswahl; entscheidend sind die tatsächlichen Schalter und Parameter.
-:::
-
-Die PV-Erzeugung wird auf der eigenen Seite [PV-Eingabe](pv.qmd) konfiguriert. Konventioneller Netzbezug, flexibler Netzbezug und Eigenverbrauch sind in der Auswertung getrennt zu verfolgen.
-
-### Eigenes Freigabesignal verwenden
-
-Für eine preis-, wind- oder emissionsabhängige Steuerung leite aus der Ausgangsreihe zuerst ein stündliches Freigabeprofil ab. Im gezeigten Beispiel gibt **1** die signalgeführte Zusatzladung frei, **0** sperrt sie. Die reguläre Bedarfsdeckung bleibt möglich.
-
-::: {.excel-operation}
-**Wo im PEXL?** Trage im Signalblatt die 8.760 Stundenwerte in zeitlicher Reihenfolge in eine freie Custom-Spalte ein. Prüfe, ob Excel die Werte als Zahlen erkennt. Gib der Spalte einen eindeutigen Namen und wähle ihn oben im Auswahlfeld. Aktiviere im Blatt **Flexibilität und Speicher** die Signalnutzung für die gewünschte Anwendung und speichere die Einstellungen als Variante.
-:::
-
-![Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen.](illustrations/flexibility/signal-selection.jpg){.manual-figure}
 
 ## Thermische Gebäudemasse
 

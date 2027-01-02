@@ -11,68 +11,113 @@ execute:
 website:
   title: PEXL
   favicon: ../illustrations/branding/logo.png
-  description: Model districts and apply the klimaaktiv positive-energy standard.
+  description: Model energy and greenhouse gas balances for buildings and districts.
   search: true
   page-navigation: true
   navbar:
     logo: ../illustrations/branding/logo.png
     logo-alt: PEXL logo
     left:
-      - {href: excel-overview.qmd, text: Getting started}
+      - {href: assessment-explained.qmd, text: "My building"}
+      - {href: wissen.qmd, text: "Knowledge base"}
+      - {href: "https://simonschaluppe.github.io/peq-higrube/", text: "Background report"}
+      - {href: "https://simonschaluppe.github.io/pexl-gis/", text: "PEXL GIS"}
+      - {href: excel-overview.qmd, text: Start}
       - {href: model.qmd, text: Modelling}
       - {href: results.qmd, text: Analysis}
       - {href: projekte-nachweisen.qmd, text: Declaration}
-      - {href: glossary.qmd, text: Reference}
+      - {href: nachschlagen.qmd, text: Reference}
+      - {href: examples.qmd, text: Examples, icon: collection}
       - {href: python.qmd, text: Python}
     right:
-      - {href: download.qmd, text: Downloads, icon: download}
+      - {href: download.qmd, text: Excel, icon: download}
       - {href: ../index.html, text: Deutsch}
   sidebar:
-    style: docked
-    collapse-level: 1
-    contents:
-      - section: Getting started
-        contents: [excel-overview.qmd, download.qmd, excel-navigation.qmd, variants.qmd, migration.qmd]
-      - section: Modelling
-        contents:
-          - model.qmd
-          - usage.qmd
-          - envelope.qmd
-          - hvac.qmd
-          - pv.qmd
-          - systems.qmd
-          - mobility.qmd
-          - climate.qmd
-          - presets.qmd
-          - interfaces.qmd
-      - section: Analysis
-        contents: [results.qmd, excel-dashboard.qmd, comparison.qmd, flexibility.qmd, mobility-analysis.qmd, climate-analysis.qmd, examples.qmd, {href: assessment-explained.qmd, text: Typology explorer}]
-      - section: Declaration
-        contents: [projekte-nachweisen.qmd, declaration.qmd, checklist.qmd]
-      - section: Reference
-        contents: [glossary.qmd, simulation-variables.qmd, faq.qmd]
-      - section: Python and automation
-        contents:
-          - python.qmd
-          - {href: ../tutorial_excel.html, text: Excel projects (DE)}
-          - {href: ../tutorial_zeitreihen.html, text: Time-series exports (DE)}
-          - {href: ../tutorial_baubook.html, text: Baubook data (DE)}
-          - {href: ../demo_usecase_web.html, text: Understanding PEXL (DE)}
-          - {href: ../batch-python.html, text: Batch simulation (DE)}
-          - {href: ../assessment.html, text: Energy and GHG assessment (DE)}
-          - {href: ../tutorial_stromprofile.html, text: Electrical profiles (DE)}
-          - {href: ../tutorial_netzlast.html, text: Grid exchange (DE)}
-          - {href: ../tutorial_sankey.html, text: Sankey diagrams (DE)}
-          - {href: ../tutorial_gebaeudeschnitt.html, text: Building sections (DE)}
-          - {href: ../tutorial_grafikexport.html, text: Exporting figures (DE)}
-          - dashboard.qmd
-          - {href: ../tutorial_schema.html, text: Schema checks (DE)}
-          - {href: ../tutorial_website.html, text: Website maintenance (DE)}
-      - section: About the project
-        contents: [research.qmd, about.qmd]
+    - id: starten
+      title: Start
+      style: docked
+      search: false
+      contents:
+        - {href: excel-overview.qmd, text: Getting started, icon: play-circle}
+        - {href: download.qmd, text: Download and setup, icon: download}
+        - {href: excel-navigation.qmd, text: Excel interface, icon: compass}
+        - {href: variants.qmd, text: Variants, icon: files}
+        - {href: migration.qmd, text: Version changes, icon: arrow-repeat}
+    - id: modellieren
+      title: Modelling
+      style: docked
+      search: false
+      contents:
+        - {href: model.qmd, text: District and model, icon: buildings}
+        - {href: interfaces.qmd, text: Data and weather, icon: cloud-sun}
+        - {href: usage.qmd, text: Building use, icon: person}
+        - {href: envelope.qmd, text: Building envelope, icon: bricks}
+        - {href: hvac.qmd, text: Building services, icon: fire}
+        - {href: pv.qmd, text: Photovoltaics, icon: sun}
+        - {href: systems.qmd, text: Storage and control, icon: battery-full}
+        - {href: mobility.qmd, text: Mobility, icon: car-front}
+        - {href: climate.qmd, text: Life cycle assessment, icon: cloud}
+        - {href: presets.qmd, text: Presets, icon: sliders}
+    - id: analysieren
+      title: Analysis
+      style: docked
+      search: false
+      contents:
+        - {href: results.qmd, text: Results, icon: bar-chart}
+        - {href: excel-dashboard.qmd, text: Dashboard, icon: graph-up}
+        - {href: comparison.qmd, text: Variant comparison, icon: search}
+        - {href: flexibility.qmd, text: Flexibility, icon: battery-full}
+        - {href: mobility-analysis.qmd, text: Mobility patterns, icon: car-front}
+        - {href: climate-analysis.qmd, text: Life cycle assessment, icon: cloud}
+    - id: deklarieren
+      title: Declaration
+      style: docked
+      search: false
+      contents:
+        - projekte-nachweisen.qmd
+        - declaration.qmd
+        - checklist.qmd
+    - id: nachschlagen
+      title: Reference
+      style: docked
+      search: false
+      contents:
+        - {href: nachschlagen.qmd, text: Overview, icon: search}
+        - {href: glossary.qmd, text: Glossary, icon: book}
+        - {href: simulation-variables.qmd, text: Variables and presets, icon: table}
+        - {href: faq.qmd, text: FAQ, icon: question-circle}
+    - id: beispiele
+      title: Examples
+      style: docked
+      search: false
+      contents:
+        - {href: examples.qmd, text: Worked examples, icon: bar-chart}
+        - {href: assessment-explained.qmd, text: My building, icon: buildings}
+    - id: python
+      title: Python
+      style: docked
+      search: false
+      collapse-level: 1
+      contents:
+        - {href: python.qmd, text: Overview}
+        - section: Data and tools
+          contents: [{href: ../tutorial_excel.html, text: Excel projects (DE)}, {href: ../tutorial_zeitreihen.html, text: Time-series exports (DE)}, {href: ../tutorial_baubook.html, text: Baubook data (DE)}]
+        - section: Simulation and analysis
+          contents: [{href: ../demo_usecase_web.html, text: Understanding PEXL (DE)}, {href: ../tutorial_batch.html, text: Batch simulation (DE)}, {href: ../tutorial_bewertung.html, text: Energy and GHG assessment (DE)}, {href: ../tutorial_stromprofile.html, text: Electrical profiles (DE)}, {href: ../tutorial_netzlast.html, text: Grid exchange (DE)}, {href: ../tutorial_sankey.html, text: Sankey diagrams (DE)}]
+        - section: Visualisation
+          contents: [{href: ../tutorial_gebaeudeschnitt.html, text: Building sections (DE)}, {href: ../tutorial_grafikexport.html, text: Exporting figures (DE)}, dashboard.qmd]
+    - id: projekt
+      title: Project
+      style: docked
+      search: false
+      contents:
+        - research.qmd
+        - {href: about.qmd, text: Contact and use}
   page-footer:
     left: "PEXL · UAS Technikum Wien · klimaaktiv Positive Energy Districts"
     right:
+      - {href: wissen.qmd, text: Knowledge base}
+      - {href: "https://simonschaluppe.github.io/peq-higrube/", text: "Background report"}
       - {href: about.qmd, text: Contact and use}
       - {href: https://github.com/simonschaluppe/peexcel, text: GitHub}
 
@@ -83,7 +128,13 @@ format:
     toc: true
     lightbox: true
     code-fold: true
-    css: ../styles.css
+    css: [../styles.css, ../farben.css, ../fachseiten.css, ../einstieg.css]
+    toc-title: "On this page"
+    toc-depth: 2
+    grid:
+      body-width: 800px
+      sidebar-width: 235px
+      margin-width: 225px
     include-before-body: _includes/translation-note.html
     include-after-body:
       - ../_resize.html

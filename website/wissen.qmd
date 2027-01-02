@@ -1,0 +1,63 @@
+---
+pagetitle: "Wissensplattform"
+description: "Die erste PEXL-Simulation in Excel, ein Wiener Wohnhaus als Praxisbeispiel und der direkte Weg zu Variablen, Formeln und Bedienhinweisen."
+toc: false
+sidebar: false
+page-layout: full
+body-classes: portal wissen
+---
+
+::: {.wegweiser}
+[PEXL · Modellierung und Auswertung]{.rubrik}
+
+# Wissensplattform {.unanchored}
+
+{{< include _suche.qmd >}}
+:::
+
+::::: {.wege}
+::: {.weg .praxis}
+[Einstieg in Excel]{.rubrik}
+
+## [Erste Simulation](excel-overview.qmd) {.unanchored}
+
+Projekt anlegen, Eingaben festlegen und die erste Jahresbilanz im Ergebnisblatt prüfen.
+
+[Excel herunterladen](download.qmd)
+:::
+::: {.weg .fall}
+[Praxisbeispiel]{.rubrik}
+
+## [Wiener Wohnhaus](examples.qmd#wohnhaus-wien) {.unanchored}
+
+Am Fünfgeschosser Heizsystem, Hülle und Photovoltaik variieren.
+
+[Beispielprojekt laden](examples.qmd#varianten)
+:::
+::: {.weg .methodik}
+[Nachschlagewerk]{.rubrik}
+
+## [Gezielt nachschlagen](nachschlagen.qmd) {.unanchored}
+
+Eingaben, Ergebnisgrößen und Formeln für die verwendete Toolversion finden.
+
+[Zum Variablenkatalog](simulation-variables.qmd#kataloge)
+:::
+:::::
+
+::::: {.beispielblick}
+::: {.rahmen}
+[Wien · 5 Geschosse · 22. März]{.rubrik}
+
+## Wie verändert die Sanierung den Netzbezug? {.unanchored}
+
+Von 16 bis 17 Uhr liefert die Dachanlage 9,2 kWh. Mit Wärmepumpe bezieht das Wohnhaus in dieser Stunde zusätzlich **14,3 kWh** aus dem Netz. Nach der Sanierung der Hülle sind es **0,7 kWh**.
+
+[Beide Tagesverläufe vergleichen →](examples.qmd#wohnhaus-wien)
+:::
+::: {.kurve}
+[![Netzbezug mit Gasheizung und Wärmepumpe im Bestand am 22. März.](illustrations/wohnhaus/netz-B-de.svg){.nolightbox}](examples.qmd#wohnhaus-wien)
+:::
+:::::
+
+[Projekt übertragen](migration.qmd) · [Varianten vergleichen](comparison.qmd) · [Nachweis vorbereiten](checklist.qmd) · [Stundenwerte mit Python auswerten](python.qmd)

@@ -65,6 +65,14 @@ def build_presets(output=None):
 
     catalogs = load_preset_catalogs(SCHEMA_EXPORTS)
     active, *historical = catalogs
+    # Identify Stable by the released workbook, independently of the active schema.
+    download = (ROOT / 'website/download.qmd').read_text(encoding='utf-8')
+    releases = re.findall(r'Stable.*?/releases/download/v(\d+\.\d+\.\d+)/ka_PEQ_Nachweistool\.xlsb', download)
+    if len(releases) != 1:
+        raise ValueError('Expected one Stable workbook link in website/download.qmd')
+    stable = releases[0]
+    if not any(data['tool_version'].removeprefix('v') == stable for data in catalogs):
+        raise ValueError(f'No preset catalog for Stable {stable}')
     notes = yaml.safe_load((ROOT / 'website/_preset-notes.yml').read_text(encoding='utf-8'))
     out = Path(output) if output else ROOT / 'website/assets'
     versions = out / 'preset-versions'
@@ -78,8 +86,11 @@ def build_presets(output=None):
     for stale in set(versions.glob('*.html')) - generated:
         stale.unlink()
 
-    options = ''.join(f'<option value="{escape(data["version_key"])}">{escape(data["tool_version"])}</option>'
-                      for data in catalogs)
+    options = ''.join(
+        f'<option value="{escape(data["version_key"])}">{escape(data["tool_version"])}'
+        f'{" · Stable" if data["tool_version"].removeprefix("v") == stable else ""}</option>'
+        for data in catalogs
+    )
     chooser = (
         f'<div hidden data-preset-versions data-current="{escape(active["version_key"])}">'
         f'<label for="preset-version">Version</label> '

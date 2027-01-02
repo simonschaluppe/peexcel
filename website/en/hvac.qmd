@@ -1,13 +1,50 @@
 ---
-title: "Heating, cooling, hot water and ventilation"
+title: "Building services"
+body-classes: fachseite
+toc-depth: 2
 ---
 
+::: {.intro}
+Model **heating**, **cooling**, **domestic hot water** and **ventilation** on their respective sheets. When replacing a heat source, check which services it should supply.
+:::
 
-::: {.excel-operation}
-**Where in PEXL?** Use [🔥H]{.excel-menu .darkred} **Heizung** (heating), [❄K]{.excel-menu .darkred} **Kühlung** (cooling), [💧WW]{.excel-menu .darkred} **Warmwasser** (hot water) and [💨L]{.excel-menu .darkred} **Lüftung** (ventilation). Start with a typical configuration through quick selection on the **klimaaktiv PEQ** ribbon or the relevant sheet, then adapt it.
+## Worked example [Vienna · 5 storeys]{.fallname} {#heizungswechsel .praxisbeispiel}
+
+**Why does the building still use gas with a heat pump?**
+
+Only the space heating system changes from B (gas) to W (heat pump). Space heating demand stays at 407.75 MWh/year. Gas use falls from 515.49 to 39.78 MWh/year. The remaining gas supplies [domestic hot water](#warmwasser).
+
+:::: {.panel-tabset}
+
+### Existing envelope · B and W
+
+With the original envelope, annual grid imports rise by 135.85 MWh when switching to the heat pump. East–west PV capacity stays at 70 kWp.
+
+[**37.50 MWh** grid with gas]{.messwert} [**173.34 MWh** grid with heat pump]{.messwert}
+
+### Upgraded envelope · H and HW
+
+With the upgraded envelope, the heat pump uses less electricity at the same seasonal performance factor. Annual grid imports rise by 31.96 MWh relative to H.
+
+[**31.97 MWh** grid with gas]{.messwert} [**63.93 MWh** grid with heat pump]{.messwert}
+
+::::
+
+::: {.bildquelle}
+Differences use unrounded annual values. PEXL 1.14.2 · [Load variants](examples.qmd#varianten) · [Hourly comparison on 22 March](examples.qmd#wohnhaus-wien)
 :::
 
 ## Heating {#heizung}
+
+::: {.excel-operation}
+**Where in PEXL?** Load B or H. On [🔥H Heizung]{.excel-menu}, select the [Wärmepumpe (Luft-Wasser) preset](presets.qmd#heizsystem-pruefen). Leave [💧WW Warmwasser]{.excel-menu} unchanged for this comparison.
+:::
+
+![HW · Heating system 1 with 150 W/m², seasonal performance factor 3.0, distribution losses of 5% and auxiliary electricity of 2%.](../illustrations/model/wien-erzeuger.png){.lightbox .manual-figure fig-alt="HW · Heating system 1 with 150 W/m², seasonal performance factor 3.0, distribution losses of 5% and auxiliary electricity of 2%."}
+
+Check the maximum heating capacity of system 2 in W and HW. At 0 W/m² it supplies no space heat. Recalculate and compare energy carriers in the [final-energy balance](results.qmd#endenergiebilanz).
+
+### Dispatch order and heat emission
 
 Heating demand is met in a fixed order: **system 1 → 2 → 3 → 4**. Systems 1 and 3 are electric; systems 2 and 4 are thermal, with a selectable energy carrier. Each system contributes within its capacity limit, passing residual demand to the next. The room-side heat-emission system additionally limits total heat delivery.
 
@@ -54,6 +91,10 @@ After calculation, evaluate the actively cooled zone's heat balance and cooling 
 {{< include _includes/preset-help-hvac-kuehlung.qmd >}}
 
 ## Domestic hot water {#warmwasser}
+
+On [💧WW Warmwasser]{.excel-menu}, demand per m² of net floor area appears on the left. The same demand per m² of gross floor area appears on the right. Check the reference area when [selecting a preset](presets.qmd#oib-warmwasser).
+
+![HW · For housing, Excel displays 12.78 kWh per m² of net floor area and 10.22 kWh per m² of gross floor area per year.](../illustrations/model/wien-warmwasser.png){.lightbox .manual-figure fig-alt="HW · For housing, Excel displays 12.78 kWh per m² of net floor area and 10.22 kWh per m² of gross floor area per year."}
 
 Two hot-water systems can be assigned through use-specific shares. For example, **a heat pump may supply apartments while instantaneous electric heaters supply offices**. Assign the corresponding shares to each use and check generator parameters.
 

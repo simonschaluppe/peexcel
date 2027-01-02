@@ -1,24 +1,34 @@
 ---
 title: "Mobilität modellieren"
-page-layout: full
-toc: false
+body-classes: fachseite
+toc-depth: 2
 ---
+
+::: {.intro}
+Im Blatt **Mobilität** legst du fest, welchen Fahrbedarf PEXL dem Quartier zurechnet und welche Fahrzeuge vor Ort laden können. Prüfe Fahrenergie und Ladestrom in den [jeweiligen Bilanzgrenzen](#bilanzgrenzen).
+:::
+
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#miv-aktiv .praxisbeispiel}
+
+**Warum erscheint bei 70 % E-Autos keine Ladeleistung?**
+
+Im Wiener Wohnhaus ist ein EV-Anteil von 70 % gespeichert. In allen sieben Varianten ist [MIV simulieren](simulation-variables.html?version=1_14_2#in-mobility_is_included) ausgeschaltet. Damit setzt PEXL die Anzahl der elektrischen Fahrzeuge für Wohnen auf null. Die Netzkurven der Varianten HW und F enthalten keine Fahrzeugladung.
+
+Für einen Ladevergleich brauchst du zwei neue Varianten mit aktivem MIV. Die folgenden Abbildungen zeigen eine eigene Konfiguration mit eingeschalteter Mobilität.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Varianten laden](examples.qmd#varianten) · [Eigene Mobilitätsvariante auswerten](mobility-analysis.qmd#eine-eigene-mobilitätsvariante-auswerten)
+:::
 
 ::: {.mobility-story}
 
 ## Ziel und Bilanzierungsansatz
 
-PEXL übersetzt **Standort, Nutzungsmischung und statistisches Mobilitätsverhalten** eines Quartiers in einen Energiebedarf. Dem Quartier wird ein Anteil des österreichischen motorisierten Individualverkehrs (MIV) als **Zielverkehr** zugerechnet.
-
-Ein national einheitlicher **Budgetansatz je Nutzung** stellt den Bezug zum österreichischen Gesamtsystem her. Aus der Nutzungsmischung ergibt sich der Mobilitäts-Kontextfaktor des Quartiers. Die Zuordnung schafft einen konsistenten Bewertungsrahmen; sie bedeutet keine automatische physische Deckung des Mobilitätsbedarfs.
-
-Die [Stundenprofile](mobility-analysis.qmd) zeigen, wann Fahrzeuge anwesend sind und laden können.
-
-[English](en/mobility.html) · [Standort](#standort) · [Berechnung](#rechenweg) · [Bilanzgrenzen](#bilanzgrenzen) · [Ladeflexibilität](#verschiebepotenzial)
-
 ::: {.excel-operation}
-**Wo im PEXL?** Blatt [🚗]{.excel-menu .orange} **Mobilität**. Jahresergebnisse im Blatt [📊 Erg]{.excel-menu .red}, Stundenverläufe im [📈 Dashboard](excel-dashboard.qmd).
+**Wo im PEXL?** Erstelle eine Kopie von HW. Aktiviere im Blatt [🚗 Mobilität]{.excel-menu} den MIV. Prüfe Standort, Verfahren, Fahrzeugdichte, EV-Anteil und Ladepunkte, bevor du diese Kopie als Referenz speicherst.
 :::
+
+PEXL ordnet dem Quartier einen Anteil des österreichischen motorisierten Individualverkehrs (MIV) als Zielverkehr zu. Aus den österreichweit einheitlichen Budgets je Nutzung und dem Nutzungsmix ergibt sich der Mobilitäts-Kontextfaktor. Die [Stundenprofile](mobility-analysis.qmd) zeigen, wann die Fahrzeuge tatsächlich vor Ort laden können.
 
 ## Standort und statistischer Mobilitätsbedarf {#standort}
 
@@ -42,7 +52,7 @@ Die [Stundenprofile](mobility-analysis.qmd) zeigen, wann Fahrzeuge anwesend sind
 
 [SVG in Großansicht](illustrations/mobility/calculation-de.svg). Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.
 
-Variablennamen, Einheiten und hinterlegte Formeln stehen unter [Simulationsvariablen und Parameter – Schema 1.14.1_dev](simulation-variables.html?version=1_14_1_dev#parameterkatalog). Die Farben der Grafik kennzeichnen die fachliche Funktion der Größen.
+Variablennamen, Einheiten und hinterlegte Formeln stehen unter [Simulationsvariablen und Parameter – Schema 1.14.2](simulation-variables.html?version=1_14_2#parameterkatalog). Die Farben der Grafik kennzeichnen die fachliche Funktion der Größen.
 
 Statistische Belegung, regionale Fahrleistungen, Zielverkehrsanteile und Ortsprofile bilden die Datengrundlage. [Methodische Vertiefung zur stündlichen E-Mobilitätsmodellierung](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
 
@@ -96,7 +106,7 @@ Abfahrende Fahrzeuge sind in der aktuellen Stunde noch anwesend. Ankommende Fahr
 **Die nutzbare Speicherkapazität hängt von Fahrzeuganwesenheit, Ladezustand und Mindestladeständen ab.** Ladeleistung und verfügbare Zeitfenster begrenzen die übertragbare Energie.
 
 ::: {.callout-note collapse=true title="Forschung / Experte"}
-Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. In Schema 1.14.1_dev ist bidirektionale Entladung für die Wohngruppe schaltbar; für Arbeit und Handel ist sie deaktiviert. Die zugehörigen Formeln stehen im [SIM-Katalog](simulation-variables.html?version=1_14_1_dev#sim-Eev_Dflex_pot_res). Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.
+Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. In Schema 1.14.2 ist bidirektionale Entladung für die Wohngruppe schaltbar; für Arbeit und Handel ist sie deaktiviert. Die zugehörigen Formeln stehen im [SIM-Katalog](simulation-variables.html?version=1_14_2#sim-Eev_Dflex_pot_res). Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.
 :::
 
 ![Lokale und externe Mindestladestände, bidirektionale Nutzung und Gleichzeitigkeit.](illustrations/mobility/inputs-thresholds.svg){.mobility-input-figure}

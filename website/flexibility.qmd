@@ -1,60 +1,142 @@
 ---
-title: "Flexibilität analysieren"
+title: "Flexibilität"
+body-classes: fachseite thema-flex
+toc-depth: 2
 ---
 
+::: {.intro}
+Im [Wiener Wohnbau](examples.qmd#wohnhaus-wien) nutzt die Wärmepumpe PV-Überschüsse zum Vorheizen. Vergleiche den Netzbezug und die Raumtemperatur bei gleicher [PV-Anlage](pv.qmd#dachbelegung) und unverändertem Wetter.
+:::
 
-[Eingaben konfigurieren](systems.qmd) · [Stundenverläufe öffnen](excel-dashboard.qmd) · [Varianten vergleichen](comparison.qmd)
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#stromdeckung .praxisbeispiel}
 
+**Wie viel Netzstrom spart das Vorheizen?**
 
-## Einen Vergleich aufbauen
+22\. März · 70 kWp · Ost-West 15°
 
-Verwende den [Arbeitsablauf für Variantenvergleiche](comparison.qmd). Ändere gezielt eine Flexibilitätseinstellung: Temperaturband, Batteriekapazität, C-Rate oder bidirektionale Fahrzeugnutzung. Vergleiche Jahresbilanzen und dieselben Winter- und Sommerzeiträume einschließlich Temperaturen und Ladezuständen.
+:::: {.panel-tabset}
 
-## Wie hängen Strombedarf, Flexibilitätssignal und thermische Speicherladung zusammen? {#signal-response}
+### Ohne PV-Flexibilität
+
+![Die Raumtemperatur bleibt bei 21 °C. Am Abend steigt der Netzbezug wieder an.](illustrations/flexibility/wien-HW-de.svg){.lightbox fig-alt="Die Raumtemperatur bleibt bei 21 °C. Am Abend steigt der Netzbezug wieder an."}
+
+[**135,2 kWh** Netzbezug]{.messwert} [**107,0 kWh** PV direkt]{.messwert} [**0,0 kWh** PV flexibel]{.messwert} [**134,6 kWh** Einspeisung]{.messwert}
+
+### Mit PV-Flexibilität
+
+![Die Wärmepumpe nutzt PV-Überschüsse zum Vorheizen. Um 14 Uhr erreicht die Wohnzone 23 °C.](illustrations/flexibility/wien-F-de.svg){.lightbox fig-alt="Die Wärmepumpe nutzt PV-Überschüsse zum Vorheizen. Um 14 Uhr erreicht die Wohnzone 23 °C."}
+
+[**70,4 kWh** Netzbezug]{.messwert} [**81,3 kWh** PV direkt]{.messwert} [**129,7 kWh** PV flexibel]{.messwert} [**30,5 kWh** Einspeisung]{.messwert}
+
+::::
+
+::: {.bildquelle}
+Stundenwerte und Tagessummen für das gesamte Gebäude. [Jahresbilanz](#jahresvergleich) · [Daten und Zeitraum](#stundenwerte) · [HW und F laden](examples.qmd#varianten)
+:::
+
+**Warum sinkt der Netzbezug schon vor Sonnenaufgang?** PEXL übernimmt den thermischen Zustand des Vortags. Um Mitternacht beträgt die Raumtemperatur mit Vorheizen 22,8 °C, ohne Vorheizen 21,0 °C. Um 14 Uhr erreicht die Wohnzone mit Vorheizen wieder 23,0 °C.
+
+## Vorheizen einstellen {#einen-vergleich-aufbauen}
 
 ::: {.excel-operation}
-**Wo im PEXL?** Wähle im [Dashboard](excel-dashboard.qmd) einen Winterzeitraum mit Heizbetrieb. Lies das Freigabesignal, den Strombedarf und die Raumtemperatur für dieselben Stunden ab.
+**Wo im PEXL?** Öffne das Blatt [🔋 Energieflexibilität]{.excel-menu}. Prüfe [Lokale PV Überschüsse verwenden]{.excel-field} und [Signal verwenden]{.excel-field} getrennt.
 :::
 
-![Jännerausschnitt. ① Freigabesignal, ② Strombedarf und Nutzung, ③ Raumtemperatur auf derselben Zeitachse.](illustrations/flexibility/signal-response.jpg){.manual-figure}
+:::: {.bedienfolge}
 
-Im gezeigten Gebäude dauert ein Freigabefenster rund sechs Stunden. Zusätzliche elektrische Aufnahme zum Vorheizen ist nur etwa ein bis zwei Stunden sichtbar. Die Raumtemperatur ist seit der vorigen Freigabe wenig gesunken und erreicht beim Nachheizen rasch wieder die obere Komfortgrenze. Für den Rest des Fensters steht kaum noch thermische Speicherkapazität zur Verfügung.
+::: {.bedienschritt}
 
-Prüfe deshalb **auch die Pause vor dem Signal**. Erreicht das Gebäude schon früh wieder den regulären Sollwert, kann bis zur nächsten Freigabe reguläres Heizen erforderlich sein. Für Vorkühlung gilt dieselbe Lesereihenfolge mit umgekehrter Temperaturänderung. [Signal und Gebäude aufeinander abstimmen](systems.qmd#signal-timing).
+**1. Externes Signal ausschalten**
 
-## Forschungsbeispiel: emissionsärmere Stunden nutzen
+![Das externe Signal ist deaktiviert.](illustrations/flexibility/wien-signal.png){.lightbox fig-alt="Das externe Signal ist deaktiviert."}
 
-Die Fallstudie zu **Quartier 4** untersucht thermische Flexibilität mit Wärmepumpe und Bauteilaktivierung, ergänzt um eine stationäre Batterie und bidirektionale EV-Nutzung. Gebäudebedarf, PV-Erzeugung, Nutzungen und Mobilitätsbedarf bleiben als Grundlagen gleich. Verglichen werden unterschiedliche Emissionsfaktoren, Freigabesignale und Speicheroptionen. [Schneider et al. (2025), Declaration-Ready Climate-Neutral PEDs, Abschnitt 3.3](https://doi.org/10.3390/designs9060123)
+Lass *Signal verwenden* deaktiviert. Wähle die [Ost-West-Anlage](pv.qmd#dachflaechen-skalierung) mit 70 kWp. Batterie, flexible Warmwasserbereitung und Mobilität bleiben aus.
 
-Die monatlich bewertete Referenz **23M** nutzt bereits thermische Flexibilität und ein Windspitzensignal. **23H 48-10** verwendet stündliche Emissionsfaktoren und gibt flexible Nutzung frei, wenn der aktuelle Faktor mindestens 10 % unter dem Mittel der kommenden 48 Stunden liegt. Dieser Blick auf zukünftige Werte ist eine Annahme der Fallstudie; eine praktische Regelung benötigt dafür Prognosen.
+:::
 
-| Variante | Änderung der betrieblichen Emissionsbilanz gegenüber 23M | Änderung des Stromimports | Effektive Emissionsintensität des Imports |
-|---|---:|---:|---:|
-| 23M: monatliche Faktoren, thermische Flexibilität | Referenz | Referenz | 188,9 g CO₂e/kWh |
-| 23H 48-10: stündliche Faktoren und THG-Signal | −9,0 % | +0,9 % | 160,6 g CO₂e/kWh |
-| Zusätzlich stationäre Batterie | −10,4 % | +2,3 % | 154,2 g CO₂e/kWh |
-| Zusätzlich stationäre Batterie und bidirektionale EV-Nutzung | −10,0 % | +5,1 % | 151,3 g CO₂e/kWh |
+::: {.bedienschritt}
 
-Quelle: Schneider et al. (2025), Abschnitt 3.3, Tabelle 9. Die betriebliche Emissionsbilanz umfasst die dort ausgewiesene Lebenszyklusbewertung B6–D2; die Stromimporte sind Jahreswerte. Relative Änderungen sind aus dem Paper übernommen.
+**2. Temperaturgrenze festlegen**
 
-![Forschungsbeispiel Quartier 4: jährliche Strombeiträge und effektive Emissionsintensitäten bei unterschiedlichen Faktoren, Signalen und Speicheroptionen. Originalabbildung 11 aus Schneider et al. (2025), englische Beschriftung.](illustrations/flexibility/flexibility-study.png){.manual-figure}
+![Heizfall mit 2 K Spielraum und System 1 mit 150 W/m² Leistungsgrenze.](illustrations/flexibility/wien-band.png){.lightbox fig-alt="Heizfall mit 2 K Spielraum und System 1 mit 150 W/m² Leistungsgrenze."}
 
-**Das Ergebnis:** Weniger Emissionen erfordern nicht zwingend weniger Strombezug. Speicherverluste und zusätzliche Beladung können den Bezug erhöhen, während die Verschiebung in emissionsärmere Stunden die bewertete Klimawirkung verbessert. Die zusätzliche EV-Nutzung erzielt in diesem Beispiel nicht die niedrigste betriebliche Emissionsbilanz, obwohl die Importintensität weiter sinkt.
+Wähle die Luft-Wasser-Wärmepumpe in **System 1**. Stelle im *Heizfall* die maximale Sollwertüberschreitung auf **2 K**. Bei 21 °C Heizsollwert ergibt das 23 °C. Lass diese Einstellung in beiden Varianten gleich.
 
-Bewertungsfaktoren und Steuersignale ändern sich gemeinsam. Die Unterschiede dürfen daher nicht allein als Speichereffekt interpretiert werden. Das Paper bezeichnet die letzte Variante teilweise als V2G; hier wird die beschriebene Versorgung des Gebäudes beziehungsweise Quartiers als bidirektionale EV-Nutzung eingeordnet.
+:::
 
-## Was im Stundenverlauf zu prüfen ist
+::: {.bedienschritt}
 
-- **Freigabe und Beladung:** Fällt zusätzliche Nutzung tatsächlich in die freigegebenen Stunden?
-- **Komfort:** Bleiben Raumtemperaturen innerhalb des eingestellten Bandes?
-- **Speichernutzung:** Folgt auf Beladung eine nutzbare Entladung, oder dominieren Verluste und hohe Restladestände?
-- **Netzaustausch:** Werden Bezug und Einspeisung zeitlich verändert? Eine günstigere THG-Bilanz beweist noch keine geringere Netzspitze.
-- **Jahreswirkung:** Wie ändern sich Eigenverbrauch, Strombezug, Verluste, Vollzyklen und THG-Bilanz gemeinsam?
+**3. PV-Nutzung in der Kopie einschalten**
 
-Die Simulation löst das Jahr in Stunden auf. Kurzzeitige Spitzen innerhalb einer Stunde, Netzspannungen und Trafobelastungen benötigen eine entsprechend feinere beziehungsweise ergänzende Untersuchung.
+![Die lokale PV-Überschussnutzung ist in der zweiten Variante aktiv.](illustrations/flexibility/wien-pv.png){.lightbox fig-alt="Die lokale PV-Überschussnutzung ist in der zweiten Variante aktiv."}
+
+Speichere die Referenz mit deaktivierter Option *Lokale PV Überschüsse verwenden*. Lege eine Kopie an und aktiviere dort nur diese Option wie abgebildet. Berechne beide [Varianten](comparison.qmd) neu.
+
+:::
+
+::::
+
+::: {.callout-warning title="Achtung"}
+Bei zusätzlicher Aktivierung von *Signal verwenden* kann PEXL auch Netzstrom für die flexible Beladung einsetzen. Der Vergleich würde dann zwei Regelungen gleichzeitig verändern. [Freigaben und Quellen](systems.qmd#excel-flexibilitaet)
+:::
+
+## Jahresbilanz {#jahresvergleich}
+
+| Jahressumme | Ohne Vorheizen | Mit Vorheizen |
+|:--|--:|--:|
+| PV-Ertrag | 71,08 MWh | 71,08 MWh |
+| PV direkt genutzt | 28,27 MWh | 27,26 MWh |
+| PV flexibel genutzt | 0,00 MWh | 7,37 MWh |
+| Einspeisung | 42,82 MWh | 36,45 MWh |
+| Strombedarf | 92,20 MWh | 94,00 MWh |
+| **Netzbezug** | **63,93 MWh** | **59,37 MWh** |
+
+**Mit Vorheizen sinkt der Netzbezug um 4,56 MWh im Jahr.** Die Wärmepumpe nutzt 7,37 MWh PV-Strom flexibel. Gleichzeitig sinkt die Direktnutzung um 1,01 MWh. Insgesamt nutzt das Gebäude 6,37 MWh mehr PV-Strom bei einem um 1,81 MWh höheren Strombedarf. Alle Differenzen beruhen auf ungerundeten Jahreswerten.
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Die Wärmepumpe arbeitet in dieser Modellrechnung mit konstantem COP 3. Der Heizwärmebedarf steigt von 39,39 auf 41,35 kWh/(m² NGF·a). Die Warmwasserbereitung bleibt bei Erdgas. Für den untersuchten Fall deckt die flexible PV-Nutzung ausschließlich das Vorheizen.
+
+```text
+PV_surplus = PV_yield - PV_total_direct_use
+PV_to_Eh_flex_1el = FLEX_PV_is_used
+                    * MIN(PV_surplus, Eh_el1_flex_potential)
+Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min
+```
+
+Der [gesamte Netzbezug](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) umfasst auch den signalgeführten Netzbezug. Dieser ist hier null. Das [elektrische Potenzial](simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential) begrenzt die Aufnahme bei verfügbarem PV-Überschuss.
+:::
+
+## Stundenwerte prüfen []{#was-im-stundenverlauf-zu-prüfen-ist} {#stundenwerte}
+
+**Excel** · Stelle im [Dashboard](excel-dashboard.qmd#strom-deckung) den 22. März ein. Von 11 bis 12 Uhr nutzt das Gebäude **8,3 kWh** direkt. Die übrigen **27,5 kWh** gehen vollständig ins Vorheizen. Am Stundenende beträgt die Raumtemperatur 22,9 °C. Prüfe anschließend die [Jahresbilanz im Ergebnisblatt](results.qmd#endenergiebilanz).
+
+**Python** · Im [Stundenexport](tutorial_stromprofile.ipynb) zeigen `PV_total_direct_use`, `PV_total_flex_use` und `PV_to_Egrid` die Aufteilung des PV-Ertrags. Für kWh je Stunde im gesamten Gebäude multiplizierst du die Werte in Wh/m² mit 2.479,5 m² NGF und dividierst durch 1.000.
+
+::: {.bildquelle}
+PEXL 1.14.2 · Wetterprofil „Wien 2020“ · 8.760 aufeinanderfolgende Stunden. Der 22. März zeigt an demselben Tag wie der [PV-Vergleich](pv.qmd#dachbelegung), wie die Wärmepumpe den Mittagsüberschuss nutzt und wann sie die Temperaturgrenze erreicht.
+:::
+
+## Externes Signal auswerten {#signal-response}
+
+Für eine [signalgeführte Regelung](systems.qmd#signal-timing) prüfst du zusätzlich die Freigabe und den Zeitraum davor. Der folgende Winterausschnitt zeigt einen **eigenständigen Fall mit externem Signal**.
+
+![Jänner im Dashboard. Freigabe (1), elektrische Aufnahme (2) und Raumtemperatur (3) auf derselben Zeitachse.](illustrations/flexibility/signal-response.jpg){.manual-figure}
+
+1. **Freigabe** · Das Fenster dauert rund sechs Stunden.
+2. **Stromaufnahme** · Die Wärmepumpe nimmt nur etwa ein bis zwei Stunden zusätzliche Leistung auf.
+3. **Temperatur** · Seit der letzten Freigabe ist die Raumtemperatur nur wenig gesunken. Die obere Grenze ist rasch erreicht.
+
+::: {#forschungsbeispiel-emissionsärmere-stunden-nutzen}
+::: {.callout-note collapse=true title="Forschung / Experte"}
+[Schneider et al. (2025), Abschnitt 3.3](https://doi.org/10.3390/designs9060123) untersuchen im Quartier 4 verschiedene Emissionsfaktoren, Signale und Speicher. Die Strategie **23H 48-10** gibt zusätzliche Nutzung frei, wenn der aktuelle Emissionsfaktor mindestens 10 % unter dem Mittel der kommenden 48 Stunden liegt. Eine praktische Umsetzung braucht entsprechende Prognosen.
+
+![Quartier 4. Strombeiträge und Emissionsintensitäten bei unterschiedlichen Signalen und Speicheroptionen. Schneider et al. (2025), Abb. 11.](illustrations/flexibility/flexibility-study.png){.manual-figure}
+:::
+
+:::
 
 ::: {.declaration-note}
-**Für die Deklaration:** Das Forschungsbeispiel erläutert die Wirkung zeitlicher Bewertung. Für einen Nachweis gelten die vorgeschriebenen Faktoren und Annahmen; die untersuchten Forschungsvarianten ersetzen diese Vorgaben nicht.
-:::
+**Deklaration**
 
-[Kennzahlen und Bilanzgrenzen](results.qmd#kennzahlen) · [Mobilitätsverhalten](mobility-analysis.qmd)
+Verwende für den [Projektnachweis](declaration.qmd) die vorgeschriebenen Faktoren und Freigaben. Die beiden Regelungen im Wiener Beispiel dienen dem Betriebsvergleich.
+:::

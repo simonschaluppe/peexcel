@@ -1,29 +1,73 @@
 ---
-title: "Designing districts for the future"
+pagetitle: "Energy and carbon balances for buildings and districts"
+description: "Assess flexible operation, embodied energy and mobility together. Compare scenarios and evaluate projects against the klimaaktiv positive energy district standard."
 toc: false
-title-block-style: none
 sidebar: false
 page-layout: full
+body-classes: portal dach
 ---
 
-<div class="hero"><div><div class="eyebrow">PEXL · Positive energy districts</div><h1>Simulate a year. Understand the alternatives.</h1><p class="lead">Connect buildings, PV, storage and mobility across 8,760 hours. Assess energy flows, flexibility and climate impact together.</p><div class="actions"><a href="excel-overview.html">Start with Excel</a><a class="secondary" href="results.html">Understand results</a></div></div><img src="../illustrations/branding/logo.png" alt="PEXL — positive energy districts"></div>
+::::: {.auftakt}
+:::: {.botschaft}
+[Climate neutrality by 2040 · UAS Technikum Wien]{.rubrik}
 
-## What you can investigate
+# How can a district reach climate neutrality? {.unlisted .unanchored}
 
-<div class="feature-grid">
-<div class="feature"><span class="icon" aria-hidden="true">📊</span><h3>Compare variants</h3><p>Assess individual measures and packages with consistent boundaries. <a href="comparison.html">Compare variants →</a></p></div>
-<div class="feature"><span class="icon" aria-hidden="true">🔋</span><h3>Use flexibility</h3><p>Investigate building mass, hot water, batteries and EVs hour by hour. <a href="flexibility.html">Analyse flexibility →</a></p></div>
-<div class="feature"><span class="icon" aria-hidden="true">🚗</span><h3>Include mobility</h3><p>Understand presence, charging and travel demand by use and season. <a href="mobility-analysis.html">Analyse mobility →</a></p></div>
-</div>
+PEXL simulates energy demand and local generation for every hour of the year. It accounts for **flexible operation, embodied energy and mobility** in a shared framework for energy and greenhouse gas assessment.
 
-[Explore typologies](assessment-explained.qmd) · [Compare annual balances](examples.qmd) · [Inspect hourly profiles](examples.qmd#aspern-f7) · [Frequently asked questions](faq.qmd)
+::: {.aktion}
+[Explore my building →](assessment-explained.qmd){.btn .btn-primary}
+:::
 
-## Three levels of the positive-energy standard
+[Compare heating systems, envelopes and rooftop PV across 43,200 precomputed variants for Vienna and Innsbruck.]{.erlaeuterung}
+::::
 
-1. **Positive energy district:** building operational energy and district-related supply.
-2. **Positive energy district with mobility:** additionally, motorised private transport energy.
-3. **Climate-neutral positive energy district:** additionally, life-cycle GHG emissions, especially embodied building emissions.
+::: {.quartier}
+![](../illustrations/branding/quartier.svg){.nolightbox fig-alt="District with rooftop PV, apartment buildings, an electricity grid and public transport."}
+:::
+:::::
 
-![Overview of the three assessment levels.](../illustrations/standard/peq-stufen.png){.full-figure}
+::::: {.wege}
+::: {.weg .praxis}
+[Tools and examples]{.rubrik}
 
-[Standard and background](research.qmd) · [What counts for a declaration?](declaration.qmd)
+## [Knowledge base](wissen.qmd) {.unanchored}
+
+Set up a project in Excel, simulate variants and check your results.
+:::
+::: {.weg .methodik}
+[Scientific basis]{.rubrik}
+
+## [Background report](https://simonschaluppe.github.io/peq-higrube/) {.unanchored}
+
+Explore the system boundaries, calculation methods and derivation of targets (in German).
+:::
+::: {.weg .karte}
+[Building stock]{.rubrik}
+
+## [PEXL GIS](https://simonschaluppe.github.io/pexl-gis/) {.unanchored}
+
+Select buildings on a map and compare retrofit scenarios across a district (in German).
+:::
+:::::
+
+::::: {.vertiefung}
+::: {.rahmen}
+[klimaaktiv Positive Energy Districts]{.rubrik}
+
+## What does the assessment cover? {.unanchored}
+
+PEXL combines hourly building simulation and life cycle assessment for design, research and teaching. The [assessment level](declaration.qmd) determines which contributions count towards verification.
+
+[Research at UAS Technikum Wien →](research.qmd)
+:::
+::: {.fragen}
+[**Operation** When does rooftop PV meet the district’s electricity demand?](excel-dashboard.qmd#electricity-supply){.betrieb}
+
+[**Flexibility** How does preheating with solar electricity affect grid imports?](flexibility.qmd){.flex}
+
+[**Construction** How do building materials and retrofits affect embodied emissions?](climate.qmd){.bau}
+
+[**Mobility** How do travel distances and transport modes affect the balance?](mobility.qmd){.mobil}
+:::
+:::::

@@ -1,0 +1,39 @@
+---
+title: "Reference"
+description: "Find terms, inputs, presets, outputs and formulas in PEXL. Check the version and active values after importing a project."
+body-classes: fachseite referenz
+---
+
+{{< include _suche.qmd >}}
+
+## Variables and formulas {#katalog}
+
+Select your workbook version in the [variable catalogue](simulation-variables.qmd#kataloge). Search for the Excel identifier in the relevant section. **Metadaten anzeigen** reveals descriptions and formulas where available.
+
+::: {.register}
+[**IN** Inputs and derived quantities](simulation-variables.qmd#parameterkatalog)
+
+[**OUT** Indicators and auxiliary values](simulation-variables.qmd#kennzahlenkatalog)
+
+[**SIM** Hourly values and formulas](simulation-variables.qmd#simulationsvariablen)
+
+[**Presets** Predefined inputs](simulation-variables.qmd#presetkatalog)
+:::
+
+[Find variable names in Excel →](simulation-variables.qmd#variablen-finden)
+
+## Terms and system boundaries {#methodik}
+
+- [Glossary](glossary.qmd#begriffe) for reference areas, energy balances and technical terms.
+- [Results sheet](results.qmd) for the calculation and allocation of indicators.
+- [Background report](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html) for the klimaaktiv assessment boundary (in German).
+
+## Versions and imports {#import}
+
+[Choose Stable or DEV](download.qmd) · [Transfer a project](migration.qmd) · [Load a variant](variants.qmd#load-variant)
+
+**“ka-Abweichung” in the import log?** Importing stores the value in the variant. Its classification in the target version determines whether loading applies it to the model. [Check the active value →](migration.qmd#importprotokoll)
+
+## Operation and troubleshooting {#hilfe}
+
+[Missing ribbon](faq.qmd#start) · [Results unchanged](faq.qmd#start) · [Save and close the workbook](excel-overview.qmd#schliessen) · [All frequently asked questions](faq.qmd)

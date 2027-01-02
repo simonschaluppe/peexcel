@@ -1,25 +1,32 @@
 ---
-title: "Typologien-Explorer"
+pagetitle: "Gebäudevergleich"
 toc: false
+sidebar: false
 page-layout: full
+body-classes: portal dach gebvergleich
 ---
 
-Vergleiche **5.400 vorberechnete Gebäudetypologien** nach Geometrie, Hülle, PV-Anteil, Flexibilität und Heizsystem. Der Explorer unterstützt die erste Orientierung und den Vergleich vorhandener Szenarien. Er berechnet kein eigenes Projekt und ersetzt nicht den programmbezogenen PEQ-Quick-Check zur Deklaration.
+::: {.aufgabe}
+[43.200 Varianten · Wien und Innsbruck]{.rubrik}
 
-1. Passende Typologien filtern.
-2. Szenarien auswählen und Energie- und THG-Bilanzen vergleichen.
-3. Unter **Bestand untersuchen** die Verteilung der Ergebnisse im ausgewählten Gebäudebestand betrachten.
+# Gebäudevergleich {.unlisted .unanchored}
 
-BGF, Grundstücksfläche und Sanierungsanteil passen die Kontextbewertung an. Ursprüngliche Energieflüsse und THG-Ergebnisse bleiben erhalten; originale und angepasste Bewertung werden getrennt gezeigt.
+Wähle ein Gebäude und vergleiche **Heizsysteme, Dach-PV oder Maßnahmenpakete**. A ist die Ausgangslage. Mit dem Stift änderst du B, C und D.
+:::
 
-[Explorer in voller Breite öffnen](assets/assessment-explained/index.html){.btn .btn-primary target="_blank"}
+```{=html}
+<link rel="stylesheet" href="gebaeude/vergleich.css">
+<div id="pexl-haus" role="region" aria-label="Gebäudevergleich">Gebäudedaten werden geladen. Für den Vergleich ist JavaScript erforderlich.</div>
+<script defer src="assets/plotly.min.js"></script>
+<script type="module" src="gebaeude/vergleich.js"></script>
+```
 
-<iframe src="assets/assessment-explained/index.html"
-        title="Bewertungssystem und Projekt-Varianten-Explorer"
-        style="width:100%;height:1400px;border:0;"
-        loading="lazy"></iframe>
+::: {.weiter}
+## Mit dem eigenen Projekt weiterarbeiten {.unanchored}
 
+Der Vergleich verwendet **43.200 vorberechnete Varianten** aus dem Gebäudekatalog V7 (PEXL 1.13.1_dev). Wetter, Speichermasse und Betriebsweise findest du unter *Weitere Annahmen*. Die [Bilanzregeln](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html) erläutern die Systemgrenzen.
 
-## Daten und weiterführende Auswertung
+Für die eigene Berechnung [PEXL herunterladen](download.qmd) oder das [Wiener Wohnhaus in Excel laden](examples.qmd#varianten). Der fünfgeschossige Wohnblock im Katalog hat 2.479,2 m² NGF. Das separate Excel-Beispiel mit 2.479,5 m² NGF verwendet Stable 1.14.2.
 
-[Zugrunde liegendes Notebook lesen](tutorials/building_sector_results.html) · [Notebook-Download](downloads/howto_building_sector_results.ipynb) · [Python](tutorial_bewertung.ipynb)
+Für die Bestandsanalyse stehen weiterhin der [Typologien-Explorer mit 5.400 Fällen](assets/assessment-explained/index.html), das [zugehörige Notebook](tutorials/building_sector_results.html) und der [Notebook-Download](downloads/howto_building_sector_results.ipynb) zur Verfügung. [Auswertung mit Python](python.qmd)
+:::

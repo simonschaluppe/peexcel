@@ -1,13 +1,50 @@
 ---
-title: "Heizung, Kühlung, Warmwasser und Lüftung"
+title: "Haustechnik"
+body-classes: fachseite
+toc-depth: 2
 ---
 
+::: {.intro}
+Modelliere **Heizung**, **Kühlung**, **Warmwasser** und **Lüftung** in den jeweiligen Fachblättern. Prüfe bei einem Erzeugerwechsel, welche Anwendungen der neue Erzeuger versorgen soll.
+:::
 
-::: {.excel-operation}
-**Wo findest du die Funktionen?** Verwende die Blätter [🔥H]{.excel-menu .darkred} **Heizung**, [❄K]{.excel-menu .darkred} **Kühlung**, [💧WW]{.excel-menu .darkred} **Warmwasser** und [💨L]{.excel-menu .darkred} **Lüftung**. Über die Schnellauswahl im Menüband **klimaaktiv PEQ** oder im jeweiligen Blatt kannst du mit einer typischen Konfiguration beginnen und sie anschließend anpassen.
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#heizungswechsel .praxisbeispiel}
+
+**Warum braucht das Haus mit Wärmepumpe noch Erdgas?**
+
+Von B (Erdgas) zu W (Wärmepumpe) wechselt nur der Erzeuger für die Raumheizung. Der Heizwärmebedarf bleibt bei 407,75 MWh/a. Der Gasbezug sinkt von 515,49 auf 39,78 MWh/a. Dieser Rest entfällt auf die [Warmwasserbereitung](#warmwasser).
+
+:::: {.panel-tabset}
+
+### Bestandshülle · B und W
+
+Im Bestand steigt der jährliche Netzbezug mit der Wärmepumpe um 135,85 MWh. Die PV-Anlage bleibt bei 70 kWp Ost-West.
+
+[**37,50 MWh** Netz mit Gas]{.messwert} [**173,34 MWh** Netz mit WP]{.messwert}
+
+### Sanierte Hülle · H und HW
+
+Mit der verbesserten Hülle benötigt die Wärmepumpe bei gleicher Jahresarbeitszahl weniger Antriebsstrom. Der jährliche Netzbezug steigt gegenüber H um 31,96 MWh.
+
+[**31,97 MWh** Netz mit Gas]{.messwert} [**63,93 MWh** Netz mit WP]{.messwert}
+
+::::
+
+::: {.bildquelle}
+Differenzen aus ungerundeten Jahreswerten. PEXL 1.14.2 · [Varianten laden](examples.qmd#varianten) · [Stundenvergleich am 22. März](examples.qmd#wohnhaus-wien)
 :::
 
 ## Heizung {#heizung}
+
+::: {.excel-operation}
+**Wo im PEXL?** Lade B oder H. Wähle im Blatt [🔥H Heizung]{.excel-menu} das [Preset Wärmepumpe (Luft-Wasser)](presets.qmd#heizsystem-pruefen). Belasse die Einstellungen in [💧WW Warmwasser]{.excel-menu} für diesen Vergleich unverändert.
+:::
+
+![HW · Heizsystem 1 mit 150 W/m², Jahresarbeitszahl 3,0, 5 % Verteilverlusten und 2 % Hilfsstromanteil.](illustrations/model/wien-erzeuger.png){.lightbox .manual-figure fig-alt="HW · Heizsystem 1 mit 150 W/m², Jahresarbeitszahl 3,0, 5 % Verteilverlusten und 2 % Hilfsstromanteil."}
+
+Prüfe in W und HW die maximale Heizleistung von System 2. Bei 0 W/m² liefert es keine Raumwärme. Vergleiche nach dem Rechnen die Energieträger in der [Endenergiebilanz](results.qmd#endenergiebilanz).
+
+### Reihenfolge und Wärmeabgabe
 
 Die Deckung des Heizbedarfs folgt der festen Reihenfolge **System 1 → 2 → 3 → 4**. System 1 und 3 sind elektrisch, System 2 und 4 thermisch mit auswählbarem Energieträger. Jedes System trägt innerhalb seiner Leistungsgrenze zur Deckung bei; der verbleibende Bedarf wird an das nächste System weitergegeben. Zusätzlich begrenzt das raumseitige Abgabesystem die insgesamt mögliche Wärmeabgabe.
 
@@ -54,6 +91,10 @@ Nach der Berechnung wertest du die Wärmebilanz der aktiv gekühlten Zone und de
 {{< include assets/preset-help-hvac-kuehlung.qmd >}}
 
 ## Warmwasser {#warmwasser}
+
+Im Blatt [💧WW Warmwasser]{.excel-menu} steht links der Wärmebedarf je m² NGF. Rechts siehst du denselben Bedarf je m² BGF. Prüfe bei der [Auswahl eines Presets](presets.qmd#oib-warmwasser) die Bezugsfläche.
+
+![HW · Für Wohnen zeigt Excel 12,78 kWh/(m² NGF a) und 10,22 kWh/(m² BGF a).](illustrations/model/wien-warmwasser.png){.lightbox .manual-figure fig-alt="HW · Für Wohnen zeigt Excel 12,78 kWh/(m² NGF a) und 10,22 kWh/(m² BGF a)."}
 
 Zwei Warmwassersysteme können über nutzungsbezogene Anteile zugeordnet werden. Beispielsweise kann **eine Wärmepumpe die Wohnungen versorgen, während Durchlauferhitzer den Warmwasserbedarf der Büros decken**. Ordne dazu den Nutzungen die entsprechenden Systemanteile zu und prüfe die zugehörigen Erzeugerparameter.
 

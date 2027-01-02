@@ -54,17 +54,19 @@ Anschließend fragt das Tool: **Sollen die importierten Varianten jetzt simulier
 
 ## 4. Das übertragene Projekt prüfen und neu berechnen
 
-Lade nach dem Import eine übertragene Variante und kontrolliere ihre Eingaben. Achte besonders auf neue oder geänderte Parameter. Wenn du eigene Wetter- oder PV-Profile verwendest, prüfe auch, ob diese im neuen Tool verfügbar und richtig zugeordnet sind. So stellst du sicher, dass die nächste Berechnung auf dem beabsichtigten Projektstand aufbaut.
+[Lade eine importierte Variante](variants.qmd#load-variant) und kontrolliere die [aktiven Eingaben](#importprotokoll). Prüfe bei eigenen Wetter- und PV-Profilen auch die Verfügbarkeit und Zuordnung.
 
 ### Das Importprotokoll prüfen {#importprotokoll}
 
-Öffne nach dem Import das Blatt [LOG]{.excel-menu} und suche nach den Einträgen zur betreffenden Variante. Falls der Reiter ausgeblendet ist, klicke mit der rechten Maustaste auf einen sichtbaren Blattreiter und wähle **Einblenden → LOG**. Die Meldung in der Ergebnisspalte zeigt, was mit dem jeweiligen Wert passiert ist. Nutze diese Information, um die importierten Eingaben in der neuen Arbeitsmappe gezielt zu prüfen.
+Öffne nach dem Import das Blatt [LOG]{.excel-menu}. Falls der Reiter ausgeblendet ist, klicke mit der rechten Maustaste auf einen sichtbaren Blattreiter und wähle **Einblenden → LOG**. Suche nach dem Variablennamen in Spalte D und lies die Meldung in Spalte E.
 
-[![Ausschnitt aus dem Importprotokoll mit den Spalten für Variable und Meldung. Drei markierte Zeilen zeigen einen trotz Abweichung importierten Wert (bei "ka-Abweichungen" unbedenklich), einen übernommenen Fehlerwert und eine in der Quelldatei fehlende Variable.](illustrations/migration/import-protokoll.png){.manual-figure fig-alt="Ausschnitt aus dem Importprotokoll mit den Spalten für Variable und Meldung. Drei markierte Zeilen zeigen einen trotz Abweichung importierten Wert, einen übernommenen Fehlerwert und eine in der Quelldatei fehlende Variable."}](illustrations/migration/import-protokoll.png)
+[![Drei Meldungen im Importprotokoll.](illustrations/migration/import-protokoll.png){.manual-figure fig-alt="Markiert sind die ka-Abweichung für GWP_storage_name von 2 auf 6, ein übernommener Fehlerwert und eine fehlende Variable."}](illustrations/migration/import-protokoll.png)
 
-1. **Wert trotz Abweichung importiert.** Prüfe die betroffene Eingabe, besonders bei Flächen, Konstruktionstypen und GWP-Parametern. (bei "ka-Abweichung" unbedenklich, das sind nur interne Meta-Daten)
+1. **ka-Abweichung.** Die Zahlen bei `Quelle` und `Ziel` geben an, wie die beiden Toolversionen die Variable einstufen. Beim **Import** übernimmt PEXL den Wert in die Variantenspalte. Beim **Laden** setzt PEXL nur Eingaben mit `ka` = 1 oder 2 in der Zielmappe. Im Bild wechselt `GWP_storage_name` von 2 auf 6. PEXL überspringt diesen Wert beim Laden.
 2. **Fehlerwert übernommen.** Prüfe den Wert in der Quelldatei und korrigiere die betroffene Eingabe in der neuen Arbeitsmappe.
 3. **Variable fehlt in der Quelldatei.** Wenn der Zielwert laut Protokoll leer bleibt, kontrolliere, ob die neue Version für deine Variante an dieser Stelle eine Eingabe benötigt.
+
+**Welcher Wert ist aktiv?** [Lade die importierte Variante](variants.qmd#load-variant) und prüfe das zugehörige Eingabefeld. Für die genaue Kontrolle öffne über **Expertenmodus → Entwicklerblätter** das Blatt [IN]{.excel-menu}. Suche den Namen aus dem Protokoll in `var_name` und lies in derselben Zeile die Spalte `STAGE` ab. Bei `ka` = 1 oder 2 verwendet PEXL für leere oder fehlerhafte Variantenwerte beim Laden den Wert aus `Default`. Lass die Formeln in `STAGE` unverändert.
 
 ### Varianten neu berechnen
 

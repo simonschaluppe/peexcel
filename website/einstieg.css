@@ -1,0 +1,94 @@
+/* Eine Quarto-Navigation, zwei Ebenen. Die Links stehen in _quarto.yml.
+   Logo, Wissensplattform, Download, Sprache und Suche bleiben erreichbar. */
+body.dach .navbar .me-auto .nav-item:not(:has(a:is([href$="assessment-explained.html"],[href$="wissen.html"],[href$="/peq-higrube/"],[href$="/pexl-gis/"]))),
+body:not(.dach) .navbar .me-auto .nav-item:has(a:is([href$="assessment-explained.html"],[href$="/peq-higrube/"],[href$="/pexl-gis/"])) {display:none}
+.navbar a[href$="/wissen.html"] .menu-text {font-weight:730}
+.navbar a[href$="/download.html"] .menu-text {font-weight:750}
+@media(min-width:992px) and (max-width:1260px) {
+  body:not(.dach) .navbar .nav-link {font-size:.79rem;padding-inline:.29rem!important}
+  body:not(.dach) .navbar .navbar-brand-container {margin-right:.4rem!important}
+  body:not(.dach) .navbar .navbar-logo {width:32px}
+}
+@media(min-width:992px) and (max-width:1110px) {
+  body:not(.dach) .navbar .navbar-brand img,body:not(.dach) .navbar a[href$="/examples.html"] i {display:none}
+  body:not(.dach) .navbar .nav-link {font-size:.76rem;padding-inline:.24rem!important}
+}
+.portal main.content {width:min(100%,1220px);margin:0 auto;padding:0 1.25rem 2rem;min-width:0}
+.portal .translation-note {display:none}
+.portal main h1,.portal main h2 {text-wrap:balance;letter-spacing:-.043em;font-weight:750;line-height:1.07;padding:0;border:none}
+.portal main h1 {font-size:clamp(2.4rem,4.7vw,4.45rem);margin:.55rem 0 1.1rem}
+.portal main h2 {font-size:clamp(1.55rem,2.4vw,2.13rem);margin:.58rem 0 1rem}
+.portal main p {margin-bottom:0;line-height:1.53}
+.portal .rubrik {display:block;text-transform:uppercase;letter-spacing:.105em;font-size:.74rem;line-height:1.4;color:#11634e;font-weight:750}
+.portal .auftakt,.portal .beispielblick,.portal .vertiefung {display:grid;align-items:center;gap:clamp(1.7rem,4vw,4rem);grid-template-columns:1fr 1fr}
+.portal .auftakt {padding:clamp(2rem,4vw,4rem) 0}
+.portal .botschaft {font-size:1.1rem}
+.portal .botschaft>.rubrik,.portal .botschaft .rubrik {display:flex;align-items:center;gap:.65rem}
+.portal .botschaft .rubrik::before {content:"";width:2.3rem;height:.3rem;background:var(--kn-peq)}
+.portal .quartier img,.portal .kurve img {width:100%;height:auto}
+.portal .quartier :is(figure,.quarto-figure),.portal .kurve :is(figure,.quarto-figure) {margin:0}
+.portal :is(.quartier,.kurve) figcaption {display:none}
+.portal .aktion {margin:1.45rem 0 .45rem}
+.portal .btn-primary,.wissenssuche .btn-primary {color:white!important;background:#00664c;border:0;border-radius:5px;font-weight:670;padding:.82rem 1.35rem}
+.portal .btn-primary:is(:hover,:focus-visible),.wissenssuche .btn-primary:is(:hover,:focus-visible) {background:var(--tinte)}
+.portal .erlaeuterung {color:var(--sekundaer);font-size:.86rem;line-height:1.45;display:block;max-width:49ch}
+.portal .wege {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.1vw,2rem)}
+.portal .weg {border-top:5px solid var(--kante,var(--pv));padding:1.2rem 0 .75rem;position:relative}
+.portal .weg .rubrik {color:var(--sekundaer);font-size:.69rem}
+.portal .weg h2 {margin:.45rem 0 .65rem;font-size:clamp(1.26rem,2vw,1.58rem);letter-spacing:-.032em}
+.portal main .weg h2 a:not(.btn) {color:var(--tinte);font-weight:680;text-decoration:none}
+.portal main .weg h2 a:is(:hover,:focus-visible) {text-decoration:underline;color:#00664c}
+.portal .weg h2 a::after {content:" ↗";font-weight:500;color:#00664c}
+.portal .weg h2 a:is([href$="html"],[href*=".html#"])::after {content:" →"}
+.portal .weg>p,.portal .weg section p {font-size:.96rem;color:#354d5b}
+.portal .weg p+p {margin-top:.7rem;font-weight:600}
+.portal .methodik {--kante:var(--kn-peq)}
+.portal .karte,.portal .fall {--kante:var(--peq-m)}
+.portal .vertiefung,.portal .beispielblick {margin:2.4rem 0 1.75rem;padding:2.1rem 0;border-top:1px solid var(--linie);grid-template-columns:.83fr 1.17fr}
+.portal .rahmen p+p {margin-top:.95rem;font-weight:600}
+.portal .fragen p+p {margin-top:1rem}
+.portal main .fragen a:not(.btn) {display:block;line-height:1.46;text-decoration:none;color:var(--tinte);font-size:.96rem;border-left:4px solid var(--pv);padding-left:.95rem}
+.portal main .fragen a.flex {border-color:var(--flex)}
+.portal main .fragen a.bau {border-color:var(--kn-peq)}
+.portal main .fragen a.mobil {border-color:var(--mobil)}
+.portal main .fragen strong {display:block;color:#00664c}
+.portal main .fragen a:is(:hover,:focus-visible) strong {text-decoration:underline}
+.portal .wegweiser {padding:clamp(2rem,3.8vw,3rem) 0 2.45rem}
+.portal .wegweiser h1 {font-size:clamp(2rem,4.25vw,3.55rem)}
+.wissenssuche {display:flex;align-items:stretch;max-width:42rem;gap:.5rem}
+.wissenssuche input[type=search] {min-width:0;flex:1;background:white;color:var(--tinte);font:inherit;border:1px solid #8299a5;border-radius:5px;padding:.64rem .84rem}
+.wissenssuche input:focus {outline:3px solid var(--kn-peq);outline-offset:1px}
+.wissenssuche .btn-primary {padding:.6rem 1.1rem}
+.referenz .register {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-bottom:.9rem}
+.referenz .register p {margin:0}
+.referenz .register a {display:block;border:1px solid var(--linie);border-radius:4px;height:100%;padding:.69rem .88rem;font-size:.95rem;text-decoration:none}
+.referenz .register a:is(:hover,:focus-visible) {border-color:#00664c;text-decoration:underline}
+.referenz .register strong {display:block;color:var(--tinte);font-size:1.08rem}
+.referenz main.content {container-type:inline-size}
+@container(max-width:520px){.referenz .register{grid-template-columns:1fr}}
+@media(max-width:850px) {
+  .portal .auftakt,.portal .beispielblick,.portal .vertiefung {grid-template-columns:1fr;gap:1.2rem}
+  .portal .quartier {width:min(88%,410px);margin:auto}
+  .portal .wege {grid-template-columns:1fr;gap:1.15rem}
+  .portal .weg {padding:.9rem 0 .2rem}
+  .portal main.content {max-width:645px;padding-inline:.55rem}
+  .portal .botschaft {font-size:1rem}
+  .portal .vertiefung,.portal .beispielblick {margin-top:1.6rem;padding:1.65rem 0 0}
+}
+@media(max-width:500px){
+  .portal .wegweiser h1 {font-size:clamp(1.44rem,8vw,2rem)}
+  .portal main h1 {font-size:clamp(1.94rem,9vw,2.45rem)}
+  .portal .auftakt,.portal .wegweiser {padding:1.55rem 0}
+  .portal .quartier {width:min(81%,278px)}
+  .wissenssuche input[type=search] {padding:.51rem .58rem}
+  .wissenssuche .btn-primary {padding:.57rem .8rem}
+}
+
+.referenz .wissenssuche {margin:1rem 0 1.8rem}
+.nav-footer .nav-footer-right {min-width:0;max-width:100%}
+.nav-footer .footer-items {display:flex;flex-wrap:wrap;justify-content:center;row-gap:.2rem}
+@media(max-width:600px){
+  .nav-footer .nav-footer-right {width:100%;margin-inline:auto}
+  .nav-footer .footer-items {flex-direction:column;align-items:center}
+  .portal .btn-primary {padding:.78rem .93rem}
+}

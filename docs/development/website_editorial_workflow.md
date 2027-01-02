@@ -88,3 +88,11 @@ gedacht ist, z. B. „Wenn dein Quartier …, beginne mit …“, und in den zen
 versionsbezogenen Katalog unter „Nachschlagen“ verlinken. Dies ist eine Anforderung
 an die geplante Preset-Erweiterung, noch keine Bestätigung bereits implementierter
 Kataloge oder fachlicher Eignung einzelner Standardfälle.
+
+## Gebäudevergleich im Portal
+
+Beide Sprachfassungen von `assessment-explained.qmd` verwenden dieselbe Anwendung in `website/gebaeude/`. Texte für Einstieg und weiterführende Links stehen in Quarto, Feldbeschriftungen in `oberflaeche.js` und die variablen Hinweise in `vergleich.js`. Die Legenden und ihre Farbschlüssel stehen in `berichte.js`, die Farbwerte in `website/farben.css`. Der reguläre Quarto-Vorlauf stellt Plotly aus der Python-Installation lokal bereit. Die ältere Bestandsanalyse läuft weiter unter `assets/assessment-explained/`.
+
+`v7.json` enthält den numerischen Auszug aus dem Gebäudesektormodell, `scenarios_v7.parquet`, PEXL 1.13.1_dev. Bei einem Katalogwechsel die sieben Dimensionen in der Reihenfolge von `dims` prüfen. Je Kombination gibt es genau eine Zeile. Die Reihenfolge entspricht dem kartesischen Produkt mit der Speichermasse als schnellster Achse. Die Spalten in `keys` sind mit `scales` skalierte vorzeichenbehaftete 32-Bit-Werte, je Spalte vom niederwertigsten zum höchstwertigen Byte gruppiert und gemeinsam gzip- und Base64-kodiert. Prüfen mit `python -m pytest -q tests/test_website.py -k building_comparison`.
+
+Die Summen und die Zuordnung zur Quelle vor einer Aktualisierung getrennt kontrollieren. `heat`, `strom` und `pv` entsprechen `QH`, `EUI_el_total` und `PV_total`. `end` summiert Strom, Fernwärme, Gas, Biomasse und sonstige Energieträger. Die negative Dichtekorrektur steht im Bedarfsstapel als Betrag. Die PEQ-Differenz bleibt `PEI_balance` aus V7. Der Schlüssel `gis` enthält den separat korrigierten Projektwert für den Vergleich mit PEXL GIS. Die Korrektur betrifft in diesem Datenstand nur erneuerbare Fernwärme. Bei einem Wechsel der Zielerreichung zeigt das Portal den Prüfhinweis. Die CSV dient der Auswertung und enthält keine PEXL-Projektdatei.

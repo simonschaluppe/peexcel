@@ -1,29 +1,73 @@
 ---
-title: "Quartiere mit Zukunft gestalten"
+pagetitle: "Energie und Klimabilanz von Gebäuden und Quartieren"
+description: "Gebäudebetrieb, Flexibilität, graue Energie und Mobilität gemeinsam bewerten. Varianten vergleichen und Projekte nach dem klimaaktiv Plus-Energie-Standard bilanzieren."
 toc: false
-title-block-style: none
 sidebar: false
 page-layout: full
+body-classes: portal dach
 ---
 
-<div class="hero"><div><div class="eyebrow">PEXL · Plus-Energie-Quartiere</div><h1>Ein Jahr simulieren. Varianten verstehen.</h1><p class="lead">Gebäude, PV, Speicher und Mobilität in 8.760 Stunden verknüpfen. Energieflüsse, Flexibilität und Klimawirkung gemeinsam bewerten.</p><div class="actions"><a href="excel-overview.html">Mit Excel starten</a><a class="secondary" href="results.html">Ergebnisse verstehen</a></div></div><img src="illustrations/branding/logo.png" alt="PEXL – Plus-Energie-Quartiere"></div>
+::::: {.auftakt}
+:::: {.botschaft}
+[Klimaneutralität 2040 · FH Technikum Wien]{.rubrik}
 
-## Was du untersuchen kannst
+# Wie wird ein Quartier klimaneutral? {.unlisted .unanchored}
 
-<div class="feature-grid">
-<div class="feature"><span class="icon" aria-hidden="true">📊</span><h3>Varianten vergleichen</h3><p>Einzelmaßnahmen und Maßnahmenpakete mit denselben Bilanzgrenzen bewerten. <a href="comparison.html">Zum Variantenvergleich →</a></p></div>
-<div class="feature"><span class="icon" aria-hidden="true">🔋</span><h3>Flexibilität nutzen</h3><p>Gebäudemasse, Warmwasser, Batterie und EVs im Stundenverlauf untersuchen. <a href="flexibility.html">Flexibilität analysieren →</a></p></div>
-<div class="feature"><span class="icon" aria-hidden="true">🚗</span><h3>Mobilität einbeziehen</h3><p>Anwesenheit, Laden und Fahrbedarf nach Nutzung und Jahreszeit verstehen. <a href="mobility-analysis.html">Mobilitätsverhalten analysieren →</a></p></div>
-</div>
+PEXL simuliert den Energiebedarf und die lokale Erzeugung für jede Stunde des Jahres. So lassen sich **flexibler Betrieb, graue Energie und Mobilität** in einer gemeinsamen Energie- und Treibhausgasbilanz bewerten.
 
-[Typologien erkunden](assessment-explained.qmd) · [Jahresbilanzen vergleichen](examples.qmd) · [Stundenprofile untersuchen](examples.qmd#aspern-f7) · [Häufige Fragen](faq.qmd)
+::: {.aktion}
+[Mein Gebäude untersuchen →](assessment-explained.qmd){.btn .btn-primary}
+:::
 
-## Drei Stufen des Plus-Energie-Standards
+[Heizsystem, Gebäudehülle und Photovoltaik vergleichen. 43.200 vorberechnete Varianten für Wien und Innsbruck.]{.erlaeuterung}
+::::
 
-1. **Plus-Energie-Quartier:** Betriebsenergie der Gebäude und quartiersbezogene Versorgung.
-2. **Plus-Energie-Quartier mit Mobilität:** zusätzlich Energiebedarf des motorisierten Individualverkehrs.
-3. **Klimaneutrales Plus-Energie-Quartier:** zusätzlich Lebenszyklus-Treibhausgasemissionen, insbesondere graue Emissionen der Gebäude.
+::: {.quartier}
+![](illustrations/branding/quartier.svg){.nolightbox fig-alt="Quartier mit Photovoltaik, Wohngebäuden, Stromnetz und öffentlichem Verkehr."}
+:::
+:::::
 
-![Die drei Bewertungsstufen im Überblick](illustrations/standard/peq-stufen.png){.full-figure}
+::::: {.wege}
+::: {.weg .praxis}
+[Werkzeug und Beispiele]{.rubrik}
 
-[Standard und Hintergrund](research.qmd) · [Was zählt für die Deklaration?](declaration.qmd)
+## [Wissensplattform](wissen.qmd) {.unanchored}
+
+Ein Projekt in Excel aufbauen, Varianten simulieren und die Ergebnisse prüfen.
+:::
+::: {.weg .methodik}
+[Wissenschaftliche Grundlagen]{.rubrik}
+
+## [Hintergrundbericht](https://simonschaluppe.github.io/peq-higrube/) {.unanchored}
+
+Bilanzgrenzen, Rechenverfahren und die Herleitung der Zielwerte nachvollziehen.
+:::
+::: {.weg .karte}
+[Gebäude im Bestand]{.rubrik}
+
+## [PEXL GIS](https://simonschaluppe.github.io/pexl-gis/) {.unanchored}
+
+Gebäude auf der Karte auswählen und Sanierungsvarianten im Quartier vergleichen.
+:::
+:::::
+
+::::: {.vertiefung}
+::: {.rahmen}
+[klimaaktiv Plus-Energie-Quartiere]{.rubrik}
+
+## Was zählt zur Bilanz? {.unanchored}
+
+Für Planung, Forschung und Lehre verbindet PEXL die stündliche Gebäudesimulation mit der Ökobilanz. Die gewählte [Bewertungsstufe](declaration.qmd) legt fest, welche Beiträge in den Nachweis eingehen.
+
+[Zur Forschung an der FH Technikum Wien →](research.qmd)
+:::
+::: {.fragen}
+[**Betrieb** Wann deckt die Photovoltaik den Strombedarf im Quartier?](excel-dashboard.qmd#strom-deckung){.betrieb}
+
+[**Flexibilität** Wie verändert das Vorheizen mit PV-Strom den Netzbezug?](flexibility.qmd){.flex}
+
+[**Errichtung** Wie wirken sich Baustoffe und Sanierungsmaßnahmen auf die grauen Emissionen aus?](climate.qmd){.bau}
+
+[**Mobilität** Wie verändern Fahrleistung und Verkehrsmittelwahl die Bilanz?](mobility.qmd){.mobil}
+:::
+:::::

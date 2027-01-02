@@ -2,7 +2,7 @@
 title: "Simulation variables and parameters"
 ---
 
-The **version selector applies jointly to IN, OUT, SIM and presets**. Choose your PEXL tool version. Search and domain filters work independently within each section.
+Select your PEXL workbook version under [Catalogues and presets](#kataloge). The **version selector applies to IN, OUT, SIM and presets**. Search and domain filters work independently within each section.
 
 [IN: Inputs](#parameterkatalog) · [OUT: Results](#kennzahlenkatalog) · [SIM: Time series](#simulationsvariablen) · [Preset finder](#presetkatalog)
 
@@ -32,7 +32,9 @@ Variable names in the SIM catalogue are the **column names of the Excel table `S
 
 ## Catalogues and presets {#kataloge}
 
-Presets set several inputs together. The catalogue opens with the current PEXL version. Select the version of your verification tool to look up its stored values. The [guide](presets.qmd) explains selection in the tool.
+For the [released workbook](download.qmd), select the entry marked **Stable**. The catalogue opens with the current development schema (`_dev`). If you use an older workbook, select its exact version number.
+
+Presets set several inputs together. The [guide](presets.qmd) explains how to select them in the workbook.
 
 **Reading the tables:** Open an input group, then a preset's values. Blank cells mean **do not set**; existing inputs remain. An explicit zero is applied. Numbers show stored values: a share of `0.3` means 30%, and an efficiency of `4.5` means 450%.
 

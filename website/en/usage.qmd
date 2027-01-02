@@ -1,31 +1,51 @@
 ---
-title: "Use parameters"
+title: "Building use"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-
-::: {.excel-operation}
-**Where in PEXL?** Sheet [👤]{.excel-menu .darkred} (**Nutzungsparameter**).
+::: {.intro}
+Set annual electricity demand and coincidence factors for internal gains by use on **Nutzungsparameter**. PEXL takes the corresponding areas from **Quartier**.
 :::
 
-For each use, set electricity demand for equipment and lighting and the resulting internal heat gains.
+## Worked example [Vienna · 5 storeys]{.fallname} {#nutzerstrom .praxisbeispiel}
+
+**What accounts for 50.90 MWh of annual user electricity?**
+
+HW uses 20.529 kWh of user electricity per m² of net floor area per year for housing. Across [2,479.5 m²](model.qmd#bezugsflaechen) this gives about 50.90 MWh/year. Communal services add 1.752 kWh per m² per year, or 4.34 MWh/year.
+
+PEXL scales the hourly profile to the annual input. To study how demand coincides with PV generation at constant annual consumption, change the distribution in the profile and check the annual sum again.
+
+::: {.bildquelle}
+PEXL 1.14.2 · [Load variants](examples.qmd#varianten) · [Profile scaling](simulation-variables.html?version=1_14_2#in-Plugloads_scale_residential)
+:::
+
+## Electricity demand by use {#im-excel-tool}
 
 ::: {.excel-operation}
-**Where in PEXL?**
-
-| Input area | Editing and checking |
-|---|---|
-| User electricity | Check annual consumption or scaling by use; distinguish temporal profile from annual quantity |
-| Internal loads and heat gains | Check heating and cooling assumptions and their effect on heating/cooling demand |
-| Common-area electricity | Check assumptions for shared consumers |
-| Lighting and daylight control | Check use, scaling and control assumptions; avoid double counting with user electricity |
-
-Recalculate and compare user electricity and internal gains on the [results sheet](results.qmd). Set the underlying floor areas on [🏙]{.excel-menu .darkred} **Quartier**.
+**Where in PEXL?** Open [👤 Nutzungsparameter]{.excel-menu}. In the *Wohnen* row enter separate annual values for user electricity (*Nutzerstrom*) and communal services (*Allgemeinstrom*). Open **ZR** to check the hourly user profile.
 :::
+
+![HW · Annual values on Nutzungsparameter, displayed to two decimal places.](../illustrations/model/wien-nutzung.png){.lightbox .manual-figure fig-alt="HW · Annual values on Nutzungsparameter, displayed to two decimal places."}
+
+If measured demand includes communal services or lighting, allocate each contribution only once. After recalculation, check the [final-energy balance](results.qmd#endenergiebilanz) and the [hourly electricity supply](excel-dashboard.qmd#electricity-supply).
+
+## Internal gains and solar protection
+
+Under *Interne Lasten und Innere Wärmen*, set winter and summer coincidence factors separately. HW uses 100% for both in the residential row. After changing them, compare internal gains and heating and cooling demand in the [heat balance](results.qmd#waermebilanz).
+
+![HW · Coincidence factors and calculated internal gains by season.](../illustrations/model/wien-gleichzeitig.png){.lightbox .manual-figure fig-alt="HW · Coincidence factors and calculated internal gains by season."}
+
+The [300 lx residential input](simulation-variables.html?version=1_14_2#in-illuminance_min_residential) is on **Bauphysik → Mobiler Sonnenschutz**, under *Maximale Beleuchtungsstärke für mobilen Sonnenschutz*. Enter [domestic hot water demand](hvac.qmd#warmwasser) on **WW**.
+
+![HW · Illuminance and solar transmittance for movable shading.](../illustrations/model/wien-lux.png){.lightbox .manual-figure fig-alt="HW · Illuminance and solar transmittance for movable shading."}
 
 ::: {.declaration-note}
-**Declaration:** User electricity and internal heat gains may be varied for modelling studies. Verification requires the designated declaration values. [AUDIT](declaration.qmd#qualitaetssicherung) helps identify deviations.
+**Declaration**
+
+These inputs come from the example project. Check them against the declaration values for your version and review discrepancies in [AUDIT](declaration.qmd#qualitaetssicherung).
 :::
 
-Technical context: [Training, slides 11, 30 and 35](../downloads/schulung.pdf#page=35). Field reference: manual pp. 72–73 (German).
+[Training, slides 11, 30 and 35](../downloads/schulung.pdf#page=35) · [Manual, pp. 72–73](../downloads/handbuch.pdf) (German)
 
 {{< include _includes/preset-help-usage.qmd >}}

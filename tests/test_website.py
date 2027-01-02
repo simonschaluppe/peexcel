@@ -108,3 +108,49 @@ def test_canonical_illustrations_copy_and_in_place_build(tmp_path):
     for relative, content in before.items():
         assert (source / relative).read_bytes() == content
         assert (tmp_path / "illustrations" / relative).read_bytes() == content
+
+def test_building_comparison_catalogue_and_balances():
+    """Check all variants and the report palette without opening a browser."""
+    import base64
+    import gzip
+    import json
+    import math
+    import re
+
+    import numpy as np
+
+    web = ROOT / "website"
+    files = web / "gebaeude"
+    data = json.loads((files / "v7.json").read_text(encoding="utf-8"))
+    count = math.prod(len(dim) for dim in data["dims"])
+    assert count == 43_200
+    assert len(data["area"]) == len(data["dims"][0])
+    keys = data["keys"]
+    assert len(set(keys)) == len(keys) == len(data["scales"])
+    raw = gzip.decompress(base64.b64decode(data["data"], validate=True))
+    planes = np.frombuffer(raw, dtype=np.uint8).reshape(len(keys), 4, count)
+    integers = planes.transpose(0, 2, 1).copy().view("<i4")[:, :, 0]
+    fields = dict(zip(keys, integers / np.asarray(data["scales"])[:, None]))
+    reports = (files / "berichte.js").read_text(encoding="utf-8")
+    series = json.loads(reports.split("export const reports = ")[1].strip().rstrip(";"))
+    colours = (web / "farben.css").read_text(encoding="utf-8")
+    assert len(series) == 4
+    for report in series:
+        for key, _, token, de, en in report:
+            assert key in fields or key in {"QH", "GWP_lc_OE_total"}
+            assert re.search(r"--" + re.escape(token) + r"\s*:", colours)
+            assert de and en
+    # The report stores negative density adjustments on the demand side.
+    balance = sum(fields[key] * (1 if role == "Deckung" else -1)
+                  for key, role, *_ in series[0])
+    np.testing.assert_allclose(balance, fields["PEI_balance"], atol=0.005, rtol=0)
+    # Corrections to the GIS project value only affect renewable district heat.
+    heating = data["dims"][2]
+    grid = fields["gis"] - fields["PEI_saldo_target"] - fields["PEI_balance"]
+    grid = grid.reshape(tuple(map(len, data["dims"])))
+    unchanged = np.delete(grid, heating.index("FW_erneu"), axis=2)
+    np.testing.assert_allclose(unchanged, 0, atol=0.001)
+    for lang in ("", "en"):
+        source = (web / lang / "assessment-explained.qmd").read_text(encoding="utf-8")
+        assert "gebaeude/vergleich.js" in source and "assets/plotly.min.js" in source
+        assert "assets/assessment-explained/index.html" in source

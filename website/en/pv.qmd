@@ -1,52 +1,190 @@
 ---
-title: "PV inputs"
+title: "Photovoltaics"
+body-classes: fachseite thema-pv
+toc-depth: 2
 ---
 
-For an initial estimate, use roof-area scaling. If you have simulated the PV system, use its [hourly generation profile](#profilimport).
-
-::: {.excel-operation}
-**Where in PEXL?** Select and size the system on [🌞 PV]{.excel-menu .darkred} (**Photovoltaik**). Enter hourly profiles on **PV-Import**. Quick selection is also available on the **klimaaktiv PEQ** ribbon.
+::: {.intro}
+Select a [standard profile](#dachflaechen-skalierung) in the **PV** sheet and size the system using the roof area. If you have an hourly yield series for the project, use [detailed mode](#profilimport).
 :::
 
-{{< include _includes/preset-help-pv.qmd >}}
+## Worked example [Vienna · 5 storeys]{.fallname} {#dachbelegung .praxisbeispiel}
 
-## Simplified inputs: roof-area scaling {#dachflaechen-skalierung}
+**Which roof layout saves more grid electricity?**
 
-Set [PV Modus]{.excel-field} to **Vereinfacht** (simplified). Select a suitable generation profile, for example an east–west system. Available roof area and the proportion used for PV determine sizing. Check the resulting PV area, total capacity and yield.
+We assume wider row spacing for south (30°) than for east–west (15°) to limit shading between rows.
 
-![Sizing PV: 1 mode, 2 profile and sizing, 3 available presets.](../illustrations/pv/skalierung.svg){#fig-pv-skalierung fig-alt="PV sheet with highlighted simulation mode, profile selection with areas and capacity, and preset list."}
+22 March · same roof · identical demand
 
-1. **Select the mode:** PV simulation and mode determine how generation is represented.
-2. **Check sizing:** The profile describes generation timing. The roof-area share scales the system; the fields below show area, capacity and yield. Current inputs are decisive. After manual changes, a previously selected preset name may differ from the actual share, as the screenshot illustrates.
-3. **Get started quickly:** Presets help compare roof-area shares. Start with a preset and adapt the inputs to your project.
+:::: {.panel-tabset}
 
-Recalculate and check on the [results sheet](results.qmd#endenergiebilanz) how much PV electricity is used directly, stored or exported. Higher annual yield alone does not tell you whether additional generation coincides with demand.
+### 70 kWp · East–west
 
-## Detailed inputs: hourly generation profile {#profilimport}
+![The 15° east–west array generates 35.8 kWh from 11:00 to noon. The building imports 6.8 kWh from 17:00 to 18:00.](../illustrations/pv/wien-HW-en.svg){.lightbox fig-alt="The 15° east–west array generates 35.8 kWh from 11:00 to noon. The building imports 6.8 kWh from 17:00 to 18:00."}
 
-If the system has been simulated specifically for the project, import its hourly profile. Document location, orientation, installed capacity and losses already included. **PV-Import** places standard profiles alongside **Import User Profil PV**.
+[**241.6 kWh** PV yield]{.messwert} [**107.0 kWh** Direct PV]{.messwert} [**134.6 kWh** Export]{.messwert} [**135.2 kWh** Grid import]{.messwert}
 
-![Entering profiles: 1 standard profiles, 2 user-profile columns, 3 associated hourly values.](../illustrations/pv/profile.svg){#fig-pv-profile fig-alt="Standard profiles on the left and the highlighted orange user-profile area with names and hourly values on the right."}
+### 50 kWp · South
 
-1. **Existing profiles:** The left-hand group contains profiles for different orientations and system types.
-2. **Name your profiles:** Use the orange columns and assign unambiguous names.
-3. **Enter hourly values:** Paste the annual series of 8,760 hours into the appropriate column. Only the first hours are shown. Check units and timing: mean hourly power in kW is numerically equal to energy in kWh over exactly one hour. Treat normalised and absolute profiles according to their reference capacity.
+![The 30° south-facing array generates 38.5 kWh from 11:00 to noon. The building imports 9.0 kWh from 17:00 to 18:00.](../illustrations/pv/wien-S-en.svg){.lightbox fig-alt="The 30° south-facing array generates 38.5 kWh from 11:00 to noon. The building imports 9.0 kWh from 17:00 to 18:00."}
 
-Select the profile on the PV sheet and check scaling and loss factors. Do not apply losses already included in the external simulation again. Weather and PV series must align in time; resolve missing hours or different calendars before importing.
+[**233.5 kWh** PV yield]{.messwert} [**99.3 kWh** Direct PV]{.messwert} [**134.1 kWh** Export]{.messwert} [**142.8 kWh** Grid import]{.messwert}
 
-Recalculate. Compare annual totals and typical daily profiles in the [Excel dashboard](excel-dashboard.qmd) with the external simulation to check magnitude and timing.
+::::
 
+::: {.bildquelle}
+Hourly values and daily totals for the whole building. [Annual balance](#jahresvergleich) · [Data and time period](#stundenwerte) · [Load HW and S](examples.qmd#varianten)
+:::
 
-## Importing PV profiles from a project file
+From 11:00 to noon the smaller south-facing array generates more electricity than the east–west array (38.5 versus 35.8 kWh). Both cover the full 9.9 kWh of demand. From 17:00 to 18:00 the building imports 6.8 kWh with east–west and 9.0 kWh with south.
 
-When [importing a project file](variants.qmd#import-variants), **PV-Import: Varianten wählen** may appear. Tick the required profiles and confirm with **OK**. The [migration guide](migration.qmd#select-import) shows the dialog and explains its selection controls.
+## Size the system {#dachflaechen-skalierung}
 
-This step transfers previously exported profiles. Entering an externally simulated hourly series on the **PV-Import** sheet is described above under [Detailed input](#profilimport). After importing, check profile selection, scaling and loss factors, then recalculate affected variants.
+::: {.excel-operation}
+**Where in PEXL?** Open [🌞 PV]{.excel-menu} → enable [PV Simulation]{.excel-field} → set [PV Modus]{.excel-field} to [Vereinfacht]{.excel-value}.
+:::
 
-The screenshots come from a supplied development version and show example values. Click to enlarge.[^pv]
+:::: {.bedienfolge}
 
-[Weather data](interfaces.qmd#wetter) · [Storage and flexibility](systems.qmd) · [PV LCA and assessment boundary](climate.qmd)
+::: {.bedienschritt}
 
-[^pv]: Screenshots and explanations by the project team; [PEXL training, slides 9, 15 and 31](../downloads/schulung.pdf#page=31) (German).
+**1. Enable PV**
 
-[See the Aspern F7 hourly example](examples.qmd#aspern-f7) · [Analyse exported profiles with Python](../tutorial_stromprofile.html).
+![PV enabled in simplified mode.](../illustrations/pv/wien-modus.png){.lightbox fig-alt="PV enabled in simplified mode."}
+
+Check *PV Simulation* and set *PV Modus* to **Vereinfacht** for both variants.
+
+:::
+
+::: {.bedienschritt}
+
+**2. Set up 70 kWp facing east and west**
+
+![East–west at 15° with a displayed roof share of 56.5%, 350 m² of modules and 70 kWp.](../illustrations/pv/wien-flaeche.png){.lightbox fig-alt="East–west at 15° with a displayed roof share of 56.5%, 350 m² of modules and 70 kWp."}
+
+Under *Auswahl*, select the Vienna profile **Dach Ost-West 15°**. At 5 m²/kWp you need 350 m² of modules on the 619.875 m² roof. Enter `=350/619.875` as the roof share. Excel displays **56.5%** after rounding. Save this variant.
+
+:::
+
+::: {.bedienschritt}
+
+**3. Set up 50 kWp facing south**
+
+![South at 30° high performance with a displayed roof share of 40.3%, 250 m² of modules and 50 kWp.](../illustrations/pv/wien-sued.png){.lightbox fig-alt="South at 30° high performance with a displayed roof share of 40.3%, 250 m² of modules and 50 kWp."}
+
+In a copy, select **Dach Süd 30° high performance**. For 250 m² of modules, enter `=250/619.875`. Excel displays **40.3%**. Keep the efficiency at **90%** in both [variants](comparison.qmd) and recalculate.
+
+:::
+
+::: {.bedienschritt}
+
+**4. Check annual generation**
+
+![The PV sheet shows 31.85 kWh/m² NFA and 78.98 MWh/yr for east–west before the efficiency factor.](../illustrations/pv/wien-ertrag.png){.lightbox fig-alt="The PV sheet shows 31.85 kWh/m² NFA and 78.98 MWh/yr for east–west before the efficiency factor."}
+
+On the **PV** sheet, *Ertrag absolut* shows **78.98 MWh/yr** for east–west and **68.55 MWh/yr** for south. PEXL applies the efficiency factor in the hourly calculation. The results sheet therefore shows **71.08** and **61.69 MWh/yr**, respectively.
+
+:::
+
+::::
+
+Row spacing is a design assumption. In simplified mode you specify the resulting module area through the roof share. PEXL does not model shading between rows in this mode.
+
+::: {.callout-note collapse=true title="No project data yet? Use a preset"}
+A [PV preset](simulation-variables.html?version=1_14_2#preset-PV_system) sets the roof share. Check the resulting area and selected profile. [Using presets](presets.qmd)
+:::
+
+## Annual balance {#jahresvergleich}
+
+Both variants use **92.20 MWh of electricity per year** with the same hourly demand. PV flexibility, batteries and mobility are disabled.
+
+| Annual total | East–west · 70 kWp | South · 50 kWp |
+|:--|--:|--:|
+| PV yield | 71.08 MWh | 61.69 MWh |
+| On-site PV use | 28.27 MWh | 26.55 MWh |
+| Self-consumption ratio | 39.8% | 43.0% |
+| Export | 42.82 MWh | 35.15 MWh |
+| **Grid import** | **63.93 MWh** | **65.65 MWh** |
+
+**East–west cuts annual grid imports by 1.72 MWh.** Of the additional 9.39 MWh generated, the building uses 1.72 MWh on site and exports 7.67 MWh. South has lower imports only in December and January.
+
+![Monthly grid imports with south minus imports with east–west, calculated from unrounded hourly data.](../illustrations/pv/profilvergleich-en.svg){.lightbox}
+
+::: {.callout-note collapse=true title="What happens at 50 kWp for both layouts?"}
+Apply the roof share of the south-facing array to the east–west profile. At equal capacity, **south reduces annual imports by 736 kWh**. The Vienna profiles differ in orientation, tilt and system specification.
+
+| Annual totals at 50 kWp | East–west 15° | South 30° |
+|:--|--:|--:|
+| PV yield | 50.77 MWh | 61.69 MWh |
+| On-site PV use | 25.81 MWh | 26.55 MWh |
+| Export | 24.96 MWh | 35.15 MWh |
+| Grid import | 66.38 MWh | 65.65 MWh |
+
+Increasing the east–west capacity from 50 to 70 kWp reduces imports by **2,457 kWh** and reverses the ranking. All differences use unrounded hourly values.
+:::
+
+[Explore preheating with the 70 kWp east–west array →](flexibility.qmd#stromdeckung)
+
+## Import a profile {#profilimport}
+
+![Standard profiles (1), user profile names (2) and hourly values (3) on the PV-Import sheet.](../illustrations/pv/profile.svg){#fig-pv-profile .manual-figure}
+
+1. **Choose a column.** Open [PV-Import]{.excel-menu}. Find *Import User Profil PV* to the right of the standard profiles.
+2. **Name the profile.** Give the free column a unique name. Record the reference capacity, site, period and losses already included.
+3. **Enter 8,760 hourly values.** Check the time convention, first and last hour against the [weather dataset](interfaces.qmd#wetter). In **PV**, select *Detailliert (mit Ertragsprofil)* and choose the new name under *Importiertes PV Profil*.
+
+### Check the scaling
+
+| Input | Settings for 70 kWp east–west |
+|:--|:--|
+| Simplified | 350 m² of modules at 5 m²/kWp |
+| Detailed, series for 1 kWp | Scale factor 70 |
+| Detailed, series for the whole system | Scale factor 1 |
+
+With the same normalised east–west series and 90% efficiency, [hourly yield](simulation-variables.html?version=1_14_2#sim-PV_yield), direct use, export and grid import agree in both modes across all 8,760 hours.
+
+::: {.callout-warning title="Caution"}
+PEXL applies the efficiency factor in detailed mode too. When the imported profile includes all losses, set efficiency to **100%**. A 90% setting would reduce the yield by another 10%.
+:::
+
+### Combine two arrays in one profile
+
+Splitting the **roof area** equally gives **35 kWp east–west** and **25 kWp south** under the same assumptions. Weight the two 1 kWp profiles by capacity for each hour. Enter `(35 × east–west + 25 × south) / 60` in *PV-Import* and set the scale factor to **60**.
+
+| Configuration | Yield | On-site use | Grid import |
+|:--|--:|--:|--:|
+| Half the roof each | 66.39 MWh | 27.74 MWh | **64.46 MWh** |
+
+PEXL matches combined hourly generation to demand. Grid imports fall between those of the two single layouts. This example combines the Vienna standard profiles. No independent simulation of this specific roof geometry is available.
+
+### Import stored profiles {#importing-pv-profiles-from-a-project-file}
+
+During [project import](variants.qmd#import-variants), select the required profiles in the [import dialog](migration.qmd#select-import). Load the variant and check the profile name, scale and efficiency on **PV**.
+
+## Check hourly values {#stundenwerte}
+
+The [Vienna apartment building](examples.qmd#wohnhaus-wien) has 2,479.5 m² of net floor area, an improved envelope and an air-to-water heat pump. Gas supplies domestic hot water. The 22 March profile captures the midday peak and evening load. The [PV flexibility case](flexibility.qmd#stromdeckung) uses the same day.
+
+**Excel** · Compare 22 March in the [dashboard](excel-dashboard.qmd#electricity-supply) and the annual totals on the [results sheet](results.qmd#endenergiebilanz).
+
+**Python** · In the [hourly export](../tutorial_stromprofile.html), convert `PV_yield` from Wh/m² of net floor area to kWh per hour for the building by multiplying by `NFA_total` and dividing by 1,000.
+
+::: {.callout-note collapse=true title="Research / Expert"}
+**PEXL 1.14.2** uses the calculated capacity factor in simplified mode and the entered scaling factor in detailed mode. [PV_id](simulation-variables.html?version=1_14_2#in-PV_id) selects the series in each mode.
+
+```text
+PV_module_area = hull_roof_m2 * PV_roof_share
+PV_kWp = PV_module_area / PV_m2_per_kWp
+PV_yield = PV_is_used * PV_scale_sim * PV_efficiency
+           * pv_profiles[@Selected] * 1000 * per_NFA
+PV_total = PV_total_direct + PV_total_flex + PV_to_Egrid
+```
+
+The [self-consumption ratio](simulation-variables.html?version=1_14_2#out-PV_own_consumption) includes direct and flexible use. Only direct use is active here. [Accounting rules in the PED background report (DE)](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#sec-energie-bewertung)
+:::
+
+::: {.declaration-note}
+**Declaration**
+
+“Wien 2020” and both Vienna PV profiles in PEXL 1.14.2 are sample data. The reference period and time alignment remain unverified. For [project documentation](declaration.qmd), import [weather data](interfaces.qmd#wetter) and [PV profiles](#profilimport) for the site and check the [assessment boundary](climate.qmd).
+:::

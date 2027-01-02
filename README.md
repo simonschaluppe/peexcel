@@ -2,10 +2,10 @@
 
 PEExcel unterstützt die Modellierung, Bewertung und Dokumentation von Quartieren mit stündlichen Energiebilanzen, erneuerbarer Erzeugung, Mobilität, Lebenszyklus und Flexibilität.
 
-Die **[Anwenderwebsite](website/index.qmd)** enthält Einstieg, Downloads, Methoden, interaktive Lehrschnitte, Tutorials und Forschungsgrundlagen. Deutsch; zusätzlich eine [englische Startseite](website/en/index.qmd). Der Link führt bis zur gesonderten Veröffentlichung auf die Website-Quelle.
+Auf dem **[PEXL-Portal](https://simonschaluppe.github.io/peexcel/)** kannst du [Gebäudevarianten vergleichen](https://simonschaluppe.github.io/peexcel/assessment-explained.html), die [Wissensplattform](https://simonschaluppe.github.io/peexcel/wissen.html) aufrufen und die [wissenschaftlichen Grundlagen](https://simonschaluppe.github.io/peq-higrube/) nachlesen. [English](https://simonschaluppe.github.io/peexcel/en/)
 
 - [Excel herunterladen und starten](website/download.qmd)
-- [Lernwege für Kompetenzpartner:innen und Studierende](website/learn.qmd)
+- [Lernwege für Kompetenzpartner:innen und Studierende](website/wissen.qmd)
 - [Modellierung und verbindliche Deklarationswerte](website/declaration.qmd)
 - [Kontakt, Newsletter und Nutzungshinweise](website/about.qmd)
 - [Versionshistorie](CHANGELOG.md)
