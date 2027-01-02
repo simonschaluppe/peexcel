@@ -46,204 +46,6 @@
     ]
   },
   {
-    "objectID": "results.html",
-    "href": "results.html",
-    "title": "Results and indicators",
-    "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#choosing-the-right-view",
-    "href": "results.html#choosing-the-right-view",
-    "title": "Results and indicators",
-    "section": "Choosing the right view",
-    "text": "Choosing the right view\n\n\n\nQuestion\nView\n\n\n\n\nHow much energy is required and supplied over the year?\nAnnual balances on this page\n\n\nWhen do demand, surplus and storage charging occur?\nExcel dashboard\n\n\nWhat do temperature bands, signals and storage change?\nFlexibility analysis\n\n\nHow do parking periods and use affect charging?\nMobility behaviour\n\n\nWhich combination of measures performs better?\nVariant comparison\n\n\nHow does the life-cycle balance compare with the GHG budget?\nLCA analysis",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#reading-annual-balances",
-    "href": "results.html#reading-annual-balances",
-    "title": "Results and indicators",
-    "section": "Reading annual balances",
-    "text": "Reading annual balances\n\nWhere in PEXL? On the klimaaktiv PEQ ribbon, select Ergebnisse → Ergebnisse. The 📊 Erg sheet shows the current calculation.\n\n\nProject indicators\n\nLoad HW and run the simulation. Under Projektkennwerte, check the name and floor areas for the Vienna building. Net floor area (NFA) is 2,479.5 m².\nRead electricity demand, local PV use and grid imports in the final energy balance. Multiply specific annual values in kWh/(m² NFA·year) by 2,479.5 and divide by 1,000 for whole-building MWh/year.\nRepeat for F. On the Energieflexibilität sheet, check that Lokale PV Überschüsse verwenden (use local PV surplus) is active. The external signal stays off in both variants.",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#project-indicators",
-    "href": "results.html#project-indicators",
-    "title": "Results and indicators",
-    "section": "Project indicators",
-    "text": "Project indicators\nCheck project/variant name, areas, use mix, development density, and cooled and mechanically ventilated shares. Note whether each balance refers to net floor area (NGF) or gross floor area (BGF).",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#waermebilanz",
-    "href": "results.html#waermebilanz",
-    "title": "Results and indicators",
-    "section": "Heat balance",
-    "text": "Heat balance\nCharts compare transmission and ventilation losses, night ventilation, solar and internal gains, and heating/cooling demand. Read the whole district, cooled and uncooled areas, and heating/cooling periods separately. Heating and cooling capacities are power quantities, not annual energy.",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#endenergiebilanz",
-    "href": "results.html#endenergiebilanz",
-    "title": "Results and indicators",
-    "section": "Final energy balance",
-    "text": "Final energy balance\nStart with electricity for space heating in the demand and supply matrix. In F, flexible PV use supplements direct supply. For total grid imports, read the sum across all electricity uses. Both variants use natural gas for domestic hot water.\n\n\n\nElectricity in MWh/year\nHW\nF\n\n\n\n\nDirect PV use\n28.27\n27.26\n\n\nFlexible PV use\n0.00\n7.37\n\n\nGrid imports\n63.93\n59.37\n\n\nElectricity demand\n92.20\n94.00\n\n\nGrid exports\n42.82\n36.45\n\n\n\nExports leave the building. Together with local PV use, they account for all PV generation. Both the battery and private motorised transport are disabled in HW and F.\n\nFlexibility and battery\nWith an external signal, total grid imports include flexible imports. For a battery, trace charging, discharging and losses separately. Compare states of charge with electricity flows to see when charging takes place. For charging at different locations, check the mobility balance.",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#flexibility-and-battery",
-    "href": "results.html#flexibility-and-battery",
-    "title": "Results and indicators",
-    "section": "Flexibility and battery",
-    "text": "Flexibility and battery\nEnabled periods, flexible use, battery charge/discharge, losses and cycles describe how available potential is used. Annual indicators complement the dashboard’s time-resolved analysis.",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#primary-energy-balance",
-    "href": "results.html#primary-energy-balance",
-    "title": "Results and indicators",
-    "section": "Primary-energy balance",
-    "text": "Primary-energy balance\nDemand and supply are assessed using conversion factors. Local renewables and flexible imports appear as substitution equivalents; context factors account for development density, refurbishment and mobility. The import/export presentation covers exchange across the district boundary. Read each presentation using its own signs and system boundary.",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#ghg-balance",
-    "href": "results.html#ghg-balance",
-    "title": "Results and indicators",
-    "section": "GHG balance",
-    "text": "GHG balance\nConstruction and operational contributions, including mobility, are shown cumulatively. Emissions, credits, budget and balance are separate quantities. Check assessment period and gross-floor-area reference. LCA inputs and verification are documented separately.\nVariant comparison · Excel dashboard · Real website examples\nSource: Training, slides 21–25; interface structure follows manual pp. 74–82 (German).",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#kennzahlen",
-    "href": "results.html#kennzahlen",
-    "title": "Results and indicators",
-    "section": "Check the indicators",
-    "text": "Check the indicators\n\nSelf-consumption and energy autonomy\nPEXL divides local PV use by two different annual totals. In F these are 71.08 MWh of PV generation and 94.00 MWh of electricity demand.\n\n\n\nIndicator in PEXL 1.14.2\nHW\nF\n\n\n\n\nPV self-consumption share\n39.77%\n48.72%\n\n\nEnergy autonomy\n30.66%\n36.84%\n\n\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nThese formulas correspond to the OUT fields in PEXL 1.14.2. Both the direct and the flexible self-consumption shares use PV_total as their denominator.\nPV_own_consumption_direct = PV_total_direct / PV_total\nPV_own_consumption_flex   = PV_total_flex / PV_total\nPV_own_consumption = PV_own_consumption_direct + PV_own_consumption_flex\nEUI_self_sufficiency = (PV_total_direct + PV_total_flex) / EUI_el_total\nGrid_total_flexandnotflex = VRGrid_to_building + Grid_to_min\nGrid imports in the example without private motorised transport · Break down grid imports including vehicle charging · All indicators and units\n\n\n\n\n\nWhich costs does PEXL report?\ncost_total covers electricity costs. Check the import tariff, export remuneration and billing period. When estimating life-cycle costs for a retrofit package, account separately for investment, other energy carriers, maintenance and replacement.",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#konzeptplanung",
-    "href": "results.html#konzeptplanung",
-    "title": "Results and indicators",
-    "section": "Model scope",
-    "text": "Model scope\nCapabilities, resolution and additional investigations.",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "python.html",
-    "href": "python.html",
-    "title": "Python and automation",
-    "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nChoose a tutorial for your task. Each guide explains requirements, data sources and steps, and includes a notebook download with saved results. Read it online or run it in a cloned repository.",
-    "crumbs": [
-      "Python",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "python.html#overview-and-getting-started",
-    "href": "python.html#overview-and-getting-started",
-    "title": "Python and automation",
-    "section": "Overview and getting started",
-    "text": "Overview and getting started\nThese tutorials add programmatic workflows to Excel. For operation and technical foundations, see getting started, modelling, analysis and declaration. Terms, parameters and indicators explains terminology and the complete OUT catalogue.",
-    "crumbs": [
-      "Python",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "python.html#setup",
-    "href": "python.html#setup",
-    "title": "Python and automation",
-    "section": "Preparing Python",
-    "text": "Preparing Python\nInstall once in the cloned repository:\npython -m pip install -e \".[publication]\"\nTutorials use existing pexl functions. Python reads and analyses saved exports; changed inputs are calculated in Excel. The website displays saved outputs and runs no simulation.",
-    "crumbs": [
-      "Python",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "python.html#getting-started-and-data",
-    "href": "python.html#getting-started-and-data",
-    "title": "Python and automation",
-    "section": "Getting started and data",
-    "text": "Getting started and data\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nWorking with Excel projects\nLoad, select variables/scenarios, change inputs and export\nSupplied development example\n\n\nCombining time-series exports\nMerge files and check hourly coverage\nSupplied F7 export; own files optional\n\n\nImporting Baubook data\nRetrieve products, categories and reference values\nOwn API access; no saved API results",
-    "crumbs": [
-      "Python",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "python.html#simulation-and-analysis",
-    "href": "python.html#simulation-and-analysis",
-    "title": "Python and automation",
-    "section": "Simulation and analysis",
-    "text": "Simulation and analysis\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nUnderstanding PEXL – from Excel presets to Parquet and charts (DE)\nCompare building scenarios, aggregate district demand and explore balances, Sankeys and embodied emissions\nV4 data, schema and Aspern exports in the repository\n\n\nBatch simulation with Python\nCalculate Excel scenarios and check exports\nWindows, Excel/VBA, pywin32; run locally\n\n\nAssessing primary energy and GHG\nCompare variants and create an assessment explorer\nSupplied project export\n\n\nElectrical flow profiles\nInvestigate seasonal and chronological partial flows\nSupplied F7 export\n\n\nGrid import and PV feed-in\nCompare peaks, patterns and duration curves\nSupplied F7 export\n\n\nSankey diagrams\nRead hot-water, heating and cooling paths\nSupplied development example\n\n\n\nFor a technical introduction without programming, open the building comparison.",
-    "crumbs": [
-      "Python",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "python.html#visualisation-and-sharing",
-    "href": "python.html#visualisation-and-sharing",
-    "title": "Python and automation",
-    "section": "Visualisation and sharing",
-    "text": "Visualisation and sharing\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nVisualising building sections\nExplain schematic geometry and overlays\nSupplied development example\n\n\nExporting figures\nProduce reports with provenance as HTML, optionally SVG/PNG\nChrome/Kaleido for SVG/PNG\n\n\n\nThe local scenario explorer complements the tutorials for recurring evaluations.",
-    "crumbs": [
-      "Python",
-      "Overview"
-    ]
-  },
-  {
-    "objectID": "python.html#development-and-documentation",
-    "href": "python.html#development-and-documentation",
-    "title": "Python and automation",
-    "section": "Development and documentation",
-    "text": "Development and documentation\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nChecking the schema\nGenerate bindings in isolation and investigate version differences\nSupplied schema exports\n\n\nMaintaining tutorials and the website\nAdd notebooks, build Quarto and check previews\nQuarto CLI; build is a deliberate separate step",
-    "crumbs": [
-      "Python",
-      "Overview"
-    ]
-  },
-  {
     "objectID": "projekte-nachweisen.html",
     "href": "projekte-nachweisen.html",
     "title": "Declaration process",
@@ -598,116 +400,6 @@
     ]
   },
   {
-    "objectID": "examples.html",
-    "href": "examples.html",
-    "title": "Worked examples",
-    "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
-    "objectID": "examples.html#wohnhaus-wien",
-    "href": "examples.html#wohnhaus-wien",
-    "title": "Worked examples",
-    "section": "Vienna · 5 storeys 2,479.5 m² NFA · Built 1960–1979",
-    "text": "Vienna · 5 storeys 2,479.5 m² NFA · Built 1960–1979\nHow does switching to a heat pump affect grid imports?\n22 March · 70 kWp east–west · Gas or heat pump\n\nOriginal envelopeRetrofitted envelope\n\n\n\n\n\nThe heat pump variant needs no grid electricity from 09:00 to 15:00. With gas heating, PV covers demand from 07:00 to 17:00.\n\n\n86.2 kWh Grid with gas 387.2 kWh Grid with heat pump +116.5 kWh Direct PV use +301.0 kWh Grid imports\n\n\n\n\n\nPV covers demand from 07:00 to 16:00 with both systems. From 16:00 to 17:00 the heat pump variant imports 0.7 kWh.\n\n\n74.1 kWh Grid with gas 135.2 kWh Grid with heat pump +24.2 kWh Direct PV use +61.1 kWh Grid imports\n\n\n\n\nHourly values and daily totals for the building. Changes are relative to gas heating in the selected tab. Load variants\n\nFrom 16:00 to 17:00 the PV system supplies 9.2 kWh in both cases. With the heat pump, the original building draws another 14.3 kWh from the grid. After the retrofit it imports just 0.7 kWh in the same hour.",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
-    "objectID": "examples.html#varianten",
-    "href": "examples.html#varianten",
-    "title": "Worked examples",
-    "section": "Load variants",
-    "text": "Load variants\n\nWhere in PEXL? 1.14.2 · Variantenverwaltung → Importieren → Wien 5G\n\nDownload Wien 5G project file\nThe file contains seven variants and their annual results. Open PEXL 1.14.2 and import the file to run the simulations.\n\n\nWhere are the ribbon commands?\n\n\n\n\nVariant management with Simulieren (8), Vergleichen (9) and Importieren (13).\n\n\nUse Importieren (13), then Simulieren (8) and Vergleichen (9). The screenshot shows the ribbon in 1.14.1_dev. All three commands are also available in 1.14.2. The selection dialogs show how to import individual variants.\n\n\nImport. Select project variants B, H, W and HW. Include S, OW50 and F to explore the PV and preheating cases.\nLoad. Load B and check the active model. It has five storeys, 2,479.5 m² of net floor area, gas heating and 70 kWp of east–west PV. Check the active inputs if the values differ.\nRecalculate. Run the four main variants. Select 22 March in the dashboard. Compare B with W and then H with HW. Check annual values in the final-energy balance.\nInspect the inputs. Compare space heating in B and W and the envelope in W and HW. The heat pump supplies space heating only. Gas still provides hot water.\n\n\nTwo more comparisons with the same building\n\nPV layout · Compare HW (70 kWp east–west) and S (50 kWp south). Use OW50 to compare both profiles at 50 kWp.\nPV preheating · Compare HW and F. Both use 70 kWp east–west. Only F enables preheating with surplus PV.",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
-    "objectID": "examples.html#sechs",
-    "href": "examples.html#sechs",
-    "title": "Worked examples",
-    "section": "Six-storey building · Flexibility",
-    "text": "Six-storey building · Flexibility\nHow do flexibility settings change annual energy and GHG balances? This example compares three renovation variants. A separate Aspern F7 example shows hourly electricity flows.\n\nData used in the examples\nThe three exports use the same reference areas: 1,175.8 m² net floor area and 1,469.75 m² gross floor area, tool version 1.13.1_dev. The reference already includes PV. Variants differ in exported flexibility settings, not a general “without/with PV” comparison.\n\n\n\n\n\n\n\n\n\nExport\nTool preselection\nPV flexibility active\nSignal-controlled flexibility active\n\n\n\n\nBsp_San_6G\nNo flexibility\nNo\nNo\n\n\nBsp_San_6G_pv\nPV only\nYes\nNo\n\n\nBsp_San_6G_flex\nPV + signal\nNo\nYes\n\n\n\nPreselection labels and actually exported switches are shown separately. Saved inputs and results determine interpretation. Differing IN values as CSV.",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
-    "objectID": "examples.html#waermebilanz",
-    "href": "examples.html#waermebilanz",
-    "title": "Worked examples",
-    "section": "Heat balance",
-    "text": "Heat balance\nTransmission and ventilation losses, night ventilation and cooling demand are compared with solar/internal gains and heating demand. Contributions are annual energy per net floor area. All three heat balances close within numerical precision.\n\n\n\n\nHeat balance of three variants.\n\n\nInteractive HTML · SVG · PNG · Results CSV",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
-    "objectID": "examples.html#endenergiebilanz",
-    "href": "examples.html#endenergiebilanz",
-    "title": "Worked examples",
-    "section": "Final-energy balance",
-    "text": "Final-energy balance\nAll three variants are entirely electrically supplied; exported district-heating, natural-gas, biomass and other-carrier contributions are zero. The chart shows electrical final energy for local use, including building services, user electricity, storage charging and district EV charging.\nDirect/flexible PV use, conventional/signal-controlled imports and available discharge flows provide supply. Feed-in and external EV charging are outside this local-use balance. This prevents counting them as local demand coverage; all three balances close.\n\n\n\n\nElectrical final-energy balance of local use.\n\n\nInteractive HTML · SVG · PNG · Results CSV",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
-    "objectID": "examples.html#primaerenergiebilanz",
-    "href": "examples.html#primaerenergiebilanz",
-    "title": "Worked examples",
-    "section": "Primary-energy balance",
-    "text": "Primary-energy balance\nAssessment includes demand, substitution equivalents and context factors. The difference between supply and demand sides is an assessment result, not an error in a physically closed balance. Flexibility and context contributions are not additional physical generation.\n\n\n\n\nPrimary-energy balance of three variants.\n\n\nInteractive HTML · SVG · PNG · Results CSV",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
-    "objectID": "examples.html#thg-bilanz",
-    "href": "examples.html#thg-bilanz",
-    "title": "Worked examples",
-    "section": "GHG balance",
-    "text": "GHG balance\nThe figure covers exported life-cycle contributions for 2025–2075: construction, building services and vehicles (EE), and building operation and mobility (OE). Negative contributions, notably feed-in and mobility-boundary effects, retain their signs. The diamond marks the exported total, equal to the sum of displayed components.\nThe reference is gross, not net, floor area. GWP100 describes climate-impact assessment and is distinct from the 50-year study period. L1–L3 reference bands do not replace verification. PV LCA can be modelled but is excluded by the klimaaktiv method and is zero in these exports.\n\n\n\n\nLife-cycle GHG balance of three variants.\n\n\nInteractive HTML · SVG · PNG · Results CSV",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
-    "objectID": "examples.html#result-checks-and-provenance",
-    "href": "examples.html#result-checks-and-provenance",
-    "title": "Worked examples",
-    "section": "Result checks and provenance",
-    "text": "Result checks and provenance\nResult tables and input comparison · Numerical balance checks CSV · Executable Python workflow\nThe analysis uses saved exports; no Excel simulation is rerun. Figures record source file, scenario, version and source checksum. They do not establish confirmed declaration status.\nHourly profiles from Aspern F7",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
-    "objectID": "examples.html#aspern-f7",
-    "href": "examples.html#aspern-f7",
-    "title": "Worked examples",
-    "section": "Aspern F7: time-resolved electrical flows",
-    "text": "Aspern F7: time-resolved electrical flows\nAspern PVCheck _ F7.xlsx contains 8,760 hourly values on the 2018 timeline. Charts show conventional imports, direct PV use, flexible PV use where nonzero, and PV feed-in. Imports include conventional components grouped under E_grid in the schema.\nBoundary: These are selected flow profiles, not a closed consumption balance. Consumption, storage and complete signal-controlled import channels are absent from this export. Missing quantities are not treated as zero.\n\nSeasonal mean daily profiles\nThe four seasons derive from exported calendar information. Each hour of day shows the average over all corresponding hours in the season. Values are mean power in W/m² net floor area, calculated from hourly Wh/m² after verifying a one-hour interval. Seasonal means are not actual daily profiles.\n\n\n\n\nAspern F7 seasonal electrical flow profiles.\n\n\nFull-size interactive HTML · SVG · PNG\n\n\nChronological hourly values\nJanuary and July weeks are directly selectable windows. Zoom, range selection and legend controls support analysis of individual contributions. These weeks provide orientation; they are not statistically representative samples. Positive values represent local PV use and conventional imports, negative values PV feed-in.\n\nThe existing interactive view remains separately available. Chart labels and controls are reused unchanged.\nOpen hourly profile · Channel inventory CSV · Executable analysis workflow (German)\nInterpret GHG budgets, time series and the comparison on sheet ☁️🔍.",
-    "crumbs": [
-      "My building",
-      "Worked examples"
-    ]
-  },
-  {
     "objectID": "download.html",
     "href": "download.html",
     "title": "Downloads and requirements",
@@ -738,18 +430,6 @@
     "crumbs": [
       "Start",
       "Download and setup"
-    ]
-  },
-  {
-    "objectID": "dashboard.html",
-    "href": "dashboard.html",
-    "title": "Python scenario explorer",
-    "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\n\n\n\n\n\n\n\nThe Excel dashboard is available directly in the workbook.\nThe scenario explorer runs locally using Streamlit. It opens PEXL project exports, filters variants and displays available reports.\nFrom the repository directory:\npython -m pip install -e \".[publication]\" streamlit pyxlsb\npython -m streamlit run apps/dashboard/main.py\nSelect the project export in the dashboard. The Excel reading engine required depends on file format. The file dialog needs a local desktop session.\nThe website’s example charts are static HTML files containing interactive Plotly figures. They do not require a running dashboard.",
-    "crumbs": [
-      "Python",
-      "Visualisation",
-      "Python scenario explorer"
     ]
   },
   {
@@ -1072,72 +752,6 @@
     "crumbs": [
       "Modelling",
       "Life cycle assessment"
-    ]
-  },
-  {
-    "objectID": "declaration.html",
-    "href": "declaration.html",
-    "title": "Verification in PEXL",
-    "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
-    "crumbs": [
-      "Declaration",
-      "Verify in PEXL"
-    ]
-  },
-  {
-    "objectID": "declaration.html#what-may-vary-and-what-applies-to-verification",
-    "href": "declaration.html#what-may-vary-and-what-applies-to-verification",
-    "title": "Verification in PEXL",
-    "section": "Project and declaration values",
-    "text": "Project and declaration values\nProject values describe the design or installation, such as PV capacity or floor areas by use. Declaration values specify assessment assumptions. Check user electricity, internal heat gains and conversion factors against the applicable requirements. Keep alternative research assumptions in a separate variant.\nA ka discrepancy during import refers to how two tool versions classify a variable. After loading, verify the active value on the relevant sheet. AUDIT compares input values with reference values.",
-    "crumbs": [
-      "Declaration",
-      "Verify in PEXL"
-    ]
-  },
-  {
-    "objectID": "declaration.html#preparing-verification",
-    "href": "declaration.html#preparing-verification",
-    "title": "Verification in PEXL",
-    "section": "Prepare the assessment",
-    "text": "Prepare the assessment\n\nWhere in PEXL? klimaaktiv PEQ → Nachweis → status for the desired level. In 1.14.2 all three indicators open the same 🏆Deklaration sheet.\n\n\nCheck the district boundary and floor areas against the plans. Use net floor area (NFA) for energy and gross floor area (GFA) for the GHG balance.\nSelect the declaration scope in the green field. Then check MIV simulieren (simulate private motorised transport) on Mobilität. The presets for PEQ+M and KN PEQ both enable this switch.\nReview the declaration values, recalculate the variant and check which variant is active before reading the result.\n\n\n\nWhat does “THG-Budget eingehalten” mean for HW?\n\n\n\n\nHW on the declaration sheet, PEXL 1.14.2.\n\n\nIn HW the selector reads Auswählen (select). Both messages are green. Check the active mobility switch. It is set to Nein (no), so the GHG result cannot establish compliance with KN PEQ.\n\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nDeclaration scope: Select the intended verification scope. The values shown here alone do not establish complete compliance.\n\nCheck the applied values for your project. How to apply presets.",
-    "crumbs": [
-      "Declaration",
-      "Verify in PEXL"
-    ]
-  },
-  {
-    "objectID": "declaration.html#excel-nachweise",
-    "href": "declaration.html#excel-nachweise",
-    "title": "Verification in PEXL",
-    "section": "Check the quality level",
-    "text": "Check the quality level\n\nPEQPEQ+MKN PEQ\n\n\nBuilding operation and user loads\n\nInputs. Set MIV simulieren to Nein. Check energy supply and PV layout against the project variant.\nResult. Check that the PE difference is greater than zero. Document demand, generation and context factors.\nEvidence. Attach the floor area schedule and energy concept to the calculation.\n\nPEQ checklist · Assessing energy flows (German)\n\n\nBuilding operation and attributed private motorised travel\n\nInputs. Set MIV simulieren to Ja. Check location and travel demand, fleet and EV share.\nResult. The PE balance including mobility must be positive. Check the mobility contribution against attributed trips. On-site charging covers only part of this demand.\nEvidence. Document the mobility assumptions and measures included.\n\nPEQ+M checklist · Attributing trips (German)\n\n\nPEQ with mobility and life-cycle assessment\n\nInputs. Use the variant with mobility enabled. Check retrofit shares, component quantities and building services on THG.\nResult. Verify PEQ+M first. Compare cumulative emissions with the budget in kg CO₂eq/m² GFA. The sheet reports emissions minus budget. A negative balance indicates unused budget.\nEvidence. Include quantity take-offs, assignments and records for construction, operation and mobility.\n\nKN PEQ checklist · Deriving the GHG budget (German)\n\n\n\n\nRead the project value and target\n\n\n\n\nHW on the declaration sheet.\n\n\n1 2 3\n\n\nProject value · Primary energy exports minus imports. HW gives −41.242 kWh PE/(m² NFA·yr).\nTarget · In HW, building density sets the target at −41.296 kWh PE/(m² NFA·yr).\nDifference · PEXL subtracts the target from the project value. The sheet displays +0.05. Read this difference directly. Subtracting the rounded entries would give +0.1.\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nAt exact equality, the messages and status indicators in 1.14.2 differ. The sheet accepts a zero PE difference and, when assessing the budget, a zero GHG balance. The PEQ status formula requires a positive difference. The KN PEQ status requires PEQ+M and less than 320 kg CO₂eq/m² GFA. Retain unrounded values in borderline cases and resolve the assessment before submission.\n\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nWhat can we infer from the mobility example? In the six-storey retrofit, using local PV surplus reduces the PE difference from +37.01 to +36.47 kWh PE/(m² NFA·yr). Cumulative emissions rise from 143.52 to 144.19 kg CO₂eq/m² GFA. Both variants include private motorised travel. The values come from 1.13.1_dev. Recalculate a submission using the version approved for that project.",
-    "crumbs": [
-      "Declaration",
-      "Verify in PEXL"
-    ]
-  },
-  {
-    "objectID": "declaration.html#qualitaetssicherung",
-    "href": "declaration.html#qualitaetssicherung",
-    "title": "Verification in PEXL",
-    "section": "Review deviations",
-    "text": "Review deviations\n\nWhere in PEXL? klimaaktiv PEQ → Nachweis → Deklarationsabweichungen → AUDIT\n\n\n\n\n\nSample AUDIT report.\n\n\n1 2 3\n\n\nFind the entry. The first row shows residential domestic hot water demand. Use var_name to locate the input.\nCheck the values. The report shows 7.00 under Aktueller Wert (STAGE) and 12.78 under Declaration Value. This is a separate 1.14.2 report, independent of the Vienna example.\nResolve the deviation. The difference is approximately −45%. Check the input against the active model and the reference against the applicable requirements. Record any correction or review decision and recalculate after changes.\n\n\nSave the assessment\nSave the variant and workbook together with the export, results and evidence. An explanation in the report alone does not establish acceptance of a deviation.",
-    "crumbs": [
-      "Declaration",
-      "Verify in PEXL"
-    ]
-  },
-  {
-    "objectID": "declaration.html#bilanzschema",
-    "href": "declaration.html#bilanzschema",
-    "title": "Verification in PEXL",
-    "section": "System boundaries and balances",
-    "text": "System boundaries and balances\n\n\n\nBoundaries for operation, mobility and the life cycle. German labels.\n\n\nThe balance diagram separates physical energy flows from context contributions. Its zero factor applies only to qualifying surplus imports. Check the hourly simulation resolution separately from the time weighting in the reference method (German).\nManual · Training slides · Continue to the checklist →",
-    "crumbs": [
-      "Declaration",
-      "Verify in PEXL"
     ]
   },
   {
@@ -2313,28 +1927,6 @@
     ]
   },
   {
-    "objectID": "results.html#jahresvergleich",
-    "href": "results.html#jahresvergleich",
-    "title": "Results and indicators",
-    "section": "Worked example Vienna · 5 storeys",
-    "text": "Worked example Vienna · 5 storeys\nWhy do grid imports fall as electricity demand rises?\nHW and F use the same heat pump and PV array. Only F uses surplus PV electricity for preheating.\n\nElectricity supplyPV allocation\n\n\n\n\n\nAnnual electricity demand and supply.\n\n\n+1.81 MWh Electricity demand −4.56 MWh Grid imports\n\n\n\n\n\nAnnual allocation of PV generation.\n\n\n+6.37 MWh Local PV use −6.37 MWh Grid exports\n\n\n\n\nPEXL 1.14.2 · 70 kWp east–west · Whole-building annual totals. Differences use unrounded values. Load HW and F\n\nIn F, the heat pump uses 7.37 MWh of PV electricity for preheating. Direct PV use falls at the same time. Of the 6.37 MWh increase in local PV use, 1.81 MWh covers additional demand. The remaining 4.56 MWh replaces grid electricity.\nDoes peak demand on the grid also fall? Compare two days in the dashboard →",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
-    "objectID": "results.html#bewertung",
-    "href": "results.html#bewertung",
-    "title": "Results and indicators",
-    "section": "Primary energy and greenhouse gases",
-    "text": "Primary energy and greenhouse gases\n\nPrimary-energy balance\nThe accounting diagram shows how PEXL evaluates energy flows. Compare demand and supply within the same boundary. Then check the contributions from density, retrofit and mobility. These context factors affect the assessed balance. Electricity generated on site stays the same.\n\n\n\n\n\n\nNoteTraining example · PED and PED with mobility\n\n\n\n\n\n\n\n\nTwo assessment boundaries on the results sheet. The figures come from a different training project.\n\n\n\n\n\nWhy do grid imports fall while the PEQ target is missed? Check HW and F in PEXL →\n\n\nGHG balance\nTo compare emissions with the GHG budget, switch from the annual balance to cumulative emissions over the assessment period. Check the gross floor area (GFA) reference and embodied emissions. HW and F differ in their control settings. Assessing an envelope retrofit also requires data on the building components involved.\n\n\nModel scope\nTime resolution and limits of concept design · Open the dashboard · Compare saved variants",
-    "crumbs": [
-      "Analysis",
-      "Results"
-    ]
-  },
-  {
     "objectID": "excel-dashboard.html#tagesvergleich",
     "href": "excel-dashboard.html#tagesvergleich",
     "title": "Excel dashboard",
@@ -2456,17 +2048,6 @@
     ]
   },
   {
-    "objectID": "declaration.html#zielvergleich",
-    "href": "declaration.html#zielvergleich",
-    "title": "Verification in PEXL",
-    "section": "Worked example Vienna · 5 storeys",
-    "text": "Worked example Vienna · 5 storeys\nWhy does the variant with lower grid imports miss the PEQ target?\n70 kWp east–west · Heat pump · Private motorised transport off · Load HW and F\n\nHW · No preheatingF · Preheating\n\n\n\n\n\nHW narrowly meets the target.\n\n\n63.93 MWh Grid imports 87.89 PE demand 87.94 PE supply +0.055 Difference\n\n\n\n\n\nF misses the target.\n\n\n59.37 MWh Grid imports 89.22 PE demand 87.94 PE supply −1.277 Difference\n\n\n\n\nPEXL 1.14.2 · Annual grid imports for the whole building. Primary energy (PE) in kWh PE/(m² NFA·yr). Differences use unrounded values.\n\nWith PV preheating, F imports 4.56 MWh less electricity per year. The heat pump draws more electricity. Weighted PV generation and the density contribution stay the same. PE demand rises by 1.33 kWh PE/(m² NFA·yr) while assessed supply remains constant. The balance falls below zero.\n\nDeclaration\nHW meets the numerical PE criterion for building operation. For KN PEQ, the example lacks mobility and a record of the retrofit measures.",
-    "crumbs": [
-      "Declaration",
-      "Verify in PEXL"
-    ]
-  },
-  {
     "objectID": "checklist.html#stufe",
     "href": "checklist.html#stufe",
     "title": "Submission checklist",
@@ -2486,6 +2067,326 @@
     "crumbs": [
       "Declaration",
       "Checklist"
+    ]
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results and indicators",
+    "section": "",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
+    "crumbs": [
+      "Analysis",
+      "Results"
+    ]
+  },
+  {
+    "objectID": "results.html#jahresvergleich",
+    "href": "results.html#jahresvergleich",
+    "title": "Results and indicators",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhy do grid imports fall as electricity demand rises?\nHW and F use the same heat pump and PV array. Only F uses surplus PV electricity for preheating.\n\nElectricity supplyPV allocation\n\n\n\n\n\nAnnual electricity demand and supply.\n\n\n+1.81 MWh Electricity demand −4.56 MWh Grid imports\n\n\n\n\n\nAnnual allocation of PV generation.\n\n\n+6.37 MWh Local PV use −6.37 MWh Grid exports\n\n\n\n\nPEXL 1.14.2 · 70 kWp east–west · Whole-building annual totals. Differences use unrounded values. Load HW and F\n\nIn F, the heat pump uses 7.37 MWh of PV electricity for preheating. Direct PV use falls at the same time. Of the 6.37 MWh increase in local PV use, 1.81 MWh covers additional demand. The remaining 4.56 MWh replaces grid electricity.\nDoes peak demand on the grid also fall? Compare two days in the dashboard →\nReproduce the HW and F comparison in Python (DE)",
+    "crumbs": [
+      "Analysis",
+      "Results"
+    ]
+  },
+  {
+    "objectID": "results.html#reading-annual-balances",
+    "href": "results.html#reading-annual-balances",
+    "title": "Results and indicators",
+    "section": "Reading annual balances",
+    "text": "Reading annual balances\n\nWhere in PEXL? On the klimaaktiv PEQ ribbon, select Ergebnisse → Ergebnisse. The 📊 Erg sheet shows the current calculation.\n\n\nProject indicators\n\nLoad HW and run the simulation. Under Projektkennwerte, check the name and floor areas for the Vienna building. Net floor area (NFA) is 2,479.5 m².\nRead electricity demand, local PV use and grid imports in the final energy balance. Multiply specific annual values in kWh/(m² NFA·year) by 2,479.5 and divide by 1,000 for whole-building MWh/year.\nRepeat for F. On the Energieflexibilität sheet, check that Lokale PV Überschüsse verwenden (use local PV surplus) is active. The external signal stays off in both variants.",
+    "crumbs": [
+      "Analysis",
+      "Results"
+    ]
+  },
+  {
+    "objectID": "results.html#endenergiebilanz",
+    "href": "results.html#endenergiebilanz",
+    "title": "Results and indicators",
+    "section": "Final energy balance",
+    "text": "Final energy balance\nStart with electricity for space heating in the demand and supply matrix. In F, flexible PV use supplements direct supply. For total grid imports, read the sum across all electricity uses. Both variants use natural gas for domestic hot water.\n\n\n\nElectricity in MWh/year\nHW\nF\n\n\n\n\nDirect PV use\n28.27\n27.26\n\n\nFlexible PV use\n0.00\n7.37\n\n\nGrid imports\n63.93\n59.37\n\n\nElectricity demand\n92.20\n94.00\n\n\nGrid exports\n42.82\n36.45\n\n\n\nExports leave the building. Together with local PV use, they account for all PV generation. Both the battery and private motorised transport are disabled in HW and F.\n\nFlexibility and battery\nWith an external signal, total grid imports include flexible imports. For a battery, trace charging, discharging and losses separately. Compare states of charge with electricity flows to see when charging takes place. For charging at different locations, check the mobility balance.",
+    "crumbs": [
+      "Analysis",
+      "Results"
+    ]
+  },
+  {
+    "objectID": "results.html#kennzahlen",
+    "href": "results.html#kennzahlen",
+    "title": "Results and indicators",
+    "section": "Check the indicators",
+    "text": "Check the indicators\n\nSelf-consumption and energy autonomy\nPEXL divides local PV use by two different annual totals. In F these are 71.08 MWh of PV generation and 94.00 MWh of electricity demand.\n\n\n\nIndicator in PEXL 1.14.2\nHW\nF\n\n\n\n\nPV self-consumption share\n39.77%\n48.72%\n\n\nEnergy autonomy\n30.66%\n36.84%\n\n\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nThese formulas correspond to the OUT fields in PEXL 1.14.2. Both the direct and the flexible self-consumption shares use PV_total as their denominator.\nPV_own_consumption_direct = PV_total_direct / PV_total\nPV_own_consumption_flex   = PV_total_flex / PV_total\nPV_own_consumption = PV_own_consumption_direct + PV_own_consumption_flex\nEUI_self_sufficiency = (PV_total_direct + PV_total_flex) / EUI_el_total\nGrid_total_flexandnotflex = VRGrid_to_building + Grid_to_min\nGrid imports in the example without private motorised transport · Break down grid imports including vehicle charging · All indicators and units\n\n\n\n\n\nWhich costs does PEXL report?\ncost_total covers electricity costs. Check the import tariff, export remuneration and billing period. When estimating life-cycle costs for a retrofit package, account separately for investment, other energy carriers, maintenance and replacement.",
+    "crumbs": [
+      "Analysis",
+      "Results"
+    ]
+  },
+  {
+    "objectID": "results.html#waermebilanz",
+    "href": "results.html#waermebilanz",
+    "title": "Results and indicators",
+    "section": "Heat balance",
+    "text": "Heat balance\nCharts compare transmission and ventilation losses, night ventilation, solar and internal gains, and heating/cooling demand. Read the whole district, cooled and uncooled areas, and heating/cooling periods separately. Heating and cooling capacities are power quantities, not annual energy.",
+    "crumbs": [
+      "Analysis",
+      "Results"
+    ]
+  },
+  {
+    "objectID": "results.html#bewertung",
+    "href": "results.html#bewertung",
+    "title": "Results and indicators",
+    "section": "Primary energy and greenhouse gases",
+    "text": "Primary energy and greenhouse gases\n\nPrimary-energy balance\nThe accounting diagram shows how PEXL evaluates energy flows. Compare demand and supply within the same boundary. Then check the contributions from density, retrofit and mobility. These context factors affect the assessed balance. Electricity generated on site stays the same.\n\n\n\n\n\n\nNoteTraining example · PED and PED with mobility\n\n\n\n\n\n\n\n\nTwo assessment boundaries on the results sheet. The figures come from a different training project.\n\n\n\n\n\nWhy do grid imports fall while the PEQ target is missed? Check HW and F in PEXL →\n\n\nGHG balance\nTo compare emissions with the GHG budget, switch from the annual balance to cumulative emissions over the assessment period. Check the gross floor area (GFA) reference and embodied emissions. HW and F differ in their control settings. Assessing an envelope retrofit also requires data on the building components involved.\n\n\nModel scope\nTime resolution and limits of concept design · Open the dashboard · Compare saved variants",
+    "crumbs": [
+      "Analysis",
+      "Results"
+    ]
+  },
+  {
+    "objectID": "python.html",
+    "href": "python.html",
+    "title": "PEXL with Python",
+    "section": "",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
+    "crumbs": [
+      "Python",
+      "Overview and setup"
+    ]
+  },
+  {
+    "objectID": "python.html#beispiele",
+    "href": "python.html#beispiele",
+    "title": "PEXL with Python",
+    "section": "Worked examples",
+    "text": "Worked examples\n\nVariantsHourly dataAutomation\n\n\nHow does PV preheating affect the primary energy balance?\nVienna · 5 storeys · 70 kWp east–west · PEXL 1.14.2\n\n\n\nGrid imports and difference from the PE target.\n\n\nGrid imports fall by 4.56 MWh/yr. The preheating variant misses the target by 1.277 kWh PE/(m² NFA·yr).\nFirst analysis (DE) → Annual data · no Excel required\n\n\nHow often do imports and exports reach 100 kW?\nAspern F7 · 8,760 hours · PEXL 1.13.1_dev\n\n\n\nDuration curves of grid imports and PV exports.\n\n\nAt least 100 kW · 959 h of imports and 87 h of exports.\nAnalyse grid exchange (DE) → Hourly export · no Excel required\n\n\nHow can I calculate several variants in one run?\nVienna · Three PV layouts as an example of a simulation series\n\n\n\nAnnual yield of the three PV layouts.\n\n\nHW 71.08 · S 61.69 · OW50 50.77 MWh/yr\nThe chart shows saved variants for Vienna. The batch tutorial uses the scenarios in your own PEXL workbook.\nSet up a batch run (DE) → Windows · Excel with VBA",
+    "crumbs": [
+      "Python",
+      "Overview and setup"
+    ]
+  },
+  {
+    "objectID": "python.html#setup",
+    "href": "python.html#setup",
+    "title": "PEXL with Python",
+    "section": "Set up Python",
+    "text": "Set up Python\nView the saved results directly in your browser. To run the notebooks, use Python 3.10 or later and a notebook editor. The tutorials and their downloads are in German (DE).\n\nClone or download the PEXL repository with the example data. Open a terminal in the peexcel folder.\nInstall the packages in your Python environment.\npython -m pip install -e \".[publication]\"\nOpen the notebook in website. Select the same Python environment as your kernel and run the cells in order. Save any individual notebook downloads in website as well.\n\nFor batch simulations on Windows, also run python -m pip install -e \".[batch]\". Use a working copy of the workbook.",
+    "crumbs": [
+      "Python",
+      "Overview and setup"
+    ]
+  },
+  {
+    "objectID": "python.html#tutorials",
+    "href": "python.html#tutorials",
+    "title": "PEXL with Python",
+    "section": "All tutorials",
+    "text": "All tutorials\n\nGetting started\n\nFirst analysis (DE) · Compare grid imports and PE balances for the Vienna building.\n\n\n\nData\n\nEdit Excel projects (DE) · Change inputs and write project files.\nCombine time series (DE) · Merge hourly exports from several variants.\nImport baubook data (DE) · Retrieve products and reference values using your API credentials.\n\n\n\nAutomation\n\nBatch simulation (DE) · Run and monitor a series of Excel calculations.\n\n\n\nAnalysis\n\nPrimary energy and GHG (DE) · Compare variants in the Klimsta project.\nElectricity profiles (DE) · Identify direct and flexible PV use in Aspern F7.\nGrid exchange (DE) · Evaluate peak hours and duration curves for Aspern F7.\nEnergy flows (DE) · Draw Sankey diagrams for heating, cooling and hot water.\n\n\n\nVisualisation\n\nBuilding sections (DE) · Check geometry and components.\nExport charts (DE) · Generate HTML reports or images.\n\n\n\nApplications\n\nBuildings and districts (DE) · Use the V4 dataset to aggregate building measures into district balances.\nLocal scenario explorer · Explore your own project exports interactively.\n\nTo compare buildings in the browser, open My building.",
+    "crumbs": [
+      "Python",
+      "Overview and setup"
+    ]
+  },
+  {
+    "objectID": "examples.html",
+    "href": "examples.html",
+    "title": "Worked examples",
+    "section": "",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#wohnhaus-wien",
+    "href": "examples.html#wohnhaus-wien",
+    "title": "Worked examples",
+    "section": "Vienna · 5 storeys 2,479.5 m² NFA · Built 1960–1979",
+    "text": "Vienna · 5 storeys 2,479.5 m² NFA · Built 1960–1979\nHow does switching to a heat pump affect grid imports?\n22 March · 70 kWp east–west · Gas or heat pump\n\nOriginal envelopeRetrofitted envelope\n\n\n\n\n\nThe heat pump variant needs no grid electricity from 09:00 to 15:00. With gas heating, PV covers demand from 07:00 to 17:00.\n\n\n86.2 kWh Grid with gas 387.2 kWh Grid with heat pump +116.5 kWh Direct PV use +301.0 kWh Grid imports\n\n\n\n\n\nPV covers demand from 07:00 to 16:00 with both systems. From 16:00 to 17:00 the heat pump variant imports 0.7 kWh.\n\n\n74.1 kWh Grid with gas 135.2 kWh Grid with heat pump +24.2 kWh Direct PV use +61.1 kWh Grid imports\n\n\n\n\nHourly values and daily totals for the building. Changes are relative to gas heating in the selected tab. Load variants\n\nFrom 16:00 to 17:00 the PV system supplies 9.2 kWh in both cases. With the heat pump, the original building draws another 14.3 kWh from the grid. After the retrofit it imports just 0.7 kWh in the same hour.",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#varianten",
+    "href": "examples.html#varianten",
+    "title": "Worked examples",
+    "section": "Load variants",
+    "text": "Load variants\n\nWhere in PEXL? 1.14.2 · Variantenverwaltung → Importieren → Wien 5G\n\nDownload Wien 5G project file\nThe file contains seven variants and their annual results. Open PEXL 1.14.2 and import the file to run the simulations.\n\n\nWhere are the ribbon commands?\n\n\n\n\nVariant management with Simulieren (8), Vergleichen (9) and Importieren (13).\n\n\nUse Importieren (13), then Simulieren (8) and Vergleichen (9). The screenshot shows the ribbon in 1.14.1_dev. All three commands are also available in 1.14.2. The selection dialogs show how to import individual variants.\n\n\nImport. Select project variants B, H, W and HW. Include S, OW50 and F to explore the PV and preheating cases.\nLoad. Load B and check the active model. It has five storeys, 2,479.5 m² of net floor area, gas heating and 70 kWp of east–west PV. Check the active inputs if the values differ.\nRecalculate. Run the four main variants. Select 22 March in the dashboard. Compare B with W and then H with HW. Check annual values in the final-energy balance.\nInspect the inputs. Compare space heating in B and W and the envelope in W and HW. The heat pump supplies space heating only. Gas still provides hot water.\n\n\nTwo more comparisons with the same building\n\nPV layout · Compare HW (70 kWp east–west) and S (50 kWp south). Use OW50 to compare both profiles at 50 kWp.\nPV preheating · Compare HW and F. Both use 70 kWp east–west. Only F enables preheating with surplus PV.",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#sechs",
+    "href": "examples.html#sechs",
+    "title": "Worked examples",
+    "section": "Six-storey building · Flexibility",
+    "text": "Six-storey building · Flexibility\nHow do flexibility settings change annual energy and GHG balances? This example compares three renovation variants. A separate Aspern F7 example shows hourly electricity flows.\n\nData used in the examples\nThe three exports use the same reference areas: 1,175.8 m² net floor area and 1,469.75 m² gross floor area, tool version 1.13.1_dev. The reference already includes PV. Variants differ in exported flexibility settings, not a general “without/with PV” comparison.\n\n\n\n\n\n\n\n\n\nExport\nTool preselection\nPV flexibility active\nSignal-controlled flexibility active\n\n\n\n\nBsp_San_6G\nNo flexibility\nNo\nNo\n\n\nBsp_San_6G_pv\nPV only\nYes\nNo\n\n\nBsp_San_6G_flex\nPV + signal\nNo\nYes\n\n\n\nPreselection labels and actually exported switches are shown separately. Saved inputs and results determine interpretation. Differing IN values as CSV.",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#waermebilanz",
+    "href": "examples.html#waermebilanz",
+    "title": "Worked examples",
+    "section": "Heat balance",
+    "text": "Heat balance\nTransmission and ventilation losses, night ventilation and cooling demand are compared with solar/internal gains and heating demand. Contributions are annual energy per net floor area. All three heat balances close within numerical precision.\n\n\n\n\nHeat balance of three variants.\n\n\nInteractive HTML · SVG · PNG · Results CSV",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#endenergiebilanz",
+    "href": "examples.html#endenergiebilanz",
+    "title": "Worked examples",
+    "section": "Final-energy balance",
+    "text": "Final-energy balance\nAll three variants are entirely electrically supplied; exported district-heating, natural-gas, biomass and other-carrier contributions are zero. The chart shows electrical final energy for local use, including building services, user electricity, storage charging and district EV charging.\nDirect/flexible PV use, conventional/signal-controlled imports and available discharge flows provide supply. Feed-in and external EV charging are outside this local-use balance. This prevents counting them as local demand coverage; all three balances close.\n\n\n\n\nElectrical final-energy balance of local use.\n\n\nInteractive HTML · SVG · PNG · Results CSV",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#primaerenergiebilanz",
+    "href": "examples.html#primaerenergiebilanz",
+    "title": "Worked examples",
+    "section": "Primary-energy balance",
+    "text": "Primary-energy balance\nAssessment includes demand, substitution equivalents and context factors. The difference between supply and demand sides is an assessment result, not an error in a physically closed balance. Flexibility and context contributions are not additional physical generation.\n\n\n\n\nPrimary-energy balance of three variants.\n\n\nInteractive HTML · SVG · PNG · Results CSV",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#thg-bilanz",
+    "href": "examples.html#thg-bilanz",
+    "title": "Worked examples",
+    "section": "GHG balance",
+    "text": "GHG balance\nThe figure covers exported life-cycle contributions for 2025–2075: construction, building services and vehicles (EE), and building operation and mobility (OE). Negative contributions, notably feed-in and mobility-boundary effects, retain their signs. The diamond marks the exported total, equal to the sum of displayed components.\nThe reference is gross, not net, floor area. GWP100 describes climate-impact assessment and is distinct from the 50-year study period. L1–L3 reference bands do not replace verification. PV LCA can be modelled but is excluded by the klimaaktiv method and is zero in these exports.\n\n\n\n\nLife-cycle GHG balance of three variants.\n\n\nInteractive HTML · SVG · PNG · Results CSV",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#result-checks-and-provenance",
+    "href": "examples.html#result-checks-and-provenance",
+    "title": "Worked examples",
+    "section": "Result checks and provenance",
+    "text": "Result checks and provenance\nResult tables and input comparison · Numerical balance checks CSV · Executable Python workflow\nThe analysis uses saved exports; no Excel simulation is rerun. Figures record source file, scenario, version and source checksum. They do not establish confirmed declaration status.\nHourly profiles from Aspern F7",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "examples.html#aspern-f7",
+    "href": "examples.html#aspern-f7",
+    "title": "Worked examples",
+    "section": "Aspern F7: time-resolved electrical flows",
+    "text": "Aspern F7: time-resolved electrical flows\nAspern PVCheck _ F7.xlsx contains 8,760 hourly values on the 2018 timeline. Charts show conventional imports, direct PV use, flexible PV use where nonzero, and PV feed-in. Imports include conventional components grouped under E_grid in the schema.\nBoundary: These are selected flow profiles, not a closed consumption balance. Consumption, storage and complete signal-controlled import channels are absent from this export. Missing quantities are not treated as zero.\nHow often does grid exchange reach 100 kW? Analyse F7 in Python (DE)\n\nSeasonal mean daily profiles\nThe four seasons derive from exported calendar information. Each hour of day shows the average over all corresponding hours in the season. Values are mean power in W/m² net floor area, calculated from hourly Wh/m² after verifying a one-hour interval. Seasonal means are not actual daily profiles.\n\n\n\n\nAspern F7 seasonal electrical flow profiles.\n\n\nFull-size interactive HTML · SVG · PNG\n\n\nChronological hourly values\nJanuary and July weeks are directly selectable windows. Zoom, range selection and legend controls support analysis of individual contributions. These weeks provide orientation; they are not statistically representative samples. Positive values represent local PV use and conventional imports, negative values PV feed-in.\n\nThe existing interactive view remains separately available. Chart labels and controls are reused unchanged.\nOpen hourly profile · Channel inventory CSV · Executable analysis workflow (German)\nInterpret GHG budgets, time series and the comparison on sheet ☁️🔍.",
+    "crumbs": [
+      "My building",
+      "Worked examples"
+    ]
+  },
+  {
+    "objectID": "dashboard.html",
+    "href": "dashboard.html",
+    "title": "Python scenario explorer",
+    "section": "",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\n\n\n\n\n\n\n\nThe Excel dashboard is available directly in the workbook.\nThe scenario explorer runs locally using Streamlit. It opens PEXL project exports, filters variants and displays available reports.\nFrom the repository directory:\npython -m pip install -e \".[publication]\" streamlit pyxlsb\npython -m streamlit run apps/dashboard/main.py\nSelect the project export in the dashboard. The Excel reading engine required depends on file format. The file dialog needs a local desktop session.\nThe website’s example charts are static HTML files containing interactive Plotly figures. They do not require a running dashboard.",
+    "crumbs": [
+      "Python",
+      "Applications",
+      "Local scenario explorer"
+    ]
+  },
+  {
+    "objectID": "declaration.html",
+    "href": "declaration.html",
+    "title": "Verification in PEXL",
+    "section": "",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
+    "crumbs": [
+      "Declaration",
+      "Verify in PEXL"
+    ]
+  },
+  {
+    "objectID": "declaration.html#zielvergleich",
+    "href": "declaration.html#zielvergleich",
+    "title": "Verification in PEXL",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhy does the variant with lower grid imports miss the PEQ target?\n70 kWp east–west · Heat pump · Private motorised transport off · Load HW and F\n\nHW · No preheatingF · Preheating\n\n\n\n\n\nHW narrowly meets the target.\n\n\n63.93 MWh Grid imports 87.89 PE demand 87.94 PE supply +0.055 Difference\n\n\n\n\n\nF misses the target.\n\n\n59.37 MWh Grid imports 89.22 PE demand 87.94 PE supply −1.277 Difference\n\n\n\n\nPEXL 1.14.2 · Annual grid imports for the whole building. Primary energy (PE) in kWh PE/(m² NFA·yr). Differences use unrounded values.\n\nWith PV preheating, F imports 4.56 MWh less electricity per year. The heat pump draws more electricity. Weighted PV generation and the density contribution stay the same. PE demand rises by 1.33 kWh PE/(m² NFA·yr) while assessed supply remains constant. The balance falls below zero.\n\nDeclaration\nHW meets the numerical PE criterion for building operation. For KN PEQ, the example lacks mobility and a record of the retrofit measures.\n\nCheck the difference from the PE target in Python (DE)",
+    "crumbs": [
+      "Declaration",
+      "Verify in PEXL"
+    ]
+  },
+  {
+    "objectID": "declaration.html#preparing-verification",
+    "href": "declaration.html#preparing-verification",
+    "title": "Verification in PEXL",
+    "section": "Prepare the assessment",
+    "text": "Prepare the assessment\n\nWhere in PEXL? klimaaktiv PEQ → Nachweis → status for the desired level. In 1.14.2 all three indicators open the same 🏆Deklaration sheet.\n\n\nCheck the district boundary and floor areas against the plans. Use net floor area (NFA) for energy and gross floor area (GFA) for the GHG balance.\nSelect the declaration scope in the green field. Then check MIV simulieren (simulate private motorised transport) on Mobilität. The presets for PEQ+M and KN PEQ both enable this switch.\nReview the declaration values, recalculate the variant and check which variant is active before reading the result.\n\n\n\nWhat does “THG-Budget eingehalten” mean for HW?\n\n\n\n\nHW on the declaration sheet, PEXL 1.14.2.\n\n\nIn HW the selector reads Auswählen (select). Both messages are green. Check the active mobility switch. It is set to Nein (no), so the GHG result cannot establish compliance with KN PEQ.\n\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nDeclaration scope: Select the intended verification scope. The values shown here alone do not establish complete compliance.\n\nCheck the applied values for your project. How to apply presets.",
+    "crumbs": [
+      "Declaration",
+      "Verify in PEXL"
+    ]
+  },
+  {
+    "objectID": "declaration.html#excel-nachweise",
+    "href": "declaration.html#excel-nachweise",
+    "title": "Verification in PEXL",
+    "section": "Check the quality level",
+    "text": "Check the quality level\n\nPEQPEQ+MKN PEQ\n\n\nBuilding operation and user loads\n\nInputs. Set MIV simulieren to Nein. Check energy supply and PV layout against the project variant.\nResult. Check that the PE difference is greater than zero. Document demand, generation and context factors.\nEvidence. Attach the floor area schedule and energy concept to the calculation.\n\nPEQ checklist · Assessing energy flows (German)\n\n\nBuilding operation and attributed private motorised travel\n\nInputs. Set MIV simulieren to Ja. Check location and travel demand, fleet and EV share.\nResult. The PE balance including mobility must be positive. Check the mobility contribution against attributed trips. On-site charging covers only part of this demand.\nEvidence. Document the mobility assumptions and measures included.\n\nPEQ+M checklist · Attributing trips (German)\n\n\nPEQ with mobility and life-cycle assessment\n\nInputs. Use the variant with mobility enabled. Check retrofit shares, component quantities and building services on THG.\nResult. Verify PEQ+M first. Compare cumulative emissions with the budget in kg CO₂eq/m² GFA. The sheet reports emissions minus budget. A negative balance indicates unused budget.\nEvidence. Include quantity take-offs, assignments and records for construction, operation and mobility.\n\nKN PEQ checklist · Deriving the GHG budget (German)\n\n\n\n\nRead the project value and target\n\n\n\n\nHW on the declaration sheet.\n\n\n1 2 3\n\n\nProject value · Primary energy exports minus imports. HW gives −41.242 kWh PE/(m² NFA·yr).\nTarget · In HW, building density sets the target at −41.296 kWh PE/(m² NFA·yr).\nDifference · PEXL subtracts the target from the project value. The sheet displays +0.05. Read this difference directly. Subtracting the rounded entries would give +0.1.\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nAt exact equality, the messages and status indicators in 1.14.2 differ. The sheet accepts a zero PE difference and, when assessing the budget, a zero GHG balance. The PEQ status formula requires a positive difference. The KN PEQ status requires PEQ+M and less than 320 kg CO₂eq/m² GFA. Retain unrounded values in borderline cases and resolve the assessment before submission.\n\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nWhat can we infer from the mobility example? In the six-storey retrofit, using local PV surplus reduces the PE difference from +37.01 to +36.47 kWh PE/(m² NFA·yr). Cumulative emissions rise from 143.52 to 144.19 kg CO₂eq/m² GFA. Both variants include private motorised travel. The values come from 1.13.1_dev. Recalculate a submission using the version approved for that project.",
+    "crumbs": [
+      "Declaration",
+      "Verify in PEXL"
+    ]
+  },
+  {
+    "objectID": "declaration.html#what-may-vary-and-what-applies-to-verification",
+    "href": "declaration.html#what-may-vary-and-what-applies-to-verification",
+    "title": "Verification in PEXL",
+    "section": "Project and declaration values",
+    "text": "Project and declaration values\nProject values describe the design or installation, such as PV capacity or floor areas by use. Declaration values specify assessment assumptions. Check user electricity, internal heat gains and conversion factors against the applicable requirements. Keep alternative research assumptions in a separate variant.\nA ka discrepancy during import refers to how two tool versions classify a variable. After loading, verify the active value on the relevant sheet. AUDIT compares input values with reference values.",
+    "crumbs": [
+      "Declaration",
+      "Verify in PEXL"
+    ]
+  },
+  {
+    "objectID": "declaration.html#qualitaetssicherung",
+    "href": "declaration.html#qualitaetssicherung",
+    "title": "Verification in PEXL",
+    "section": "Review deviations",
+    "text": "Review deviations\n\nWhere in PEXL? klimaaktiv PEQ → Nachweis → Deklarationsabweichungen → AUDIT\n\n\n\n\n\nSample AUDIT report.\n\n\n1 2 3\n\n\nFind the entry. The first row shows residential domestic hot water demand. Use var_name to locate the input.\nCheck the values. The report shows 7.00 under Aktueller Wert (STAGE) and 12.78 under Declaration Value. This is a separate 1.14.2 report, independent of the Vienna example.\nResolve the deviation. The difference is approximately −45%. Check the input against the active model and the reference against the applicable requirements. Record any correction or review decision and recalculate after changes.\n\n\nSave the assessment\nSave the variant and workbook together with the export, results and evidence. An explanation in the report alone does not establish acceptance of a deviation.",
+    "crumbs": [
+      "Declaration",
+      "Verify in PEXL"
+    ]
+  },
+  {
+    "objectID": "declaration.html#bilanzschema",
+    "href": "declaration.html#bilanzschema",
+    "title": "Verification in PEXL",
+    "section": "System boundaries and balances",
+    "text": "System boundaries and balances\n\n\n\nBoundaries for operation, mobility and the life cycle. German labels.\n\n\nThe balance diagram separates physical energy flows from context contributions. Its zero factor applies only to qualifying surplus imports. Check the hourly simulation resolution separately from the time weighting in the reference method (German).\nManual · Training slides · Continue to the checklist →",
+    "crumbs": [
+      "Declaration",
+      "Verify in PEXL"
     ]
   }
 ]

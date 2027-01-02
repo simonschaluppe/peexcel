@@ -223,7 +223,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tutorial_excel.html">Einstieg und Daten</a></li><li class="breadcrumb-item"><a href="./tutorial_zeitreihen.html">Zeitreihenexporte zu einem Projekt verbinden</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tutorial_excel.html">Daten</a></li><li class="breadcrumb-item"><a href="./tutorial_zeitreihen.html">Zeitreihen verbinden</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -237,14 +237,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Übersicht und Einstieg</span></a>
+  <a href="./python.html" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
+</i> 
+ <span class="menu-text">Übersicht und Einrichtung</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tutorial_wien.html" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
+</i> 
+ <span class="menu-text">Erste Auswertung</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Einstieg und Daten</span></a>
+ <span class="menu-text">Daten</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -253,95 +261,117 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_excel.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Excel-Projekte mit Python bearbeiten</span></a>
+ <span class="menu-text">Excel-Projekte bearbeiten</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_zeitreihen.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Zeitreihenexporte zu einem Projekt verbinden</span></a>
+ <span class="menu-text">Zeitreihen verbinden</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_baubook.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Baubook-Daten importieren</span></a>
+ <span class="menu-text">baubook importieren</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Simulieren und analysieren</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Automatisieren</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./demo_usecase_web.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PEXL verstehen: von Excel-Presets zu Parquet und Diagrammen</span></a>
-  </div>
-</li>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_batch.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Batchsimulation mit Python</span></a>
+ <span class="menu-text">Batchsimulation</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Auswerten</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_bewertung.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Primärenergie und Treibhausgase bewerten</span></a>
+ <span class="menu-text">Primärenergie und THG</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_stromprofile.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Elektrische Flussprofile untersuchen</span></a>
+ <span class="menu-text">Stromprofile</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_netzlast.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Netzbezug und PV-Einspeisung analysieren</span></a>
+ <span class="menu-text">Netzbezug und Einspeisung</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_sankey.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Energieflüsse als Sankey-Diagramm lesen</span></a>
+ <span class="menu-text">Energieflüsse</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Visualisieren und weitergeben</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Visualisieren</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_gebaeudeschnitt.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Gebäudeschnitte und Lehransichten erstellen</span></a>
+ <span class="menu-text">Gebäudeschnitte</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_grafikexport.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Grafiken mit Datenherkunft exportieren</span></a>
+ <span class="menu-text">Grafiken exportieren</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Anwendungsbeispiele</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./demo_usecase_web.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gebäude und Quartiere</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./dashboard.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python-Szenarioexplorer</span></a>
+ <span class="menu-text">Lokaler Szenarioexplorer</span></a>
   </div>
 </li>
       </ul>
@@ -368,7 +398,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tutorial_excel.html">Einstieg und Daten</a></li><li class="breadcrumb-item"><a href="./tutorial_zeitreihen.html">Zeitreihenexporte zu einem Projekt verbinden</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tutorial_excel.html">Daten</a></li><li class="breadcrumb-item"><a href="./tutorial_zeitreihen.html">Zeitreihen verbinden</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Zeitreihenexporte zu einem Projekt verbinden</h1>
 </div>
@@ -402,7 +432,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="quelldateien-auswählen" class="level2">
 <h2 class="anchored" data-anchor-id="quelldateien-auswählen">1. Quelldateien auswählen</h2>
 <p>Das Beispiel startet mit dem versionierten F7-Export. Ergänze <code>DATEIEN</code> um weitere Exporte mit eindeutigen Szenarionamen. Es werden keine Dateien aus persönlichen Ordnern automatisch eingesammelt.</p>
-<div id="zeitreihen-local-setup" class="cell">
+<div id="zeitreihen-local-setup" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Vorbereitung für lokale Ausführung</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -422,20 +452,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pexl <span class="im">import</span> Project</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="376ff0f1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-23T18:55:45.329377Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-23T18:55:45.329005Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-23T18:55:50.154763Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-23T18:55:50.153545Z&quot;}}" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>DATEIEN <span class="op">=</span> [ROOT <span class="op">/</span> <span class="st">"data/exports/Aspern PVCheck _ F7.xlsx"</span>]</span>
+<div id="376ff0f1" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>DATEIEN <span class="op">=</span> [ROOT <span class="op">/</span> <span class="st">"data/exports/examples/Aspern PVCheck _ F7.xlsx"</span>]</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> DATEIEN <span class="kw">and</span> <span class="bu">all</span>(p.is_file() <span class="cf">for</span> p <span class="kw">in</span> DATEIEN)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>projekt <span class="op">=</span> Project.from_files(DATEIEN)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Importwarnungen:"</span>, projekt.warnings)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Importwarnungen: []</code></pre>
+<pre><code>Importwarnungen: ['Aspern PVCheck _ F7.xlsx: 95 variables outside the current schema retained in scenario.legacy (not used automatically): PV_roof_area_percentage, legacy_GWP_ee_ceilings_biogenic, legacy_GWP_ee_ceilings_fossile, legacy_GWP_ee_con_build, legacy_GWP_ee_con_tga, legacy_GWP_ee_direct_biogenic, legacy_GWP_ee_direct_fossile, legacy_GWP_ee_general_bigonenic, legacy_GWP_ee_general_fossile, legacy_GWP_ee_ground_biogenic, legacy_GWP_ee_ground_fossile, legacy_GWP_ee_lc_battery, legacy_GWP_ee_lc_biogenic, legacy_GWP_ee_lc_boreholes, legacy_GWP_ee_lc_ceil ...; inspect scenario.legacy for all names']</code></pre>
 </div>
 </div>
 </section>
 <section id="vollständigkeit-prüfen" class="level2">
 <h2 class="anchored" data-anchor-id="vollständigkeit-prüfen">2. Vollständigkeit prüfen</h2>
 <p><code>Project.from_files</code> führt alle Szenarien zusammen und lehnt doppelte Schlüssel ab. Jahresergebnisse allein genügen für Stundenanalysen nicht: jede ausgewählte Variante braucht Zeitreihen.</p>
-<div id="6d0d51e4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-23T18:55:50.158771Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-23T18:55:50.158068Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-23T18:55:50.184340Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-23T18:55:50.183348Z&quot;}}" data-execution_count="2">
+<div id="6d0d51e4" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>zeilen <span class="op">=</span> []</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> szenario <span class="kw">in</span> projekt:</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> szenario.timeseries <span class="kw">is</span> <span class="va">None</span>:</span>
@@ -474,7 +504,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="optional-einen-lokalen-zwischenstand-speichern" class="level2">
 <h2 class="anchored" data-anchor-id="optional-einen-lokalen-zwischenstand-speichern">3. Optional einen lokalen Zwischenstand speichern</h2>
 <p>Pickle erhält hier das Python-Projekt einschließlich Zeitreihen. Es ist kein langfristiges Austauschformat: zum Wiederherstellen dieselbe Paketversion verwenden und nur selbst erzeugte, vertrauenswürdige Dateien laden. Alternativ das Projekt jederzeit mit <code>Project.from_files(DATEIEN)</code> aus den Originalexporten neu aufbauen.</p>
-<div id="217d7bdb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-23T18:55:50.187891Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-23T18:55:50.187394Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-23T18:55:50.237949Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-23T18:55:50.236890Z&quot;}}" data-execution_count="3">
+<div id="217d7bdb" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pickle</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>zwischenspeicher <span class="op">=</span> OUTPUT <span class="op">/</span> <span class="st">"tutorial_zeitreihen.pkl"</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> zwischenspeicher.<span class="bu">open</span>(<span class="st">"wb"</span>) <span class="im">as</span> f:</span>
@@ -977,13 +1007,13 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./tutorial_excel.html" class="pagination-link" aria-label="Excel-Projekte mit Python bearbeiten">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Excel-Projekte mit Python bearbeiten</span>
+      <a href="./tutorial_excel.html" class="pagination-link" aria-label="Excel-Projekte bearbeiten">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Excel-Projekte bearbeiten</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./tutorial_baubook.html" class="pagination-link" aria-label="Baubook-Daten importieren">
-        <span class="nav-page-text">Baubook-Daten importieren</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./tutorial_baubook.html" class="pagination-link" aria-label="baubook importieren">
+        <span class="nav-page-text">baubook importieren</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -312,3 +312,36 @@ html:lang(de) #quarto-sidebar .sidebar-link[href$="mobility-analysis.html"] .men
   .pruefliste main ul.task-list>li {padding-block:.23rem}
   .pruefliste main a {color:inherit!important;text-decoration:none}
 }
+
+/* Python · kompakter Einstieg, Auswertungen und Notebook-Ausgaben. */
+.python-lernen #title-block-header .description {display:none}
+.python-lernen main .btn-success {
+  background:var(--pexl-link);border-color:var(--pexl-link);color:white;
+  border-radius:4px;font-size:.95rem;font-weight:600;line-height:1.55
+}
+.python-lernen main .btn-success:is(:hover,:focus-visible) {background:var(--tinte);color:white}
+.python-lernen main .btn-outline-success {border-color:var(--pexl-link);color:var(--pexl-link);border-radius:4px}
+.python-lernen main .btn-outline-success:is(:hover,:focus-visible) {background:var(--pexl-link);color:white}
+.python-lernen main .praxisbeispiel .btn {margin:.2rem .3rem .2rem 0}
+.python-lernen main .tab-pane>p:first-child {font-size:1.2rem;line-height:1.3;margin-bottom:.3rem}
+.python-lernen main .tab-pane>p:nth-child(2) {color:var(--sekundaer);font-size:.92rem;margin-bottom:.5rem}
+.python-lernen main .praxisbeispiel .tab-pane>p:last-child {display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:.45rem}
+.python-lernen main .praxisbeispiel .tab-pane>p:last-child .btn {flex:none;max-width:100%}
+.python-lernen main .cell-output {max-width:100%;overflow-x:auto}
+.python-lernen main .cell-output pre {white-space:pre-wrap;overflow-wrap:anywhere}
+.python-lernen main .cell-output table {font-size:.9rem;font-variant-numeric:tabular-nums}
+.python-lernen main .cell-output table td {text-align:right}
+.python-lernen main .praxisbeispiel img {width:100%;height:auto}
+@media (max-width:540px) {
+  .python-lernen main h1.title {font-size:2rem}
+  .python-lernen main .praxisbeispiel .tab-pane>p:last-child {display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .python-lernen main .tab-pane>p:first-child {font-size:1.06rem}
+  .python-lernen main .tab-pane .btn {margin-right:0}
+  .python-lernen main .panel-tabset .nav-link {white-space:normal;height:100%}
+}
+.python-lernen main .praxisbeispiel>p:not(:first-of-type)>strong {font-size:inherit;letter-spacing:normal}
+.python-lernen main .praxisbeispiel .tab-pane>p:last-child {text-align:left}
+.python-lernen main .praxisbeispiel .tab-pane .kurzdaten {display:none}
+@media (max-width:540px) {
+  .python-lernen main .praxisbeispiel .tab-pane .kurzdaten {display:block;font-size:.88rem;margin:.5rem 0;color:var(--tinte)}
+}

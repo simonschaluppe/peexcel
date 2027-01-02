@@ -73,7 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./tutorial_zeitreihen.html" rel="next">
-<link href="./python.html" rel="prev">
+<link href="./tutorial_wien.html" rel="prev">
 <link href="./illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -4110,7 +4110,7 @@ return Plotly;
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tutorial_excel.html">Einstieg und Daten</a></li><li class="breadcrumb-item"><a href="./tutorial_excel.html">Excel-Projekte mit Python bearbeiten</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tutorial_excel.html">Daten</a></li><li class="breadcrumb-item"><a href="./tutorial_excel.html">Excel-Projekte bearbeiten</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -4124,14 +4124,22 @@ return Plotly;
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Übersicht und Einstieg</span></a>
+  <a href="./python.html" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
+</i> 
+ <span class="menu-text">Übersicht und Einrichtung</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tutorial_wien.html" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
+</i> 
+ <span class="menu-text">Erste Auswertung</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Einstieg und Daten</span></a>
+ <span class="menu-text">Daten</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -4140,95 +4148,117 @@ return Plotly;
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_excel.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Excel-Projekte mit Python bearbeiten</span></a>
+ <span class="menu-text">Excel-Projekte bearbeiten</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_zeitreihen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Zeitreihenexporte zu einem Projekt verbinden</span></a>
+ <span class="menu-text">Zeitreihen verbinden</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_baubook.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Baubook-Daten importieren</span></a>
+ <span class="menu-text">baubook importieren</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Simulieren und analysieren</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Automatisieren</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./demo_usecase_web.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PEXL verstehen: von Excel-Presets zu Parquet und Diagrammen</span></a>
-  </div>
-</li>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_batch.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Batchsimulation mit Python</span></a>
+ <span class="menu-text">Batchsimulation</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Auswerten</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_bewertung.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Primärenergie und Treibhausgase bewerten</span></a>
+ <span class="menu-text">Primärenergie und THG</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_stromprofile.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Elektrische Flussprofile untersuchen</span></a>
+ <span class="menu-text">Stromprofile</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_netzlast.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Netzbezug und PV-Einspeisung analysieren</span></a>
+ <span class="menu-text">Netzbezug und Einspeisung</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_sankey.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Energieflüsse als Sankey-Diagramm lesen</span></a>
+ <span class="menu-text">Energieflüsse</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Visualisieren und weitergeben</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Visualisieren</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_gebaeudeschnitt.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Gebäudeschnitte und Lehransichten erstellen</span></a>
+ <span class="menu-text">Gebäudeschnitte</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_grafikexport.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Grafiken mit Datenherkunft exportieren</span></a>
+ <span class="menu-text">Grafiken exportieren</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Anwendungsbeispiele</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./demo_usecase_web.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Gebäude und Quartiere</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./dashboard.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python-Szenarioexplorer</span></a>
+ <span class="menu-text">Lokaler Szenarioexplorer</span></a>
   </div>
 </li>
       </ul>
@@ -4257,7 +4287,7 @@ return Plotly;
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tutorial_excel.html">Einstieg und Daten</a></li><li class="breadcrumb-item"><a href="./tutorial_excel.html">Excel-Projekte mit Python bearbeiten</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tutorial_excel.html">Daten</a></li><li class="breadcrumb-item"><a href="./tutorial_excel.html">Excel-Projekte bearbeiten</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Excel-Projekte mit Python bearbeiten</h1>
 </div>
@@ -4291,7 +4321,7 @@ return Plotly;
 <section id="projekt-laden" class="level2">
 <h2 class="anchored" data-anchor-id="projekt-laden">1. Projekt laden</h2>
 <p>Das mitgelieferte Entwicklungsbeispiel enthält gespeicherte Eingaben und Ergebnisse. <code>Project.from_excel</code> liest sie in das vorhandene Projektmodell ein. Es berechnet keine Excel-Formeln neu. Für eigene Dateien nur <code>QUELLE</code> ändern und Importwarnungen prüfen.</p>
-<div id="excel-local-setup" class="cell">
+<div id="excel-local-setup" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Vorbereitung für lokale Ausführung</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
@@ -4312,15 +4342,15 @@ return Plotly;
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pexl.plot <span class="im">import</span> reports <span class="im">as</span> plotly</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="106b97b4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-23T19:00:31.252144Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-23T19:00:31.251950Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-23T19:00:34.214015Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-23T19:00:34.213488Z&quot;}}" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>QUELLE <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">"data/exports/development_examples.xlsx"</span></span>
+<div id="106b97b4" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>QUELLE <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">"data/exports/examples/development_examples.xlsx"</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>projekt <span class="op">=</span> Project.from_excel(QUELLE)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Quelle:"</span>, QUELLE.name)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Importwarnungen:"</span>, projekt.warnings)</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>display(pd.DataFrame({<span class="st">"Szenario"</span>: projekt.column_names()}))</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Quelle: development_examples.xlsx
-Importwarnungen: []</code></pre>
+Importwarnungen: ['97 variables outside the current schema retained in scenario.legacy (not used automatically): PEI_importexport_balance_test, PEI_virtual_balance_test, PV_roof_area_percentage, legacy_GWP_ee_ceilings_biogenic, legacy_GWP_ee_ceilings_fossile, legacy_GWP_ee_con_build, legacy_GWP_ee_con_tga, legacy_GWP_ee_direct_biogenic, legacy_GWP_ee_direct_fossile, legacy_GWP_ee_general_bigonenic, legacy_GWP_ee_general_fossile, legacy_GWP_ee_ground_biogenic, legacy_GWP_ee_ground_fossile, legacy_GWP_ee_lc_battery, legacy_GWP_ee_lc_biogenic ...; inspect scenario.legacy for all names']</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
@@ -4348,7 +4378,7 @@ Importwarnungen: []</code></pre>
 <section id="szenarien-und-metadaten-erkunden" class="level2">
 <h2 class="anchored" data-anchor-id="szenarien-und-metadaten-erkunden">2. Szenarien und Metadaten erkunden</h2>
 <p><code>column_name</code> ist der eindeutige Schlüssel. Kurzbezeichnungen können mehrfach vorkommen. Das Glossar erklärt Variable, deutsche Bezeichnung und Einheit unabhängig vom Projekt.</p>
-<div id="3df2dda7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-23T19:00:34.216350Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-23T19:00:34.215954Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-23T19:00:34.223980Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-23T19:00:34.223355Z&quot;}}" data-execution_count="2">
+<div id="3df2dda7" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>szenario <span class="op">=</span> projekt.scenarios[<span class="dv">0</span>]</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Szenario:"</span>, szenario.column_name)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>meta <span class="op">=</span> glossary.NFA_total</span>
@@ -4373,7 +4403,7 @@ dtype: object</code></pre>
 <section id="werte-auswählen-und-vergleichen" class="level2">
 <h2 class="anchored" data-anchor-id="werte-auswählen-und-vergleichen">3. Werte auswählen und vergleichen</h2>
 <p>Eine View verändert das Projekt nicht. <code>select</code> wählt Variablen, <code>where</code> schränkt Szenarien ein. Erst <code>to_frame()</code> erzeugt die Analysetabelle. Für den Vergleich müssen Bezugsflächen und Systemgrenzen übereinstimmen.</p>
-<div id="5d737c0d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-23T19:00:34.226026Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-23T19:00:34.225728Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-23T19:00:34.247926Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-23T19:00:34.247269Z&quot;}}" data-execution_count="3">
+<div id="5d737c0d" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>vergleich <span class="op">=</span> projekt.view.select(<span class="st">"NFA_total"</span>, <span class="st">"GFA_total"</span>, <span class="st">"PEI_balance"</span>).to_frame()</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>display(vergleich)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>gruppe <span class="op">=</span> projekt.out.where(project_name<span class="op">=</span>szenario.project_name)</span>
@@ -4436,8 +4466,8 @@ dtype: object</code></pre>
 <th data-quarto-table-cell-role="th">PEI_sub_PV</th>
 <th data-quarto-table-cell-role="th">PEI_sub_flex</th>
 <th data-quarto-table-cell-role="th">PEI_balance</th>
-<th data-quarto-table-cell-role="th">PEI_virtual_balance_test</th>
-<th data-quarto-table-cell-role="th">PEI_importexport_balance_test</th>
+<th data-quarto-table-cell-role="th">test_PEI_virtual_balance</th>
+<th data-quarto-table-cell-role="th">test_PEI_importexport_balance</th>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">column_name</th>
@@ -4486,8 +4516,8 @@ dtype: object</code></pre>
 <td>31.993347</td>
 <td>16.601703</td>
 <td>-6.079117</td>
-<td>1.421085e-14</td>
-<td>-0.102247</td>
+<td>None</td>
+<td>None</td>
 </tr>
 </tbody>
 </table>
@@ -4500,16 +4530,19 @@ dtype: object</code></pre>
 <section id="einen-vorhandenen-report-darstellen" class="level2">
 <h2 class="anchored" data-anchor-id="einen-vorhandenen-report-darstellen">4. Einen vorhandenen Report darstellen</h2>
 <p><code>reporting.materialize</code> und der vorhandene Plotly-Renderer verwenden die Berichtsdefinitionen des Pakets. Die Grafik zeigt gespeicherte Resultate; Kontextbeiträge sind keine physischen Energieflüsse.</p>
-<div id="493244a1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-23T19:00:34.250193Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-23T19:00:34.249779Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-23T19:00:35.125502Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-23T19:00:35.124698Z&quot;}}" data-execution_count="4">
+<div id="493244a1" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.io <span class="im">as</span> pio</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>pio.renderers.default <span class="op">=</span> <span class="st">"notebook"</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>bericht <span class="op">=</span> reporting.materialize(gruppe, <span class="st">"primary_energy_balance"</span>)</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>figur <span class="op">=</span> plotly.render(bericht)</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>figur.show()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Report primary_energy_balance uses schema 1_14_5_dev; source versions ['1.13.1_dev'] need interpretation with care</code></pre>
+</div>
 <div class="cell-output cell-output-display">
-<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="9ae3391d-c354-493e-9421-e8de9baf29ff" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("9ae3391d-c354-493e-9421-e8de9baf29ff")) {                    Plotly.newPlot(                        "9ae3391d-c354-493e-9421-e8de9baf29ff",                        [{"hovertemplate":"\u003cb\u003eNutzerstrom\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#7e1141"},"name":"Nutzerstrom","text":["44.199691706703604"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[44.199691706703604],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Strom\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#f34673"},"name":"HKLS Strom","text":["30.225814821826518"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[30.225814821826518],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Fernwärme\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#a22110"},"name":"HKLS Fernwärme","text":["6.3187417103942565"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[6.3187417103942565],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Erdgas\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#227888"},"name":"HKLS Erdgas","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[0],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Biomasse\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#245826"},"name":"HKLS Biomasse","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[0],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Sonstige\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#1b3b4d"},"name":"HKLS Sonstige","text":["2.1088774410748714"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[2.1088774410748714],"type":"bar"},{"hovertemplate":"\u003cb\u003eMIV Fossil\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#da7c14"},"name":"MIV Fossil","text":["19.3876119381348"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[19.3876119381348],"type":"bar"},{"hovertemplate":"\u003cb\u003eMIV Elektrisch\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#b8d223"},"name":"MIV Elektrisch","text":["15.966106643076944"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[15.966106643076944],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext bauliche Dichte negativ\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#F281BB","pattern":{"bgcolor":"#F281BB","fgcolor":"#a95a82","shape":"\u002f"}},"name":"Kontext bauliche Dichte negativ","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[0],"type":"bar"},{"hovertemplate":"\u003cb\u003eLokale Erneuerbare (Netzstrom Substitutionsäquivalent)\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#5FB564"},"name":"Lokale Erneuerbare (Netzstrom Substitutionsäquivalent)","text":["31.993346787784088"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[31.993346787784088],"type":"bar"},{"hovertemplate":"\u003cb\u003eEnergieflexibilität (Netzstrom Substitutionsäquivalent)\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#e6f283"},"name":"Energieflexibilität (Netzstrom Substitutionsäquivalent)","text":["16.601702914212083"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[16.601702914212083],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext bauliche Dichte positiv\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#F281BB","pattern":{"bgcolor":"#F281BB","fgcolor":"#a95a82","shape":"\u002f"}},"name":"Kontext bauliche Dichte positiv","text":["32.747696553095096"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[32.747696553095096],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext Mobilität\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#fbd89a","pattern":{"bgcolor":"#fbd89a","fgcolor":"#af976b","shape":"\u002f"}},"name":"Kontext Mobilität","text":["20.121235409385765"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[20.121235409385765],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext Sanierung\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#d1eff2","pattern":{"bgcolor":"#d1eff2","fgcolor":"#92a7a9","shape":"\u002f"}},"name":"Kontext Sanierung","text":["11.702936896414869"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[11.702936896414869],"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"tickangle":0,"dividerwidth":2,"dividercolor":"gray","showgrid":false},"yaxis":{"title":{"text":"kWhPEges.\u002fm²NGFa"},"gridcolor":"gray","griddash":"dot"},"legend":{"orientation":"v","yanchor":"top","y":1,"xanchor":"left","x":1.02},"margin":{"t":50,"l":50,"r":150,"b":50},"title":{"text":"Primärenergiebedarf"},"barmode":"stack","plot_bgcolor":"rgba(0,0,0,0)","paper_bgcolor":"rgba(0,0,0,0)"},                        {"responsive": true}                    ).then(function(){
+<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                    <div id="af18af1f-4b5f-47ef-840b-d73d9b7104b8" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("af18af1f-4b5f-47ef-840b-d73d9b7104b8")) {                    Plotly.newPlot(                        "af18af1f-4b5f-47ef-840b-d73d9b7104b8",                        [{"hovertemplate":"\u003cb\u003eNutzerstrom\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#7e1141"},"meta":{"var_name":"PEI_el_plugloads","role":"Bedarf"},"name":"Nutzerstrom","text":["44.199691706703604"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[44.199691706703604],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Strom\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#f34673"},"meta":{"var_name":"PEI_el_hvac","role":"Bedarf"},"name":"HKLS Strom","text":["30.225814821826518"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[30.225814821826518],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Fernwärme\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#a22110"},"meta":{"var_name":"PEI_district_heating","role":"Bedarf"},"name":"HKLS Fernwärme","text":["6.3187417103942565"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[6.3187417103942565],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Erdgas\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#227888"},"meta":{"var_name":"PEI_natural_gas","role":"Bedarf"},"name":"HKLS Erdgas","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eHKLS Biomasse\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#245826"},"meta":{"var_name":"PEI_biomass","role":"Bedarf"},"name":"HKLS Biomasse","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eHKLS Sonstige\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#1b3b4d"},"meta":{"var_name":"PEI_other","role":"Bedarf"},"name":"HKLS Sonstige","text":["2.1088774410748714"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[2.1088774410748714],"type":"bar"},{"hovertemplate":"\u003cb\u003eMIV Fossil\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#da7c14"},"meta":{"var_name":"PEI_mob_fossile","role":"Bedarf"},"name":"MIV Fossil","text":["19.3876119381348"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[19.3876119381348],"type":"bar"},{"hovertemplate":"\u003cb\u003eMIV Elektrisch\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#b8d223"},"meta":{"var_name":"PEI_mob_el","role":"Bedarf"},"name":"MIV Elektrisch","text":["15.966106643076944"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[15.966106643076944],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext bauliche Dichte negativ\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#F281BB","pattern":{"bgcolor":"#F281BB","fgcolor":"#a95a82","shape":"\u002f"}},"meta":{"var_name":"PEI_cf_density_neg","role":"Bedarf"},"name":"Kontext bauliche Dichte negativ","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eLokale Erneuerbare (Netzstrom Substitutionsäquivalent)\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#5FB564"},"meta":{"var_name":"PEI_sub_PV","role":"Deckung"},"name":"Lokale Erneuerbare (Netzstrom\u003cbr\u003eSubstitutionsäquivalent)","text":["31.993346787784088"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[31.993346787784088],"type":"bar"},{"hovertemplate":"\u003cb\u003eEnergieflexibilität (Netzstrom Substitutionsäquivalent)\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#e6f283"},"meta":{"var_name":"PEI_sub_flex","role":"Deckung"},"name":"Energieflexibilität (Netzstrom\u003cbr\u003eSubstitutionsäquivalent)","text":["16.601702914212083"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[16.601702914212083],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext bauliche Dichte positiv\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#F281BB","pattern":{"bgcolor":"#F281BB","fgcolor":"#a95a82","shape":"\u002f"}},"meta":{"var_name":"PEI_cf_density_pos","role":"Deckung"},"name":"Kontext bauliche Dichte positiv","text":["32.747696553095096"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[32.747696553095096],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext Mobilität\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#fbd89a","pattern":{"bgcolor":"#fbd89a","fgcolor":"#af976b","shape":"\u002f"}},"meta":{"var_name":"PEI_cf_mobility","role":"Deckung"},"name":"Kontext Mobilität","text":["20.121235409385765"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[20.121235409385765],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext Sanierung\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#d1eff2","pattern":{"bgcolor":"#d1eff2","fgcolor":"#92a7a9","shape":"\u002f"}},"meta":{"var_name":"PEI_cf_renovation","role":"Deckung"},"name":"Kontext Sanierung","text":["11.702936896414869"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Beispiel | Alle Energiesysteme"],["Deckung"]],"y":[11.702936896414869],"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"tickangle":0,"dividerwidth":2,"dividercolor":"gray","showgrid":false},"yaxis":{"title":{"text":"kWhPEges.\u002fm²NGFa"},"gridcolor":"gray","griddash":"dot","range":[0,163.12544508047114]},"margin":{"t":65,"l":55,"r":20,"b":100,"autoexpand":true},"barmode":"stack","plot_bgcolor":"rgba(0,0,0,0)","paper_bgcolor":"rgba(0,0,0,0)","autosize":true,"shapes":[{"line":{"color":"#ba3030","width":2.5},"type":"line","x0":0.5,"x1":0.5,"xref":"x","y0":118.20684426121097,"y1":113.1669185608919,"yref":"y"},{"line":{"color":"#ba3030","width":2.5},"type":"line","x0":0.38,"x1":0.62,"xref":"x","y0":118.20684426121097,"y1":118.20684426121097,"yref":"y"},{"line":{"color":"#ba3030","width":2.5},"type":"line","x0":0.38,"x1":0.62,"xref":"x","y0":113.1669185608919,"y1":113.1669185608919,"yref":"y"}],"annotations":[{"bgcolor":"rgba(255,255,255,0.9)","borderpad":3,"font":{"color":"#ba3030","size":12},"showarrow":false,"text":"Deckung − Bedarf\u003cbr\u003e\u003cb\u003e-5,0\u003c\u002fb\u003e\u003cbr\u003ekWhPEges.\u002fm²NGFa","x":0.5,"xref":"x","y":123.52615225296547,"yanchor":"bottom","yref":"y"}],"legend":{"orientation":"h","x":0,"xanchor":"left","y":-0.18,"yanchor":"top"},"title":{"text":"Primärenergiebedarf"},"separators":",."},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('9ae3391d-c354-493e-9421-e8de9baf29ff');
+var gd = document.getElementById('af18af1f-4b5f-47ef-840b-d73d9b7104b8');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -4538,20 +4571,20 @@ if (outputEl) {{
 <section id="eingaben-ändern-und-exportieren" class="level2">
 <h2 class="anchored" data-anchor-id="eingaben-ändern-und-exportieren">5. Eingaben ändern und exportieren</h2>
 <p>Wir ändern eine Kopie, damit der vorherige Vergleich reproduzierbar bleibt. Der Eingabeexport enthält bewusst keine vermeintlich neu berechneten Ergebnisse. Für einen vollständigen <strong>unveränderten</strong> IN/OUT-Export ist <code>include_out=True</code> verfügbar. Zeitreihen (SIM2) werden von <code>to_excel</code> nicht mitgeschrieben.</p>
-<div id="6b4c0086" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-10-23T19:00:35.202616Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-10-23T19:00:35.202346Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-10-23T19:00:36.360124Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-10-23T19:00:36.359398Z&quot;}}" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> copy <span class="im">import</span> deepcopy</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>bearbeitet <span class="op">=</span> Project()</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>variante <span class="op">=</span> deepcopy(szenario)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>vorher <span class="op">=</span> variante.v.GFA_office</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>variante.v.GFA_office <span class="op">=</span> <span class="fl">250.0</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>bearbeitet.add_scenario(variante)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>datei <span class="op">=</span> bearbeitet.to_excel(OUTPUT <span class="op">/</span> <span class="st">"tutorial_eingaben.xlsx"</span>, include_out<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Büro-BGF vorher / nachher:"</span>, vorher, variante.v.GFA_office)</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Eingabeexport:"</span>, datei.name)</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>original_export <span class="op">=</span> projekt.to_excel(OUTPUT <span class="op">/</span> <span class="st">"tutorial_projekt.xlsx"</span>, include_out<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>geladen <span class="op">=</span> Project.from_excel(original_export)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> geladen.column_names() <span class="op">==</span> projekt.column_names()</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Unveränderter IN/OUT-Export erfolgreich wieder eingelesen."</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="6b4c0086" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> copy <span class="im">import</span> deepcopy</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>bearbeitet <span class="op">=</span> Project()</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>variante <span class="op">=</span> deepcopy(szenario)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>vorher <span class="op">=</span> variante.v.GFA_office</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>variante.v.GFA_office <span class="op">=</span> <span class="fl">250.0</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>bearbeitet.add_scenario(variante)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>datei <span class="op">=</span> bearbeitet.to_excel(OUTPUT <span class="op">/</span> <span class="st">"tutorial_eingaben.xlsx"</span>, include_out<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Büro-BGF vorher / nachher:"</span>, vorher, variante.v.GFA_office)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Eingabeexport:"</span>, datei.name)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>original_export <span class="op">=</span> projekt.to_excel(OUTPUT <span class="op">/</span> <span class="st">"tutorial_projekt.xlsx"</span>, include_out<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>geladen <span class="op">=</span> Project.from_excel(original_export)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> geladen.column_names() <span class="op">==</span> projekt.column_names()</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Unveränderter IN/OUT-Export erfolgreich wieder eingelesen."</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Büro-BGF vorher / nachher: 3987.6 250.0
 Eingabeexport: tutorial_eingaben.xlsx
@@ -5046,13 +5079,13 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./python.html" class="pagination-link" aria-label="Übersicht und Einstieg">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Übersicht und Einstieg</span>
+      <a href="./tutorial_wien.html" class="pagination-link" aria-label="Erste Auswertung">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Erste Auswertung</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./tutorial_zeitreihen.html" class="pagination-link" aria-label="Zeitreihenexporte zu einem Projekt verbinden">
-        <span class="nav-page-text">Zeitreihenexporte zu einem Projekt verbinden</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./tutorial_zeitreihen.html" class="pagination-link" aria-label="Zeitreihen verbinden">
+        <span class="nav-page-text">Zeitreihen verbinden</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
