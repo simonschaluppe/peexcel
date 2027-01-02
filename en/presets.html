@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Quick selection with presets – PEXL</title>
+<title>Presets – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -86,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -266,7 +266,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#applying-a-preset" id="toc-applying-a-preset" class="nav-link active" data-scroll-target="#applying-a-preset">Applying a preset</a></li>
+  <li><a href="#heizsystem-pruefen" id="toc-heizsystem-pruefen" class="nav-link active" data-scroll-target="#heizsystem-pruefen">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#applying-a-preset" id="toc-applying-a-preset" class="nav-link" data-scroll-target="#applying-a-preset">Applying a preset</a></li>
   <li><a href="#example-changing-the-heating-system" id="toc-example-changing-the-heating-system" class="nav-link" data-scroll-target="#example-changing-the-heating-system">Example: changing the heating system</a></li>
   <li><a href="#available-input-groups" id="toc-available-input-groups" class="nav-link" data-scroll-target="#available-input-groups">Available input groups</a></li>
   <li><a href="#custom-envelope" id="toc-custom-envelope" class="nav-link" data-scroll-target="#custom-envelope">Create a custom envelope preset</a></li>
@@ -285,7 +286,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Quick selection with presets</h1>
+<h1 class="title">Presets</h1>
 </div>
 
 
@@ -302,63 +303,54 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p><a href="./simulation-variables.html#presetkatalog">Preset catalogue: look up standard cases and their values</a></p>
-<p><strong>Presets</strong> simplify entering typical building configurations and technical systems. Instead of setting many parameters individually, select a related <strong>parameter package</strong>.</p>
-<p>This speeds up model creation and comparison of design variants. Adapt the applied values to your project afterwards.</p>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> <span class="excel-menu darkred">▶</span> <strong>Quick Start</strong> → <span class="excel-section">Schnellauswahl</span> (quick selection).</p>
-<p>Alternatively, select presets on individual technical sheets or the <strong>klimaaktiv PEQ</strong> ribbon.</p>
+<div class="intro">
+<p>A preset changes several inputs at once. Check the catalogue to see which fields it populates and which values carry over from the original variant.</p>
 </div>
+<section id="heizsystem-pruefen" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="heizsystem-pruefen">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Why does “Erdgas” still appear after selecting a heat pump?</strong></p>
+<p>The <a href="simulation-variables.html?version=1_14_2#preset-heating_system-b976dafd2e17">Wärmepumpe (Luft-Wasser) preset</a> sets the capacity of system 2 to 0 W/m². It leaves the energy carrier field (<em>Energieträger</em>) unchanged. Starting from H therefore leaves natural gas listed there, as in the saved HW variant.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Load variants</a> · <a href="./hvac.html#heizungswechsel">Gas use after switching heating systems</a></p>
+</div>
+</section>
+<section id="applying-a-preset" class="level2">
+<h2 class="anchored" data-anchor-id="applying-a-preset">Applying a preset</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> Open <span class="excel-menu">▶ Quick Start</span> → <em>Schnellauswahl</em> or select a preset directly on the relevant sheet. Check the values for your version in the <a href="./simulation-variables.html#presetkatalog">preset catalogue</a>.</p>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Save the original variant before applying a preset. Reapplying it overwrites manual changes in the fields populated by the preset.</p>
+</div>
+</div>
+</section>
+<section id="example-changing-the-heating-system" class="level2">
+<h2 class="anchored" data-anchor-id="example-changing-the-heating-system">Example: changing the heating system</h2>
+<ol type="1">
+<li>Load H and choose <em>klimaaktiv PEQ → Heizung → Auswahl Heizsystem → Wärmepumpe (Luft-Wasser)</em> on the ribbon.</li>
+<li>Check system 1 on <strong>Heizung</strong>. Maximum capacity is 150 W/m² and generation efficiency reads 300% (seasonal performance factor 3.0). Check the capacity limit of system 2 as well.</li>
+<li>Adjust the capacity to the project and save a <a href="./variants.html">separate variant</a>. Recalculate and check the active inputs after <a href="./variants.html#load-variant">loading it</a>.</li>
+<li>For a comparison with <em>Fernwärme Wien</em>, start again from H. Compare energy carriers in the <a href="./results.html#endenergiebilanz">final-energy balance</a>.</li>
+</ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="../illustrations/presets/presets.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Preset selection and assignment to input variables. Presets_xx tables contain presets in columns and targeted input variables in rows. Training slide 34."><img src="../illustrations/presets/presets.png" class="manual-figure img-fluid figure-img" alt="Preset selection and assignment to input variables. Presets_xx tables contain presets in columns and targeted input variables in rows. Training slide 34."></a></p>
 <figcaption>Preset selection and assignment to input variables. Presets_xx tables contain presets in columns and targeted input variables in rows. Training slide 34.</figcaption>
 </figure>
 </div>
-<section id="applying-a-preset" class="level2">
-<h2 class="anchored" data-anchor-id="applying-a-preset">Applying a preset</h2>
-<p>Select a preset, check the adopted values in the relevant sheet and recalculate. For a comparison, follow the <a href="./variants.html">variant workflow</a>.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Caution
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Presets can overwrite current inputs. Save the original variant before selection. Check system capacities, shares and activation switches for your project.</p>
-</div>
-</div>
+<section id="oib-warmwasser" class="level3">
+<h3 class="anchored" data-anchor-id="oib-warmwasser">Hot water and OIB options</h3>
+<p>In 1.14.2 both <em>OIB RL6 v2023</em> and <em>OIB RL6 v2025</em> still carry the label “noch nicht hinterlegt” (pending). The <a href="simulation-variables.html?version=1_14_2#preset-dhw_demand">hot water demand table</a> already contains values for both. The residential entries round to 12.775 and 12.750 kWh per m² of net floor area per year respectively. Check the applied value on <strong>WW</strong> and independently document the guideline edition used for your project.</p>
 </section>
-<section id="example-changing-the-heating-system" class="level2">
-<h2 class="anchored" data-anchor-id="example-changing-the-heating-system">Example: changing the heating system</h2>
-<p>This example investigates a variant with a different heat supply.</p>
-<div class="excel-path">
-<p><strong>Ribbon:</strong> klimaaktiv PEQ → Heizung → Auswahl Heizsystem</p>
-</div>
-<ol type="1">
-<li>Select <span class="excel-value">“Fernwärme Wien”</span> (district heating).</li>
-<li>On <span class="excel-menu darkred">🔥H</span> <strong>Heizung</strong>, check the applied parameters, especially energy carrier, <span class="excel-field">Maximale Heizleistung</span> (maximum heating capacity) and generation efficiency.</li>
-<li>Recalculate.</li>
-<li>Check final-energy carriers and primary-energy balance on the <a href="./results.html">results sheet</a>.</li>
-<li>Save the result as a separate variant.</li>
-</ol>
-<p>The comparison shows the effects of supply concepts within the model assumptions.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Caution
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>A preset does not replace project-specific system sizing.</p>
-</div>
-</div>
 </section>
 <section id="available-input-groups" class="level2">
 <h2 class="anchored" data-anchor-id="available-input-groups">Available input groups</h2>

@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed climate-document quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite climate-document quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -279,7 +279,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#so-entsteht-die-ökobilanz" id="toc-so-entsteht-die-ökobilanz" class="nav-link active" data-scroll-target="#so-entsteht-die-ökobilanz">So entsteht die Ökobilanz</a></li>
+  <li><a href="#sanierungsanteil" id="toc-sanierungsanteil" class="nav-link active" data-scroll-target="#sanierungsanteil">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  <li><a href="#so-entsteht-die-ökobilanz" id="toc-so-entsteht-die-ökobilanz" class="nav-link" data-scroll-target="#so-entsteht-die-ökobilanz">So entsteht die Ökobilanz</a></li>
   <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Bauweise und Konstruktionen im THG-Blatt</a></li>
   <li><a href="#tga" id="toc-tga" class="nav-link" data-scroll-target="#tga">Technische Gebäudeausstattung</a></li>
   <li><a href="#systemgrenzen" id="toc-systemgrenzen" class="nav-link" data-scroll-target="#systemgrenzen">Systemgrenzen und berücksichtigte Beiträge</a></li>
@@ -311,7 +312,29 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Die Ökobilanz führt die Emissionen aus Errichtung, Betrieb und nutzerinduzierter Mobilität zu einer kumulierten Quartiersbilanz zusammen. Für den Nachweis wird dieser Wert auf die Bruttogrundfläche (BGF) bezogen und dem <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">THG-Budget</a> gegenübergestellt, das aus der nationalen Betrachtung zur Erreichung des Pariser Klimaziels abgeleitet ist.</p>
+<div class="intro">
+<p>Im Blatt <strong>THG</strong> verknüpfst du Bauteilmengen mit Konstruktionen. PEXL bilanziert Errichtung, Betrieb und nutzerinduzierte Mobilität über den Betrachtungszeitraum. Für den Vergleich mit dem <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">THG-Budget</a> zählt die Bruttogrundfläche.</p>
+</div>
+<section id="sanierungsanteil" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="sanierungsanteil">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Ist die verbesserte Hülle schon als Sanierung erfasst?</strong></p>
+<p>In H und HW sinkt der U-Wert der Außenwand von 1,31 auf 0,134 W/(m² K). Im Blatt <em>Quartier</em> steht der <a href="simulation-variables.html?version=1_14_2#in-renovation_ratio_residential">Sanierungsanteil für Wohnen</a> dennoch auf 0 %. Mit diesen Varianten lässt sich der Heizwärmebedarf vergleichen. Für eine Ökobilanz der Sanierung fehlen die projektbezogenen Maßnahmen und Mengen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/model/wien-sanierung.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Sanierungsanteil der Wohnfläche im Blatt Quartier."><img src="illustrations/model/wien-sanierung.png" class="manual-figure img-fluid figure-img" alt="HW · Sanierungsanteil der Wohnfläche im Blatt Quartier."></a></p>
+<figcaption>HW · Sanierungsanteil der Wohnfläche im Blatt Quartier.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Quartier.</strong> Lege in einer Kopie unter <em>Sanierung oder Neubau</em> den Sanierungsanteil an der BGF je Nutzung fest.</li>
+<li><strong>Bauphysik.</strong> Die <a href="./envelope.html#wandflaeche">1.477,85 m² Außenwand</a> beschreiben die gesamte opake Wand. Ermittle aus dem Plan, wie viele Quadratmeter tatsächlich gedämmt werden.</li>
+<li><strong>THG.</strong> Wähle für diese Fläche einen passenden <a href="#konstruktionstyp-pruefen">Konstruktionstyp</a>. Gleiche die enthaltenen Schichten und die funktionale Einheit ab. Prüfe bei HW zusätzlich, welche <a href="#tga">technischen Anlagen</a> ersetzt werden.</li>
+</ol>
+<p>Für die Quartiersbilanz fehlt im Beispiel auch die <a href="./mobility.html#miv-aktiv">Mobilität</a>. Ergänze diese Eingaben vor dem <a href="./climate-analysis.html#budgetvergleich">Budgetvergleich</a>.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Varianten laden</a> · <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">Bilanzregeln im Hintergrundbericht</a></p>
+</div>
+</section>
 <section id="so-entsteht-die-ökobilanz" class="level2">
 <h2 class="anchored" data-anchor-id="so-entsteht-die-ökobilanz">So entsteht die Ökobilanz</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -489,7 +512,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."><img src="illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."></a></p>
+<p><a href="illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."><img src="illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung."></a></p>
 <figcaption>Betriebliche Bilanz mit Energiebezug, lokaler PV-Nutzung und Einspeisung.</figcaption>
 </figure>
 </div>

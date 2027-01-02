@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Typologien-Explorer – PEXL</title>
+<title>Gebäudevergleich – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -95,7 +95,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-fixed portal dach gebvergleich quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -178,81 +178,37 @@ ul.task-list li input[type="checkbox"] {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./assessment-explained.html">Mein Gebäude</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-    </div>
-  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./examples.html" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart" role="img">
-</i> 
- <span class="menu-text">Praxisbeispiele</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./assessment-explained.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-buildings" role="img">
-</i> 
- <span class="menu-text">Mein Gebäude</span></a>
-  </div>
-</li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Typologien-Explorer</h1>
-</div>
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
-<div class="quarto-title-meta column-page-right">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
-<p>Vergleiche <strong>5.400 vorberechnete Gebäudetypologien</strong> nach Geometrie, Hülle, PV-Anteil, Flexibilität und Heizsystem. Der Explorer unterstützt die erste Orientierung und den Vergleich vorhandener Szenarien. Er berechnet kein eigenes Projekt und ersetzt nicht den programmbezogenen PEQ-Quick-Check zur Deklaration.</p>
-<ol type="1">
-<li>Passende Typologien filtern.</li>
-<li>Szenarien auswählen und Energie- und THG-Bilanzen vergleichen.</li>
-<li>Unter <strong>Bestand untersuchen</strong> die Verteilung der Ergebnisse im ausgewählten Gebäudebestand betrachten.</li>
-</ol>
-<p>BGF, Grundstücksfläche und Sanierungsanteil passen die Kontextbewertung an. Ursprüngliche Energieflüsse und THG-Ergebnisse bleiben erhalten; originale und angepasste Bewertung werden getrennt gezeigt.</p>
-<p><a href="assets/assessment-explained/index.html" class="btn btn-primary" target="_blank">Explorer in voller Breite öffnen</a></p>
-<iframe src="assets/assessment-explained/index.html" title="Bewertungssystem und Projekt-Varianten-Explorer" style="width:100%;height:1400px;border:0;" loading="lazy">
-</iframe>
-<section id="daten-und-weiterführende-auswertung" class="level2">
-<h2 class="anchored" data-anchor-id="daten-und-weiterführende-auswertung">Daten und weiterführende Auswertung</h2>
-<p><a href="tutorials/building_sector_results.html">Zugrunde liegendes Notebook lesen</a> · <a href="downloads/howto_building_sector_results.ipynb">Notebook-Download</a> · <a href="./tutorial_bewertung.html">Python</a></p>
-
-
+<div class="aufgabe">
+<p><span class="rubrik">43.200 Varianten · Wien und Innsbruck</span></p>
+<section id="gebäudevergleich" class="level1 unlisted unanchored">
+<h1 class="unlisted unanchored">Gebäudevergleich</h1>
+<p>Wähle ein Gebäude und vergleiche <strong>Heizsysteme, Dach-PV oder Maßnahmenpakete</strong>. A ist die Ausgangslage. Mit dem Stift änderst du B, C und D.</p>
 </section>
+</div>
+<link rel="stylesheet" href="gebaeude/vergleich.css">
+<div id="pexl-haus" role="region" aria-label="Gebäudevergleich">Gebäudedaten werden geladen. Für den Vergleich ist JavaScript erforderlich.</div>
+<script defer="" src="assets/plotly.min.js"></script>
+<script type="module" src="gebaeude/vergleich.js"></script>
+<section id="mit-dem-eigenen-projekt-weiterarbeiten" class="level2 unanchored weiter">
+<h2 class="unanchored anchored" data-anchor-id="mit-dem-eigenen-projekt-weiterarbeiten">Mit dem eigenen Projekt weiterarbeiten</h2>
+<p>Der Vergleich verwendet <strong>43.200 vorberechnete Varianten</strong> aus dem Gebäudekatalog V7 (PEXL 1.13.1_dev). Wetter, Speichermasse und Betriebsweise findest du unter <em>Weitere Annahmen</em>. Die <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">Bilanzregeln</a> erläutern die Systemgrenzen.</p>
+<p>Für die eigene Berechnung <a href="./download.html">PEXL herunterladen</a> oder das <a href="./examples.html#varianten">Wiener Wohnhaus in Excel laden</a>. Der fünfgeschossige Wohnblock im Katalog hat 2.479,2 m² NGF. Das separate Excel-Beispiel mit 2.479,5 m² NGF verwendet Stable 1.14.2.</p>
+<p>Für die Bestandsanalyse stehen weiterhin der <a href="assets/assessment-explained/index.html">Typologien-Explorer mit 5.400 Fällen</a>, das <a href="tutorials/building_sector_results.html">zugehörige Notebook</a> und der <a href="downloads/howto_building_sector_results.ipynb">Notebook-Download</a> zur Verfügung. <a href="./python.html">Auswertung mit Python</a></p>
+</section>
+
+
 
 </main> <!-- /main -->
 <script>
@@ -728,7 +684,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
   });
   </script>
-<nav class="page-navigation column-page-right">
+<nav class="page-navigation column-page">
   <div class="nav-page nav-page-previous">
       <a href="./examples.html" class="pagination-link" aria-label="Praxisbeispiele">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Praxisbeispiele</span>

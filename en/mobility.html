@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -182,7 +182,7 @@ ul.task-list li input[type="checkbox"] {
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
@@ -262,9 +262,17 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#miv-aktiv" id="toc-miv-aktiv" class="nav-link active" data-scroll-target="#miv-aktiv">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 <div role="note" class="translation-note" aria-label="Translation information" style="max-width:80rem;margin:0.75rem auto;padding:0.5rem 1rem;font-size:0.875rem;color:#555;">
 
 English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.
@@ -279,7 +287,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta">
 
     
   
@@ -291,16 +299,25 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
+<div class="intro">
+<p>On <strong>Mobilität</strong>, define travel demand attributed to the district and which vehicles can charge on site. Check travel energy and on-site charging within their <a href="#bilanzgrenzen">respective boundaries</a>.</p>
+</div>
+<section id="miv-aktiv" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="miv-aktiv">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Why is charging power zero with a 70% EV share?</strong></p>
+<p>The Vienna example stores a 70% EV share. <a href="simulation-variables.html?version=1_14_2#in-mobility_is_included">MIV simulieren</a> is off in all seven variants. PEXL therefore sets the residential EV count to zero. The grid profiles of HW and F exclude vehicle charging.</p>
+<p>To compare charging strategies, create two new variants with mobility enabled. The screenshots below show a separate setup with mobility enabled.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Load variants</a> · <a href="./mobility-analysis.html#evaluating-your-own-mobility-variant">Evaluate your own mobility variant</a></p>
+</div>
+</section>
 <div class="mobility-story">
 <section id="objective-and-accounting-approach" class="level2">
 <h2 class="anchored" data-anchor-id="objective-and-accounting-approach">Objective and accounting approach</h2>
-<p>PEXL translates a district’s <strong>location, use mix and statistical mobility behaviour</strong> into energy demand. A share of Austrian private motorised transport is attributed to the district as <strong>destination traffic</strong>.</p>
-<p>A nationally uniform <strong>budget reference by use</strong> connects this allocation to the Austrian system. The district’s use mix determines its mobility context factor. This provides a consistent assessment framework; it does not automatically provide physical energy to meet mobility demand.</p>
-<p><a href="./mobility-analysis.html">Hourly profiles</a> show when vehicles are present and available for charging.</p>
-<p><a href="../mobility.html">Deutsch</a> · <a href="#standort">Location</a> · <a href="#rechenweg">Calculation</a> · <a href="#bilanzgrenzen">Boundaries</a> · <a href="#verschiebepotenzial">Charging flexibility</a></p>
 <div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Sheet <span class="excel-menu orange">🚗</span> <strong>Mobilität</strong>. Annual results on <span class="excel-menu red">📊 Erg</span>; hourly profiles in the <a href="./excel-dashboard.html">📈 Dashboard</a>.</p>
+<p><strong>Where in PEXL?</strong> Copy HW. Enable private motorised transport on <span class="excel-menu">🚗 Mobilität</span>. Check location, calculation method, vehicle density, EV share and charging points before saving this copy as the reference.</p>
 </div>
+<p>PEXL attributes a share of Austrian private motorised transport to the district as destination traffic. National budgets by use and the local mix of uses determine the mobility context factor. The <a href="./mobility-analysis.html">hourly profiles</a> show when vehicles can charge on site.</p>
 </section>
 <section id="standort" class="level2">
 <h2 class="anchored" data-anchor-id="standort">Location and statistical mobility demand</h2>
@@ -341,7 +358,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p><strong>External data and project inputs determine travel and vehicle stock. The hourly simulation connects these to the energy system.</strong></p>
 <div class="mobility-figure"><object type="image/svg+xml" data="../illustrations/mobility/calculation-en.svg" aria-label="Calculation of mobility energy flows"><a href="../illustrations/mobility/calculation-en.svg">Calculation of mobility energy flows</a></object></div>
 <p><a href="../illustrations/mobility/calculation-en.svg">Open full-size SVG</a>. Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.</p>
-<p>Variable names, units and recorded formulas are available under <a href="simulation-variables.html?version=1_14_1_dev#parameterkatalog">Simulation variables and parameters – schema 1.14.1_dev</a>. Diagram colours identify the functional role of each quantity.</p>
+<p>Variable names, units and recorded formulas are available under <a href="simulation-variables.html?version=1_14_2#parameterkatalog">Simulation variables and parameters – schema 1.14.2</a>. Diagram colours identify the functional role of each quantity.</p>
 <p>Statistical occupancy, regional travel distances, destination shares and location profiles form the data basis. <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Hourly e-mobility modelling methodology</a>.</p>
 </section>
 <section id="bilanzgrenzen" class="level2">
@@ -433,7 +450,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>On-site charging, off-site charging and discharging have different minimum charge levels. In schema 1.14.1_dev, bidirectional discharging can be enabled for the residential group; it is disabled for work and retail. The formulas are available in the <a href="simulation-variables.html?version=1_14_1_dev#sim-Eev_Dflex_pot_res">SIM catalogue</a>. Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.</p>
+<p>On-site charging, off-site charging and discharging have different minimum charge levels. In schema 1.14.2, bidirectional discharging can be enabled for the residential group; it is disabled for work and retail. The formulas are available in the <a href="simulation-variables.html?version=1_14_2#sim-Eev_Dflex_pot_res">SIM catalogue</a>. Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.</p>
 </div>
 </div>
 </div>
@@ -493,13 +510,13 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </tr>
 </tbody>
 </table>
-<div class="callout callout-style-default callout-warning callout-titled" title="Attention">
+<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Attention
+<span class="screen-reader-only">Warning</span>Caution
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -979,7 +996,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
   });
   </script>
-<nav class="page-navigation column-page-right">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./systems.html" class="pagination-link" aria-label="Storage and control">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Storage and control</span>

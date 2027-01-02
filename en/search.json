@@ -37,9 +37,9 @@
   {
     "objectID": "usage.html",
     "href": "usage.html",
-    "title": "Use parameters",
+    "title": "Building use",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\n\n\n\n\n\n\n\n\nWhere in PEXL? Sheet 👤 (Nutzungsparameter).\n\nFor each use, set electricity demand for equipment and lighting and the resulting internal heat gains.\n\nWhere in PEXL?\n\n\n\n\n\n\n\nInput area\nEditing and checking\n\n\n\n\nUser electricity\nCheck annual consumption or scaling by use; distinguish temporal profile from annual quantity\n\n\nInternal loads and heat gains\nCheck heating and cooling assumptions and their effect on heating/cooling demand\n\n\nCommon-area electricity\nCheck assumptions for shared consumers\n\n\nLighting and daylight control\nCheck use, scaling and control assumptions; avoid double counting with user electricity\n\n\n\nRecalculate and compare user electricity and internal gains on the results sheet. Set the underlying floor areas on 🏙 Quartier.\n\n\nDeclaration: User electricity and internal heat gains may be varied for modelling studies. Verification requires the designated declaration values. AUDIT helps identify deviations.\n\nTechnical context: Training, slides 11, 30 and 35. Field reference: manual pp. 72–73 (German).\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nHot-water demand: klimaaktiv Deklaration provides a declaration case. OIB selections are explicitly marked as not yet populated.\nUser electricity: For declaration, use Deklaration. Kein Nutzerstrom (no user electricity) is labelled for studies; SIA2024 is labelled Veraltet (outdated).\n\nCheck the applied values for your project. How to apply presets.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Modelling",
       "Building use"
@@ -215,7 +215,7 @@
     "href": "python.html#simulation-and-analysis",
     "title": "Python and automation",
     "section": "Simulation and analysis",
-    "text": "Simulation and analysis\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nUnderstanding PEXL – from Excel presets to Parquet and charts (DE)\nCompare building scenarios, aggregate district demand and explore balances, Sankeys and embodied emissions\nV4 data, schema and Aspern exports in the repository\n\n\nBatch simulation with Python\nCalculate Excel scenarios and check exports\nWindows, Excel/VBA, pywin32; run locally\n\n\nAssessing primary energy and GHG\nCompare variants and create an assessment explorer\nSupplied project export\n\n\nElectrical flow profiles\nInvestigate seasonal and chronological partial flows\nSupplied F7 export\n\n\nGrid import and PV feed-in\nCompare peaks, patterns and duration curves\nSupplied F7 export\n\n\nSankey diagrams\nRead hot-water, heating and cooling paths\nSupplied development example\n\n\n\nFor a technical introduction without programming, open the typology explorer.",
+    "text": "Simulation and analysis\n\n\n\nTutorial\nApplication\nRequirements\n\n\n\n\nUnderstanding PEXL – from Excel presets to Parquet and charts (DE)\nCompare building scenarios, aggregate district demand and explore balances, Sankeys and embodied emissions\nV4 data, schema and Aspern exports in the repository\n\n\nBatch simulation with Python\nCalculate Excel scenarios and check exports\nWindows, Excel/VBA, pywin32; run locally\n\n\nAssessing primary energy and GHG\nCompare variants and create an assessment explorer\nSupplied project export\n\n\nElectrical flow profiles\nInvestigate seasonal and chronological partial flows\nSupplied F7 export\n\n\nGrid import and PV feed-in\nCompare peaks, patterns and duration curves\nSupplied F7 export\n\n\nSankey diagrams\nRead hot-water, heating and cooling paths\nSupplied development example\n\n\n\nFor a technical introduction without programming, open the building comparison.",
     "crumbs": [
       "Python",
       "Overview"
@@ -312,9 +312,9 @@
   {
     "objectID": "model.html",
     "href": "model.html",
-    "title": "Modelling the district",
+    "title": "District and model",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nStart with the location, uses and reference areas. They form the basis for modelling the envelope, energy supply and mobility.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Modelling",
       "District and model"
@@ -323,9 +323,9 @@
   {
     "objectID": "model.html#quartier-eingeben",
     "href": "model.html#quartier-eingeben",
-    "title": "Modelling the district",
+    "title": "District and model",
     "section": "Entering the district",
-    "text": "Entering the district\n\nWhere in PEXL? Open 🏙 Quartier. Define project, location and floor areas by use. The subsequent sheets build on these inputs.\n\n\n\n\n\n\n\n\nSection\nWhat you define\n\n\n\n\nProject description\nProject name, variant, description and revision status\n\n\nLocation / weather\nMunicipality and corresponding weather dataset\n\n\nDistrict\nGross floor areas by use\n\n\nRoom heights and net floor areas\nClear room heights and net-to-gross floor-area ratio\n\n\nSite area and development density\nDevelopable plot area as the basis for floor-area ratio\n\n\nRefurbishment or new construction\nRefurbishment share for each use\n\n\n\nFrom area and height inputs, the tool derives net floor areas, volumes and floor-area ratio, among other quantities. These provide the basis for further modelling. Then describe the thermal envelope and supply systems.\nSave configurations as variants to investigate different measures. For a later declaration, see quality assurance for comparison with project documents.",
+    "text": "Entering the district\n\nWhere in PEXL? On 🏙 Quartier, enter the total gross area of all floors under Bruttogrundfläche. Set the clear height (Nettoraumhöhe) and net-to-gross ratio (Verhältnis NGF/BGF) for each use. HW uses 3.00 m and 80% for housing.\n\n\n\n\nHW · Gross and net floor areas by use on Quartier. Excel rounds the displayed areas.\n\n\nEach of the five identical floors has a gross area of 619.875 m². Here this equals the roof area on Bauphysik. For setbacks or multiple roofs, use the actual geometry from the plans.\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nNew construction and refurbishment: If the project combines new construction and refurbishment, start with the appropriate refurbishment share.\nBuilding geometry: Without detailed data, building type and age can provide a starting point. Adapt geometry to your district.\n\nCheck the applied values for your project. How to apply presets.\n\n\n\n\n\n\n\n\n\n\nSection\nWhat you define\n\n\n\n\nProject description\nProject name, variant, description and revision status\n\n\nLocation / weather\nMunicipality and corresponding weather dataset\n\n\nDistrict\nGross floor areas by use\n\n\nRoom heights and net floor areas\nClear room heights and net-to-gross floor-area ratio\n\n\nSite area and development density\nDevelopable plot area as the basis for floor-area ratio\n\n\nRefurbishment or new construction\nRefurbishment share for each use\n\n\n\nFrom area and height inputs, the tool derives net floor areas, volumes and floor-area ratio, among other quantities. These provide the basis for further modelling. Then describe the thermal envelope and supply systems.\nSave configurations as variants to investigate different measures. For a later declaration, see quality assurance for comparison with project documents.",
     "crumbs": [
       "Modelling",
       "District and model"
@@ -334,7 +334,7 @@
   {
     "objectID": "model.html#inputs-simulation-analysis",
     "href": "model.html#inputs-simulation-analysis",
-    "title": "Modelling the district",
+    "title": "District and model",
     "section": "Inputs → simulation → analysis",
     "text": "Inputs → simulation → analysis\nThis overview shows where to start in Excel and where to read about the technical relationships.\n\n\n\nStep\nKey question\nExcel sheets\nStarting point\n\n\n\n\nBuildings and uses\nWhich areas, envelope properties and use profiles belong to the project?\n🏙 Quartier · 🧱 Bauphysik · 👤 use parameters\nThermal envelope\n\n\nComponents\nWhich constructions and quantities belong in LCA?\nLCA_Komponenten · ☁ THG\nComponent assignment\n\n\nSupply\nHow are heat, cooling and electricity supplied?\n🔥H · ❄K · 💧WW · 💨L · 🌞 PV\nBuilding services · Energy flows\n\n\nLocation and mobility\nWhich journeys are generated, and which charging takes place on site?\n🏙 Quartier · 🚗 mobility\nMobility\n\n\nAssessment\nWhich boundaries and budgets apply?\nPEQ · PEQ+M · KN PEQ\nDeclaration",
     "crumbs": [
@@ -345,7 +345,7 @@
   {
     "objectID": "model.html#what-the-simulation-brings-together",
     "href": "model.html#what-the-simulation-brings-together",
-    "title": "Modelling the district",
+    "title": "District and model",
     "section": "What the simulation brings together",
     "text": "What the simulation brings together\n\nOperational energy model\nThe model connects sources, conversion, storage and uses within the district boundary. It covers space heating and cooling, domestic hot water, ventilation, auxiliary energy and user electricity. Local PV generation, storage and flexibility measures change when electricity is imported, used or exported.1\n\n\n\nDistrict energy model: sources, supply systems, storage and uses connected by energy flows.\n\n\nA heat pump couples heat supply and electricity demand; PV generation, storage and electric mobility change the remaining grid flows. External enable signals model when flexible applications may take up additional energy. Variant comparisons show the effects on grid imports, primary energy and greenhouse gas emissions under the selected assessment assumptions.\n\n\nLife-cycle assessment\nConstruction, operation and credited biogenic storage contribute to the cumulative GHG balance. The LCA guide explains the original life-cycle diagram and the corresponding inputs.",
     "crumbs": [
@@ -356,7 +356,7 @@
   {
     "objectID": "model.html#konzeptplanung",
     "href": "model.html#konzeptplanung",
-    "title": "Modelling the district",
+    "title": "District and model",
     "section": "Model scope and applications",
     "text": "Model scope and applications\n\nWhat time resolution is available?\nThe annual simulation uses 8,760 hours. Daily, monthly and annual evaluations aggregate these results. A 15-minute model would require adapted input data and calculation methods; splitting an hourly value into four equal intervals adds no temporal information.\n\n\nCan grid relief be assessed?\nHourly import/export profiles and peak feed-in support comparison of district exchange. Transformer loading, voltage limits and individual feeders require an additional grid model. Lower annual imports alone do not demonstrate relief at the critical grid hour.\n\n\nHow are CO₂ savings determined?\nCompare a reference and a measure variant with the same assessment boundary. Distinguish operational and life-cycle balances, using the same factors, periods and areas. If factors or signals change, report their effects explicitly, as in the flexibility example.\n\n\nAre economics, resilience and permitting covered?\nThe results structure contains cost fields for grid import, flexible import and feed-in. This does not establish a complete investment or life-cycle cost analysis. Check tariff assumptions and output completeness for economic evaluation. Grid-outage resilience, fire safety and permitting require additional criteria and studies.\n\n\nWhat data does a use case need?\nStart with location, areas and uses, envelope properties, supply, PV, storage and mobility assumptions. Presets support initial concepts; replace key assumptions with project-specific data afterwards. Comparison with operation benefits from time-aligned measurements of consumption, generation, grid exchange and, ideally, storage states. Data interfaces distinguish concept and validation data.",
     "crumbs": [
@@ -367,7 +367,7 @@
   {
     "objectID": "model.html#footnotes",
     "href": "model.html#footnotes",
-    "title": "Modelling the district",
+    "title": "District and model",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nFigures by the project team; PEXL training, slides 7–16 and 30 (German). See preparing data for data transfer.↩︎",
     "crumbs": [
@@ -925,9 +925,9 @@
   {
     "objectID": "assessment-explained.html",
     "href": "assessment-explained.html",
-    "title": "Building-typology explorer",
+    "title": "Building comparison",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nCompare 5,400 precomputed building typologies by geometry, envelope, PV share, flexibility and heating system. The explorer supports initial orientation and comparison of existing scenarios; it does not calculate your project or replace the programme’s initial declaration assessment.\nGross floor area, plot area and refurbishment share adjust contextual assessment. Original energy flows and GHG results remain unchanged; original and adjusted assessments are shown separately. Controls and chart labels are in German.\nOpen the explorer at full width",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "My building"
     ]
@@ -989,9 +989,9 @@
   {
     "objectID": "climate.html",
     "href": "climate.html",
-    "title": "Modelling life-cycle assessment",
+    "title": "Life cycle assessment",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nLife-cycle assessment combines construction, operation and user-induced mobility into a cumulative district GHG balance. For verification, the result is expressed per gross floor area (GFA) and compared with the GHG budget, derived from the national assessment of how to meet the Paris climate target.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Modelling",
       "Life cycle assessment"
@@ -1000,7 +1000,7 @@
   {
     "objectID": "climate.html#how-the-balance-is-calculated",
     "href": "climate.html#how-the-balance-is-calculated",
-    "title": "Modelling life-cycle assessment",
+    "title": "Life cycle assessment",
     "section": "How the balance is calculated",
     "text": "How the balance is calculated\n\n\n\nOriginal life-cycle diagram: operation, construction, replacements, biogenic storage and decarbonisation\n\n\nSource: Schneider et al., Declaration-Ready Climate-Neutral PEDs, preprint, Figure 2, reproduced unchanged.\nConstruction presets assign types by category. Project quantities and dataset values determine the embodied contributions; operation and mobility add time-dependent contributions. Included biogenic storage and export credits reduce the balance. Interpret the results.",
     "crumbs": [
@@ -1011,7 +1011,7 @@
   {
     "objectID": "climate.html#excel-thg",
     "href": "climate.html#excel-thg",
-    "title": "Modelling life-cycle assessment",
+    "title": "Life cycle assessment",
     "section": "Construction selection on the THG sheet",
     "text": "Construction selection on the THG sheet\n\nWhere in PEXL? ☁ THG → Bauweise (construction preset), Konstruktion (constructions) and TGA (technical building systems).\n\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nConstruction and materials: New-construction and refurbishment cases provide an initial material assignment. The table also contains test columns; check your selection.\n\nCheck the applied values for your project. How to apply presets.\n\n\n\n\n\n\nTHG sheet: 1 construction preset, 2 geometry transfer, 3 categories, 4 quantities and units, 5 construction types. German interface labels.\n\n\n\nBauweise: The quick selection establishes a preset. Name, description, type and quality identify the selected construction approach.\nBuilding geometry: “Aus aktueller Hülle abschätzen” (estimate from the current envelope) provides an initial quantity basis. Missing elements inside and outside the thermal envelope must be added manually in their respective categories.\nCategory: External walls, windows, floors, foundations and other entries structure the construction balance.\nQuantity and functional unit: Each quantity uses its relevant unit, such as m² of external wall or number of columns.\nAuswahl Typ: A specific construction type is assigned to each entry, connecting project quantities to the underlying data.\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nEstimating quantities from the thermal envelope does not provide a complete inventory. Check load-bearing and non-load-bearing internal walls and basement components in particular, and add missing quantities manually. Omitting these elements underestimates construction emissions.\n\n\n\nAssigning component categories\n\n\n\nComponent categories and thermal envelope\n\n\nThe pink outline identifies the thermal envelope. Internal floors, columns and unheated parts can also contribute to embodied emissions.\nAssign each quantity to its actual construction and boundary condition: outdoor air, ground, heated or unheated adjacent space. A basement ceiling above an unheated basement is part of the thermal boundary; an internal floor slab can contribute to embodied emissions without being an external thermal boundary. Check quantities and functional units, and avoid counting grouped measures or overall LCA inputs again as individual entries.\n\n\nChecking a construction type in the catalogue\nOn the THG sheet, read the assigned construction name in the Auswahl Typ (Select type) column. Look it up on the LCA_Komponenten sheet and check the functional unit and GWP data. If the sheet is hidden, right-click a visible sheet tab and select Unhide → LCA_Komponenten. The project quantity is listed under Bezugsgröße on the THG sheet.\n\n\n\nSelecting an external wall type from the catalogue.\n\n\n\nAuswahl Typ shows the name to use when looking up the catalogue entry.\n\n\n\nHow do I account for a partial retrofit?\nThe mean U-value describes the entire wall. For new insulation, use the area actually insulated. Check whether the catalogue entry covers only the added layers or a complete wall assembly.\nIf a category contains several assemblies, use a spare “Sonstige” (other) entry where the dataset and functional unit match. Reconcile externally assessed components with the entries already included so each measure counts once. Also check the quantities of replaced building services below.",
     "crumbs": [
@@ -1022,7 +1022,7 @@
   {
     "objectID": "climate.html#tga",
     "href": "climate.html#tga",
-    "title": "Modelling life-cycle assessment",
+    "title": "Life cycle assessment",
     "section": "Technical building systems",
     "text": "Technical building systems\n\n\n\nBuilding systems: 1 basic equipment, 2 additional systems with quantities and units, 3 assigned types. German interface labels.\n\n\n\nTGA Basis: Heating/cooling/hot water, ventilation, sanitary installations and electrical systems use the displayed reference areas and datasets. Two standard configurations are available: simplified for minor refurbishments and extensive for new buildings and more substantial refurbishments.\nWichtige Anlagen: Enter the quantity in the functional unit of the selected dataset. The ground probe dataset uses the number of probes and the battery dataset uses kWh of storage capacity. After selecting a building-services component, the associated entries may appear only after recalculating the worksheet.\nAuswahl Typ: Match the dataset to the system and functional unit. Check the coverage of basic equipment against separately entered systems.\n\nRecalculate changed variants. The results sheet and GHG comparison show the effects on the district balance.",
     "crumbs": [
@@ -1033,7 +1033,7 @@
   {
     "objectID": "climate.html#systemgrenzen",
     "href": "climate.html#systemgrenzen",
-    "title": "Modelling life-cycle assessment",
+    "title": "Life cycle assessment",
     "section": "System boundaries and included contributions",
     "text": "System boundaries and included contributions\nThe project balance covers included construction contributions, emissions from heating, cooling and electricity, and attributed everyday motorised individual mobility (EMIM). Replacements and other life-cycle contributions follow the selected calculation scope. Public transport, walking, cycling and journeys attributed to other districts lie outside this mobility boundary.\nThe declaration method and the paper Declaration-Ready Climate-Neutral PEDs describe the assessment framework. See Study period and decarbonisation for the time horizon up to the assumed decarbonisation in 2050.\n\n\n\nTHG boundary controls: 1 life-cycle modules, 2 PV manufacturing, 3 vehicle manufacturing. German interface labels.\n\n\n\nLife-cycle modules: Controls are shown for A1–A3, B and C1–C4. A1–A3 is enabled in the supplied view; B and C1–C4 are disabled.\nPV manufacturing: Its inclusion is indicated separately.\nVehicle manufacturing: This contribution is also controlled separately and is enabled in the example.\n\nThe “B” switch controls contributions from maintenance (B2), repair (B3), replacement (B4) and refurbishment (B5) of building components. Operational energy emissions from heating, cooling and electricity (B6) are always included in PEXL, independently of this switch.\n\nDeclaration — PV: PV exports receive grid-substitution credit. In klimaaktiv assessment, PV manufacturing is assigned to the energy sector rather than counted again within the project. Tool modelling options and declaration scope are therefore distinct.\n\nThe balance diagram explains the allocation of contributions; the background report’s accounting rules provide the methodological context.",
     "crumbs": [
@@ -1044,7 +1044,7 @@
   {
     "objectID": "climate.html#biogene-beitraege",
     "href": "climate.html#biogene-beitraege",
-    "title": "Modelling life-cycle assessment",
+    "title": "Life cycle assessment",
     "section": "Biogenic contributions",
     "text": "Biogenic contributions\nSimplified crediting distinguishes material origin and regrowth cycle:\n\n\n\nMaterial group\nCredited share of biogenic CO₂ content\n\n\n\n\nFast-growing plants, such as straw, hemp and flax\n100%\n\n\nStandard timber from managed forests\n55%\n\n\nCalamity timber with verified origin\n100%\n\n\n\nThese factors apply to the biogenic portion, not total manufacturing emissions. “Perennial plants” is therefore insufficient as a dataset category. Source: Schneider et al., Declaration-Ready Climate-Neutral PEDs, Section 2.5.2.",
     "crumbs": [
@@ -1055,7 +1055,7 @@
   {
     "objectID": "climate.html#bilanzzeitraum",
     "href": "climate.html#bilanzzeitraum",
-    "title": "Modelling life-cycle assessment",
+    "title": "Life cycle assessment",
     "section": "Study period and decarbonisation",
     "text": "Study period and decarbonisation\nThe assessment uses 2025–2075 as its reference period. Emission factors are set to zero from 2050, assuming fully decarbonised systems; replacement contributions are included only before 2050 and within the selected scope. A chart ending in 2050 therefore shows a different time extent from the full reference period. Document the actual project settings. Methodological source.\n\n\n\nEmission-factor reduction pathways by energy carrier.\n\n\nOperational contributions combine energy flows with time-dependent emission factors. Self-consumption, storage and load shifting therefore affect assessment alongside annual energy quantities.\n\n\n\n\n\n\nNoteResearch / Expert — life cycle and operational balance\n\n\n\n\n\n\n\n\nOperational boundary: energy imports, local PV use and exports.\n\n\nThese figures from the project documentation expand on temporal and sectoral allocation.\n\n\n\nThe background report documents budget derivation.",
     "crumbs": [
@@ -1066,7 +1066,7 @@
   {
     "objectID": "climate.html#eco2soft",
     "href": "climate.html#eco2soft",
-    "title": "Modelling life-cycle assessment",
+    "title": "Life cycle assessment",
     "section": "Transferring external LCA data",
     "text": "Transferring external LCA data\nFor Eco2soft data transfer, align system boundaries, reference areas, units, fossil and biogenic contributions and replacement assumptions. CSV field mapping determines which datasets or aggregate results are transferred. Afterwards, check their assignment to constructions and coverage of existing entries.\n\nBudget comparison, time series and variant comparison explain how to read the results.\nOpen the interactive component catalogue.",
     "crumbs": [
@@ -1143,9 +1143,9 @@
   {
     "objectID": "envelope.html",
     "href": "envelope.html",
-    "title": "Thermal envelope and heat flows",
+    "title": "Building envelope",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nThe model distinguishes an actively cooled zone and a zone without active cooling, thermally decoupled from one another.1\nSolar gains enter through windows; internal heat gains arise inside the room.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Modelling",
       "Building envelope"
@@ -1154,9 +1154,9 @@
   {
     "objectID": "envelope.html#excel-bauphysik",
     "href": "envelope.html#excel-bauphysik",
-    "title": "Thermal envelope and heat flows",
+    "title": "Building envelope",
     "section": "Entering building-physics inputs",
-    "text": "Entering building-physics inputs\nDescribe the areas and properties of components that determine the district’s heat exchange.\n\nWhere in PEXL? Open 🧱 Bauphysik (building physics).\n\n\nInputs on the building-physics sheet\n\n\n\n\n\n\n\nInput group\nAssignment\n\n\n\n\nOpaque thermal envelope\nExternal walls excluding windows, roof or uppermost thermal ceiling, basement ceiling/ground-contact floor; areas and U-values\n\n\nTranslucent components\nWindow areas including frames by orientation, U-values and g-values\n\n\nThermal bridges / airtightness\nAllowance and n50 assumption based on project information\n\n\nShading / movable solar protection\nReduction factors and control assumptions; distinguish suggested values from values actually applied\n\n\nEffective thermal mass\nConstruction type and effective heat capacity\n\n\n\nApply presets, then check project-specific areas and properties. After calculation, check the heat balance on the results sheet.\n\nDeclaration: Internal heat gains and user electricity can in principle be modelled freely. For a declaration, use the designated values of the tool version in use.\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nCombining different component areas: Inputs are aggregated by component group and orientation. Add only areas with the same boundary condition. For U-values, use \\(U_\\mathrm{eq}=\\sum_i A_i U_i/\\sum_i A_i\\), preserving the transmission conductance \\(\\sum_i A_i U_i\\).\nWorked example: 100 m² of wall at 0.20 W/(m² K) and 50 m² at 0.40 W/(m² K) give 150 m² at approximately 0.267 W/(m² K). Treat windows and opaque walls separately.\nWindow U-values refer to the whole window including the frame; g-values refer to glazing. Weight g-values by glazing area and account for frame fractions and shading separately. Do not combine orientations. This simplification assumes comparable solar exposure and boundary conditions; document component areas and assumptions.\n\n\n\n\n\nHow do I combine different external wall types?\nFor opaque wall sections with the same thermal boundary conditions, calculate an area-weighted U-value. Use the U-value \\(U_i\\) of each assembly and its area \\(A_i\\). Deduct windows where the starting area includes them.\n\\[\nU_\\mathrm{eq}=\\frac{\\sum_i A_i U_i}{\\sum_i A_i}\n\\]\nThis preserves the total transmission heat transfer coefficient. For a partial retrofit, include both insulated and unchanged areas. Keep the individual areas for quantities on the THG sheet.",
+    "text": "Entering building-physics inputs\n\nWhere in PEXL? On 🧱 Bauphysik, enter wall area excluding windows under Opake Bauteile. Under Transluzente Bauteile, allocate windows including frames by orientation.\n\n\n\n\nHW · Opaque areas and U-values for the same upgraded envelope as in H.\n\n\n\n\n\nInput\nExisting B\nUpgraded H\n\n\n\n\nWall U-value in W/(m² K)\n1.310\n0.134\n\n\nRoof U-value in W/(m² K)\n0.940\n0.104\n\n\nSlab U-value in W/(m² K)\n1.230\n0.203\n\n\nWindow U-value in W/(m² K)\n1.14\n1.10\n\n\nGlazing g-value\n0.65\n0.55\n\n\nAir changes at 50 Pa in h⁻¹\n4.5\n1.5\n\n\n\n\nEffective thermal mass\nUnder Thermisch wirksame Speichermasse Gebäude, both B and H use 204 Wh/(m² K). Check the value after applying a preset. It also stays constant in the PV preheating comparison.\n\n\n\nHW · Specific effective heat capacity on Bauphysik.\n\n\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nNew construction and refurbishment: If both occur, start with the appropriate refurbishment share.\nEnvelope quality by building age: For an initial existing-building estimate, choose building type and age, then check actual components.\nGeometric shading: The stored ÖNORM 8110:6 (57% exkl. Rahmenanteil) selection provides a starting point; compare it with local shading.\nAirtightness: Choose an assumption matching the building standard, such as an older building or new construction with mechanical ventilation.\nThermal mass: For an initial thermal assumption, select for example Leicht (z.B. Holzbau, 60 Wh/m²K) (lightweight construction) and check the effective thermal mass.\nMovable solar protection: Choose the installed type, such as Heller Rollo/Vorhang innen (light-coloured internal blind/curtain) or Außenraffstore / -jalousie (external venetian blind).\n\nCheck the applied values for your project. How to apply presets.\n\n\n\n\n\nInputs on the building-physics sheet\n\n\n\n\n\n\n\nInput group\nAssignment\n\n\n\n\nOpaque thermal envelope\nExternal walls excluding windows, roof or uppermost thermal ceiling, basement ceiling/ground-contact floor; areas and U-values\n\n\nTranslucent components\nWindow areas including frames by orientation, U-values and g-values\n\n\nThermal bridges / airtightness\nAllowance and n50 assumption based on project information\n\n\nShading / movable solar protection\nReduction factors and control assumptions; distinguish suggested values from values actually applied\n\n\nEffective thermal mass\nConstruction type and effective heat capacity\n\n\n\nApply presets, then check project-specific areas and properties. After calculation, check the heat balance on the results sheet.\n\n\nHow do I combine different external wall types?\nFor opaque wall sections with the same thermal boundary conditions, calculate an area-weighted U-value. Use the U-value \\(U_i\\) of each assembly and its area \\(A_i\\). Deduct windows where the starting area includes them.\n\\[\nU_\\mathrm{eq}=\\frac{\\sum_i A_i U_i}{\\sum_i A_i}\n\\]\nThis preserves the total transmission heat transfer coefficient. For a partial retrofit, include both insulated and unchanged areas. Keep the individual areas for quantities on the THG sheet.\nFor 100 m² at 0.20 W/(m² K) and 50 m² at 0.40 W/(m² K), the equivalent U-value of the 150 m² wall is 0.267 W/(m² K).\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nWindow U-values include the frame. Weight g-values by glazed area within each orientation. Account for frames and shading separately. Combine only areas with comparable solar exposure.\n\n\n\n\n\nThermal zones\nPEXL models two thermally decoupled zones, one with active cooling and one without.1\n\n\n\nThermal energy model with two thermally decoupled zones, heat flows and example balances.\n\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nLCA also includes constructions inside and outside the thermal boundary. Thermal envelope area and component quantities recorded for LCA are not interchangeable.",
     "crumbs": [
       "Modelling",
       "Building envelope"
@@ -1165,7 +1165,7 @@
   {
     "objectID": "envelope.html#verschattung",
     "href": "envelope.html#verschattung",
-    "title": "Thermal envelope and heat flows",
+    "title": "Building envelope",
     "section": "Shading and solar protection",
     "text": "Shading and solar protection\n\n\n\nWindow shading by vegetation, an overhang and movable blinds.\n\n\nFor each orientation and hour, the three shading factors give the fraction of incident irradiance \\(I\\) that reaches the glazing:\n\\[\nf_{\\mathrm S}=F_{\\mathrm{BS}}\\,F_{\\mathrm{GS}}\\,F_{\\mathrm{MS}},\n\\qquad I_{\\mathrm{eff}}=f_{\\mathrm S}\\,I\n\\]\nMultiplying this effective irradiance (W/m²) by the glazing area \\(A_{\\mathrm{gl}}\\) (m²) and the solar energy transmittance of the glazing \\(g\\) gives the solar heat gain (W) for that orientation:\n\\[\n\\dot Q_{\\mathrm{sol}}=I_{\\mathrm{eff}}\\,A_{\\mathrm{gl}}\\,g\n\\]\nGeometric shading. Select the surrounding obstructions and overhangs. The upper block suggests winter and summer factors for each orientation. To use them, copy the values into the green input cells below. For the north window in the screenshot, the suggested winter factor is 82%, while the active input is 49%.\n\n\n\nBuilding physics sheet: suggested shading factors above and active inputs below.\n\n\nFaçade vegetation. The vegetation shading factor is available from PEXL 1.14.3. For each façade orientation, select the plant species and enter the share of window area covered by vegetation. At 0% coverage the selected plant has no shading effect.\nMovable blinds. For each building use, set the solar transmittance and the illuminance threshold in lux. A transmittance of 100% leaves solar radiation unchanged.\n\n\n\nFaçade vegetation inputs by orientation above and movable blind settings by building use below.\n\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nWindow coverage describes the area in front of which plants grow. On that area, PEXL uses monthly factors by species and orientation to account for seasonal changes in foliage. Even with full coverage, some radiation reaches the glazing. GLASGrün study.",
     "crumbs": [
@@ -1176,7 +1176,7 @@
   {
     "objectID": "envelope.html#footnotes",
     "href": "envelope.html#footnotes",
-    "title": "Thermal envelope and heat flows",
+    "title": "Building envelope",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nAccording to the project team, the thermal calculation follows the simplified dynamic approach of ÖNORM B 8110-6. This identifies the methodological basis, not a claim of full compliance with the standard. Each zone uses a simplified thermal RC model with one thermal mass: heat capacity C represents storage, and resistances R represent heat exchange. No heat exchange is assumed between the two zones. The model supports energy concept assessment; it is not a detailed multi-zone room model. Explanation by the project team; PEXL training, slides 11–14 (German).↩︎",
     "crumbs": [
@@ -1374,7 +1374,7 @@
   {
     "objectID": "hvac.html",
     "href": "hvac.html",
-    "title": "Heating, cooling, hot water and ventilation",
+    "title": "Building services",
     "section": "",
     "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
@@ -1385,9 +1385,9 @@
   {
     "objectID": "hvac.html#heizung",
     "href": "hvac.html#heizung",
-    "title": "Heating, cooling, hot water and ventilation",
+    "title": "Building services",
     "section": "Heating",
-    "text": "Heating\nHeating demand is met in a fixed order: system 1 → 2 → 3 → 4. Systems 1 and 3 are electric; systems 2 and 4 are thermal, with a selectable energy carrier. Each system contributes within its capacity limit, passing residual demand to the next. The room-side heat-emission system additionally limits total heat delivery.\nThese four positions primarily allow base and peak loads to be arranged appropriately. They do not represent an arbitrarily controlled multivalent plant with freely optimised dispatch.\n\nExample: district heating for base load, electricity for peaks\nSet system 1 capacity to zero. Select district heating for system 2 and limit its capacity to the desired base load. System 3 represents direct electric peak heating with a heat-to-electricity generation efficiency of 1:1. Leave system 4 unused. District heating then meets demand up to its limit; electric heating supplies the remainder where its capacity and the emission system permit.\n\n\nReading the input blocks\n\n\n\n\n\n\nFigure 1: Heating inputs: 1 first electric system, 2 subsequent systems in fixed order, 3 room-side emission and temperature setpoint. The screenshot shows a different configuration from the district-heating example.\n\n\n\n\nGeneration and energy input: Enter maximum heating capacity and efficiency. For heat pumps, Wirkungsgrad Erzeugung represents the seasonal performance factor: 450% in the screenshot means 4.5 units of heat per unit of electricity. Distribution losses represent heat lost on the way to use. The auxiliary-electricity share of electric systems relates to their required electrical drive energy, not total heat demand.\nAdditional generators: Select carriers and capacity limits so the fixed order represents your concept. Unused systems have no available capacity. Check the reference quantity for auxiliary energy for each system; the statement about electric drive energy cannot be applied generally to thermal generators.\nRoom-side limit: The emission system and its maximum capacity limit usable heat delivery. The minimum room-temperature setpoint defines the heating temperature level. Also check the heating season.\n\nCalculate and compare heat demand, energy carriers and electricity demand on the results sheet to see the effects of base-load and peak-load assumptions.\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nHeating system: For a planned air-to-water heat pump, start with Wärmepumpe (Luft-Wasser). Check supply temperature, capacity and efficiency.\nHeating period: Choose a time restriction matching operation; the table also includes Keine (none) and Immer (always).\nHeating and cooling emission: For underfloor heating, start with Fußbodenheizung and check capacity limits.\n\nCheck the applied values for your project. How to apply presets.",
+    "text": "Heating\n\nWhere in PEXL? Load B or H. On 🔥H Heizung, select the Wärmepumpe (Luft-Wasser) preset. Leave 💧WW Warmwasser unchanged for this comparison.\n\n\n\n\nHW · Heating system 1 with 150 W/m², seasonal performance factor 3.0, distribution losses of 5% and auxiliary electricity of 2%.\n\n\nCheck the maximum heating capacity of system 2 in W and HW. At 0 W/m² it supplies no space heat. Recalculate and compare energy carriers in the final-energy balance.\n\nDispatch order and heat emission\nHeating demand is met in a fixed order: system 1 → 2 → 3 → 4. Systems 1 and 3 are electric; systems 2 and 4 are thermal, with a selectable energy carrier. Each system contributes within its capacity limit, passing residual demand to the next. The room-side heat-emission system additionally limits total heat delivery.\nThese four positions primarily allow base and peak loads to be arranged appropriately. They do not represent an arbitrarily controlled multivalent plant with freely optimised dispatch.\n\n\nExample: district heating for base load, electricity for peaks\nSet system 1 capacity to zero. Select district heating for system 2 and limit its capacity to the desired base load. System 3 represents direct electric peak heating with a heat-to-electricity generation efficiency of 1:1. Leave system 4 unused. District heating then meets demand up to its limit; electric heating supplies the remainder where its capacity and the emission system permit.\n\n\nReading the input blocks\n\n\n\n\n\n\nFigure 1: Heating inputs: 1 first electric system, 2 subsequent systems in fixed order, 3 room-side emission and temperature setpoint. The screenshot shows a different configuration from the district-heating example.\n\n\n\n\nGeneration and energy input: Enter maximum heating capacity and efficiency. For heat pumps, Wirkungsgrad Erzeugung represents the seasonal performance factor: 450% in the screenshot means 4.5 units of heat per unit of electricity. Distribution losses represent heat lost on the way to use. The auxiliary-electricity share of electric systems relates to their required electrical drive energy, not total heat demand.\nAdditional generators: Select carriers and capacity limits so the fixed order represents your concept. Unused systems have no available capacity. Check the reference quantity for auxiliary energy for each system; the statement about electric drive energy cannot be applied generally to thermal generators.\nRoom-side limit: The emission system and its maximum capacity limit usable heat delivery. The minimum room-temperature setpoint defines the heating temperature level. Also check the heating season.\n\nCalculate and compare heat demand, energy carriers and electricity demand on the results sheet to see the effects of base-load and peak-load assumptions.\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nHeating system: For a planned air-to-water heat pump, start with Wärmepumpe (Luft-Wasser). Check supply temperature, capacity and efficiency.\nHeating period: Choose a time restriction matching operation; the table also includes Keine (none) and Immer (always).\nHeating and cooling emission: For underfloor heating, start with Fußbodenheizung and check capacity limits.\n\nCheck the applied values for your project. How to apply presets.",
     "crumbs": [
       "Modelling",
       "Building services"
@@ -1396,7 +1396,7 @@
   {
     "objectID": "hvac.html#kuehlung",
     "href": "hvac.html#kuehlung",
-    "title": "Heating, cooling, hot water and ventilation",
+    "title": "Building services",
     "section": "Cooling",
     "text": "Cooling\nActively cooled floor-area shares are assigned by use. The thermal model distinguishes actively cooled and non-actively cooled zones with no heat exchange between them. FreeCooling and subsequent cooling systems serve the actively cooled areas.\n\nWhat FreeCooling means here\nFreeCooling represents additionally available cooling for which no chiller energy is assumed in the model. It may come from different sources and configurations, such as cool water. No detailed plant model is required: enter the available cooling potential as a maximum capacity.\nFreeCooling does not mean that no electricity is needed. Use the auxiliary-electricity share to account for pumps, for example. This share relates to FreeCooling output. How much potential reaches the rooms is limited by cooling demand and room-side capacity; detailed source simulation and plant control are not represented.\n\n\n\n\n\n\nFigure 2: Cooling inputs: 1 FreeCooling potential and auxiliary electricity, 2 subsequent cooling systems, 3 room-side capacity and setpoint.\n\n\n\n\nFreeCooling: Set available capacity and its auxiliary-electricity share.\nFurther cooling systems: Select energy carriers, capacity and efficiency. For electric cooling, delivered cooling relates to electricity input. Enter distribution losses and auxiliary electricity separately.\nRoom-side delivery: Check the emission system, maximum room-side cooling capacity and maximum room-temperature setpoint. Define the months during which cooling is available.\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nWindow-based night cooling applies to areas without active cooling. The model cannot apply active cooling and additional window night cooling to the same floor-area share. A district can contain both in different areas.\n\n\nAfter calculation, evaluate the actively cooled zone’s heat balance and cooling electricity. For example, compare variants with and without available FreeCooling potential.\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nCooling period: Choose a period matching the intended use.\nCooling system: Several standard cases cover reversible heat pumps, including a configuration with a FreeCooling share.\nCooled uses: If only non-residential areas should be cooled, check Kühlung in Nicht-Wohn-Nutzungen (cooling in non-residential uses).\n\nCheck the applied values for your project. How to apply presets.",
     "crumbs": [
@@ -1407,9 +1407,9 @@
   {
     "objectID": "hvac.html#warmwasser",
     "href": "hvac.html#warmwasser",
-    "title": "Heating, cooling, hot water and ventilation",
+    "title": "Building services",
     "section": "Domestic hot water",
-    "text": "Domestic hot water\nTwo hot-water systems can be assigned through use-specific shares. For example, a heat pump may supply apartments while instantaneous electric heaters supply offices. Assign the corresponding shares to each use and check generator parameters.\nGeneration, distribution and storage are separate inputs. Hot-water heat demand describes the heat required; final-energy input also depends on efficiency and losses. Check energy carrier, generation efficiency, distribution and storage losses, and auxiliary electricity for both systems. Check storage size and temperature level as well. Configure flexible temperature increases separately under storage and flexibility.\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nHot-water demand: klimaaktiv Deklaration provides values for declaration use. The OIB selections are explicitly marked as not yet populated in the export.\nHot-water system: Choose a suitable generator as a starting point and check assignments to individual uses.\n\nCheck the applied values for your project. How to apply presets.",
+    "text": "Domestic hot water\nOn 💧WW Warmwasser, demand per m² of net floor area appears on the left. The same demand per m² of gross floor area appears on the right. Check the reference area when selecting a preset.\n\n\n\nHW · For housing, Excel displays 12.78 kWh per m² of net floor area and 10.22 kWh per m² of gross floor area per year.\n\n\nTwo hot-water systems can be assigned through use-specific shares. For example, a heat pump may supply apartments while instantaneous electric heaters supply offices. Assign the corresponding shares to each use and check generator parameters.\nGeneration, distribution and storage are separate inputs. Hot-water heat demand describes the heat required; final-energy input also depends on efficiency and losses. Check energy carrier, generation efficiency, distribution and storage losses, and auxiliary electricity for both systems. Check storage size and temperature level as well. Configure flexible temperature increases separately under storage and flexibility.\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nHot-water demand: klimaaktiv Deklaration provides values for declaration use. The OIB selections are explicitly marked as not yet populated in the export.\nHot-water system: Choose a suitable generator as a starting point and check assignments to individual uses.\n\nCheck the applied values for your project. How to apply presets.",
     "crumbs": [
       "Modelling",
       "Building services"
@@ -1418,7 +1418,7 @@
   {
     "objectID": "hvac.html#lueftung",
     "href": "hvac.html#lueftung",
-    "title": "Heating, cooling, hot water and ventilation",
+    "title": "Building services",
     "section": "Ventilation",
     "text": "Ventilation\nFor each use, define the floor-area shares ventilated mechanically and naturally through windows. These shares divide the use into areas. 50% mechanical and 50% window ventilation means two equally sized subareas, not two complete air changes in the same area.\nBoth types implement the air-change rate and temporal profile specified in the use profile. To account for additional air exchange from inefficient ventilation or extra window opening, choose a corresponding air-change assumption. Dividing floor area alone does not increase air exchange.\n\n\n\n\n\n\nFigure 3: Ventilation inputs: 1 mechanical and natural shares, 2 winter and summer heat-recovery values, 3 window positions for night cooling.\n\n\n\n\nAssign shares: Check the mechanically ventilated share for each use and the remaining window-ventilated share. The district floor-area share indicates the weight of each use in the project.\nSet heat recovery: The winter and summer values specify the recoverable share of heat in mechanically exchanged air. The tool interpolates sinusoidally between these seasonal values. They describe an annual pattern, not two independent systems. Identical values keep the share constant.\nWindow night cooling: Set window position and air-change rate for the intended areas. Natural-ventilation assignment must agree with the separation from actively cooled areas.\n\nAfter calculation, check ventilation heat losses, heating and cooling demand, and ventilation electricity. Variant comparisons show how changes in heat recovery affect both the heat balance and supply-system demand.\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nMechanical ventilation: Standard cases include heat recovery; check winter and summer values.\nMechanically ventilated uses: If only non-residential areas are mechanically ventilated, start with Mechanische Lüftung in Nicht-Wohn-Nutzungen (mechanical ventilation in non-residential uses).\nNight cooling: Single-sided and cross ventilation are available for housing. Check openings and usable areas.\n\nCheck the applied values for your project. How to apply presets.\n\n\n\nThe annotated screenshots show example configurations from a development version supplied by the project team. Their values are not general design recommendations. Click images to enlarge.1",
     "crumbs": [
@@ -1429,7 +1429,7 @@
   {
     "objectID": "hvac.html#footnotes",
     "href": "hvac.html#footnotes",
-    "title": "Heating, cooling, hot water and ventilation",
+    "title": "Building services",
     "section": "Footnotes",
     "text": "Footnotes\n\n\nScreenshots and technical explanations by the project team; PEXL training, slides 9, 11 and 15 and manual pp. 49–60 (German).↩︎",
     "crumbs": [
@@ -1440,9 +1440,9 @@
   {
     "objectID": "interfaces.html",
     "href": "interfaces.html",
-    "title": "Data and interfaces",
+    "title": "Data and weather",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nTransfer inputs traceably. The tool provides interfaces for energy performance certificates, weather, hourly PV generation and component data. Exact import fields and units depend on the tool version.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Modelling",
       "Data and weather"
@@ -1451,9 +1451,9 @@
   {
     "objectID": "interfaces.html#energy-performance-certificate",
     "href": "interfaces.html#energy-performance-certificate",
-    "title": "Data and interfaces",
+    "title": "Data and weather",
     "section": "Energy performance certificate",
-    "text": "Energy performance certificate\nTransfer building and envelope properties from project documents. Align reference areas, uses, component areas and units with the certificate. Aggregating multiple buildings requires documented consolidation; sums and specific indicators are not interchangeable.\nWorkflow: Record source and version → align reference areas → transfer intended properties → check envelope and demand plausibility → save variant.",
+    "text": "Energy performance certificate\nTransfer reference areas by use and component areas and U-values. For several buildings, sum areas within each component category. Weight U-values by the corresponding areas.",
     "crumbs": [
       "Modelling",
       "Data and weather"
@@ -1462,9 +1462,9 @@
   {
     "objectID": "interfaces.html#wetter",
     "href": "interfaces.html#wetter",
-    "title": "Data and interfaces",
+    "title": "Data and weather",
     "section": "Weather",
-    "text": "Weather\nThe dataset must match the location and study objective. The training names Helios-PC as a data source; the repository contains additional weather files. In future-weather comparisons, document assessment requirements separately.\nWhere in PEXL? 🌦 Wetter stores data; 🏙 Quartier selects the dataset.\nWorkflow: Record location and weather year → check hourly sequence and completeness → transfer into the intended weather area → check the calculation. Keep weather unchanged when isolating a system measure.",
+    "text": "Weather\n\nWhere in PEXL? Enter custom hourly series on 🌦 Wetter. On 🏙 Quartier, select the series to use under Wetterdatensatz.\n\n\n\n\nHW · Weather dataset selected on Quartier.\n\n\n\nRecord the source. Note the site, provider, reference period and any climate scenario. When changing datasets, check the name stored in the variant.\nAlign time axes. Check temperature, irradiance and the PV profile for time zone, daylight saving, leap days and interval start or end. Compare one daily profile before and after import.\nCheck shading assumptions. Establish whether the yield profile accounts for the local horizon and self-shading. Record this separately from window shading.",
     "crumbs": [
       "Modelling",
       "Data and weather"
@@ -1473,7 +1473,7 @@
   {
     "objectID": "interfaces.html#other-input-routes",
     "href": "interfaces.html#other-input-routes",
-    "title": "Data and interfaces",
+    "title": "Data and weather",
     "section": "Other input routes",
     "text": "Other input routes\nPV inputs explains roof-area scaling and detailed hourly profiles. LCA explains the Eco2soft connection, including CSV import.",
     "crumbs": [
@@ -1484,7 +1484,7 @@
   {
     "objectID": "interfaces.html#excel-python",
     "href": "interfaces.html#excel-python",
-    "title": "Data and interfaces",
+    "title": "Data and weather",
     "section": "Excel ↔︎ Python",
     "text": "Excel ↔︎ Python\nProject.from_excel loads saved exports. Schema and export version must agree. Annual results and hourly exports are distinct data sources. The Python tutorial uses existing import and reporting functions.\nTraining, slide 31 · Manual with operation and field mapping (German)",
     "crumbs": [
@@ -1495,7 +1495,7 @@
   {
     "objectID": "interfaces.html#use-case-daten",
     "href": "interfaces.html#use-case-daten",
-    "title": "Data and interfaces",
+    "title": "Data and weather",
     "section": "Data for concept comparison and validation",
     "text": "Data for concept comparison and validation\n\n\n\n\n\n\n\n\nDataset\nRequired information\nPurpose\n\n\n\n\nDistrict\nLocation, floor areas by use, geometry, new/refurbished shares\nModel boundary and reference quantities\n\n\nBuilding and operation\nEnvelope, use profiles, temperature setpoints, heating, cooling, hot water and ventilation\nDemand and thermal flexibility\n\n\nGeneration and storage\nPV capacity/profile, battery capacity/power, efficiencies, thermal storage\nSupply and storage operation\n\n\nMobility\nUses, travel assumptions, EV share, vehicles, charging points and power\nTravel demand, presence and charging\n\n\nValidation time series\nMeasured consumption, generation, imports, exports and storage states; timestamps and units\nCompare model with observed operation\n\n\nAdditional grid study\nConnection capacity, topology, transformer and line data\nTransfer to an additional grid model\n\n\n\nFor each input, record source, period and status: measured, planned or assumed. Time series need a common calendar, an agreed time zone and documented gap treatment. Aggregate finer measurements for hourly comparison while preserving short-term peaks as separate information.",
     "crumbs": [
@@ -1596,7 +1596,7 @@
     "href": "mobility.html#objective-and-accounting-approach",
     "title": "Modelling mobility",
     "section": "Objective and accounting approach",
-    "text": "Objective and accounting approach\nPEXL translates a district’s location, use mix and statistical mobility behaviour into energy demand. A share of Austrian private motorised transport is attributed to the district as destination traffic.\nA nationally uniform budget reference by use connects this allocation to the Austrian system. The district’s use mix determines its mobility context factor. This provides a consistent assessment framework; it does not automatically provide physical energy to meet mobility demand.\nHourly profiles show when vehicles are present and available for charging.\nDeutsch · Location · Calculation · Boundaries · Charging flexibility\n\nWhere in PEXL? Sheet 🚗 Mobilität. Annual results on 📊 Erg; hourly profiles in the 📈 Dashboard.",
+    "text": "Objective and accounting approach\n\nWhere in PEXL? Copy HW. Enable private motorised transport on 🚗 Mobilität. Check location, calculation method, vehicle density, EV share and charging points before saving this copy as the reference.\n\nPEXL attributes a share of Austrian private motorised transport to the district as destination traffic. National budgets by use and the local mix of uses determine the mobility context factor. The hourly profiles show when vehicles can charge on site.",
     "crumbs": [
       "Modelling",
       "Mobility"
@@ -1618,7 +1618,7 @@
     "href": "mobility.html#rechenweg",
     "title": "Modelling mobility",
     "section": "Calculation of attributed energy demand",
-    "text": "Calculation of attributed energy demand\nExternal data and project inputs determine travel and vehicle stock. The hourly simulation connects these to the energy system.\nCalculation of mobility energy flows\nOpen full-size SVG. Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.\nVariable names, units and recorded formulas are available under Simulation variables and parameters – schema 1.14.1_dev. Diagram colours identify the functional role of each quantity.\nStatistical occupancy, regional travel distances, destination shares and location profiles form the data basis. Hourly e-mobility modelling methodology.",
+    "text": "Calculation of attributed energy demand\nExternal data and project inputs determine travel and vehicle stock. The hourly simulation connects these to the energy system.\nCalculation of mobility energy flows\nOpen full-size SVG. Hovering over a field or selecting it with the Tab key displays its description and associated IN, SIM or OUT identifiers below the diagram.\nVariable names, units and recorded formulas are available under Simulation variables and parameters – schema 1.14.2. Diagram colours identify the functional role of each quantity.\nStatistical occupancy, regional travel distances, destination shares and location profiles form the data basis. Hourly e-mobility modelling methodology.",
     "crumbs": [
       "Modelling",
       "Mobility"
@@ -1662,7 +1662,7 @@
     "href": "mobility.html#verschiebepotenzial",
     "title": "Modelling mobility",
     "section": "Charging flexibility and bidirectional operation",
-    "text": "Charging flexibility and bidirectional operation\n\n\n\n\n\n\n\nProcess\nMeaning\n\n\n\n\nMinimum charging\nCharge towards the specified threshold, within technical limits.\n\n\nFlexible additional charging\nUse free battery capacity when PV or an enable signal permits it.\n\n\nBidirectional discharging\nSupply district demand from stored energy while respecting the discharge threshold.\n\n\n\nUsable storage capacity depends on vehicle presence, state of charge and minimum charge thresholds. Charging power and available time windows limit the energy transferred.\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nOn-site charging, off-site charging and discharging have different minimum charge levels. In schema 1.14.1_dev, bidirectional discharging can be enabled for the residential group; it is disabled for work and retail. The formulas are available in the SIM catalogue. Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.\n\n\n\n\n\n\nOn-site and off-site minimum charge levels, bidirectional use and simultaneity.\n\n\n\nOn-site minimum charging: Housing is set to 60%; work and shopping to 50%. Grid electricity may also be used to charge towards these thresholds when necessary; technical limits still apply.\nOff-site minimum charging: The 40% threshold applies to vehicles outside the district. Evaluate this charging separately from the local electricity balance.\nBidirectional use: The switch is off in the screenshot. When enabled, residential vehicles can supply district demand down to the shown discharge threshold of 50%. Charging and discharging thresholds are different parameters.\nSimultaneity: Education, shopping and work factors affect the mapping of statistical uses to the physical vehicle group. They are not the hourly presence profiles.",
+    "text": "Charging flexibility and bidirectional operation\n\n\n\n\n\n\n\nProcess\nMeaning\n\n\n\n\nMinimum charging\nCharge towards the specified threshold, within technical limits.\n\n\nFlexible additional charging\nUse free battery capacity when PV or an enable signal permits it.\n\n\nBidirectional discharging\nSupply district demand from stored energy while respecting the discharge threshold.\n\n\n\nUsable storage capacity depends on vehicle presence, state of charge and minimum charge thresholds. Charging power and available time windows limit the energy transferred.\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nOn-site charging, off-site charging and discharging have different minimum charge levels. In schema 1.14.2, bidirectional discharging can be enabled for the residential group; it is disabled for work and retail. The formulas are available in the SIM catalogue. Instantaneous potential, realised flexibility and impact relative to a reference are different quantities; do not add hourly storage potentials to obtain annual shifted energy.\n\n\n\n\n\n\nOn-site and off-site minimum charge levels, bidirectional use and simultaneity.\n\n\n\nOn-site minimum charging: Housing is set to 60%; work and shopping to 50%. Grid electricity may also be used to charge towards these thresholds when necessary; technical limits still apply.\nOff-site minimum charging: The 40% threshold applies to vehicles outside the district. Evaluate this charging separately from the local electricity balance.\nBidirectional use: The switch is off in the screenshot. When enabled, residential vehicles can supply district demand down to the shown discharge threshold of 50%. Charging and discharging thresholds are different parameters.\nSimultaneity: Education, shopping and work factors affect the mapping of statistical uses to the physical vehicle group. They are not the hourly presence profiles.",
     "crumbs": [
       "Modelling",
       "Mobility"
@@ -1684,7 +1684,7 @@
     "href": "mobility.html#interpretation-of-results-and-model-limitations",
     "title": "Modelling mobility",
     "section": "Interpretation of results and model limitations",
-    "text": "Interpretation of results and model limitations\n\n\n\n\n\n\n\nEvaluation quantities\nModel limitations\n\n\n\n\nUse mix, charging infrastructure and flexibility\nNo optimisation of individual charging schedules\n\n\nAverage charge levels and hourly energy flows\nNo vehicle-specific verification of required charge levels\n\n\nAnnual imports and hourly grid exchange\nNo resolution of quarter-hour or shorter power peaks\n\n\nBattery throughput and equivalent full cycles\nNo calculation of battery service life\n\n\n\n\n\n\n\n\n\nWarningAttention\n\n\n\nLess on-site charging may mean more off-site charging. More flexible charging guarantees neither lower electricity demand nor lower emissions. Keep assessment boundaries and factors consistent.\n\n\nWinter/summer results and research · Flexibility · Indicators",
+    "text": "Interpretation of results and model limitations\n\n\n\n\n\n\n\nEvaluation quantities\nModel limitations\n\n\n\n\nUse mix, charging infrastructure and flexibility\nNo optimisation of individual charging schedules\n\n\nAverage charge levels and hourly energy flows\nNo vehicle-specific verification of required charge levels\n\n\nAnnual imports and hourly grid exchange\nNo resolution of quarter-hour or shorter power peaks\n\n\nBattery throughput and equivalent full cycles\nNo calculation of battery service life\n\n\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nLess on-site charging may mean more off-site charging. More flexible charging guarantees neither lower electricity demand nor lower emissions. Keep assessment boundaries and factors consistent.\n\n\nWinter/summer results and research · Flexibility · Indicators",
     "crumbs": [
       "Modelling",
       "Mobility"
@@ -1748,9 +1748,9 @@
   {
     "objectID": "presets.html",
     "href": "presets.html",
-    "title": "Quick selection with presets",
+    "title": "Presets",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nPreset catalogue: look up standard cases and their values\nPresets simplify entering typical building configurations and technical systems. Instead of setting many parameters individually, select a related parameter package.\nThis speeds up model creation and comparison of design variants. Adapt the applied values to your project afterwards.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Modelling",
       "Presets"
@@ -1759,9 +1759,9 @@
   {
     "objectID": "presets.html#applying-a-preset",
     "href": "presets.html#applying-a-preset",
-    "title": "Quick selection with presets",
+    "title": "Presets",
     "section": "Applying a preset",
-    "text": "Applying a preset\nSelect a preset, check the adopted values in the relevant sheet and recalculate. For a comparison, follow the variant workflow.\n\n\n\n\n\n\nWarningCaution\n\n\n\nPresets can overwrite current inputs. Save the original variant before selection. Check system capacities, shares and activation switches for your project.",
+    "text": "Applying a preset\n\nWhere in PEXL? Open ▶ Quick Start → Schnellauswahl or select a preset directly on the relevant sheet. Check the values for your version in the preset catalogue.\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nSave the original variant before applying a preset. Reapplying it overwrites manual changes in the fields populated by the preset.",
     "crumbs": [
       "Modelling",
       "Presets"
@@ -1770,9 +1770,9 @@
   {
     "objectID": "presets.html#example-changing-the-heating-system",
     "href": "presets.html#example-changing-the-heating-system",
-    "title": "Quick selection with presets",
+    "title": "Presets",
     "section": "Example: changing the heating system",
-    "text": "Example: changing the heating system\nThis example investigates a variant with a different heat supply.\n\nRibbon: klimaaktiv PEQ → Heizung → Auswahl Heizsystem\n\n\nSelect “Fernwärme Wien” (district heating).\nOn 🔥H Heizung, check the applied parameters, especially energy carrier, Maximale Heizleistung (maximum heating capacity) and generation efficiency.\nRecalculate.\nCheck final-energy carriers and primary-energy balance on the results sheet.\nSave the result as a separate variant.\n\nThe comparison shows the effects of supply concepts within the model assumptions.\n\n\n\n\n\n\nWarningCaution\n\n\n\nA preset does not replace project-specific system sizing.",
+    "text": "Example: changing the heating system\n\nLoad H and choose klimaaktiv PEQ → Heizung → Auswahl Heizsystem → Wärmepumpe (Luft-Wasser) on the ribbon.\nCheck system 1 on Heizung. Maximum capacity is 150 W/m² and generation efficiency reads 300% (seasonal performance factor 3.0). Check the capacity limit of system 2 as well.\nAdjust the capacity to the project and save a separate variant. Recalculate and check the active inputs after loading it.\nFor a comparison with Fernwärme Wien, start again from H. Compare energy carriers in the final-energy balance.\n\n\n\n\nPreset selection and assignment to input variables. Presets_xx tables contain presets in columns and targeted input variables in rows. Training slide 34.\n\n\n\nHot water and OIB options\nIn 1.14.2 both OIB RL6 v2023 and OIB RL6 v2025 still carry the label “noch nicht hinterlegt” (pending). The hot water demand table already contains values for both. The residential entries round to 12.775 and 12.750 kWh per m² of net floor area per year respectively. Check the applied value on WW and independently document the guideline edition used for your project.",
     "crumbs": [
       "Modelling",
       "Presets"
@@ -1781,7 +1781,7 @@
   {
     "objectID": "presets.html#available-input-groups",
     "href": "presets.html#available-input-groups",
-    "title": "Quick selection with presets",
+    "title": "Presets",
     "section": "Available input groups",
     "text": "Available input groups\n\n\n\nInput group\nFurther information\n\n\n\n\nGeometry, new construction and refurbishment\nDistrict and project parameters\n\n\nEnvelope quality, airtightness, shading and construction type\nBuilding physics\n\n\nHeating, emission, cooling, hot water and ventilation\nBuilding services\n\n\nPhotovoltaics\nPV areas and generation profiles\n\n\nFlexibility and storage\nStorage and control\n\n\nMobility\nLocation, private transport and EVs\n\n\nLife-cycle assessment\nConstruction measures and building services",
     "crumbs": [
@@ -1792,7 +1792,7 @@
   {
     "objectID": "presets.html#custom-envelope",
     "href": "presets.html#custom-envelope",
-    "title": "Quick selection with presets",
+    "title": "Presets",
     "section": "Create a custom envelope preset",
     "text": "Create a custom envelope preset\nWhen several buildings share a retrofit specification, store their common properties in a preset. Each building retains its own component areas.\n\nWhere in PEXL? Save the baseline variant. On the Gebäudehülle und Bauphysik sheet, scroll down to the preset table below the inputs. The screenshots show development version 1.14.4_dev.\n\n① Add a column at the right edge of the table. Enter a unique identifier and display name. Follow the row labels for U-values, glazing g-values and the thermal bridge allowance. The values shown are illustrative.\n\n\n\n① The new column “Eigene” contains the preset “Beispielhülle”.\n\n\n② Apply the preset. Recalculate the workbook. Select “Beispielhülle” in the quick selection menu and check the resulting values. Save the result as a separate variant.\n\n\n\n② The selected preset appears above the external wall U-value.\n\n\nFor the life cycle assessment, also verify the actual scope and quantities of the retrofit.",
     "crumbs": [
@@ -1803,7 +1803,7 @@
   {
     "objectID": "presets.html#presets-and-project-specific-inputs",
     "href": "presets.html#presets-and-project-specific-inputs",
-    "title": "Quick selection with presets",
+    "title": "Presets",
     "section": "Presets and project-specific inputs",
     "text": "Presets and project-specific inputs\nCheck technical capacities, system shares, setpoints, losses and activation switches for plausibility and agreement with the project.\n\nDeclaration: Replace examples and estimates with suitable project data. Parameters marked as declaration values are mandatory for verification, although free model variants may use different values.\n\nSource: PEXL training, slides 8, 29 and 34 (German).",
     "crumbs": [
@@ -1942,9 +1942,9 @@
   {
     "objectID": "systems.html",
     "href": "systems.html",
-    "title": "Storage and flexibility",
+    "title": "Storage and control",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nPV surpluses and external signals can enable additional charging. During preheating or precooling, the agreed comfort band limits deviations from the setpoint. Wider offsets can increase heat loss or cooling demand.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Modelling",
       "Storage and control"
@@ -1953,7 +1953,7 @@
   {
     "objectID": "systems.html#how-storage-options-work-together",
     "href": "systems.html#how-storage-options-work-together",
-    "title": "Storage and flexibility",
+    "title": "Storage and control",
     "section": "How storage options work together",
     "text": "How storage options work together\n\n\n\nInteraction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule.\n\n\nThe model distinguishes two signal types for flexible operation:\n\nLocal PV surpluses indicate that locally generated PV electricity is available for additional applications.\nAn external enable signal permits flexible operation based on an external time series. The signal supplied with the tool is based on wind-power surpluses in Austria. For your own investigations, external enable signals can also be derived from other sources, such as hourly CO₂ intensities.\n\nElectricity prices and carbon intensity can favour different hours. Record the signal source and the criterion used.\n | Flexibility potential | What happens? | What limits use? | What shows the effect? | |—|—|—|—| | Thermal building mass | Heating or cooling temporarily increases | Effective thermal mass, comfort band and system capacity | Room temperature and subsequent heating/cooling demand | | Hot-water storage | Additional heating of the buffer/storage tank | Volume, upper temperature and charging capacity | Storage state, charging and losses | | Stationary battery | Electricity is stored and used later | Capacity, C-rate and efficiencies | SoC, charging, discharging and full cycles | | Electric vehicles | Flexible charging; district supply when enabled | Presence, charging points, power and minimum SoC | Charging flows and SoC by use |\nMinimum supply remains part of the simulation. Flexible charging uses additional available headroom. A high enabled-time share alone says little about the energy actually shifted.",
     "crumbs": [
@@ -1964,9 +1964,9 @@
   {
     "objectID": "systems.html#excel-flexibilitaet",
     "href": "systems.html#excel-flexibilitaet",
-    "title": "Storage and flexibility",
+    "title": "Storage and control",
     "section": "Enable settings and sources",
-    "text": "Enable settings and sources\n\nWhere in PEXL? Check PV-surplus use and Signal verwenden (use signal) separately. Specify which applications may use the signal and their power limits. Presets provide an initial selection; actual switches and parameters are decisive.\n\nConfigure generation on the PV page. Track conventional grid import, flexible grid import and self-consumption separately in the results.\n\nUse a custom enable signal\nFor price-, wind- or emissions-based control, first convert the source series into an hourly enable profile. In this example 1 enables additional charging and 0 disables it. The system can still meet regular demand.\n\nWhere in PEXL? Enter the 8,760 hourly values in chronological order in a free custom column on the signal sheet. Check that Excel reads the entries as numbers. Give the column a unique name and select it in the dropdown above. On the Flexibility and storage sheet, enable signal use for the intended application and save the settings as a variant.\n\n\n\n\nSignal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name.",
+    "text": "Enable settings and sources\n\nWhere in PEXL? Load HW and open 🔋 Energieflexibilität. Under Heizfall, check the maximum setpoint offset and heating system. Enable PV surplus use in a copy and recalculate both variants.\n\n\n\n\nF · Local PV surplus is enabled for flexible operation.\n\n\nAll three settings in Excel · Set PV generation · Check thermal mass\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nBattery storage: Compare Keine Batterie (no battery) with the two storage options. Check capacity and power.\nFlexibility control: Compare Keine Flexibilität (no flexibility) with Nur PV (PV only) or PV und Externes Signal (PV and external signal).\nThermal flexibility: Start with a temperature range matching the comfort concept and check permissible room temperatures.\n\nCheck the applied values for your project. How to apply presets.\n\n\n\n\nUse a custom enable signal\nFor price-, wind- or emissions-based control, first convert the source series into an hourly enable profile. In this example 1 enables additional charging and 0 disables it. The system can still meet regular demand.\n\nWhere in PEXL? Enter the 8,760 hourly values in chronological order in a free custom column on the signal sheet. Check that Excel reads the entries as numbers. Give the column a unique name and select it in the dropdown above. On the Energieflexibilität sheet, enable signal use for the intended application and save the settings as a variant.\n\n\n\n\nSignal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name.",
     "crumbs": [
       "Modelling",
       "Storage and control"
@@ -1975,7 +1975,7 @@
   {
     "objectID": "systems.html#thermal-building-mass",
     "href": "systems.html#thermal-building-mass",
-    "title": "Storage and flexibility",
+    "title": "Storage and control",
     "section": "Thermal building mass",
     "text": "Thermal building mass\nAdditional electric heating or cooling can use building mass as storage. The selected system and permitted departure from the temperature setpoint determine preconditioning. Set construction type or effective thermal mass on 🧱 Bauphysik; see building physics.\n\nComfort band and system selection\nThese fields define the permissible departure from the room-temperature setpoint during flexible conditioning.\n\n\n\n\n\n\n\n\nField\nTraining example\nMeaning\n\n\n\n\nHeizfall\n3 K\nA 22 °C heating setpoint permits preheating to 25 °C\n\n\nVerwendetes Heiz-System\nSystem 1\nGenerator for flexible heating\n\n\nKühlfall\n2 K\nA 25 °C cooling setpoint permits precooling to 23 °C\n\n\nVerwendetes Kühl-System\nSystem 1\nGenerator for flexible cooling\n\n\n\nThese examples illustrate the principle, not general requirements. The band is a difference in kelvin; the resulting setpoint is a temperature in °C. System and emission capacities further limit actual conditioning.\n\n\nMatch enable periods to the building response\nCompare the length of an enable period with the time needed to heat the building from its regular setpoint to the upper comfort limit. Then compare the gap between periods with the time needed to cool back to the regular setpoint. Even with the same share of enabled hours, short, frequent windows can produce a different storage response from long, infrequent ones.\nThe thermal time constant depends on effective heat capacity and the heat loss coefficient. The duration of a particular temperature rise also depends on heating capacity, outdoor temperature and solar and internal gains. See the January dashboard example.",
     "crumbs": [
@@ -1986,7 +1986,7 @@
   {
     "objectID": "systems.html#warmwasserspeicher",
     "href": "systems.html#warmwasserspeicher",
-    "title": "Storage and flexibility",
+    "title": "Storage and control",
     "section": "Hot-water storage",
     "text": "Hot-water storage\nFlexible heating temporarily raises the temperature of existing storage. Check activation and upper temperature. Size, baseline supply and losses belong to the hot-water configuration.\n\n\n\n\n\n\n\n\nField\nTraining example\nMeaning\n\n\n\n\nDynamische WW-Speicherung\nCheckbox activation\nEnable flexible storage charging\n\n\nMaximale Speichertemperatur\n70 °C\nUpper temperature in this example\n\n\n\nA higher temperature creates additional headroom but may increase storage losses. Check the Excel dashboard to see whether the additional charge is effectively used.",
     "crumbs": [
@@ -1997,7 +1997,7 @@
   {
     "objectID": "systems.html#electric-battery",
     "href": "systems.html#electric-battery",
-    "title": "Storage and flexibility",
+    "title": "Storage and control",
     "section": "Electric battery",
     "text": "Electric battery\nDefine activation, energy capacity, charge/discharge power, efficiencies and self-discharge together. Capacity in kWh and power in kW are different quantities. The source of charging and use of discharge determine the effects on imports and feed-in. C-rate connects power and capacity: 20 kWh at 0.5 h⁻¹ corresponds to a maximum of 10 kW.",
     "crumbs": [
@@ -2008,7 +2008,7 @@
   {
     "objectID": "systems.html#electric-vehicles",
     "href": "systems.html#electric-vehicles",
-    "title": "Storage and flexibility",
+    "title": "Storage and control",
     "section": "Electric vehicles",
     "text": "Electric vehicles\nFlexible charging and bidirectional use depend on parking periods, charging power, capacity and minimum state of charge (SoC). Enter these on 🚗 Mobilität; see the mobility model.",
     "crumbs": [
@@ -2019,7 +2019,7 @@
   {
     "objectID": "systems.html#dynamic-assessment",
     "href": "systems.html#dynamic-assessment",
-    "title": "Storage and flexibility",
+    "title": "Storage and control",
     "section": "Dynamic assessment",
     "text": "Dynamic assessment\n\n\n\nMethod: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training.\n\n\nHourly conversion factors assess energy use over time. Report physical savings, temporal shifts and improvements in an assessed balance separately.\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nSet hourly conversion factors on sheet ⚖️ and enter the corresponding enable signals on 🚦 Signale (signals). On 🔋 Flexibilität und Speicher (storage and flexibility), specify which applications may use the signal and their power limits.\nTo investigate CO₂-dependent control, derive an enable signal from an hourly CO₂-intensity series, for example by enabling hours below a chosen threshold, and enter that signal. Document the data source, unit, time reference and threshold. Conversion factors and enable signals must refer to the same hours.\nCompare grid imports, storage levels and emissions with the baseline in the flexibility analysis.\n\n\n\n\nDeclaration: Use the designated requirements for enable settings, capacities and conversion factors. Free modelling assumptions are possible but do not automatically establish compliance.\n\n\nHow does a dynamic tariff affect charging?\nDerive an enable signal from hourly prices, for example by enabling charging below a selected threshold. To calculate costs, multiply hourly imports by the original tariff for each hour. Apply the corresponding feed-in rate to exports. Align the time axes of prices, signals and energy flows.\n\n\n\nWinter operation. ① Yellow intervals enable charging. ② Brief peaks show additional electricity use for preheating. ③ Room temperature rises towards the upper comfort limit.\n\n\nThe building can reach its temperature limit while the signal is still active. Interpret the dashboard traces · Check electricity costs\nSource: Training, slides 9, 15 and 21 (German). Comfort-band and hot-water examples come from the supplied KlimSta slide “Building as Battery, thermische Speicher Gebäude”.",
     "crumbs": [
@@ -2179,6 +2179,137 @@
     "crumbs": [
       "Analysis",
       "Flexibility"
+    ]
+  },
+  {
+    "objectID": "model.html#bezugsflaechen",
+    "href": "model.html#bezugsflaechen",
+    "title": "District and model",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhich floor area does the heating demand refer to?\nThe five storeys have a combined gross floor area of 3,099.375 m² (BGF). At a net-to-gross ratio of 80%, PEXL uses 2,479.5 m² of net floor area (NGF) for housing.\nThe heat balance for HW gives 39.39 kWh per m² of net floor area per year. Multiplying by the net area gives 97.67 MWh/year for the building. Using the gross area would overstate this by 25%.\n\nPEXL 1.14.2 · Load variants · Net floor area in the catalogue",
+    "crumbs": [
+      "Modelling",
+      "District and model"
+    ]
+  },
+  {
+    "objectID": "interfaces.html#wetter-pv",
+    "href": "interfaces.html#wetter-pv",
+    "title": "Data and weather",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nAre PV generation and demand aligned in time?\nOn 22 March, HW and S compare two layouts on the same roof. Both use Wien 2020. The east–west system generates 35.8 kWh from 11:00 to 12:00. After importing a profile, check on the dashboard that generation and load refer to the same interval.\nThe export contains 8,760 hours. The name Wien 2020 alone establishes neither the year of observation nor how 29 February was handled. Check the source calendar before matching the series to measurements.\n\nPEXL 1.14.2 · Load variants · Electricity supply on the dashboard",
+    "crumbs": [
+      "Modelling",
+      "Data and weather"
+    ]
+  },
+  {
+    "objectID": "usage.html#nutzerstrom",
+    "href": "usage.html#nutzerstrom",
+    "title": "Building use",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhat accounts for 50.90 MWh of annual user electricity?\nHW uses 20.529 kWh of user electricity per m² of net floor area per year for housing. Across 2,479.5 m² this gives about 50.90 MWh/year. Communal services add 1.752 kWh per m² per year, or 4.34 MWh/year.\nPEXL scales the hourly profile to the annual input. To study how demand coincides with PV generation at constant annual consumption, change the distribution in the profile and check the annual sum again.\n\nPEXL 1.14.2 · Load variants · Profile scaling",
+    "crumbs": [
+      "Modelling",
+      "Building use"
+    ]
+  },
+  {
+    "objectID": "usage.html#im-excel-tool",
+    "href": "usage.html#im-excel-tool",
+    "title": "Building use",
+    "section": "Electricity demand by use",
+    "text": "Electricity demand by use\n\nWhere in PEXL? Open 👤 Nutzungsparameter. In the Wohnen row enter separate annual values for user electricity (Nutzerstrom) and communal services (Allgemeinstrom). Open ZR to check the hourly user profile.\n\n\n\n\nHW · Annual values on Nutzungsparameter, displayed to two decimal places.\n\n\nIf measured demand includes communal services or lighting, allocate each contribution only once. After recalculation, check the final-energy balance and the hourly electricity supply.",
+    "crumbs": [
+      "Modelling",
+      "Building use"
+    ]
+  },
+  {
+    "objectID": "usage.html#internal-gains-and-solar-protection",
+    "href": "usage.html#internal-gains-and-solar-protection",
+    "title": "Building use",
+    "section": "Internal gains and solar protection",
+    "text": "Internal gains and solar protection\nUnder Interne Lasten und Innere Wärmen, set winter and summer coincidence factors separately. HW uses 100% for both in the residential row. After changing them, compare internal gains and heating and cooling demand in the heat balance.\n\n\n\nHW · Coincidence factors and calculated internal gains by season.\n\n\nThe 300 lx residential input is on Bauphysik → Mobiler Sonnenschutz, under Maximale Beleuchtungsstärke für mobilen Sonnenschutz. Enter domestic hot water demand on WW.\n\n\n\nHW · Illuminance and solar transmittance for movable shading.\n\n\n\nDeclaration\nThese inputs come from the example project. Check them against the declaration values for your version and review discrepancies in AUDIT.\n\nTraining, slides 11, 30 and 35 · Manual, pp. 72–73 (German)\n\n\n\n\n\n\nNoteNo project values yet? Start with standard cases\n\n\n\n\n\n\nHot-water demand: klimaaktiv Deklaration provides a declaration case. OIB selections are explicitly marked as not yet populated.\nUser electricity: For declaration, use Deklaration. Kein Nutzerstrom (no user electricity) is labelled for studies; SIA2024 is labelled Veraltet (outdated).\n\nCheck the applied values for your project. How to apply presets.",
+    "crumbs": [
+      "Modelling",
+      "Building use"
+    ]
+  },
+  {
+    "objectID": "envelope.html#wandflaeche",
+    "href": "envelope.html#wandflaeche",
+    "title": "Building envelope",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhich area goes into “Außenwände (exkl. Fenster)”?\nThe Vienna building has 1,477.85 m² of opaque wall. This area already excludes the 260.80 m² of windows and frames. Excel displays the wall area rounded to 1,478 m².\nB and H share the same geometry and gas heating. The full envelope upgrade reduces space heating demand from 164.45 to 39.39 kWh per m² of net floor area per year. Glazing g-values and airtightness change alongside the U-values.\n\nPEXL 1.14.2 · Load variants · Heating demand in the catalogue",
+    "crumbs": [
+      "Modelling",
+      "Building envelope"
+    ]
+  },
+  {
+    "objectID": "hvac.html#heizungswechsel",
+    "href": "hvac.html#heizungswechsel",
+    "title": "Building services",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhy does the building still use gas with a heat pump?\nOnly the space heating system changes from B (gas) to W (heat pump). Space heating demand stays at 407.75 MWh/year. Gas use falls from 515.49 to 39.78 MWh/year. The remaining gas supplies domestic hot water.\n\nExisting envelope · B and WUpgraded envelope · H and HW\n\n\nWith the original envelope, annual grid imports rise by 135.85 MWh when switching to the heat pump. East–west PV capacity stays at 70 kWp.\n37.50 MWh grid with gas 173.34 MWh grid with heat pump\n\n\nWith the upgraded envelope, the heat pump uses less electricity at the same seasonal performance factor. Annual grid imports rise by 31.96 MWh relative to H.\n31.97 MWh grid with gas 63.93 MWh grid with heat pump\n\n\n\n\nDifferences use unrounded annual values. PEXL 1.14.2 · Load variants · Hourly comparison on 22 March",
+    "crumbs": [
+      "Modelling",
+      "Building services"
+    ]
+  },
+  {
+    "objectID": "systems.html#vorheizen",
+    "href": "systems.html#vorheizen",
+    "title": "Storage and control",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhich setting changes HW into F?\nFor F, enable only Lokale PV Überschüsse verwenden (use local PV surplus). With surplus PV, the heat pump may preheat up to 2 K above the 21 °C heating setpoint. HW already contains this limit.\n\n\n\nSetting\nHW\nF\n\n\n\n\nLocal PV surplus\noff\non\n\n\nExternal signal\noff\noff\n\n\nHeating system for flexible operation\nSystem 1\nSystem 1\n\n\nBattery and flexible hot water heating\noff\noff\n\n\n\nEven with Wind AT 2020 selected, the external signal remains disabled in both variants.\n\nPEXL 1.14.2 · Load variants · Compare electricity supply · Annual balance",
+    "crumbs": [
+      "Modelling",
+      "Storage and control"
+    ]
+  },
+  {
+    "objectID": "mobility.html#miv-aktiv",
+    "href": "mobility.html#miv-aktiv",
+    "title": "Modelling mobility",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhy is charging power zero with a 70% EV share?\nThe Vienna example stores a 70% EV share. MIV simulieren is off in all seven variants. PEXL therefore sets the residential EV count to zero. The grid profiles of HW and F exclude vehicle charging.\nTo compare charging strategies, create two new variants with mobility enabled. The screenshots below show a separate setup with mobility enabled.\n\nPEXL 1.14.2 · Load variants · Evaluate your own mobility variant",
+    "crumbs": [
+      "Modelling",
+      "Mobility"
+    ]
+  },
+  {
+    "objectID": "climate.html#sanierungsanteil",
+    "href": "climate.html#sanierungsanteil",
+    "title": "Life cycle assessment",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nIs the upgraded envelope already counted as a retrofit?\nIn H and HW the wall U-value drops from 1.31 to 0.134 W/(m² K). The residential retrofit share on Quartier remains at 0%. These variants support a heating demand comparison. A retrofit life-cycle assessment still needs the actual measures and quantities.\n\n\n\nHW · Residential retrofit share on Quartier.\n\n\n\nQuartier. In a copy, enter the share of gross floor area undergoing retrofit by use under Sanierung oder Neubau.\nBauphysik. The 1,477.85 m² of external wall describe the full opaque area. Use the plans to determine how many square metres will receive insulation.\nTHG. Choose an appropriate assembly type for that area. Check the layers included and the functional unit. For HW also identify any building services being replaced.\n\nThe example also omits mobility. Complete those inputs before comparing the district with its budget.\n\nPEXL 1.14.2 · Load variants · Accounting rules in the background report, German",
+    "crumbs": [
+      "Modelling",
+      "Life cycle assessment"
+    ]
+  },
+  {
+    "objectID": "presets.html#heizsystem-pruefen",
+    "href": "presets.html#heizsystem-pruefen",
+    "title": "Presets",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhy does “Erdgas” still appear after selecting a heat pump?\nThe Wärmepumpe (Luft-Wasser) preset sets the capacity of system 2 to 0 W/m². It leaves the energy carrier field (Energieträger) unchanged. Starting from H therefore leaves natural gas listed there, as in the saved HW variant.\n\nPEXL 1.14.2 · Load variants · Gas use after switching heating systems",
+    "crumbs": [
+      "Modelling",
+      "Presets"
+    ]
+  },
+  {
+    "objectID": "assessment-explained.html#work-on-your-own-project",
+    "href": "assessment-explained.html#work-on-your-own-project",
+    "title": "Building comparison",
+    "section": "Work on your own project",
+    "text": "Work on your own project\nThe comparison uses 43,200 precomputed variants from the V7 building catalogue (PEXL 1.13.1_dev). Find weather, thermal mass and operating mode under Other assumptions. The accounting rules explain the system boundaries in German.\nDownload PEXL to calculate a project or load the Vienna apartment block in Excel. The five-storey block in the catalogue has 2,479.2 m² of net floor area. The separate Excel example has 2,479.5 m² and uses Stable 1.14.2.\nFor stock analysis, use the 5,400-case typology explorer, read its notebook or download the notebook (German). Analysis in Python",
+    "crumbs": [
+      "My building"
     ]
   }
 ]

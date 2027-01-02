@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Use parameters – PEXL</title>
+<title>Building use – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -49,6 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-131065a0be151823b8d84a0a9865a901.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -84,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -259,8 +262,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#nutzerstrom" id="toc-nutzerstrom" class="nav-link active" data-scroll-target="#nutzerstrom">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#im-excel-tool" id="toc-im-excel-tool" class="nav-link" data-scroll-target="#im-excel-tool">Electricity demand by use</a></li>
+  <li><a href="#internal-gains-and-solar-protection" id="toc-internal-gains-and-solar-protection" class="nav-link" data-scroll-target="#internal-gains-and-solar-protection">Internal gains and solar protection</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -273,7 +284,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Use parameters</h1>
+<h1 class="title">Building use</h1>
 </div>
 
 
@@ -290,48 +301,52 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Sheet <span class="excel-menu darkred">👤</span> (<strong>Nutzungsparameter</strong>).</p>
+<div class="intro">
+<p>Set annual electricity demand and coincidence factors for internal gains by use on <strong>Nutzungsparameter</strong>. PEXL takes the corresponding areas from <strong>Quartier</strong>.</p>
 </div>
-<p>For each use, set electricity demand for equipment and lighting and the resulting internal heat gains.</p>
+<section id="nutzerstrom" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="nutzerstrom">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>What accounts for 50.90 MWh of annual user electricity?</strong></p>
+<p>HW uses 20.529 kWh of user electricity per m² of net floor area per year for housing. Across <a href="./model.html#bezugsflaechen">2,479.5 m²</a> this gives about 50.90 MWh/year. Communal services add 1.752 kWh per m² per year, or 4.34 MWh/year.</p>
+<p>PEXL scales the hourly profile to the annual input. To study how demand coincides with PV generation at constant annual consumption, change the distribution in the profile and check the annual sum again.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Load variants</a> · <a href="simulation-variables.html?version=1_14_2#in-Plugloads_scale_residential">Profile scaling</a></p>
+</div>
+</section>
+<section id="im-excel-tool" class="level2">
+<h2 class="anchored" data-anchor-id="im-excel-tool">Electricity demand by use</h2>
 <div class="excel-operation">
-<p><strong>Where in PEXL?</strong></p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Input area</th>
-<th>Editing and checking</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>User electricity</td>
-<td>Check annual consumption or scaling by use; distinguish temporal profile from annual quantity</td>
-</tr>
-<tr class="even">
-<td>Internal loads and heat gains</td>
-<td>Check heating and cooling assumptions and their effect on heating/cooling demand</td>
-</tr>
-<tr class="odd">
-<td>Common-area electricity</td>
-<td>Check assumptions for shared consumers</td>
-</tr>
-<tr class="even">
-<td>Lighting and daylight control</td>
-<td>Check use, scaling and control assumptions; avoid double counting with user electricity</td>
-</tr>
-</tbody>
-</table>
-<p>Recalculate and compare user electricity and internal gains on the <a href="./results.html">results sheet</a>. Set the underlying floor areas on <span class="excel-menu darkred">🏙</span> <strong>Quartier</strong>.</p>
+<p><strong>Where in PEXL?</strong> Open <span class="excel-menu">👤 Nutzungsparameter</span>. In the <em>Wohnen</em> row enter separate annual values for user electricity (<em>Nutzerstrom</em>) and communal services (<em>Allgemeinstrom</em>). Open <strong>ZR</strong> to check the hourly user profile.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/model/wien-nutzung.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Annual values on Nutzungsparameter, displayed to two decimal places."><img src="../illustrations/model/wien-nutzung.png" class="manual-figure img-fluid figure-img" alt="HW · Annual values on Nutzungsparameter, displayed to two decimal places."></a></p>
+<figcaption>HW · Annual values on Nutzungsparameter, displayed to two decimal places.</figcaption>
+</figure>
+</div>
+<p>If measured demand includes communal services or lighting, allocate each contribution only once. After recalculation, check the <a href="./results.html#endenergiebilanz">final-energy balance</a> and the <a href="./excel-dashboard.html#electricity-supply">hourly electricity supply</a>.</p>
+</section>
+<section id="internal-gains-and-solar-protection" class="level2">
+<h2 class="anchored" data-anchor-id="internal-gains-and-solar-protection">Internal gains and solar protection</h2>
+<p>Under <em>Interne Lasten und Innere Wärmen</em>, set winter and summer coincidence factors separately. HW uses 100% for both in the residential row. After changing them, compare internal gains and heating and cooling demand in the <a href="./results.html#waermebilanz">heat balance</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/model/wien-gleichzeitig.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="HW · Coincidence factors and calculated internal gains by season."><img src="../illustrations/model/wien-gleichzeitig.png" class="manual-figure img-fluid figure-img" alt="HW · Coincidence factors and calculated internal gains by season."></a></p>
+<figcaption>HW · Coincidence factors and calculated internal gains by season.</figcaption>
+</figure>
+</div>
+<p>The <a href="simulation-variables.html?version=1_14_2#in-illuminance_min_residential">300 lx residential input</a> is on <strong>Bauphysik → Mobiler Sonnenschutz</strong>, under <em>Maximale Beleuchtungsstärke für mobilen Sonnenschutz</em>. Enter <a href="./hvac.html#warmwasser">domestic hot water demand</a> on <strong>WW</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/model/wien-lux.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="HW · Illuminance and solar transmittance for movable shading."><img src="../illustrations/model/wien-lux.png" class="manual-figure img-fluid figure-img" alt="HW · Illuminance and solar transmittance for movable shading."></a></p>
+<figcaption>HW · Illuminance and solar transmittance for movable shading.</figcaption>
+</figure>
 </div>
 <div class="declaration-note">
-<p><strong>Declaration:</strong> User electricity and internal heat gains may be varied for modelling studies. Verification requires the designated declaration values. <a href="./declaration.html#qualitaetssicherung">AUDIT</a> helps identify deviations.</p>
+<p><strong>Declaration</strong></p>
+<p>These inputs come from the example project. Check them against the declaration values for your version and review discrepancies in <a href="./declaration.html#qualitaetssicherung">AUDIT</a>.</p>
 </div>
-<p>Technical context: <a href="../downloads/schulung.pdf#page=35">Training, slides 11, 30 and 35</a>. Field reference: manual pp.&nbsp;72–73 (German).</p>
+<p><a href="../downloads/schulung.pdf#page=35">Training, slides 11, 30 and 35</a> · <a href="../downloads/handbuch.pdf">Manual, pp.&nbsp;72–73</a> (German)</p>
 <div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -354,6 +369,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -869,6 +885,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

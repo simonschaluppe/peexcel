@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -194,7 +194,7 @@ ul.task-list li input[type="checkbox"] {
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="sidebar-menu-container"> 
@@ -274,9 +274,17 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Auf dieser Seite</h2>
+   
+  <ul class="collapse">
+  <li><a href="#miv-aktiv" id="toc-miv-aktiv" class="nav-link active" data-scroll-target="#miv-aktiv">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -285,7 +293,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta">
 
     
   
@@ -297,16 +305,25 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="intro">
+<p>Im Blatt <strong>Mobilität</strong> legst du fest, welchen Fahrbedarf PEXL dem Quartier zurechnet und welche Fahrzeuge vor Ort laden können. Prüfe Fahrenergie und Ladestrom in den <a href="#bilanzgrenzen">jeweiligen Bilanzgrenzen</a>.</p>
+</div>
+<section id="miv-aktiv" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="miv-aktiv">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Warum erscheint bei 70 % E-Autos keine Ladeleistung?</strong></p>
+<p>Im Wiener Wohnhaus ist ein EV-Anteil von 70 % gespeichert. In allen sieben Varianten ist <a href="simulation-variables.html?version=1_14_2#in-mobility_is_included">MIV simulieren</a> ausgeschaltet. Damit setzt PEXL die Anzahl der elektrischen Fahrzeuge für Wohnen auf null. Die Netzkurven der Varianten HW und F enthalten keine Fahrzeugladung.</p>
+<p>Für einen Ladevergleich brauchst du zwei neue Varianten mit aktivem MIV. Die folgenden Abbildungen zeigen eine eigene Konfiguration mit eingeschalteter Mobilität.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Varianten laden</a> · <a href="./mobility-analysis.html#eine-eigene-mobilitätsvariante-auswerten">Eigene Mobilitätsvariante auswerten</a></p>
+</div>
+</section>
 <div class="mobility-story">
 <section id="ziel-und-bilanzierungsansatz" class="level2">
 <h2 class="anchored" data-anchor-id="ziel-und-bilanzierungsansatz">Ziel und Bilanzierungsansatz</h2>
-<p>PEXL übersetzt <strong>Standort, Nutzungsmischung und statistisches Mobilitätsverhalten</strong> eines Quartiers in einen Energiebedarf. Dem Quartier wird ein Anteil des österreichischen motorisierten Individualverkehrs (MIV) als <strong>Zielverkehr</strong> zugerechnet.</p>
-<p>Ein national einheitlicher <strong>Budgetansatz je Nutzung</strong> stellt den Bezug zum österreichischen Gesamtsystem her. Aus der Nutzungsmischung ergibt sich der Mobilitäts-Kontextfaktor des Quartiers. Die Zuordnung schafft einen konsistenten Bewertungsrahmen; sie bedeutet keine automatische physische Deckung des Mobilitätsbedarfs.</p>
-<p>Die <a href="./mobility-analysis.html">Stundenprofile</a> zeigen, wann Fahrzeuge anwesend sind und laden können.</p>
-<p><a href="en/mobility.html">English</a> · <a href="#standort">Standort</a> · <a href="#rechenweg">Berechnung</a> · <a href="#bilanzgrenzen">Bilanzgrenzen</a> · <a href="#verschiebepotenzial">Ladeflexibilität</a></p>
 <div class="excel-operation">
-<p><strong>Wo im PEXL?</strong> Blatt <span class="excel-menu orange">🚗</span> <strong>Mobilität</strong>. Jahresergebnisse im Blatt <span class="excel-menu red">📊 Erg</span>, Stundenverläufe im <a href="./excel-dashboard.html">📈 Dashboard</a>.</p>
+<p><strong>Wo im PEXL?</strong> Erstelle eine Kopie von HW. Aktiviere im Blatt <span class="excel-menu">🚗 Mobilität</span> den MIV. Prüfe Standort, Verfahren, Fahrzeugdichte, EV-Anteil und Ladepunkte, bevor du diese Kopie als Referenz speicherst.</p>
 </div>
+<p>PEXL ordnet dem Quartier einen Anteil des österreichischen motorisierten Individualverkehrs (MIV) als Zielverkehr zu. Aus den österreichweit einheitlichen Budgets je Nutzung und dem Nutzungsmix ergibt sich der Mobilitäts-Kontextfaktor. Die <a href="./mobility-analysis.html">Stundenprofile</a> zeigen, wann die Fahrzeuge tatsächlich vor Ort laden können.</p>
 </section>
 <section id="standort" class="level2">
 <h2 class="anchored" data-anchor-id="standort">Standort und statistischer Mobilitätsbedarf</h2>
@@ -347,7 +364,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Datengrundlagen und Projekteingaben bestimmen Fahrleistung und Fahrzeugbestand. Die stündliche Simulation verknüpft diese mit dem Energiesystem.</strong></p>
 <div class="mobility-figure"><object type="image/svg+xml" data="illustrations/mobility/calculation-de.svg" aria-label="Berechnung der Mobilitätsenergieflüsse"><a href="illustrations/mobility/calculation-de.svg">Berechnung der Mobilitätsenergieflüsse</a></object></div>
 <p><a href="illustrations/mobility/calculation-de.svg">SVG in Großansicht</a>. Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.</p>
-<p>Variablennamen, Einheiten und hinterlegte Formeln stehen unter <a href="simulation-variables.html?version=1_14_1_dev#parameterkatalog">Simulationsvariablen und Parameter – Schema 1.14.1_dev</a>. Die Farben der Grafik kennzeichnen die fachliche Funktion der Größen.</p>
+<p>Variablennamen, Einheiten und hinterlegte Formeln stehen unter <a href="simulation-variables.html?version=1_14_2#parameterkatalog">Simulationsvariablen und Parameter – Schema 1.14.2</a>. Die Farben der Grafik kennzeichnen die fachliche Funktion der Größen.</p>
 <p>Statistische Belegung, regionale Fahrleistungen, Zielverkehrsanteile und Ortsprofile bilden die Datengrundlage. <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Methodische Vertiefung zur stündlichen E-Mobilitätsmodellierung</a>.</p>
 </section>
 <section id="bilanzgrenzen" class="level2">
@@ -439,7 +456,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. In Schema 1.14.1_dev ist bidirektionale Entladung für die Wohngruppe schaltbar; für Arbeit und Handel ist sie deaktiviert. Die zugehörigen Formeln stehen im <a href="simulation-variables.html?version=1_14_1_dev#sim-Eev_Dflex_pot_res">SIM-Katalog</a>. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.</p>
+<p>Vor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. In Schema 1.14.2 ist bidirektionale Entladung für die Wohngruppe schaltbar; für Arbeit und Handel ist sie deaktiviert. Die zugehörigen Formeln stehen im <a href="simulation-variables.html?version=1_14_2#sim-Eev_Dflex_pot_res">SIM-Katalog</a>. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.</p>
 </div>
 </div>
 </div>
@@ -992,7 +1009,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
   });
   </script>
-<nav class="page-navigation column-page-right">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./systems.html" class="pagination-link" aria-label="Speicher und Regelung">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Speicher und Regelung</span>

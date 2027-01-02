@@ -49,6 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-1af0856486747bfcff0efdf602c982d8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -96,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -271,8 +274,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Auf dieser Seite</h2>
+   
+  <ul class="collapse">
+  <li><a href="#nutzerstrom" id="toc-nutzerstrom" class="nav-link active" data-scroll-target="#nutzerstrom">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  <li><a href="#im-excel-tool" id="toc-im-excel-tool" class="nav-link" data-scroll-target="#im-excel-tool">Strombedarf je Nutzung</a></li>
+  <li><a href="#innere-wärmen-und-sonnenschutz" id="toc-innere-wärmen-und-sonnenschutz" class="nav-link" data-scroll-target="#innere-wärmen-und-sonnenschutz">Innere Wärmen und Sonnenschutz</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -296,46 +307,52 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Excel-Ort:</strong> Blatt <span class="excel-menu darkred">👤</span> (“Nutzungsparameter”).</p>
-<p>Lege je Nutzung fest, wie viel Strom Geräte und Beleuchtung verbrauchen und welche Wärmegewinne daraus entstehen.</p>
-<section id="im-excel-tool" class="level3 excel-operation">
-<h3 class="anchored" data-anchor-id="im-excel-tool">Im Excel-Tool</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Eingabebereich</th>
-<th>Bearbeitung und Kontrolle</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Nutzerstrom</td>
-<td>Jahresverbrauch beziehungsweise Skalierung je Nutzung prüfen; zeitliches Profil und Jahresmenge unterscheiden</td>
-</tr>
-<tr class="even">
-<td>Interne Lasten und innere Wärmen</td>
-<td>Annahmen für Heiz- und Kühlfall prüfen; Wirkung auf Heizwärme- und Kühlbedarf kontrollieren</td>
-</tr>
-<tr class="odd">
-<td>Allgemeinstrom</td>
-<td>Ansatz für gemeinschaftliche Verbraucher prüfen</td>
-</tr>
-<tr class="even">
-<td>Beleuchtung und Tageslichtsteuerung</td>
-<td>Nutzung, Skalierung und Regelungsannahmen prüfen; Doppelzählung mit Nutzerstrom vermeiden</td>
-</tr>
-</tbody>
-</table>
-<p>Neu berechnen und Nutzerstrom sowie interne Gewinne im <a href="./results.html">Ergebnisblatt</a> vergleichen. Die zugrunde liegenden Flächen werden im Blatt <span class="excel-menu darkred">🏙</span> (“Quartier”) eingestellt.</p>
-</section>
-<div class="declaration-note">
-<p><strong>Für die Deklaration:</strong> Nutzerstrom und interne Wärmegewinne dürfen für Modellstudien verändert werden. Für die Nachweisführung gelten die ausgewiesenen Deklarationswerte. <a href="./declaration.html#qualitaetssicherung">AUDIT</a> unterstützt das Erkennen von Abweichungen.</p>
+<div class="intro">
+<p>Im Blatt <strong>Nutzungsparameter</strong> legst du den Jahresstrombedarf und die Gleichzeitigkeit der inneren Wärmen je Nutzung fest. PEXL übernimmt die zugehörigen Flächen aus <strong>Quartier</strong>.</p>
 </div>
-<p>Fachlicher Zusammenhang: <a href="downloads/schulung.pdf#page=35">Schulung, Folien 11, 30 und 35</a>. Feldreferenz: Handbuch S. 72–73.</p>
+<section id="nutzerstrom" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="nutzerstrom">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Woher kommen die 50,90 MWh Nutzerstrom pro Jahr?</strong></p>
+<p>Für <em>Wohnen</em> sind in HW 20,529 kWh/(m² NGF a) hinterlegt. Bei <a href="./model.html#bezugsflaechen">2.479,5 m² NGF</a> ergibt das rund 50,90 MWh/a. Der Allgemeinstrom für gemeinschaftliche Verbraucher kommt mit 1,752 kWh/(m² NGF a) bzw. 4,34 MWh/a hinzu.</p>
+<p>PEXL skaliert das hinterlegte Stundenprofil auf den Jahreswert. Willst du bei gleichem Verbrauch die zeitliche Überlagerung mit der PV-Erzeugung untersuchen, ändere die Verteilung im Profil und kontrolliere anschließend die Jahressumme.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Varianten laden</a> · <a href="simulation-variables.html?version=1_14_2#in-Plugloads_scale_residential">Profilskalierung</a></p>
+</div>
+</section>
+<section id="im-excel-tool" class="level2">
+<h2 class="anchored" data-anchor-id="im-excel-tool">Strombedarf je Nutzung</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Öffne <span class="excel-menu">👤 Nutzungsparameter</span>. Trage in der Zeile <em>Wohnen</em> die Jahreswerte für <em>Nutzerstrom</em> und <em>Allgemeinstrom</em> getrennt ein. Das zeitliche Nutzerstromprofil findest du unter <strong>ZR</strong>.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/model/wien-nutzung.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Jahreswerte im Blatt Nutzungsparameter, auf zwei Dezimalstellen gerundet."><img src="illustrations/model/wien-nutzung.png" class="manual-figure img-fluid figure-img" alt="HW · Jahreswerte im Blatt Nutzungsparameter, auf zwei Dezimalstellen gerundet."></a></p>
+<figcaption>HW · Jahreswerte im Blatt Nutzungsparameter, auf zwei Dezimalstellen gerundet.</figcaption>
+</figure>
+</div>
+<p>Prüfe bei gemessenen Verbräuchen, ob der Zähler auch Allgemeinstrom oder Beleuchtung erfasst. Ordne jede Teilmenge nur einmal zu. Vergleiche nach dem Rechnen die <a href="./results.html#endenergiebilanz">Endenergiebilanz</a> und die <a href="./excel-dashboard.html#strom-deckung">stündliche Stromdeckung</a>.</p>
+</section>
+<section id="innere-wärmen-und-sonnenschutz" class="level2">
+<h2 class="anchored" data-anchor-id="innere-wärmen-und-sonnenschutz">Innere Wärmen und Sonnenschutz</h2>
+<p>Unter <em>Interne Lasten und Innere Wärmen</em> stellst du die Gleichzeitigkeit für Winter und Sommer getrennt ein. In HW stehen beide Werte für Wohnen auf 100 %. Kontrolliere nach einer Änderung die internen Gewinne und den Heiz- und Kühlbedarf in der <a href="./results.html#waermebilanz">Wärmebilanz</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/model/wien-gleichzeitig.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="HW · Gleichzeitigkeit und berechnete innere Wärmen nach Jahreszeit."><img src="illustrations/model/wien-gleichzeitig.png" class="manual-figure img-fluid figure-img" alt="HW · Gleichzeitigkeit und berechnete innere Wärmen nach Jahreszeit."></a></p>
+<figcaption>HW · Gleichzeitigkeit und berechnete innere Wärmen nach Jahreszeit.</figcaption>
+</figure>
+</div>
+<p>Die <a href="simulation-variables.html?version=1_14_2#in-illuminance_min_residential">300 lx für Wohnen</a> findest du in <strong>Bauphysik → Mobiler Sonnenschutz</strong> unter <em>Maximale Beleuchtungsstärke für mobilen Sonnenschutz</em>. Den <a href="./hvac.html#warmwasser">Warmwasser-Wärmebedarf</a> gibst du im Blatt <strong>WW</strong> ein.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/model/wien-lux.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="HW · Beleuchtungsstärke und Strahlungsdurchlass für den mobilen Sonnenschutz."><img src="illustrations/model/wien-lux.png" class="manual-figure img-fluid figure-img" alt="HW · Beleuchtungsstärke und Strahlungsdurchlass für den mobilen Sonnenschutz."></a></p>
+<figcaption>HW · Beleuchtungsstärke und Strahlungsdurchlass für den mobilen Sonnenschutz.</figcaption>
+</figure>
+</div>
+<div class="declaration-note">
+<p><strong>Deklaration</strong></p>
+<p>Die Werte stammen aus dem Beispielprojekt. Gleiche die Eingaben mit den Deklarationswerten deiner Version ab und prüfe Abweichungen in <a href="./declaration.html#qualitaetssicherung">AUDIT</a>.</p>
+</div>
+<p><a href="downloads/schulung.pdf#page=35">Schulung, Folien 11, 30 und 35</a> · <a href="downloads/handbuch.pdf">Handbuch, S. 72–73</a></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Noch keine eigenen Werte? Standardfälle nutzen">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -358,6 +375,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -880,6 +898,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

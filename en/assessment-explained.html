@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Building-typology explorer – PEXL</title>
+<title>Building comparison – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -83,7 +83,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-fixed portal dach gebvergleich quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -166,45 +166,14 @@ ul.task-list li input[type="checkbox"] {
 </div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./assessment-explained.html">My building</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-        </a>
-    </div>
-  </nav>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./examples.html" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart" role="img">
-</i> 
- <span class="menu-text">Worked examples</span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./assessment-explained.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-buildings" role="img">
-</i> 
- <span class="menu-text">My building</span></a>
-  </div>
-</li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
 <div role="note" class="translation-note" aria-label="Translation information" style="max-width:80rem;margin:0.75rem auto;padding:0.5rem 1rem;font-size:0.875rem;color:#555;">
 
 English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.
@@ -212,41 +181,28 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Building-typology explorer</h1>
-</div>
 
 
 
-<div class="quarto-title-meta column-page-right">
-
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
-<p>Compare <strong>5,400 precomputed building typologies</strong> by geometry, envelope, PV share, flexibility and heating system. The explorer supports initial orientation and comparison of existing scenarios; it does not calculate your project or replace the programme’s initial declaration assessment.</p>
-<ol type="1">
-<li>Filter suitable typologies.</li>
-<li>Select scenarios and compare energy and GHG balances.</li>
-<li>Use <strong>Bestand untersuchen</strong> to examine the distribution of results across the selected stock.</li>
-</ol>
-<p>Gross floor area, plot area and refurbishment share adjust contextual assessment. Original energy flows and GHG results remain unchanged; original and adjusted assessments are shown separately. Controls and chart labels are in German.</p>
-<p><a href="../assets/assessment-explained/index.html" class="btn btn-primary" target="_blank">Open the explorer at full width</a></p>
-<iframe src="../assets/assessment-explained/index.html" title="Assessment system and project variant explorer (German)" style="width:100%;height:1400px;border:0;" loading="lazy">
-</iframe>
-<section id="data-and-further-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="data-and-further-analysis">Data and further analysis</h2>
-<p><a href="../tutorials/building_sector_results.html">Read the underlying notebook</a> · <a href="../downloads/howto_building_sector_results.ipynb">Notebook-Download</a> · <a href="../assessment.html">Python</a></p>
-
-
+<div class="aufgabe">
+<p><span class="rubrik">43,200 variants · Vienna and Innsbruck</span></p>
+<section id="building-comparison" class="level1 unlisted unanchored">
+<h1 class="unlisted unanchored">Building comparison</h1>
+<p>Choose a building and compare <strong>heating systems, rooftop PV or combinations of measures</strong>. A is the baseline. Use the pencil to edit B, C and D.</p>
 </section>
+</div>
+<link rel="stylesheet" href="../gebaeude/vergleich.css">
+<div id="pexl-haus" role="region" aria-label="Building comparison">Loading the building catalogue. The comparison requires JavaScript.</div>
+<script defer="" src="../assets/plotly.min.js"></script>
+<script type="module" src="../gebaeude/vergleich.js"></script>
+<section id="work-on-your-own-project" class="level2 unanchored weiter">
+<h2 class="unanchored anchored" data-anchor-id="work-on-your-own-project">Work on your own project</h2>
+<p>The comparison uses <strong>43,200 precomputed variants</strong> from the V7 building catalogue (PEXL 1.13.1_dev). Find weather, thermal mass and operating mode under <em>Other assumptions</em>. The <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">accounting rules</a> explain the system boundaries in German.</p>
+<p><a href="./download.html">Download PEXL</a> to calculate a project or <a href="./examples.html#varianten">load the Vienna apartment block in Excel</a>. The five-storey block in the catalogue has 2,479.2 m² of net floor area. The separate Excel example has 2,479.5 m² and uses Stable 1.14.2.</p>
+<p>For stock analysis, use the <a href="../assets/assessment-explained/index.html">5,400-case typology explorer</a>, <a href="../tutorials/building_sector_results.html">read its notebook</a> or <a href="../downloads/howto_building_sector_results.ipynb">download the notebook</a> (German). <a href="./python.html">Analysis in Python</a></p>
+</section>
+
+
 
 </main> <!-- /main -->
 <script>
@@ -715,7 +671,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     }
   });
   </script>
-<nav class="page-navigation column-page-right">
+<nav class="page-navigation column-page">
   <div class="nav-page nav-page-previous">
       <a href="./examples.html" class="pagination-link" aria-label="Worked examples">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Worked examples</span>

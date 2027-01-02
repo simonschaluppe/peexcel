@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Heating, cooling, hot water and ventilation – PEXL</title>
+<title>Building services – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -267,7 +267,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#heizung" id="toc-heizung" class="nav-link active" data-scroll-target="#heizung">Heating</a></li>
+  <li><a href="#heizungswechsel" id="toc-heizungswechsel" class="nav-link active" data-scroll-target="#heizungswechsel">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#heizung" id="toc-heizung" class="nav-link" data-scroll-target="#heizung">Heating</a></li>
   <li><a href="#kuehlung" id="toc-kuehlung" class="nav-link" data-scroll-target="#kuehlung">Cooling</a></li>
   <li><a href="#warmwasser" id="toc-warmwasser" class="nav-link" data-scroll-target="#warmwasser">Domestic hot water</a></li>
   <li><a href="#lueftung" id="toc-lueftung" class="nav-link" data-scroll-target="#lueftung">Ventilation</a></li>
@@ -285,7 +286,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Heating, cooling, hot water and ventilation</h1>
+<h1 class="title">Building services</h1>
 </div>
 
 
@@ -302,13 +303,47 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Use <span class="excel-menu darkred">🔥H</span> <strong>Heizung</strong> (heating), <span class="excel-menu darkred">❄K</span> <strong>Kühlung</strong> (cooling), <span class="excel-menu darkred">💧WW</span> <strong>Warmwasser</strong> (hot water) and <span class="excel-menu darkred">💨L</span> <strong>Lüftung</strong> (ventilation). Start with a typical configuration through quick selection on the <strong>klimaaktiv PEQ</strong> ribbon or the relevant sheet, then adapt it.</p>
+<div class="intro">
+<p>Model <strong>heating</strong>, <strong>cooling</strong>, <strong>domestic hot water</strong> and <strong>ventilation</strong> on their respective sheets. When replacing a heat source, check which services it should supply.</p>
 </div>
+<section id="heizungswechsel" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="heizungswechsel">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Why does the building still use gas with a heat pump?</strong></p>
+<p>Only the space heating system changes from B (gas) to W (heat pump). Space heating demand stays at 407.75 MWh/year. Gas use falls from 515.49 to 39.78 MWh/year. The remaining gas supplies <a href="#warmwasser">domestic hot water</a>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Existing envelope · B and W</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Upgraded envelope · H and HW</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>With the original envelope, annual grid imports rise by 135.85 MWh when switching to the heat pump. East–west PV capacity stays at 70 kWp.</p>
+<p><span class="messwert"><strong>37.50 MWh</strong> grid with gas</span> <span class="messwert"><strong>173.34 MWh</strong> grid with heat pump</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>With the upgraded envelope, the heat pump uses less electricity at the same seasonal performance factor. Annual grid imports rise by 31.96 MWh relative to H.</p>
+<p><span class="messwert"><strong>31.97 MWh</strong> grid with gas</span> <span class="messwert"><strong>63.93 MWh</strong> grid with heat pump</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>Differences use unrounded annual values. PEXL 1.14.2 · <a href="./examples.html#varianten">Load variants</a> · <a href="./examples.html#wohnhaus-wien">Hourly comparison on 22 March</a></p>
+</div>
+</section>
 <section id="heizung" class="level2">
 <h2 class="anchored" data-anchor-id="heizung">Heating</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> Load B or H. On <span class="excel-menu">🔥H Heizung</span>, select the <a href="./presets.html#heizsystem-pruefen">Wärmepumpe (Luft-Wasser) preset</a>. Leave <span class="excel-menu">💧WW Warmwasser</span> unchanged for this comparison.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/model/wien-erzeuger.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Heating system 1 with 150 W/m², seasonal performance factor 3.0, distribution losses of 5% and auxiliary electricity of 2%."><img src="../illustrations/model/wien-erzeuger.png" class="manual-figure img-fluid figure-img" alt="HW · Heating system 1 with 150 W/m², seasonal performance factor 3.0, distribution losses of 5% and auxiliary electricity of 2%."></a></p>
+<figcaption>HW · Heating system 1 with 150 W/m², seasonal performance factor 3.0, distribution losses of 5% and auxiliary electricity of 2%.</figcaption>
+</figure>
+</div>
+<p>Check the maximum heating capacity of system 2 in W and HW. At 0 W/m² it supplies no space heat. Recalculate and compare energy carriers in the <a href="./results.html#endenergiebilanz">final-energy balance</a>.</p>
+<section id="dispatch-order-and-heat-emission" class="level3">
+<h3 class="anchored" data-anchor-id="dispatch-order-and-heat-emission">Dispatch order and heat emission</h3>
 <p>Heating demand is met in a fixed order: <strong>system 1 → 2 → 3 → 4</strong>. Systems 1 and 3 are electric; systems 2 and 4 are thermal, with a selectable energy carrier. Each system contributes within its capacity limit, passing residual demand to the next. The room-side heat-emission system additionally limits total heat delivery.</p>
 <p>These four positions primarily allow base and peak loads to be arranged appropriately. They do not represent an arbitrarily controlled multivalent plant with freely optimised dispatch.</p>
+</section>
 <section id="example-district-heating-for-base-load-electricity-for-peaks" class="level3">
 <h3 class="anchored" data-anchor-id="example-district-heating-for-base-load-electricity-for-peaks">Example: district heating for base load, electricity for peaks</h3>
 <p>Set system 1 capacity to zero. Select district heating for system 2 and limit its capacity to the desired base load. System 3 represents direct electric peak heating with a heat-to-electricity generation efficiency of 1:1. Leave system 4 unused. District heating then meets demand up to its limit; electric heating supplies the remainder where its capacity and the emission system permit.</p>
@@ -318,7 +353,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <div id="fig-heizung" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Heating sheet highlighting capacity, efficiency and losses, additional generators, maximum heat delivery and minimum room-temperature setpoint.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-heizung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../illustrations/hvac/heizung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Heating inputs: 1 first electric system, 2 subsequent systems in fixed order, 3 room-side emission and temperature setpoint. The screenshot shows a different configuration from the district-heating example."><img src="../illustrations/hvac/heizung.svg" class="img-fluid figure-img" alt="Heating sheet highlighting capacity, efficiency and losses, additional generators, maximum heat delivery and minimum room-temperature setpoint." width="700"></a>
+<a href="../illustrations/hvac/heizung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Heating inputs: 1 first electric system, 2 subsequent systems in fixed order, 3 room-side emission and temperature setpoint. The screenshot shows a different configuration from the district-heating example."><img src="../illustrations/hvac/heizung.svg" class="img-fluid figure-img" alt="Heating sheet highlighting capacity, efficiency and losses, additional generators, maximum heat delivery and minimum room-temperature setpoint." width="700"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-heizung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Heating inputs: 1 first electric system, 2 subsequent systems in fixed order, 3 room-side emission and temperature setpoint. The screenshot shows a different configuration from the district-heating example.
@@ -364,7 +399,7 @@ Figure&nbsp;1: Heating inputs: 1 first electric system, 2 subsequent systems in 
 <div id="fig-kuehlung" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Cooling sheet with highlighted FreeCooling inputs, system capacities and efficiencies, room-side capacity and maximum room-temperature setpoint.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kuehlung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../illustrations/hvac/kuehlung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Cooling inputs: 1 FreeCooling potential and auxiliary electricity, 2 subsequent cooling systems, 3 room-side capacity and setpoint."><img src="../illustrations/hvac/kuehlung.svg" class="img-fluid figure-img" alt="Cooling sheet with highlighted FreeCooling inputs, system capacities and efficiencies, room-side capacity and maximum room-temperature setpoint." width="700"></a>
+<a href="../illustrations/hvac/kuehlung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: Cooling inputs: 1 FreeCooling potential and auxiliary electricity, 2 subsequent cooling systems, 3 room-side capacity and setpoint."><img src="../illustrations/hvac/kuehlung.svg" class="img-fluid figure-img" alt="Cooling sheet with highlighted FreeCooling inputs, system capacities and efficiencies, room-side capacity and maximum room-temperature setpoint." width="700"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kuehlung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Cooling inputs: 1 FreeCooling potential and auxiliary electricity, 2 subsequent cooling systems, 3 room-side capacity and setpoint.
@@ -415,6 +450,13 @@ Figure&nbsp;2: Cooling inputs: 1 FreeCooling potential and auxiliary electricity
 </section>
 <section id="warmwasser" class="level2">
 <h2 class="anchored" data-anchor-id="warmwasser">Domestic hot water</h2>
+<p>On <span class="excel-menu">💧WW Warmwasser</span>, demand per m² of net floor area appears on the left. The same demand per m² of gross floor area appears on the right. Check the reference area when <a href="./presets.html#oib-warmwasser">selecting a preset</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/model/wien-warmwasser.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="HW · For housing, Excel displays 12.78 kWh per m² of net floor area and 10.22 kWh per m² of gross floor area per year."><img src="../illustrations/model/wien-warmwasser.png" class="manual-figure img-fluid figure-img" alt="HW · For housing, Excel displays 12.78 kWh per m² of net floor area and 10.22 kWh per m² of gross floor area per year."></a></p>
+<figcaption>HW · For housing, Excel displays 12.78 kWh per m² of net floor area and 10.22 kWh per m² of gross floor area per year.</figcaption>
+</figure>
+</div>
 <p>Two hot-water systems can be assigned through use-specific shares. For example, <strong>a heat pump may supply apartments while instantaneous electric heaters supply offices</strong>. Assign the corresponding shares to each use and check generator parameters.</p>
 <p>Generation, distribution and storage are separate inputs. Hot-water heat demand describes the heat required; final-energy input also depends on efficiency and losses. Check energy carrier, generation efficiency, distribution and storage losses, and auxiliary electricity for both systems. Check storage size and temperature level as well. Configure flexible temperature increases separately under <a href="./systems.html#warmwasserspeicher">storage and flexibility</a>.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
@@ -445,7 +487,7 @@ Figure&nbsp;2: Cooling inputs: 1 FreeCooling potential and auxiliary electricity
 <div id="fig-lueftung" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Ventilation sheet showing shares by use, winter and summer heat recovery, window positions and night-cooling air-change rates.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lueftung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../illustrations/hvac/lueftung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Ventilation inputs: 1 mechanical and natural shares, 2 winter and summer heat-recovery values, 3 window positions for night cooling."><img src="../illustrations/hvac/lueftung.svg" class="img-fluid figure-img" alt="Ventilation sheet showing shares by use, winter and summer heat recovery, window positions and night-cooling air-change rates." width="720"></a>
+<a href="../illustrations/hvac/lueftung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: Ventilation inputs: 1 mechanical and natural shares, 2 winter and summer heat-recovery values, 3 window positions for night cooling."><img src="../illustrations/hvac/lueftung.svg" class="img-fluid figure-img" alt="Ventilation sheet showing shares by use, winter and summer heat recovery, window positions and night-cooling air-change rates." width="720"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lueftung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;3: Ventilation inputs: 1 mechanical and natural shares, 2 winter and summer heat-recovery values, 3 window positions for night cooling.

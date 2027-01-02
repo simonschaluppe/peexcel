@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Modelling the district – PEXL</title>
+<title>District and model – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -86,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -266,7 +266,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#quartier-eingeben" id="toc-quartier-eingeben" class="nav-link active" data-scroll-target="#quartier-eingeben">Entering the district</a></li>
+  <li><a href="#bezugsflaechen" id="toc-bezugsflaechen" class="nav-link active" data-scroll-target="#bezugsflaechen">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#quartier-eingeben" id="toc-quartier-eingeben" class="nav-link" data-scroll-target="#quartier-eingeben">Entering the district</a></li>
   <li><a href="#inputs-simulation-analysis" id="toc-inputs-simulation-analysis" class="nav-link" data-scroll-target="#inputs-simulation-analysis">Inputs → simulation → analysis</a></li>
   <li><a href="#what-the-simulation-brings-together" id="toc-what-the-simulation-brings-together" class="nav-link" data-scroll-target="#what-the-simulation-brings-together">What the simulation brings together</a></li>
   <li><a href="#konzeptplanung" id="toc-konzeptplanung" class="nav-link" data-scroll-target="#konzeptplanung">Model scope and applications</a></li>
@@ -284,7 +285,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Modelling the district</h1>
+<h1 class="title">District and model</h1>
 </div>
 
 
@@ -301,7 +302,30 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p>Start with the location, uses and reference areas. They form the basis for modelling the envelope, energy supply and mobility.</p>
+<div class="intro">
+<p>Define the buildings and uses within the project boundary on <strong>Quartier</strong>. Check the reference area before transferring specific values from the energy performance certificate.</p>
+</div>
+<section id="bezugsflaechen" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="bezugsflaechen">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Which floor area does the heating demand refer to?</strong></p>
+<p>The five storeys have a combined gross floor area of 3,099.375 m² (BGF). At a net-to-gross ratio of 80%, PEXL uses 2,479.5 m² of net floor area (NGF) for housing.</p>
+<p>The <a href="./results.html#waermebilanz">heat balance</a> for HW gives 39.39 kWh per m² of net floor area per year. Multiplying by the net area gives 97.67 MWh/year for the building. Using the gross area would overstate this by 25%.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Load variants</a> · <a href="simulation-variables.html?version=1_14_2#in-NFA_total">Net floor area in the catalogue</a></p>
+</div>
+</section>
+<section id="quartier-eingeben" class="level2">
+<h2 class="anchored" data-anchor-id="quartier-eingeben">Entering the district</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> On <span class="excel-menu">🏙 Quartier</span>, enter the total gross area of all floors under <em>Bruttogrundfläche</em>. Set the clear height (<em>Nettoraumhöhe</em>) and net-to-gross ratio (<em>Verhältnis NGF/BGF</em>) for each use. HW uses 3.00 m and 80% for housing.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/model/wien-flaechen.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Gross and net floor areas by use on Quartier. Excel rounds the displayed areas."><img src="../illustrations/model/wien-flaechen.png" class="manual-figure img-fluid figure-img" alt="HW · Gross and net floor areas by use on Quartier. Excel rounds the displayed areas."></a></p>
+<figcaption>HW · Gross and net floor areas by use on Quartier. Excel rounds the displayed areas.</figcaption>
+</figure>
+</div>
+<p>Each of the five identical floors has a gross area of 619.875 m². Here this equals the roof area on <a href="./envelope.html#excel-bauphysik">Bauphysik</a>. For setbacks or multiple roofs, use the actual geometry from the plans.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -321,11 +345,6 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p>Check the applied values for your project. <a href="./presets.html">How to apply presets</a>.</p>
 </div>
 </div>
-</div>
-<section id="quartier-eingeben" class="level2">
-<h2 class="anchored" data-anchor-id="quartier-eingeben">Entering the district</h2>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Open <span class="excel-menu darkred">🏙</span> <strong>Quartier</strong>. Define project, location and floor areas by use. The subsequent sheets build on these inputs.</p>
 </div>
 <table class="caption-top table">
 <colgroup>
@@ -421,7 +440,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p>The model connects sources, conversion, storage and uses within the district boundary. It covers space heating and cooling, domestic hot water, ventilation, auxiliary energy and user electricity. Local PV generation, storage and flexibility measures change when electricity is imported, used or exported.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/model/energiemodel_betrieb.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="District energy model: sources, supply systems, storage and uses connected by energy flows."><img src="../illustrations/model/energiemodel_betrieb.svg" class="manual-figure img-fluid figure-img" alt="Energy model with grid import, PV, batteries, heat supply, building mass, hot-water storage and uses."></a></p>
+<p><a href="../illustrations/model/energiemodel_betrieb.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="District energy model: sources, supply systems, storage and uses connected by energy flows."><img src="../illustrations/model/energiemodel_betrieb.svg" class="manual-figure img-fluid figure-img" alt="Energy model with grid import, PV, batteries, heat supply, building mass, hot-water storage and uses."></a></p>
 <figcaption>District energy model: sources, supply systems, storage and uses connected by energy flows.</figcaption>
 </figure>
 </div>

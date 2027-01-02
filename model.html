@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Das Quartier modellieren – PEXL</title>
+<title>Quartier und Modell – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -98,7 +98,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -278,7 +278,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#quartier-eingeben" id="toc-quartier-eingeben" class="nav-link active" data-scroll-target="#quartier-eingeben">Quartier eingeben</a></li>
+  <li><a href="#bezugsflaechen" id="toc-bezugsflaechen" class="nav-link active" data-scroll-target="#bezugsflaechen">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  <li><a href="#quartier-eingeben" id="toc-quartier-eingeben" class="nav-link" data-scroll-target="#quartier-eingeben">Quartier eingeben</a></li>
   <li><a href="#eingaben-simulation-analyse" id="toc-eingaben-simulation-analyse" class="nav-link" data-scroll-target="#eingaben-simulation-analyse">Eingaben → Simulation → Analyse</a></li>
   <li><a href="#was-die-simulation-zusammenführt" id="toc-was-die-simulation-zusammenführt" class="nav-link" data-scroll-target="#was-die-simulation-zusammenführt">Was die Simulation zusammenführt</a></li>
   <li><a href="#konzeptplanung" id="toc-konzeptplanung" class="nav-link" data-scroll-target="#konzeptplanung">Modellumfang und Einsatzmöglichkeiten</a></li>
@@ -290,7 +291,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Das Quartier modellieren</h1>
+<h1 class="title">Quartier und Modell</h1>
 </div>
 
 
@@ -307,7 +308,30 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Beginne mit Standort, Nutzungen und Bezugsflächen. Sie bilden die Grundlage für Gebäudehülle, Versorgung und Mobilität.</p>
+<div class="intro">
+<p>Lege im Blatt <strong>Quartier</strong> fest, welche Gebäude und Nutzungen du gemeinsam bilanzierst. Prüfe den Flächenbezug, bevor du Kennwerte aus dem Energieausweis übernimmst.</p>
+</div>
+<section id="bezugsflaechen" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="bezugsflaechen">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Auf welche Fläche bezieht PEXL den Heizwärmebedarf?</strong></p>
+<p>Das Wohnhaus hat 3.099,375 m² Bruttogrundfläche (BGF). Mit 80 % NGF/BGF rechnet PEXL für <em>Wohnen</em> mit 2.479,5 m² Nettogrundfläche (NGF).</p>
+<p>In Variante HW weist die <a href="./results.html#waermebilanz">Wärmebilanz</a> 39,39 kWh/(m² NGF a) aus. Multipliziert mit der NGF ergibt das 97,67 MWh/a für das Haus. Mit der BGF läge das Ergebnis um 25 % zu hoch.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Varianten laden</a> · <a href="simulation-variables.html?version=1_14_2#in-NFA_total">NGF im Katalog</a></p>
+</div>
+</section>
+<section id="quartier-eingeben" class="level2">
+<h2 class="anchored" data-anchor-id="quartier-eingeben">Quartier eingeben</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Gib unter <span class="excel-menu">🏙 Quartier</span> die <em>Bruttogrundfläche</em> für alle Geschosse zusammen ein. Stelle daneben für jede Nutzung <em>Nettoraumhöhe</em> und <em>Verhältnis NGF/BGF</em> ein. In HW sind es 3,00 m und 80 % für Wohnen.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/model/wien-flaechen.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Brutto- und Nettogrundflächen nach Nutzung im Blatt Quartier. Excel rundet die angezeigten Flächen."><img src="illustrations/model/wien-flaechen.png" class="manual-figure img-fluid figure-img" alt="HW · Brutto- und Nettogrundflächen nach Nutzung im Blatt Quartier. Excel rundet die angezeigten Flächen."></a></p>
+<figcaption>HW · Brutto- und Nettogrundflächen nach Nutzung im Blatt Quartier. Excel rundet die angezeigten Flächen.</figcaption>
+</figure>
+</div>
+<p>Die fünf gleich großen Geschosse haben je 619,875 m² BGF. Im Beispiel entspricht das der Dachfläche in <a href="./envelope.html#excel-bauphysik">Bauphysik</a>. Bei Rücksprüngen oder unterschiedlichen Dachflächen übernimmst du die tatsächliche Geometrie aus dem Plan.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Noch keine eigenen Werte? Standardfälle nutzen">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -327,11 +351,6 @@ ul.task-list li input[type="checkbox"] {
 <p>Prüfe die übernommenen Werte für dein Projekt. <a href="./presets.html">So wendest du Presets an</a>.</p>
 </div>
 </div>
-</div>
-<section id="quartier-eingeben" class="level2">
-<h2 class="anchored" data-anchor-id="quartier-eingeben">Quartier eingeben</h2>
-<div class="excel-operation">
-<p><strong>Wo beginnst du?</strong> Öffne das Blatt <span class="excel-menu darkred">🏙</span> <strong>Quartier</strong>. Hier legst du Projekt, Standort und Nutzungsflächen fest. Die folgenden Fachblätter bauen auf diesen Angaben auf.</p>
 </div>
 <table class="caption-top table">
 <colgroup>
@@ -427,7 +446,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Das Modell verbindet Quellen, Umwandlung, Speicher und Nutzungen innerhalb der Quartiersgrenze. Es betrachtet Raumwärme und -kälte, Warmwasser, Lüftung, Hilfsenergie und Nutzerstrom. Lokale PV-Erzeugung, Speicher und Flexibilitätsmaßnahmen verändern, wann Strom bezogen, genutzt oder eingespeist wird.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/model/energiemodel_betrieb.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden."><img src="illustrations/model/energiemodel_betrieb.svg" class="manual-figure img-fluid figure-img" alt="Schematische Darstellung des Energiemodells mit Netzbezug, PV, Batteriespeichern, Wärmeversorgung, Gebäudemasse, Warmwasserspeicher und Nutzungen."></a></p>
+<p><a href="illustrations/model/energiemodel_betrieb.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden."><img src="illustrations/model/energiemodel_betrieb.svg" class="manual-figure img-fluid figure-img" alt="Schematische Darstellung des Energiemodells mit Netzbezug, PV, Batteriespeichern, Wärmeversorgung, Gebäudemasse, Warmwasserspeicher und Nutzungen."></a></p>
 <figcaption>Energiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden.</figcaption>
 </figure>
 </div>

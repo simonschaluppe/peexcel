@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Thermal envelope and heat flows – PEXL</title>
+<title>Building envelope – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -116,7 +116,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -296,7 +296,8 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#excel-bauphysik" id="toc-excel-bauphysik" class="nav-link active" data-scroll-target="#excel-bauphysik">Entering building-physics inputs</a></li>
+  <li><a href="#wandflaeche" id="toc-wandflaeche" class="nav-link active" data-scroll-target="#wandflaeche">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#excel-bauphysik" id="toc-excel-bauphysik" class="nav-link" data-scroll-target="#excel-bauphysik">Entering building-physics inputs</a></li>
   <li><a href="#verschattung" id="toc-verschattung" class="nav-link" data-scroll-target="#verschattung">Shading and solar protection</a></li>
   </ul>
 </nav>
@@ -312,7 +313,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Thermal envelope and heat flows</h1>
+<h1 class="title">Building envelope</h1>
 </div>
 
 
@@ -329,32 +330,81 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<div class="lead">
-<p>Two thermally decoupled model zones</p>
+<div class="intro">
+<p>Enter areas at the thermal boundary on <strong>Bauphysik</strong>. Check whether each area from the plans already excludes windows and frames.</p>
 </div>
-<p>The model distinguishes an <strong>actively cooled zone and a zone without active cooling, thermally decoupled from one another</strong>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<p>Solar gains enter through windows; internal heat gains arise inside the room.</p>
+<section id="wandflaeche" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="wandflaeche">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Which area goes into “Außenwände (exkl. Fenster)”?</strong></p>
+<p>The Vienna building has 1,477.85 m² of opaque wall. This area already excludes the 260.80 m² of windows and frames. Excel displays the wall area rounded to 1,478 m².</p>
+<p>B and H share the same geometry and gas heating. The full envelope upgrade reduces <a href="./results.html#waermebilanz">space heating demand</a> from 164.45 to 39.39 kWh per m² of net floor area per year. Glazing g-values and airtightness change alongside the U-values.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Load variants</a> · <a href="simulation-variables.html?version=1_14_2#out-QH">Heating demand in the catalogue</a></p>
+</div>
+</section>
+<section id="excel-bauphysik" class="level2">
+<h2 class="anchored" data-anchor-id="excel-bauphysik">Entering building-physics inputs</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> On <span class="excel-menu">🧱 Bauphysik</span>, enter wall area excluding windows under <em>Opake Bauteile</em>. Under <em>Transluzente Bauteile</em>, allocate windows including frames by orientation.</p>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/model/thermisches_modell.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Thermal energy model with two thermally decoupled zones, heat flows and example balances."><img src="../illustrations/model/thermisches_modell.svg" class="manual-figure img-fluid figure-img" alt="Thermal energy model with two thermally decoupled zones, heat flows and example balances."></a></p>
-<figcaption>Thermal energy model with two thermally decoupled zones, heat flows and example balances.</figcaption>
+<p><a href="../illustrations/model/wien-bauteile.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Opaque areas and U-values for the same upgraded envelope as in H."><img src="../illustrations/model/wien-bauteile.png" class="manual-figure img-fluid figure-img" alt="HW · Opaque areas and U-values for the same upgraded envelope as in H."></a></p>
+<figcaption>HW · Opaque areas and U-values for the same upgraded envelope as in H.</figcaption>
 </figure>
 </div>
-<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Caution
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><a href="./climate.html">LCA</a> also includes constructions inside and outside the thermal boundary. Thermal envelope area and component quantities recorded for LCA are not interchangeable.</p>
-</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Input</th>
+<th style="text-align: right;">Existing B</th>
+<th style="text-align: right;">Upgraded H</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wall U-value in W/(m² K)</td>
+<td style="text-align: right;">1.310</td>
+<td style="text-align: right;">0.134</td>
+</tr>
+<tr class="even">
+<td>Roof U-value in W/(m² K)</td>
+<td style="text-align: right;">0.940</td>
+<td style="text-align: right;">0.104</td>
+</tr>
+<tr class="odd">
+<td>Slab U-value in W/(m² K)</td>
+<td style="text-align: right;">1.230</td>
+<td style="text-align: right;">0.203</td>
+</tr>
+<tr class="even">
+<td>Window U-value in W/(m² K)</td>
+<td style="text-align: right;">1.14</td>
+<td style="text-align: right;">1.10</td>
+</tr>
+<tr class="odd">
+<td>Glazing g-value</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+<tr class="even">
+<td>Air changes at 50 Pa in h⁻¹</td>
+<td style="text-align: right;">4.5</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+</tbody>
+</table>
+<section id="speichermasse" class="level3">
+<h3 class="anchored" data-anchor-id="speichermasse">Effective thermal mass</h3>
+<p>Under <em>Thermisch wirksame Speichermasse Gebäude</em>, both B and H use 204 Wh/(m² K). Check the value after applying a preset. It also stays constant in the <a href="./systems.html#vorheizen">PV preheating comparison</a>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/model/wien-kapazitaet.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="HW · Specific effective heat capacity on Bauphysik."><img src="../illustrations/model/wien-kapazitaet.png" class="manual-figure img-fluid figure-img" alt="HW · Specific effective heat capacity on Bauphysik."></a></p>
+<figcaption>HW · Specific effective heat capacity on Bauphysik.</figcaption>
+</figure>
 </div>
 <div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -363,7 +413,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><p><strong><a href="./simulation-variables.html#preset-renovation">New construction and refurbishment</a>:</strong> If both occur, start with the appropriate refurbishment share.</p></li>
@@ -377,12 +427,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 </div>
 </div>
-<section id="excel-bauphysik" class="level2">
-<h2 class="anchored" data-anchor-id="excel-bauphysik">Entering building-physics inputs</h2>
-<p>Describe the areas and properties of components that determine the district’s heat exchange.</p>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Open <span class="excel-menu darkred">🧱</span> <strong>Bauphysik</strong> (building physics).</p>
-</div>
+</section>
 <section id="inputs-on-the-building-physics-sheet" class="level3">
 <h3 class="anchored" data-anchor-id="inputs-on-the-building-physics-sheet">Inputs on the building-physics sheet</h3>
 <table class="caption-top table">
@@ -420,27 +465,6 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </tbody>
 </table>
 <p>Apply <a href="./presets.html">presets</a>, then check project-specific areas and properties. After calculation, check the heat balance on the <a href="./results.html#waermebilanz">results sheet</a>.</p>
-<div class="declaration-note">
-<p><strong>Declaration:</strong> Internal heat gains and user electricity can in principle be modelled freely. For a declaration, use the designated values of the tool version in use.</p>
-</div>
-<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Research / Expert
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>Combining different component areas:</strong> Inputs are aggregated by component group and orientation. Add only areas with the same boundary condition. For U-values, use <span class="math inline">\(U_\mathrm{eq}=\sum_i A_i U_i/\sum_i A_i\)</span>, preserving the transmission conductance <span class="math inline">\(\sum_i A_i U_i\)</span>.</p>
-<p>Worked example: 100 m² of wall at 0.20 W/(m² K) and 50 m² at 0.40 W/(m² K) give 150 m² at approximately 0.267 W/(m² K). Treat windows and opaque walls separately.</p>
-<p>Window U-values refer to the whole window including the frame; g-values refer to glazing. Weight g-values by glazing area and account for frame fractions and shading separately. Do not combine orientations. This simplification assumes comparable solar exposure and boundary conditions; document component areas and assumptions.</p>
-</div>
-</div>
-</div>
 </section>
 <section id="mean-u" class="level3">
 <h3 class="anchored" data-anchor-id="mean-u">How do I combine different external wall types?</h3>
@@ -449,13 +473,53 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 U_\mathrm{eq}=\frac{\sum_i A_i U_i}{\sum_i A_i}
 \]</span></p>
 <p>This preserves the total transmission heat transfer coefficient. For a partial retrofit, include both insulated and unchanged areas. Keep the individual areas for <a href="./climate.html#partial-retrofit">quantities on the THG sheet</a>.</p>
+<p>For 100 m² at 0.20 W/(m² K) and 50 m² at 0.40 W/(m² K), the equivalent U-value of the 150 m² wall is 0.267 W/(m² K).</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Window U-values include the frame. Weight g-values by glazed area within each orientation. Account for frames and shading separately. Combine only areas with comparable solar exposure.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="thermal-zones" class="level3">
+<h3 class="anchored" data-anchor-id="thermal-zones">Thermal zones</h3>
+<p>PEXL models two thermally decoupled zones, one with active cooling and one without.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/model/thermisches_modell.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Thermal energy model with two thermally decoupled zones, heat flows and example balances."><img src="../illustrations/model/thermisches_modell.svg" class="manual-figure img-fluid figure-img" alt="Thermal energy model with two thermally decoupled zones, heat flows and example balances."></a></p>
+<figcaption>Thermal energy model with two thermally decoupled zones, heat flows and example balances.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="./climate.html">LCA</a> also includes constructions inside and outside the thermal boundary. Thermal envelope area and component quantities recorded for LCA are not interchangeable.</p>
+</div>
+</div>
 </section>
 </section>
 <section id="verschattung" class="level2">
 <h2 class="anchored" data-anchor-id="verschattung">Shading and solar protection</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/shading/schema-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Window shading by vegetation, an overhang and movable blinds."><img src="../illustrations/shading/schema-en.svg" class="manual-figure img-fluid figure-img" width="680" alt="Window shading by vegetation, an overhang and movable blinds."></a></p>
+<p><a href="../illustrations/shading/schema-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Window shading by vegetation, an overhang and movable blinds."><img src="../illustrations/shading/schema-en.svg" class="manual-figure img-fluid figure-img" width="680" alt="Window shading by vegetation, an overhang and movable blinds."></a></p>
 <figcaption>Window shading by vegetation, an overhang and movable blinds.</figcaption>
 </figure>
 </div>
@@ -471,7 +535,7 @@ f_{\mathrm S}=F_{\mathrm{BS}}\,F_{\mathrm{GS}}\,F_{\mathrm{MS}},
 <p><strong>Geometric shading.</strong> Select the surrounding obstructions and overhangs. The upper block suggests winter and summer factors for each orientation. To use them, copy the values into the green input cells below. For the north window in the screenshot, the suggested winter factor is 82%, while the active input is 49%.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/shading/geometry.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Building physics sheet: suggested shading factors above and active inputs below."><img src="../illustrations/shading/geometry.png" class="manual-figure img-fluid figure-img" alt="Building physics sheet: suggested shading factors above and active inputs below."></a></p>
+<p><a href="../illustrations/shading/geometry.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Building physics sheet: suggested shading factors above and active inputs below."><img src="../illustrations/shading/geometry.png" class="manual-figure img-fluid figure-img" alt="Building physics sheet: suggested shading factors above and active inputs below."></a></p>
 <figcaption>Building physics sheet: suggested shading factors above and active inputs below.</figcaption>
 </figure>
 </div>
@@ -479,7 +543,7 @@ f_{\mathrm S}=F_{\mathrm{BS}}\,F_{\mathrm{GS}}\,F_{\mathrm{MS}},
 <p><strong>Movable blinds.</strong> For each building use, set the solar transmittance and the illuminance threshold in lux. A transmittance of 100% leaves solar radiation unchanged.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/shading/vegetation-blinds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Façade vegetation inputs by orientation above and movable blind settings by building use below."><img src="../illustrations/shading/vegetation-blinds.png" class="manual-figure img-fluid figure-img" alt="Façade vegetation inputs by orientation above and movable blind settings by building use below."></a></p>
+<p><a href="../illustrations/shading/vegetation-blinds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Façade vegetation inputs by orientation above and movable blind settings by building use below."><img src="../illustrations/shading/vegetation-blinds.png" class="manual-figure img-fluid figure-img" alt="Façade vegetation inputs by orientation above and movable blind settings by building use below."></a></p>
 <figcaption>Façade vegetation inputs by orientation above and movable blind settings by building use below.</figcaption>
 </figure>
 </div>

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Daten und Schnittstellen – PEXL</title>
+<title>Daten und Wetter – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -49,6 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-1af0856486747bfcff0efdf602c982d8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -96,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -276,8 +279,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#energieausweis" id="toc-energieausweis" class="nav-link active" data-scroll-target="#energieausweis">Energieausweis</a></li>
+  <li><a href="#wetter-pv" id="toc-wetter-pv" class="nav-link active" data-scroll-target="#wetter-pv">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
   <li><a href="#wetter" id="toc-wetter" class="nav-link" data-scroll-target="#wetter">Wetter</a></li>
+  <li><a href="#energieausweis" id="toc-energieausweis" class="nav-link" data-scroll-target="#energieausweis">Energieausweis</a></li>
   <li><a href="#weitere-eingabewege" id="toc-weitere-eingabewege" class="nav-link" data-scroll-target="#weitere-eingabewege">Weitere Eingabewege</a></li>
   <li><a href="#excel-python" id="toc-excel-python" class="nav-link" data-scroll-target="#excel-python">Excel ↔︎ Python</a></li>
   <li><a href="#use-case-daten" id="toc-use-case-daten" class="nav-link" data-scroll-target="#use-case-daten">Daten für Konzeptvergleich und Validierung</a></li>
@@ -289,7 +293,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Daten und Schnittstellen</h1>
+<h1 class="title">Daten und Wetter</h1>
 </div>
 
 
@@ -306,17 +310,38 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Eingaben nachvollziehbar übernehmen. Das Tool bietet Schnittstellen für Energieausweis, Wetter, stündliche PV-Erzeugung und Bauteildaten. Exakte Importfelder und Einheiten richten sich nach der verwendeten Toolversion.</p>
-<section id="energieausweis" class="level2">
-<h2 class="anchored" data-anchor-id="energieausweis">Energieausweis</h2>
-<p>Gebäude- und Hüllkennwerte werden aus den Projektunterlagen übernommen. Bezugsflächen, Nutzungen, Bauteilflächen und Einheiten sind gegen den Energieausweis abzugleichen. Ein Aggregat aus mehreren Gebäuden braucht eine dokumentierte Zusammenführung; Summen und spezifische Kennwerte sind nicht austauschbar.</p>
-<p><strong>Arbeitsablauf:</strong> Quelle und Stand notieren → Bezugsflächen abgleichen → vorgesehene Kennwerte übernehmen → Hüll- und Bedarfswerte auf Plausibilität prüfen → Variante speichern.</p>
+<div class="intro">
+<p>Wähle Wetter und PV-Profil für denselben Standort und Zeitraum. PEXL führt die Reihen stündlich mit dem Verbrauch zusammen. Eine Stunde Versatz kann die direkt genutzte PV-Energie verändern.</p>
+</div>
+<section id="wetter-pv" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="wetter-pv">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Passen die Stundenwerte von PV-Erzeugung und Verbrauch zusammen?</strong></p>
+<p>Am <a href="./pv.html#dachbelegung">22. März</a> vergleichen HW und S zwei Belegungen desselben Dachs. Beide rechnen mit <em>Wien 2020</em>. Von 11 bis 12 Uhr liefert Ost-West 35,8 kWh. Prüfe nach dem Profilimport im Dashboard, ob Erzeugung und Gebäudelast demselben Zeitintervall zugeordnet sind.</p>
+<p>Der Export umfasst 8.760 Stunden. Der Name <em>Wien 2020</em> allein belegt weder ein Messjahr noch die Behandlung des 29. Februar. Eine Zuordnung zu Messdaten erfordert die Zeitdefinition der Quelldatei.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Varianten laden</a> · <a href="./excel-dashboard.html#strom-deckung">Stromdeckung im Dashboard</a></p>
+</div>
 </section>
 <section id="wetter" class="level2">
 <h2 class="anchored" data-anchor-id="wetter">Wetter</h2>
-<p>Der Wetterdatensatz muss zu Standort und Untersuchungsziel passen. Die Schulung nennt Helios-PC als Datenzugang; im Repository liegen weitere Wetterdateien. Bei Zukunftswettervergleichen bleibt die Bewertungsvorgabe separat dokumentiert.</p>
-<p><strong>Excel-Orte:</strong> Blatt <span class="excel-menu darkred">🌦</span> (“Wetter”) für die Hinterlegung; Blatt <span class="excel-menu darkred">🏙</span> (“Quartier”) für die Auswahl des Datensatzes.</p>
-<p><strong>Arbeitsablauf:</strong> Standort und Wetterjahr festhalten → Stundenreihenfolge und Vollständigkeit prüfen → im vorgesehenen Wetterbereich übernehmen → Rechenlauf prüfen. Bei isolierter Untersuchung einer Anlagenmaßnahme bleibt der Wetterdatensatz unverändert.</p>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Hinterlege eigene Stundenreihen im Blatt <span class="excel-menu">🌦 Wetter</span>. Wähle im Blatt <span class="excel-menu">🏙 Quartier</span> unter <em>Wetterdatensatz</em> die Reihe aus, mit der PEXL rechnen soll.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/model/wien-standort.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Auswahl des Wetterdatensatzes im Blatt Quartier."><img src="illustrations/model/wien-standort.png" class="manual-figure img-fluid figure-img" alt="HW · Auswahl des Wetterdatensatzes im Blatt Quartier."></a></p>
+<figcaption>HW · Auswahl des Wetterdatensatzes im Blatt Quartier.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Quelle festhalten.</strong> Dokumentiere Standort, Anbieter, Bezugsperiode und gegebenenfalls das Klimaszenario. Prüfe bei einem Datensatzwechsel den <a href="simulation-variables.html?version=1_14_2#in-weather_name">gespeicherten Namen</a> in der Variante.</li>
+<li><strong>Zeitachsen abgleichen.</strong> Prüfe Temperatur, Einstrahlung und <a href="./pv.html#profilimport">PV-Profil</a> auf Zeitzone, Sommerzeit, Schaltjahr und Stundenbeginn oder Stundenende. Vergleiche einen Tagesgang vor und nach dem Import.</li>
+<li><strong>Verschattung zuordnen.</strong> Kläre, ob das Ertragsprofil den lokalen Horizont und die Eigenverschattung bereits berücksichtigt. Dokumentiere die Annahmen getrennt von der <a href="./envelope.html#verschattung">Fensterverschattung</a>.</li>
+</ol>
+</section>
+<section id="energieausweis" class="level2">
+<h2 class="anchored" data-anchor-id="energieausweis">Energieausweis</h2>
+<p>Übernimm <a href="./model.html#bezugsflaechen">Bezugsflächen</a> je Nutzung sowie <a href="./envelope.html#mean-u">Bauteilflächen und U-Werte</a>. Addiere bei mehreren Gebäuden die Flächen je Bauteilgruppe. Gewichte die U-Werte mit den zugehörigen Teilflächen.</p>
 </section>
 <section id="weitere-eingabewege" class="level2">
 <h2 class="anchored" data-anchor-id="weitere-eingabewege">Weitere Eingabewege</h2>
@@ -901,6 +926,38 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

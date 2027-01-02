@@ -882,9 +882,9 @@
   {
     "objectID": "systems.html",
     "href": "systems.html",
-    "title": "Speicher und Flexibilität",
+    "title": "Speicher und Regelung",
     "section": "",
-    "text": "Excel-Ort: Blatt 🔋 (“Flexibilität und Speicher”).\nPV-Überschüsse und externe Signale können zusätzliche Speicherladung freigeben. Beim Vorheizen oder Vorkühlen begrenzt das vereinbarte Komfortband die Abweichung vom Sollwert. Größere Temperaturabweichungen können die Wärmeverluste oder den Kühlbedarf erhöhen.",
+    "text": "Im Blatt Energieflexibilität wählst du die Freigabe für eine zusätzliche Beladung. Lege für jeden Speicher anschließend Leistung, Kapazität oder Temperaturgrenze fest.",
     "crumbs": [
       "Modellieren",
       "Speicher und Regelung"
@@ -893,7 +893,7 @@
   {
     "objectID": "systems.html#wie-die-speicher-zusammenwirken",
     "href": "systems.html#wie-die-speicher-zusammenwirken",
-    "title": "Speicher und Flexibilität",
+    "title": "Speicher und Regelung",
     "section": "Wie die Speicher zusammenwirken",
     "text": "Wie die Speicher zusammenwirken\n\n\n\nZusammenspiel von Wärmepumpen, thermischer Gebäudemasse, stationärer Batterie und gepoolter E-Mobilität. Bei einem Freigabesignal werden nutzbare Speicher beladen; außerhalb der Freigabe können sie Bedarfe decken. Die Grafik zeigt das Prinzip, keinen für jedes Quartier identischen Fahrplan.\n\n\nDas Modell unterscheidet zwei Signaltypen für die flexible Nutzung:\n\nLokale PV-Überschüsse zeigen an, dass vor Ort erzeugter PV-Strom für zusätzliche Anwendungen verfügbar ist.\nEin externes Freigabesignal erlaubt flexible Nutzung auf Grundlage einer externen Zeitreihe. Das im Tool hinterlegte Signal basiert auf Windkraftüberschüssen in Österreich. Für eigene Untersuchungen können externe Freigaben auch aus anderen Quellen abgeleitet werden, etwa aus stündlichen CO₂-Intensitäten.\n\nDer Strompreis und die CO₂-Intensität können zu unterschiedlichen Freigabezeiten führen. Halte die Signalquelle und das Freigabekriterium fest.\n\n\n\nStromflüsse: Deckungsreihenfolge, Mindestbedarfe und flexible Speicherladung. Quelle: PEXL-Schulung; die tatsächlich aktiven Pfade hängen von der Modellkonfiguration ab.\n\n\n\n\n\n\n\n\n\n\n\nFlexibilitätspotenzial\nWas wird getan?\nWas begrenzt die Nutzung?\nWas zeigt die Wirkung?\n\n\n\n\nThermische Gebäudemasse\nHeizen oder Kühlen wird temporär erhöht\nWirksame Speichermasse, Komfortband und Anlagenleistung\nRaumtemperatur und späterer Heiz-/Kühlbedarf\n\n\nWarmwasserspeicher\nZusätzliche Erwärmung des (Puffer-)Speichers\nSpeichervolumen, obere Temperatur und Ladeleistung\nSpeicherzustand, Beladung und Verluste\n\n\nStationäre Batterie\nStrom wird gespeichert und später genutzt\nKapazität, C-Rate und Wirkungsgrade\nSoC, Ladung, Entladung und Vollzyklen\n\n\nElektrofahrzeuge\nFlexible Ladung; bei Freigabe auch Versorgung des Quartiers\nAnwesenheit, Ladepunkte, Leistung und Mindest-SoC\nLadeflüsse und SoC nach Nutzung\n\n\n\nDie Mindestversorgung bleibt Bestandteil der Simulation. Flexible Beladung nutzt den darüber hinaus verfügbaren Spielraum. Ein hoher Freigabeanteil allein sagt deshalb wenig über die tatsächlich verschobene Energiemenge aus.",
     "crumbs": [
@@ -904,9 +904,9 @@
   {
     "objectID": "systems.html#excel-flexibilitaet",
     "href": "systems.html#excel-flexibilitaet",
-    "title": "Speicher und Flexibilität",
-    "section": "Freigaben und Quellen",
-    "text": "Freigaben und Quellen\n\nIm Excel-Tool\nPV-Überschussnutzung und Signal verwenden getrennt prüfen. Festlegen, welche Anwendungen das Signal nutzen dürfen und welche Leistungsgrenzen gelten. Presets dienen der Vorauswahl; entscheidend sind die tatsächlichen Schalter und Parameter.\n\nDie PV-Erzeugung wird auf der eigenen Seite PV-Eingabe konfiguriert. Konventioneller Netzbezug, flexibler Netzbezug und Eigenverbrauch sind in der Auswertung getrennt zu verfolgen.\n\nEigenes Freigabesignal verwenden\nFür eine preis-, wind- oder emissionsabhängige Steuerung leite aus der Ausgangsreihe zuerst ein stündliches Freigabeprofil ab. Im gezeigten Beispiel gibt 1 die signalgeführte Zusatzladung frei, 0 sperrt sie. Die reguläre Bedarfsdeckung bleibt möglich.\n\nWo im PEXL? Trage im Signalblatt die 8.760 Stundenwerte in zeitlicher Reihenfolge in eine freie Custom-Spalte ein. Prüfe, ob Excel die Werte als Zahlen erkennt. Gib der Spalte einen eindeutigen Namen und wähle ihn oben im Auswahlfeld. Aktiviere im Blatt Flexibilität und Speicher die Signalnutzung für die gewünschte Anwendung und speichere die Einstellungen als Variante.\n\n\n\n\nSignalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen.",
+    "title": "Speicher und Regelung",
+    "section": "Freigaben und Quellen ",
+    "text": "Freigaben und Quellen \n\nWo im PEXL? Lade HW und öffne 🔋 Energieflexibilität. Prüfe im Heizfall die maximale Sollwertüberschreitung und die Systemwahl. Aktiviere die PV-Nutzung in einer Kopie und berechne beide Varianten.\n\n\n\n\nF · Lokale PV-Überschüsse sind für die flexible Nutzung freigegeben.\n\n\nAlle drei Einstellungen im Bild · PV-Erzeugung festlegen · Speichermasse prüfen\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nBatteriespeicher: Für einen ersten Vergleich stehen Keine Batterie sowie zwei Speicheransätze bereit. Prüfe Kapazität und Leistung.\nFlexibilitätssteuerung: Vergleiche Keine Flexibilität mit Nur PV oder PV und Externes Signal.\nThermische Flexibilität: Beginne mit einer zum Komfortkonzept passenden Temperaturspanne und prüfe die zulässigen Raumtemperaturen.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.\n\n\n\n\nEigenes Freigabesignal verwenden\nFür eine preis-, wind- oder emissionsabhängige Steuerung leite aus der Ausgangsreihe zuerst ein stündliches Freigabeprofil ab. Im gezeigten Beispiel gibt 1 die signalgeführte Zusatzladung frei, 0 sperrt sie. Die reguläre Bedarfsdeckung bleibt möglich.\n\nWo im PEXL? Trage im Signalblatt die 8.760 Stundenwerte in zeitlicher Reihenfolge in eine freie Custom-Spalte ein. Prüfe, ob Excel die Werte als Zahlen erkennt. Gib der Spalte einen eindeutigen Namen und wähle ihn oben im Auswahlfeld. Aktiviere im Blatt Energieflexibilität die Signalnutzung für die gewünschte Anwendung und speichere die Einstellungen als Variante.\n\n\n\n\nSignalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen.",
     "crumbs": [
       "Modellieren",
       "Speicher und Regelung"
@@ -915,7 +915,7 @@
   {
     "objectID": "systems.html#thermische-gebäudemasse",
     "href": "systems.html#thermische-gebäudemasse",
-    "title": "Speicher und Flexibilität",
+    "title": "Speicher und Regelung",
     "section": "Thermische Gebäudemasse",
     "text": "Thermische Gebäudemasse\nZusätzliche elektrische Heizung beziehungsweise Kühlung kann die Gebäudemasse als Speicher nutzen. Verwendetes System und zulässige Abweichung vom Solltemperaturniveau bestimmen die Vor-Konditionierung. Die Bauweise beziehungsweise wirksame Speichermasse wird im Blatt 🧱 (“Bauphysik”) eingestellt; siehe Bauphysik.\n\nKomfortband und Systemauswahl\nDie folgenden Felder legen fest, wie weit die Raumtemperatur bei flexibler Konditionierung vom Sollwert abweichen darf:\n\n\n\n\n\n\n\n\nFeld\nBeispiel aus der Schulungsfolie\nBedeutung\n\n\n\n\nHeizfall\n3 K\nBei 22 °C Heizsollwert darf bis 25 °C vorgeheizt werden\n\n\nVerwendetes Heiz-System\nSystem 1\nErzeuger für die flexible Erwärmung\n\n\nKühlfall\n2 K\nBei 25 °C Kühlsollwert darf bis 23 °C vorgekühlt werden\n\n\nVerwendetes Kühl-System\nSystem 1\nErzeuger für die flexible Kühlung\n\n\n\nDie Werte illustrieren das Prinzip und sind keine allgemeinen Vorgaben. Das Temperaturband ist eine Differenz in Kelvin; der daraus berechnete Sollwert eine Temperatur in °C. Zusätzlich begrenzen Anlagen- und Abgabeleistung die tatsächlich mögliche Konditionierung.\n\n\nFreigabedauer und Gebäudereaktion abstimmen\nVergleiche die Dauer einer Freigabe mit der Zeit, die die Heizung vom regulären Sollwert bis zur oberen Komfortgrenze benötigt. Vergleiche anschließend die Pause zwischen Freigaben mit der Zeit, in der das Gebäude wieder auf den regulären Sollwert abkühlt. Selbst bei gleichem Freigabeanteil kann ein Profil mit kurzen, häufigen Fenstern eine andere Speicherwirkung erzielen als eines mit langen, seltenen Fenstern.\nDie thermische Zeitkonstante hängt von der wirksamen Wärmekapazität und dem Wärmeverlustkoeffizienten ab. Wie lange ein konkreter Temperaturhub dauert, hängt zusätzlich von Heizleistung, Außentemperatur sowie solaren und internen Gewinnen ab. Prüfe die Abstimmung am Jännerbeispiel im Dashboard.",
     "crumbs": [
@@ -926,7 +926,7 @@
   {
     "objectID": "systems.html#warmwasserspeicher",
     "href": "systems.html#warmwasserspeicher",
-    "title": "Speicher und Flexibilität",
+    "title": "Speicher und Regelung",
     "section": "Warmwasserspeicher",
     "text": "Warmwasserspeicher\nFlexible Erwärmung erhöht zeitweise das Temperaturniveau vorhandener Speicher. Aktivierung und obere Temperatur prüfen. Speichergröße, Grundversorgung und Verluste gehören zur Warmwasser-Konfiguration.\n\n\n\n\n\n\n\n\nFeld\nBeispiel aus der Schulungsfolie\nBedeutung\n\n\n\n\nDynamische WW-Speicherung\nAktivierung über Kontrollkästchen\nFlexible Speicherbeladung freigeben\n\n\nMaximale Speichertemperatur\n70 °C\nObere Temperatur im gezeigten Beispiel\n\n\n\nEine höhere Temperatur schafft zusätzlichen Spielraum, kann aber die Speicherverluste erhöhen. Ob die zusätzliche Beladung wirksam genutzt wird, zeigt der Verlauf im Excel-Dashboard.",
     "crumbs": [
@@ -937,7 +937,7 @@
   {
     "objectID": "systems.html#elektrische-batterie",
     "href": "systems.html#elektrische-batterie",
-    "title": "Speicher und Flexibilität",
+    "title": "Speicher und Regelung",
     "section": "Elektrische Batterie",
     "text": "Elektrische Batterie\nAktivierung, Kapazität, Lade-/Entladeleistung, Wirkungsgrade und Selbstentladung gemeinsam festlegen. Kapazität in kWh und Leistung in kW sind unterschiedliche Größen. Die Herkunft der Beladung und Verwendung der Entladung bestimmen die Wirkung auf Bezug und Einspeisung. Die C-Rate verknüpft Leistung und Kapazität: 20 kWh bei 0,5 h⁻¹ entsprechen einer maximalen Leistung von 10 kW.",
     "crumbs": [
@@ -948,7 +948,7 @@
   {
     "objectID": "systems.html#e-fahrzeuge",
     "href": "systems.html#e-fahrzeuge",
-    "title": "Speicher und Flexibilität",
+    "title": "Speicher und Regelung",
     "section": "E-Fahrzeuge",
     "text": "E-Fahrzeuge\nFlexible Ladung und bidirektionale Nutzung hängen von Standzeiten, Ladeleistung, Kapazität und Mindestladestand (SoC) ab. Diese Eingaben stehen im Blatt 🚗 (“Mobilität”); siehe Mobilitätsmodell.",
     "crumbs": [
@@ -959,7 +959,7 @@
   {
     "objectID": "systems.html#dynamische-bewertung",
     "href": "systems.html#dynamische-bewertung",
-    "title": "Speicher und Flexibilität",
+    "title": "Speicher und Regelung",
     "section": "Dynamische Bewertung",
     "text": "Dynamische Bewertung\n\n\n\nMethodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung.\n\n\nStündliche Konversionsfaktoren bewerten den zeitlichen Energieeinsatz. Physische Einsparung, zeitliche Verschiebung und Verbesserung einer bewerteten Bilanz sind deshalb getrennt auszuweisen.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nStündliche Konversionsfaktoren kannst du im Blatt ⚖️ festlegen. Die zugehörigen Freigabesignale hinterlegst du im Blatt 🚦 Signale. Im Blatt 🔋 Flexibilität und Speicher legst du fest, welche Anwendungen das Signal verwenden dürfen und welche Leistungsgrenzen gelten.\nFür eine Untersuchung der CO₂-abhängigen Steuerung kannst du aus einer stündlichen CO₂-Intensitätsreihe ein Freigabesignal für Stunden unter einem gewählten Schwellenwert ableiten und hinterlegen. Dokumentiere Datenquelle, Einheit, Zeitbezug und Schwellenwert. Konversionsfaktoren und Freigabesignal müssen denselben Stunden zugeordnet sein.\nVergleiche Netzbezug, Speicherzustände und Emissionen mit der Referenz in der Flexibilitätsanalyse.\n\n\n\n\nDeklaration: ausgewiesene Vorgaben für Freigaben, Leistungen und Konversionsfaktoren verwenden. Freie Modellannahmen sind möglich, begründen aber keinen automatischen Nachweisstatus.\n\n\nWie wirkt ein dynamischer Stromtarif auf die Beladung?\nLeite aus den Stundenpreisen ein Freigabesignal ab, etwa für Preise unter einem gewählten Schwellenwert. Für die Kostenrechnung multiplizierst du den stündlichen Netzbezug mit dem ursprünglichen Tarif der jeweiligen Stunde. Bewerte die Einspeisung mit der zugehörigen Vergütung. Verwende für Preise, Signale und Energieflüsse dieselbe Zeitachse.\n\n\n\nWinterbetrieb. ① Gelbe Abschnitte geben die Beladung frei. ② Kurze Spitzen zeigen den zusätzlichen Strombedarf zum Vorheizen. ③ Die Raumtemperatur steigt bis nahe an die obere Komfortgrenze.\n\n\nDas Gebäude kann die Temperaturgrenze bereits während der Freigabe erreichen. Verläufe im Dashboard interpretieren · Stromkosten prüfen\nQuelle: Schulung, Folien 9, 15 und 21.\nDie Feldbeispiele zum Komfortband und zur Warmwasserspeicherung stammen aus der bereitgestellten KlimSta-Folie „Building as Battery, thermische Speicher Gebäude“.",
     "crumbs": [
@@ -1137,7 +1137,7 @@
     "href": "python.html#simulieren-und-analysieren",
     "title": "Python & Automatisierung",
     "section": "Simulieren und analysieren",
-    "text": "Simulieren und analysieren\n\n\n\nTutorial\nAnwendung\nVoraussetzung\n\n\n\n\nPEXL verstehen – von Excel-Presets zu Parquet und Diagrammen\nGebäude und Maßnahmen vergleichen, Quartiersbedarf berechnen, Bilanzen, Sankeys und THG auswerten\nV4-Daten, Schema- und Aspern-Export im Repository\n\n\nBatchsimulation mit Python\nExcel-Szenarien berechnen und Exporte prüfen\nWindows, Excel/VBA, pywin32; lokal auszuführen\n\n\nPrimärenergie und THG bewerten\nVarianten vergleichen und einen Bewertungs-Explorer erzeugen\nMitgelieferter Projektexport\n\n\nElektrische Flussprofile\nSaisonale und chronologische Teilflüsse untersuchen\nMitgelieferter F7-Export\n\n\nNetzbezug und PV-Einspeisung\nSpitzen, Zeitmuster und Dauerlinien vergleichen\nMitgelieferter F7-Export\n\n\nSankey-Diagramme\nWarmwasser-, Heizungs- und Kühlungspfade lesen\nMitgeliefertes Entwicklungsbeispiel\n\n\n\nZum fachlichen Einstieg ohne Programmierung: Typologien-Explorer öffnen.",
+    "text": "Simulieren und analysieren\n\n\n\nTutorial\nAnwendung\nVoraussetzung\n\n\n\n\nPEXL verstehen – von Excel-Presets zu Parquet und Diagrammen\nGebäude und Maßnahmen vergleichen, Quartiersbedarf berechnen, Bilanzen, Sankeys und THG auswerten\nV4-Daten, Schema- und Aspern-Export im Repository\n\n\nBatchsimulation mit Python\nExcel-Szenarien berechnen und Exporte prüfen\nWindows, Excel/VBA, pywin32; lokal auszuführen\n\n\nPrimärenergie und THG bewerten\nVarianten vergleichen und einen Bewertungs-Explorer erzeugen\nMitgelieferter Projektexport\n\n\nElektrische Flussprofile\nSaisonale und chronologische Teilflüsse untersuchen\nMitgelieferter F7-Export\n\n\nNetzbezug und PV-Einspeisung\nSpitzen, Zeitmuster und Dauerlinien vergleichen\nMitgelieferter F7-Export\n\n\nSankey-Diagramme\nWarmwasser-, Heizungs- und Kühlungspfade lesen\nMitgeliefertes Entwicklungsbeispiel\n\n\n\nZum fachlichen Einstieg ohne Programmierung: Gebäudevergleich öffnen.",
     "crumbs": [
       "Python",
       "Übersicht und Einstieg"
@@ -1234,9 +1234,9 @@
   {
     "objectID": "model.html",
     "href": "model.html",
-    "title": "Das Quartier modellieren",
+    "title": "Quartier und Modell",
     "section": "",
-    "text": "Beginne mit Standort, Nutzungen und Bezugsflächen. Sie bilden die Grundlage für Gebäudehülle, Versorgung und Mobilität.",
+    "text": "Lege im Blatt Quartier fest, welche Gebäude und Nutzungen du gemeinsam bilanzierst. Prüfe den Flächenbezug, bevor du Kennwerte aus dem Energieausweis übernimmst.",
     "crumbs": [
       "Modellieren",
       "Quartier und Modell"
@@ -1245,9 +1245,9 @@
   {
     "objectID": "model.html#quartier-eingeben",
     "href": "model.html#quartier-eingeben",
-    "title": "Das Quartier modellieren",
+    "title": "Quartier und Modell",
     "section": "Quartier eingeben",
-    "text": "Quartier eingeben\n\nWo beginnst du? Öffne das Blatt 🏙 Quartier. Hier legst du Projekt, Standort und Nutzungsflächen fest. Die folgenden Fachblätter bauen auf diesen Angaben auf.\n\n\n\n\n\n\n\n\nAbschnitt\nWas du festlegst\n\n\n\n\nProjektbeschreibung\nProjektname, Variante, Beschreibung und Bearbeitungsstand\n\n\nStandort / Wetter\nGemeinde und zugehöriger Wetterdatensatz\n\n\nQuartier\nBruttogrundflächen nach Nutzung\n\n\nRaumhöhen und Nettogrundflächen\nNettoraumhöhen und Verhältnis von NGF zu BGF\n\n\nQuartiersfläche und bauliche Dichte\nBebaubare Grundstücksfläche als Grundlage der GFZ\n\n\nSanierung oder Neubau\nSanierungsanteil je Nutzung\n\n\n\nAus deinen Flächen- und Höhenangaben ermittelt das Tool unter anderem Nettogrundflächen, Volumina und die Geschoßflächenzahl. Diese Größen bilden die Grundlage für die weitere Modellierung. Anschließend beschreibst du die thermische Hülle und die Versorgungsanlagen.\nWenn du verschiedene Maßnahmen untersuchen möchtest, speichere die Konfigurationen als Varianten. Für eine spätere Deklaration findest du den Abgleich mit Projektunterlagen unter Qualitätssicherung.",
+    "text": "Quartier eingeben\n\nWo im PEXL? Gib unter 🏙 Quartier die Bruttogrundfläche für alle Geschosse zusammen ein. Stelle daneben für jede Nutzung Nettoraumhöhe und Verhältnis NGF/BGF ein. In HW sind es 3,00 m und 80 % für Wohnen.\n\n\n\n\nHW · Brutto- und Nettogrundflächen nach Nutzung im Blatt Quartier. Excel rundet die angezeigten Flächen.\n\n\nDie fünf gleich großen Geschosse haben je 619,875 m² BGF. Im Beispiel entspricht das der Dachfläche in Bauphysik. Bei Rücksprüngen oder unterschiedlichen Dachflächen übernimmst du die tatsächliche Geometrie aus dem Plan.\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nNeubau und Sanierung: Wenn Neubau und Sanierung gemeinsam vorkommen, beginne mit dem passenden Sanierungsanteil.\nGebäudegeometrie: Bei fehlenden Detaildaten können Gebäudetyp und Baualter als Einstieg dienen. Passe die Geometrie an dein Quartier an.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.\n\n\n\n\n\n\n\n\n\n\nAbschnitt\nWas du festlegst\n\n\n\n\nProjektbeschreibung\nProjektname, Variante, Beschreibung und Bearbeitungsstand\n\n\nStandort / Wetter\nGemeinde und zugehöriger Wetterdatensatz\n\n\nQuartier\nBruttogrundflächen nach Nutzung\n\n\nRaumhöhen und Nettogrundflächen\nNettoraumhöhen und Verhältnis von NGF zu BGF\n\n\nQuartiersfläche und bauliche Dichte\nBebaubare Grundstücksfläche als Grundlage der GFZ\n\n\nSanierung oder Neubau\nSanierungsanteil je Nutzung\n\n\n\nAus deinen Flächen- und Höhenangaben ermittelt das Tool unter anderem Nettogrundflächen, Volumina und die Geschoßflächenzahl. Diese Größen bilden die Grundlage für die weitere Modellierung. Anschließend beschreibst du die thermische Hülle und die Versorgungsanlagen.\nWenn du verschiedene Maßnahmen untersuchen möchtest, speichere die Konfigurationen als Varianten. Für eine spätere Deklaration findest du den Abgleich mit Projektunterlagen unter Qualitätssicherung.",
     "crumbs": [
       "Modellieren",
       "Quartier und Modell"
@@ -1256,7 +1256,7 @@
   {
     "objectID": "model.html#eingaben-simulation-analyse",
     "href": "model.html#eingaben-simulation-analyse",
-    "title": "Das Quartier modellieren",
+    "title": "Quartier und Modell",
     "section": "Eingaben → Simulation → Analyse",
     "text": "Eingaben → Simulation → Analyse\nDie folgende Übersicht zeigt dir, wo du im Excel-Tool beginnst und wo du die fachlichen Zusammenhänge nachlesen kannst.\n\n\n\nSchritt\nLeitfrage\nBlätter im Excel-Tool\nEinstieg\n\n\n\n\nGebäude und Nutzungen\nWelche Flächen, Hüllqualitäten und Nutzungsprofile gehören zum Projekt?\n🏙 Quartier · 🧱 Bauphysik · 👤 Nutzung\nThermische Hülle\n\n\nBauteile\nWelche Konstruktionen und Mengen gehören zur Lebenszyklusbetrachtung?\nLCA_Komponenten · ☁ THG\nBauteilzuordnung\n\n\nVersorgung\nWie werden Wärme, Kälte und Strom bereitgestellt?\n🔥H · ❄K · 💧WW · 💨L · 🌞 PV\nHaustechnik · Energieflüsse\n\n\nStandort und Mobilität\nWelche Fahrten werden verursacht, welche Ladung findet vor Ort statt?\n🏙 Quartier · 🚗 Mobilität\nMobilität\n\n\nBewertung\nWelche Systemgrenzen und Budgets gelten?\nPEQ · PEQ+M · KN PEQ\nDeklaration",
     "crumbs": [
@@ -1267,7 +1267,7 @@
   {
     "objectID": "model.html#was-die-simulation-zusammenführt",
     "href": "model.html#was-die-simulation-zusammenführt",
-    "title": "Das Quartier modellieren",
+    "title": "Quartier und Modell",
     "section": "Was die Simulation zusammenführt",
     "text": "Was die Simulation zusammenführt\n\nEnergiemodell Betrieb\nDas Modell verbindet Quellen, Umwandlung, Speicher und Nutzungen innerhalb der Quartiersgrenze. Es betrachtet Raumwärme und -kälte, Warmwasser, Lüftung, Hilfsenergie und Nutzerstrom. Lokale PV-Erzeugung, Speicher und Flexibilitätsmaßnahmen verändern, wann Strom bezogen, genutzt oder eingespeist wird.1\n\n\n\nEnergiemodell des Quartiers: Quellen, Versorgungssysteme, Speicher und Nutzungen sind über ihre Energieflüsse verbunden.\n\n\nEine Wärmepumpe koppelt Wärmeversorgung und Strombedarf; PV-Erzeugung, Speicher und Elektromobilität verändern die verbleibenden Netzflüsse. Über externe Freigabesignale lässt sich modellieren, wann flexible Anwendungen zusätzliche Energie aufnehmen dürfen. Der Variantenvergleich zeigt die Auswirkungen auf Netzbezug, Primärenergie und Treibhausgasemissionen unter den gewählten Bewertungsannahmen.\n\n\nÖkobilanz über den Lebenszyklus\nErrichtung, Betrieb und angerechnete biogene Speicherung tragen zur kumulierten THG-Bilanz bei. Die Ökobilanz-Anleitung erklärt die Originalgrafik und die zugehörigen Eingaben.",
     "crumbs": [
@@ -1278,7 +1278,7 @@
   {
     "objectID": "model.html#konzeptplanung",
     "href": "model.html#konzeptplanung",
-    "title": "Das Quartier modellieren",
+    "title": "Quartier und Modell",
     "section": "Modellumfang und Einsatzmöglichkeiten",
     "text": "Modellumfang und Einsatzmöglichkeiten\n\nWelche zeitliche Auflösung steht zur Verfügung?\nDie Jahressimulation arbeitet mit 8.760 Stunden. Tages-, Monats- und Jahresauswertungen fassen diese Ergebnisse zusammen. Ein 15-Minuten-Modell würde angepasste Eingangsdaten und Rechenverfahren benötigen; das Aufteilen eines Stundenwerts auf vier gleiche Intervalle liefert keine zusätzliche zeitliche Information.\n\n\nKann eine Netzentlastung beurteilt werden?\nStündliche Bezugs- und Einspeiseverläufe sowie die Einspeisespitze unterstützen den Vergleich des Quartiersaustauschs. Für Aussagen zu Trafobelastung, Spannungsband oder einzelnen Netzausläufern ist ein ergänzendes Netzmodell erforderlich. Ein geringerer Jahresbezug allein belegt keine Entlastung zur kritischen Netzstunde.\n\n\nWie werden CO₂-Einsparungen bestimmt?\nEine Referenz und eine Maßnahmenvariante mit gleicher Bewertungsgrenze vergleichen. Betriebs- und Lebenszyklusbilanz getrennt benennen; dieselben Faktoren, Zeiträume und Flächen verwenden. Werden Faktoren oder Signale verändert, deren Einfluss ausdrücklich mit ausweisen, wie im Flexibilitätsbeispiel.\n\n\nSind Wirtschaftlichkeit, Resilienz und Genehmigungsfähigkeit abgedeckt?\nDie Ergebnisstruktur enthält Kostenfelder für Netzbezug, flexiblen Bezug und Einspeisung. Daraus folgt noch keine vollständige Investitions- oder Lebenszykluskostenrechnung. Tarifansätze und Vollständigkeit der Ausgabe sind für eine wirtschaftliche Auswertung zu prüfen. Resilienz bei Netzausfall, Brandschutz und Genehmigungsbedingungen brauchen zusätzliche Kriterien und Untersuchungen.\n\n\nWelche Daten benötigt ein Use Case?\nFür den Einstieg werden Standort, Flächen und Nutzungen, Hüllkennwerte, Versorgung, PV, Speicher und Mobilitätsannahmen benötigt. Presets erleichtern erste Konzepte; die wichtigsten Annahmen werden danach projektspezifisch ersetzt. Für einen Abgleich mit dem Betrieb sind zeitlich abgestimmte Messreihen zu Verbrauch, Erzeugung, Netzaustausch und möglichst Speicherzuständen hilfreich. Die Datenschnittstellen unterscheiden Konzeptdaten und Validierungsdaten.",
     "crumbs": [
@@ -1289,7 +1289,7 @@
   {
     "objectID": "model.html#footnotes",
     "href": "model.html#footnotes",
-    "title": "Das Quartier modellieren",
+    "title": "Quartier und Modell",
     "section": "Fußnoten",
     "text": "Fußnoten\n\n\nGrafiken des Projektteams; ergänzende Unterlagen: PEXL-Schulung, Folien 7–16 und 30. Hinweise zur Datenübernahme unter Daten vorbereiten.↩︎",
     "crumbs": [
@@ -1840,9 +1840,9 @@
   {
     "objectID": "assessment-explained.html",
     "href": "assessment-explained.html",
-    "title": "Typologien-Explorer",
+    "title": "Gebäudevergleich",
     "section": "",
-    "text": "Vergleiche 5.400 vorberechnete Gebäudetypologien nach Geometrie, Hülle, PV-Anteil, Flexibilität und Heizsystem. Der Explorer unterstützt die erste Orientierung und den Vergleich vorhandener Szenarien. Er berechnet kein eigenes Projekt und ersetzt nicht den programmbezogenen PEQ-Quick-Check zur Deklaration.\nBGF, Grundstücksfläche und Sanierungsanteil passen die Kontextbewertung an. Ursprüngliche Energieflüsse und THG-Ergebnisse bleiben erhalten; originale und angepasste Bewertung werden getrennt gezeigt.\nExplorer in voller Breite öffnen",
+    "text": "43.200 Varianten · Wien und Innsbruck\n\n\nWähle ein Gebäude und vergleiche Heizsysteme, Dach-PV oder Maßnahmenpakete. A ist die Ausgangslage. Mit dem Stift änderst du B, C und D.",
     "crumbs": [
       "Mein Gebäude"
     ]
@@ -1906,7 +1906,7 @@
     "href": "climate.html",
     "title": "Ökobilanz modellieren",
     "section": "",
-    "text": "Die Ökobilanz führt die Emissionen aus Errichtung, Betrieb und nutzerinduzierter Mobilität zu einer kumulierten Quartiersbilanz zusammen. Für den Nachweis wird dieser Wert auf die Bruttogrundfläche (BGF) bezogen und dem THG-Budget gegenübergestellt, das aus der nationalen Betrachtung zur Erreichung des Pariser Klimaziels abgeleitet ist.",
+    "text": "Im Blatt THG verknüpfst du Bauteilmengen mit Konstruktionen. PEXL bilanziert Errichtung, Betrieb und nutzerinduzierte Mobilität über den Betrachtungszeitraum. Für den Vergleich mit dem THG-Budget zählt die Bruttogrundfläche.",
     "crumbs": [
       "Modellieren",
       "Ökobilanz"
@@ -2058,9 +2058,9 @@
   {
     "objectID": "envelope.html",
     "href": "envelope.html",
-    "title": "Thermische Hülle und Wärmeflüsse",
+    "title": "Thermische Hülle",
     "section": "",
-    "text": "Zwei thermisch entkoppelte Modellzonen\nDie thermische Modellierung unterscheidet eine aktiv gekühlte und eine nicht aktiv gekühlte, thermisch entkoppelte Zone.1\nSolare Gewinne kommen durch Fenster, interne Wärmegewinne entstehen im Raum.",
+    "text": "Erfasse in Bauphysik die Flächen an der thermischen Bilanzgrenze. Prüfe bei jeder Flächenangabe aus dem Plan, ob Fenster und Rahmen bereits abgezogen sind.",
     "crumbs": [
       "Modellieren",
       "Thermische Hülle"
@@ -2069,9 +2069,9 @@
   {
     "objectID": "envelope.html#excel-bauphysik",
     "href": "envelope.html#excel-bauphysik",
-    "title": "Thermische Hülle und Wärmeflüsse",
+    "title": "Thermische Hülle",
     "section": "Bauphysik eingeben",
-    "text": "Bauphysik eingeben\nBeschreibe die Flächen und Eigenschaften der Bauteile, die den Wärmeaustausch des Quartiers bestimmen.\n\nWo im PEXL? Öffne das Blatt 🧱 Bauphysik.\n\n\nEingaben im Bauphysik-Blatt\n\n\n\n\n\n\n\nEingabegruppe\nZuordnung\n\n\n\n\nOpake thermische Hülle\nAußenwand ohne Fenster, Dach beziehungsweise oberste thermische Decke, Kellerdecke/erdberührter Fußboden; Flächen und U-Werte\n\n\nTransluzente Bauteile\nFensterflächen einschließlich Rahmen nach Orientierung, U- und g-Werte\n\n\nWärmebrücken / Luftdichtheit\nZuschlag und n50-Annahme anhand der Projektgrundlagen\n\n\nVerschattung / mobiler Sonnenschutz\nMinderungsfaktoren und Steuerungsannahmen; Vorschlagswerte von tatsächlich übernommenen Werten unterscheiden\n\n\nThermisch wirksame Speichermasse\nBauweise und wirksame Wärmekapazität\n\n\n\nSchnellauswahlen zunächst übernehmen, anschließend projektspezifische Flächen und Kennwerte prüfen. Nach der Berechnung die Wärmebilanz im Ergebnisblatt kontrollieren.\n\nDeklaration: Interne Wärmegewinne und Nutzerstrom können im Tool prinzipiell frei modelliert werden. Für die Deklaration gelten die ausgewiesenen Deklarationswerte der verwendeten Toolversion.\n\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nUnterschiedliche Teilflächen zusammenfassen: Pro Bauteilgruppe und Orientierung stehen zusammengefasste Eingaben zur Verfügung. Addiere nur Flächen mit gleicher Randbedingung. Für den U-Wert gilt \\(U_\\mathrm{eq}=\\sum_i A_i U_i/\\sum_i A_i\\); damit bleibt der Transmissionsleitwert \\(\\sum_i A_i U_i\\) erhalten.\nRechenbeispiel: 100 m² Wand mit 0,20 W/(m² K) und 50 m² mit 0,40 W/(m² K) ergeben 150 m² mit rund 0,267 W/(m² K). Fenster und opake Wandflächen getrennt behandeln.\nBei Fenstern bezieht sich der U-Wert auf das gesamte Fenster einschließlich Rahmen, der g-Wert auf die Verglasung. g-Werte daher nach Glasfläche gewichten; Rahmenanteile und Verschattung separat berücksichtigen. Unterschiedliche Orientierungen nicht zusammenfassen. Die Vereinfachung setzt vergleichbare Besonnung und Randbedingungen voraus; dokumentiere die Teilflächen und Annahmen.\n\n\n\n\n\nWie lassen sich unterschiedliche Außenwände zusammenfassen?\nFasse opake Teilflächen mit gleichen thermischen Randbedingungen über ihren flächengewichteten U-Wert zusammen. Verwende für jede Teilfläche \\(A_i\\) den U-Wert \\(U_i\\) des jeweiligen Aufbaus. Ziehe Fensterflächen vorab ab, sofern sie in den Flächen enthalten sind.\n\\[\nU_\\mathrm{eq}=\\frac{\\sum_i A_i U_i}{\\sum_i A_i}\n\\]\nDamit bleibt der Transmissionsleitwert erhalten. Bei einer Teilsanierung gehen gedämmte und unveränderte Flächen gemeinsam in den Mittelwert ein. Bewahre die Teilflächen für die Mengenermittlung im THG-Blatt auf.",
+    "text": "Bauphysik eingeben\n\nWo im PEXL? Trage unter 🧱 Bauphysik → Opake Bauteile die Fläche ohne Fenster ein. Unter Transluzente Bauteile verteilst du die Fenster einschließlich Rahmen auf die einzelnen Orientierungen.\n\n\n\n\nHW · Opake Flächen und U-Werte der verbesserten Hülle wie in H.\n\n\n\n\n\nEingabe\nBestand B\nHüllpaket H\n\n\n\n\nU-Wert Außenwand in W/(m² K)\n1,310\n0,134\n\n\nU-Wert Dach in W/(m² K)\n0,940\n0,104\n\n\nU-Wert Bodenplatte in W/(m² K)\n1,230\n0,203\n\n\nU-Wert Fenster in W/(m² K)\n1,14\n1,10\n\n\ng-Wert Verglasung\n0,65\n0,55\n\n\nLuftwechsel bei 50 Pa in h⁻¹\n4,5\n1,5\n\n\n\n\nThermisch wirksame Speichermasse\nUnter Thermisch wirksame Speichermasse Gebäude bleiben in B und H 204 Wh/(m² K) eingestellt. Prüfe den Wert nach jeder Schnellauswahl. Auch beim Vorheizen mit PV bleibt er konstant.\n\n\n\nHW · Spezifisch wirksame Wärmekapazität im Blatt Bauphysik.\n\n\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nNeubau und Sanierung: Wenn Neubau und Sanierung gemeinsam vorkommen, beginne mit dem passenden Sanierungsanteil.\nHüllqualität nach Baualter: Für eine erste Bestandsabschätzung wähle Gebäudetyp und Baualter; prüfe anschließend die tatsächlichen Bauteile.\nGeometrische Verschattung: Die Auswahl ÖNORM 8110:6 (57% exkl. Rahmenanteil) bietet einen Ausgangspunkt; gleiche sie mit der örtlichen Verschattung ab.\nLuftdichtheit: Wähle einen zum Gebäudestandard passenden Ansatz, etwa Altbau oder Neubau mit mechanischer Lüftung.\nSpeichermasse: Wähle für eine erste thermische Annahme beispielsweise Leicht (z.B. Holzbau, 60 Wh/m²K) und prüfe die wirksame Speichermasse.\nMobiler Sonnenschutz: Wähle die vorhandene Sonnenschutzart, beispielsweise Heller Rollo/Vorhang innen oder Außenraffstore / -jalousie.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.\n\n\n\n\n\nEingaben im Bauphysik-Blatt\n\n\n\n\n\n\n\nEingabegruppe\nZuordnung\n\n\n\n\nOpake thermische Hülle\nAußenwand ohne Fenster, Dach beziehungsweise oberste thermische Decke, Kellerdecke/erdberührter Fußboden; Flächen und U-Werte\n\n\nTransluzente Bauteile\nFensterflächen einschließlich Rahmen nach Orientierung, U- und g-Werte\n\n\nWärmebrücken / Luftdichtheit\nZuschlag und n50-Annahme anhand der Projektgrundlagen\n\n\nVerschattung / mobiler Sonnenschutz\nMinderungsfaktoren und Steuerungsannahmen; Vorschlagswerte von tatsächlich übernommenen Werten unterscheiden\n\n\nThermisch wirksame Speichermasse\nBauweise und wirksame Wärmekapazität\n\n\n\nSchnellauswahlen zunächst übernehmen, anschließend projektspezifische Flächen und Kennwerte prüfen. Nach der Berechnung die Wärmebilanz im Ergebnisblatt kontrollieren.\n\n\nWie lassen sich unterschiedliche Außenwände zusammenfassen?\nFasse opake Teilflächen mit gleichen thermischen Randbedingungen über ihren flächengewichteten U-Wert zusammen. Verwende für jede Teilfläche \\(A_i\\) den U-Wert \\(U_i\\) des jeweiligen Aufbaus. Ziehe Fensterflächen vorab ab, sofern sie in den Flächen enthalten sind.\n\\[\nU_\\mathrm{eq}=\\frac{\\sum_i A_i U_i}{\\sum_i A_i}\n\\]\nDamit bleibt der Transmissionsleitwert erhalten. Bei einer Teilsanierung gehen gedämmte und unveränderte Flächen gemeinsam in den Mittelwert ein. Bewahre die Teilflächen für die Mengenermittlung im THG-Blatt auf.\nBei 100 m² mit 0,20 W/(m² K) und 50 m² mit 0,40 W/(m² K) ergibt sich für die 150 m² große Wand ein U-Wert von 0,267 W/(m² K).\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nDer Fenster-U-Wert bezieht sich auf das gesamte Fenster einschließlich Rahmen, der g-Wert auf die Verglasung. Gewichte g-Werte innerhalb einer Orientierung nach Glasfläche. Berücksichtige Rahmen und Verschattung separat. Fasse nur Flächen mit vergleichbarer Besonnung zusammen.\n\n\n\n\n\nThermische Zonen\nPEXL bilanziert eine aktiv gekühlte und eine nicht aktiv gekühlte Zone ohne Wärmeaustausch zwischen den Zonen.1\n\n\n\nThermisches Energiemodell mit zwei thermisch entkoppelten Zonen, Wärmeflüssen und beispielhaften Bilanzen.\n\n\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nDie Ökobilanz umfasst auch Konstruktionen innerhalb und außerhalb der thermischen Bilanzgrenze. Thermische Hüllfläche und die für die Ökobilanz erfasste Bauteilmenge sind deshalb nicht gleichzusetzen.",
     "crumbs": [
       "Modellieren",
       "Thermische Hülle"
@@ -2080,7 +2080,7 @@
   {
     "objectID": "envelope.html#verschattung",
     "href": "envelope.html#verschattung",
-    "title": "Thermische Hülle und Wärmeflüsse",
+    "title": "Thermische Hülle",
     "section": "Verschattung und Sonnenschutz",
     "text": "Verschattung und Sonnenschutz\n\n\n\nVerschattung am Fenster durch Vegetation, Überstand und mobilen Sonnenschutz.\n\n\nFür jede Orientierung und Stunde ergibt das Produkt der drei Verschattungsfaktoren den Anteil der Einstrahlung \\(I\\), der die Verglasung erreicht:\n\\[\nf_{\\mathrm S}=F_{\\mathrm{BS}}\\,F_{\\mathrm{GS}}\\,F_{\\mathrm{MS}},\n\\qquad I_{\\mathrm{eff}}=f_{\\mathrm S}\\,I\n\\]\nAus der wirksamen Einstrahlung (W/m²), der Glasfläche \\(A_{\\mathrm{gl}}\\) (m²) und dem Gesamtenergiedurchlassgrad \\(g\\) der Verglasung ergibt sich der solare Wärmegewinn (W) dieser Orientierung:\n\\[\n\\dot Q_{\\mathrm{sol}}=I_{\\mathrm{eff}}\\,A_{\\mathrm{gl}}\\,g\n\\]\nGeometrische Verschattung. Wähle Fremdverschattung und horizontale Überstände aus. Der obere Block schlägt je Orientierung Faktoren für Winter und Sommer vor. Um sie zu übernehmen, kopiere die Werte in die grünen Eingabefelder darunter. Für das Nordfenster zeigt der Screenshot im Winter 82 % als Vorschlag. Für die Berechnung sind 49 % eingetragen.\n\n\n\nBlatt Bauphysik mit Vorschlagswerten oben und wirksamen geometrischen Verschattungsfaktoren unten.\n\n\nFassadenbegrünung. Der Grünverschattungsfaktor ist ab PEXL 1.14.3 verfügbar. Wähle je Fassadenorientierung die Pflanzenart und gib an, vor welchem Anteil der Fensterfläche die Vegetation wächst. Bei 0 % Begrünungsgrad hat die gewählte Pflanze keine Verschattungswirkung.\nMobiler Sonnenschutz. Gib je Nutzung den Strahlungsdurchlass und die Beleuchtungsstärke in Lux an, ab der der Sonnenschutz wirksam wird. Bei 100 % Durchlass bleibt die Einstrahlung unverändert.\n\n\n\nFassadenbegrünung je Orientierung oben und Einstellungen für den mobilen Sonnenschutz je Nutzung unten.\n\n\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nDer Begrünungsgrad beschreibt die bedeckte Fensterfläche. Für diesen Anteil berücksichtigt PEXL den saisonalen Laubwechsel über monatliche Faktoren je Pflanzenart und Orientierung. Auch bei vollständiger Flächendeckung gelangt ein Teil der Strahlung zur Verglasung. GLASGrün-Studie.",
     "crumbs": [
@@ -2091,7 +2091,7 @@
   {
     "objectID": "envelope.html#footnotes",
     "href": "envelope.html#footnotes",
-    "title": "Thermische Hülle und Wärmeflüsse",
+    "title": "Thermische Hülle",
     "section": "Fußnoten",
     "text": "Fußnoten\n\n\nNach fachlicher Einordnung des Projektteams orientiert sich die thermische Berechnung am vereinfachten dynamischen Verfahren der ÖNORM B 8110-6. Dies beschreibt den methodischen Bezug, keinen vollständigen Normkonformitätsnachweis. Jede der beiden Modellzonen wird als vereinfachtes thermisches RC-Ersatzmodell mit einer Speichermasse beschrieben: Die Wärmekapazität C bildet die thermische Speicherung ab, die Widerstände R den Wärmeaustausch. Zwischen aktiv gekühlter und nicht aktiv gekühlter Zone wird kein Wärmeaustausch angesetzt. Das Modell dient der energetischen Konzeptbewertung und ist kein detailliertes Mehrzonen-Raummodell. Erläuterung des Projektteams; ergänzend PEXL-Schulung, Folien 11–14.↩︎",
     "crumbs": [
@@ -2289,9 +2289,9 @@
   {
     "objectID": "hvac.html",
     "href": "hvac.html",
-    "title": "Heizung, Kühlung, Warmwasser und Lüftung",
+    "title": "Haustechnik",
     "section": "",
-    "text": "Wo findest du die Funktionen? Verwende die Blätter 🔥H Heizung, ❄K Kühlung, 💧WW Warmwasser und 💨L Lüftung. Über die Schnellauswahl im Menüband klimaaktiv PEQ oder im jeweiligen Blatt kannst du mit einer typischen Konfiguration beginnen und sie anschließend anpassen.",
+    "text": "Modelliere Heizung, Kühlung, Warmwasser und Lüftung in den jeweiligen Fachblättern. Prüfe bei einem Erzeugerwechsel, welche Anwendungen der neue Erzeuger versorgen soll.",
     "crumbs": [
       "Modellieren",
       "Haustechnik"
@@ -2300,9 +2300,9 @@
   {
     "objectID": "hvac.html#heizung",
     "href": "hvac.html#heizung",
-    "title": "Heizung, Kühlung, Warmwasser und Lüftung",
+    "title": "Haustechnik",
     "section": "Heizung",
-    "text": "Heizung\nDie Deckung des Heizbedarfs folgt der festen Reihenfolge System 1 → 2 → 3 → 4. System 1 und 3 sind elektrisch, System 2 und 4 thermisch mit auswählbarem Energieträger. Jedes System trägt innerhalb seiner Leistungsgrenze zur Deckung bei; der verbleibende Bedarf wird an das nächste System weitergegeben. Zusätzlich begrenzt das raumseitige Abgabesystem die insgesamt mögliche Wärmeabgabe.\nDie vier Positionen sind deshalb vor allem eine Möglichkeit, Grundlast und Spitzenlast passend anzuordnen. Sie bilden keine frei regelbare multivalente Anlage mit beliebiger Einsatzoptimierung ab.\n\nBeispiel: Fernwärme für die Grundlast, Strom für die Spitze\nFür dieses Konzept setzt du die Leistung von System 1 auf null. In System 2 wählst du Fernwärme und begrenzt die Leistung auf die gewünschte Grundlast. System 3 bildet die direktelektrische Spitzenheizung ab; ihre Erzeugungseffizienz entspricht Wärme zu Strom von 1:1. System 4 bleibt ungenutzt. So deckt die Fernwärme zuerst den Bedarf bis zu ihrer Grenze; die elektrische Heizung übernimmt den verbleibenden Anteil, soweit ihre Leistung und das Abgabesystem dies zulassen.\n\n\nDie Eingabeblöcke lesen\n\n\n\n\n\n\nAbbildung 1: Heizung einstellen: 1 erstes elektrisches System, 2 weitere Systeme in fester Reihenfolge, 3 raumseitige Abgabe und Solltemperatur. Der Screenshot zeigt eine andere Beispielkonfiguration als das Fernwärme-Beispiel.\n\n\n\n\nErzeugung und Aufwand: Trage maximale Heizleistung und Effizienz ein. Bei Wärmepumpen beschreibt der als „Wirkungsgrad Erzeugung“ bezeichnete Wert die Jahresarbeitszahl: 450 % im Screenshot entsprechen 4,5 Einheiten Wärme je Einheit Strom. Verteilverluste beschreiben den Wärmeverlust auf dem Weg zur Nutzung. Der Hilfsstromanteil elektrischer Systeme bezieht sich auf die benötigte elektrische Antriebsenergie, nicht auf den gesamten Wärmebedarf.\nWeitere Erzeuger: Wähle Energieträger und Leistungsgrenzen so, dass die feste Reihenfolge dein Versorgungskonzept abbildet. Nicht verwendete Systeme erhalten keine verfügbare Leistung. Prüfe die Bezugsgröße der Hilfsenergie am jeweiligen System; die Aussage zur elektrischen Antriebsenergie ist nicht pauschal auf thermische Erzeuger übertragbar.\nRaumseitige Grenze: Das Abgabesystem und seine maximale Leistung begrenzen die nutzbare Wärmeabgabe. Die minimale Raumsolltemperatur definiert das Temperaturniveau im Heizfall. Prüfe außerdem die eingestellte Heizperiode.\n\nBerechne die Variante und vergleiche Wärmebedarf, eingesetzte Energieträger und Strombedarf im Ergebnisblatt. So wird sichtbar, wie sich deine Grundlast- und Spitzenlastannahmen auswirken.\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nHeizsystem: Bei einer geplanten Luft-Wasser-Wärmepumpe bietet Wärmepumpe (Luft-Wasser) einen Einstieg. Prüfe Vorlauftemperatur, Leistung und Effizienz.\nHeizperiode: Wähle eine zeitliche Begrenzung passend zum Betrieb; die Tabelle enthält auch Keine und Immer.\nWärme- und Kälteabgabe: Wenn die Abgabe über eine Fußbodenheizung erfolgt, beginne mit Fußbodenheizung und prüfe die Leistungsgrenzen.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.",
+    "text": "Heizung\n\nWo im PEXL? Lade B oder H. Wähle im Blatt 🔥H Heizung das Preset Wärmepumpe (Luft-Wasser). Belasse die Einstellungen in 💧WW Warmwasser für diesen Vergleich unverändert.\n\n\n\n\nHW · Heizsystem 1 mit 150 W/m², Jahresarbeitszahl 3,0, 5 % Verteilverlusten und 2 % Hilfsstromanteil.\n\n\nPrüfe in W und HW die maximale Heizleistung von System 2. Bei 0 W/m² liefert es keine Raumwärme. Vergleiche nach dem Rechnen die Energieträger in der Endenergiebilanz.\n\nReihenfolge und Wärmeabgabe\nDie Deckung des Heizbedarfs folgt der festen Reihenfolge System 1 → 2 → 3 → 4. System 1 und 3 sind elektrisch, System 2 und 4 thermisch mit auswählbarem Energieträger. Jedes System trägt innerhalb seiner Leistungsgrenze zur Deckung bei; der verbleibende Bedarf wird an das nächste System weitergegeben. Zusätzlich begrenzt das raumseitige Abgabesystem die insgesamt mögliche Wärmeabgabe.\nDie vier Positionen sind deshalb vor allem eine Möglichkeit, Grundlast und Spitzenlast passend anzuordnen. Sie bilden keine frei regelbare multivalente Anlage mit beliebiger Einsatzoptimierung ab.\n\n\nBeispiel: Fernwärme für die Grundlast, Strom für die Spitze\nFür dieses Konzept setzt du die Leistung von System 1 auf null. In System 2 wählst du Fernwärme und begrenzt die Leistung auf die gewünschte Grundlast. System 3 bildet die direktelektrische Spitzenheizung ab; ihre Erzeugungseffizienz entspricht Wärme zu Strom von 1:1. System 4 bleibt ungenutzt. So deckt die Fernwärme zuerst den Bedarf bis zu ihrer Grenze; die elektrische Heizung übernimmt den verbleibenden Anteil, soweit ihre Leistung und das Abgabesystem dies zulassen.\n\n\nDie Eingabeblöcke lesen\n\n\n\n\n\n\nAbbildung 1: Heizung einstellen: 1 erstes elektrisches System, 2 weitere Systeme in fester Reihenfolge, 3 raumseitige Abgabe und Solltemperatur. Der Screenshot zeigt eine andere Beispielkonfiguration als das Fernwärme-Beispiel.\n\n\n\n\nErzeugung und Aufwand: Trage maximale Heizleistung und Effizienz ein. Bei Wärmepumpen beschreibt der als „Wirkungsgrad Erzeugung“ bezeichnete Wert die Jahresarbeitszahl: 450 % im Screenshot entsprechen 4,5 Einheiten Wärme je Einheit Strom. Verteilverluste beschreiben den Wärmeverlust auf dem Weg zur Nutzung. Der Hilfsstromanteil elektrischer Systeme bezieht sich auf die benötigte elektrische Antriebsenergie, nicht auf den gesamten Wärmebedarf.\nWeitere Erzeuger: Wähle Energieträger und Leistungsgrenzen so, dass die feste Reihenfolge dein Versorgungskonzept abbildet. Nicht verwendete Systeme erhalten keine verfügbare Leistung. Prüfe die Bezugsgröße der Hilfsenergie am jeweiligen System; die Aussage zur elektrischen Antriebsenergie ist nicht pauschal auf thermische Erzeuger übertragbar.\nRaumseitige Grenze: Das Abgabesystem und seine maximale Leistung begrenzen die nutzbare Wärmeabgabe. Die minimale Raumsolltemperatur definiert das Temperaturniveau im Heizfall. Prüfe außerdem die eingestellte Heizperiode.\n\nBerechne die Variante und vergleiche Wärmebedarf, eingesetzte Energieträger und Strombedarf im Ergebnisblatt. So wird sichtbar, wie sich deine Grundlast- und Spitzenlastannahmen auswirken.\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nHeizsystem: Bei einer geplanten Luft-Wasser-Wärmepumpe bietet Wärmepumpe (Luft-Wasser) einen Einstieg. Prüfe Vorlauftemperatur, Leistung und Effizienz.\nHeizperiode: Wähle eine zeitliche Begrenzung passend zum Betrieb; die Tabelle enthält auch Keine und Immer.\nWärme- und Kälteabgabe: Wenn die Abgabe über eine Fußbodenheizung erfolgt, beginne mit Fußbodenheizung und prüfe die Leistungsgrenzen.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.",
     "crumbs": [
       "Modellieren",
       "Haustechnik"
@@ -2311,7 +2311,7 @@
   {
     "objectID": "hvac.html#kuehlung",
     "href": "hvac.html#kuehlung",
-    "title": "Heizung, Kühlung, Warmwasser und Lüftung",
+    "title": "Haustechnik",
     "section": "Kühlung",
     "text": "Kühlung\nDie aktiv gekühlten Flächenanteile werden je Nutzung zugeordnet. Das thermische Modell unterscheidet aktiv gekühlte und nicht aktiv gekühlte Bereiche ohne Wärmeaustausch zwischen diesen Modellzonen. FreeCooling und die nachfolgenden Kühlsysteme versorgen die aktiv gekühlten Bereiche.\n\nWas FreeCooling hier bedeutet\nFreeCooling bildet zusätzlich verfügbare Kälte ab, für deren Bereitstellung im Modell keine Energie für eine Kältemaschine angesetzt wird. Sie kann aus unterschiedlichen Quellen und Anlagenkonfigurationen stammen, beispielsweise aus der Nutzung kühlen Wassers. Das Tool verlangt dafür kein detailliertes Anlagenmodell: Du gibst das verfügbare Kühlpotenzial als maximale Leistung an.\nFreeCooling bedeutet dabei nicht, dass überhaupt kein Strom gebraucht wird. Über den Hilfsstromanteil berücksichtigst du beispielsweise Pumpen. Dieser Anteil bezieht sich auf die FreeCooling-Kälte. Wie viel des angesetzten Potenzials tatsächlich im Raum ankommt, wird durch den Kühlbedarf und die raumseitige Leistungsgrenze begrenzt; eine detaillierte Quellensimulation oder Anlagenregelung wird hier nicht nachgebildet.\n\n\n\n\n\n\nAbbildung 2: Kühlung einstellen: 1 FreeCooling-Potenzial und Hilfsstrom, 2 nachfolgende Kühlsysteme, 3 raumseitige Leistung und Solltemperatur.\n\n\n\n\nFreeCooling: Stelle verfügbare Leistung und den dazugehörigen Hilfsstromanteil ein.\nWeitere Kühlsysteme: Wähle Energieträger, Leistung und Effizienz der nachfolgenden Systeme. Bei elektrischer Kälteerzeugung ist die abgegebene Kälte auf den eingesetzten Strom bezogen. Verteilverluste und Hilfsstrom werden getrennt eingegeben.\nAbgabe im Raum: Prüfe das Abgabesystem, die maximale raumseitige Kühlleistung und die maximale Raumsolltemperatur. Zusätzlich legst du die Monate fest, in denen die Kühlung zur Verfügung steht.\n\n\n\n\n\n\n\nWichtigKühlung und Fenster-Nachtauskühlung getrennt zuordnen\n\n\n\nFenster-Nachtauskühlung wird für die nicht aktiv gekühlten Bereiche angesetzt. Für denselben Flächenanteil kannst du im Modell nicht gleichzeitig aktive Kühlung und zusätzliche Fenster-Nachtauskühlung ansetzen. Ein Quartier kann jedoch beide Arten in unterschiedlichen Bereichen enthalten.\n\n\nNach der Berechnung wertest du die Wärmebilanz der aktiv gekühlten Zone und den Kühlstrom aus. Vergleiche dabei beispielsweise eine Variante mit und eine ohne verfügbares FreeCooling-Potenzial.\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nKühlperiode: Wähle die zum Nutzungskonzept passende Kühlperiode.\nKühlsystem: Für eine reversible Wärmepumpe stehen mehrere Standardfälle bereit, darunter eine Konfiguration mit FreeCooling-Anteil.\nGekühlte Nutzungen: Soll nur der Nichtwohnanteil gekühlt werden, prüfe Kühlung in Nicht-Wohn-Nutzungen.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.",
     "crumbs": [
@@ -2322,9 +2322,9 @@
   {
     "objectID": "hvac.html#warmwasser",
     "href": "hvac.html#warmwasser",
-    "title": "Heizung, Kühlung, Warmwasser und Lüftung",
+    "title": "Haustechnik",
     "section": "Warmwasser",
-    "text": "Warmwasser\nZwei Warmwassersysteme können über nutzungsbezogene Anteile zugeordnet werden. Beispielsweise kann eine Wärmepumpe die Wohnungen versorgen, während Durchlauferhitzer den Warmwasserbedarf der Büros decken. Ordne dazu den Nutzungen die entsprechenden Systemanteile zu und prüfe die zugehörigen Erzeugerparameter.\nErzeugung, Verteilung und Speicherung sind getrennte Eingaben. Der Warmwasserwärmebedarf beschreibt die benötigte Wärme; der Endenergieeinsatz hängt zusätzlich von Effizienz und Verlusten ab. Kontrolliere deshalb Energieträger, Erzeugungseffizienz, Verteil- und Speicherverluste sowie Hilfsstrom für beide Systeme. Prüfe auch Speichergröße und Temperaturniveau. Die flexible Temperatursteigerung stellst du separat unter Speicher und Flexibilität ein.\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nWarmwasserbedarf: Für den Deklarationsfall gibt es klimaaktiv Deklaration. Die OIB-Auswahlen sind im Export ausdrücklich als noch nicht hinterlegt bezeichnet.\nWarmwassersystem: Wähle den passenden Erzeuger als Ausgangspunkt und prüfe die Belegung für die einzelnen Nutzungen.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.",
+    "text": "Warmwasser\nIm Blatt 💧WW Warmwasser steht links der Wärmebedarf je m² NGF. Rechts siehst du denselben Bedarf je m² BGF. Prüfe bei der Auswahl eines Presets die Bezugsfläche.\n\n\n\nHW · Für Wohnen zeigt Excel 12,78 kWh/(m² NGF a) und 10,22 kWh/(m² BGF a).\n\n\nZwei Warmwassersysteme können über nutzungsbezogene Anteile zugeordnet werden. Beispielsweise kann eine Wärmepumpe die Wohnungen versorgen, während Durchlauferhitzer den Warmwasserbedarf der Büros decken. Ordne dazu den Nutzungen die entsprechenden Systemanteile zu und prüfe die zugehörigen Erzeugerparameter.\nErzeugung, Verteilung und Speicherung sind getrennte Eingaben. Der Warmwasserwärmebedarf beschreibt die benötigte Wärme; der Endenergieeinsatz hängt zusätzlich von Effizienz und Verlusten ab. Kontrolliere deshalb Energieträger, Erzeugungseffizienz, Verteil- und Speicherverluste sowie Hilfsstrom für beide Systeme. Prüfe auch Speichergröße und Temperaturniveau. Die flexible Temperatursteigerung stellst du separat unter Speicher und Flexibilität ein.\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nWarmwasserbedarf: Für den Deklarationsfall gibt es klimaaktiv Deklaration. Die OIB-Auswahlen sind im Export ausdrücklich als noch nicht hinterlegt bezeichnet.\nWarmwassersystem: Wähle den passenden Erzeuger als Ausgangspunkt und prüfe die Belegung für die einzelnen Nutzungen.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.",
     "crumbs": [
       "Modellieren",
       "Haustechnik"
@@ -2333,7 +2333,7 @@
   {
     "objectID": "hvac.html#lueftung",
     "href": "hvac.html#lueftung",
-    "title": "Heizung, Kühlung, Warmwasser und Lüftung",
+    "title": "Haustechnik",
     "section": "Lüftung",
     "text": "Lüftung\nJe Nutzung legst du fest, welcher Flächenanteil mechanisch und welcher natürlich über Fenster belüftet wird. Die beiden Anteile teilen die Nutzung auf. 50 % mechanisch und 50 % Fensterlüftung bedeutet zwei entsprechend große Teilbereiche, nicht zwei vollständige Luftwechsel im selben Bereich.\nBeide Lüftungsarten setzen die im Nutzungsprofil hinterlegte Luftwechselrate mit ihrem zeitlichen Profil um. Wenn du zusätzlichen Luftwechsel durch ineffiziente Lüftung oder ergänzendes Fensteröffnen berücksichtigen möchtest, musst du eine dazu passende Luftwechselannahme wählen. Eine Aufteilung der Flächen allein erhöht den Luftwechsel nicht.\n\n\n\n\n\n\nAbbildung 3: Lüftung einstellen: 1 mechanische und natürliche Anteile, 2 Winter- und Sommerwerte der Wärmerückgewinnung, 3 Fensterstellung für Nachtauskühlung.\n\n\n\n\nAnteile zuordnen: Prüfe den mechanisch belüfteten Anteil je Nutzung und den verbleibenden Anteil der Fensterlüftung. Der Flächenanteil im Quartier zeigt, wie stark die jeweilige Nutzung im Projekt vertreten ist.\nWärmerückgewinnung einstellen: Die beiden Werte für Winter und Sommer geben an, welcher Anteil der in der mechanisch ausgetauschten Luft enthaltenen Wärme zurückgewonnen werden kann. Zwischen den saisonalen Werten interpoliert das Tool sinusförmig. Du beschreibst damit einen Jahresverlauf, nicht zwei unabhängige Anlagen. Bei identischen Winter- und Sommerwerten bleibt dieser Anteil konstant.\nFenster-Nachtauskühlung: Stelle Fensterstellung und Luftwechsel für die dafür vorgesehenen Bereiche ein. Die Zuordnung der natürlichen Lüftung und die Trennung von aktiv gekühlten Bereichen müssen dabei zusammenpassen.\n\nPrüfe nach der Berechnung die Lüftungswärmeverluste, den Heiz- und Kühlbedarf sowie den elektrischen Lüftungsbedarf. Gerade beim Variantenvergleich wird sichtbar, dass eine andere Wärmerückgewinnung zugleich die Wärmebilanz und den Bedarf der Versorgungssysteme verändert.\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nMechanische Lüftung: Für eine Anlage mit Wärmerückgewinnung gibt es passende Standardfälle; kontrolliere die Winter- und Sommerwerte.\nMechanisch belüftete Nutzungen: Wenn nur Nichtwohnflächen mechanisch belüftet werden, beginne mit Mechanische Lüftung in Nicht-Wohn-Nutzungen.\nNachtauskühlung: Für Wohnen sind einseitige Lüftung und Querlüftung hinterlegt. Prüfe Öffnungen und tatsächlich nutzbare Flächen.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.\n\n\n\nDie markierten Bedienansichten zeigen vom Projektteam bereitgestellte Beispielkonfigurationen einer Entwicklungsfassung. Die Zahlen sind keine allgemeinen Auslegungsempfehlungen. Die Bilder lassen sich durch Anklicken vergrößern.1",
     "crumbs": [
@@ -2344,7 +2344,7 @@
   {
     "objectID": "hvac.html#footnotes",
     "href": "hvac.html#footnotes",
-    "title": "Heizung, Kühlung, Warmwasser und Lüftung",
+    "title": "Haustechnik",
     "section": "Fußnoten",
     "text": "Fußnoten\n\n\nBedienansichten und fachliche Erläuterungen des Projektteams; ergänzend PEXL-Schulung, Folien 9, 11 und 15 und Handbuch S. 49–60.↩︎",
     "crumbs": [
@@ -2355,9 +2355,9 @@
   {
     "objectID": "interfaces.html",
     "href": "interfaces.html",
-    "title": "Daten und Schnittstellen",
+    "title": "Daten und Wetter",
     "section": "",
-    "text": "Eingaben nachvollziehbar übernehmen. Das Tool bietet Schnittstellen für Energieausweis, Wetter, stündliche PV-Erzeugung und Bauteildaten. Exakte Importfelder und Einheiten richten sich nach der verwendeten Toolversion.",
+    "text": "Wähle Wetter und PV-Profil für denselben Standort und Zeitraum. PEXL führt die Reihen stündlich mit dem Verbrauch zusammen. Eine Stunde Versatz kann die direkt genutzte PV-Energie verändern.",
     "crumbs": [
       "Modellieren",
       "Daten und Wetter"
@@ -2366,9 +2366,9 @@
   {
     "objectID": "interfaces.html#energieausweis",
     "href": "interfaces.html#energieausweis",
-    "title": "Daten und Schnittstellen",
+    "title": "Daten und Wetter",
     "section": "Energieausweis",
-    "text": "Energieausweis\nGebäude- und Hüllkennwerte werden aus den Projektunterlagen übernommen. Bezugsflächen, Nutzungen, Bauteilflächen und Einheiten sind gegen den Energieausweis abzugleichen. Ein Aggregat aus mehreren Gebäuden braucht eine dokumentierte Zusammenführung; Summen und spezifische Kennwerte sind nicht austauschbar.\nArbeitsablauf: Quelle und Stand notieren → Bezugsflächen abgleichen → vorgesehene Kennwerte übernehmen → Hüll- und Bedarfswerte auf Plausibilität prüfen → Variante speichern.",
+    "text": "Energieausweis\nÜbernimm Bezugsflächen je Nutzung sowie Bauteilflächen und U-Werte. Addiere bei mehreren Gebäuden die Flächen je Bauteilgruppe. Gewichte die U-Werte mit den zugehörigen Teilflächen.",
     "crumbs": [
       "Modellieren",
       "Daten und Wetter"
@@ -2377,9 +2377,9 @@
   {
     "objectID": "interfaces.html#wetter",
     "href": "interfaces.html#wetter",
-    "title": "Daten und Schnittstellen",
+    "title": "Daten und Wetter",
     "section": "Wetter",
-    "text": "Wetter\nDer Wetterdatensatz muss zu Standort und Untersuchungsziel passen. Die Schulung nennt Helios-PC als Datenzugang; im Repository liegen weitere Wetterdateien. Bei Zukunftswettervergleichen bleibt die Bewertungsvorgabe separat dokumentiert.\nExcel-Orte: Blatt 🌦 (“Wetter”) für die Hinterlegung; Blatt 🏙 (“Quartier”) für die Auswahl des Datensatzes.\nArbeitsablauf: Standort und Wetterjahr festhalten → Stundenreihenfolge und Vollständigkeit prüfen → im vorgesehenen Wetterbereich übernehmen → Rechenlauf prüfen. Bei isolierter Untersuchung einer Anlagenmaßnahme bleibt der Wetterdatensatz unverändert.",
+    "text": "Wetter\n\nWo im PEXL? Hinterlege eigene Stundenreihen im Blatt 🌦 Wetter. Wähle im Blatt 🏙 Quartier unter Wetterdatensatz die Reihe aus, mit der PEXL rechnen soll.\n\n\n\n\nHW · Auswahl des Wetterdatensatzes im Blatt Quartier.\n\n\n\nQuelle festhalten. Dokumentiere Standort, Anbieter, Bezugsperiode und gegebenenfalls das Klimaszenario. Prüfe bei einem Datensatzwechsel den gespeicherten Namen in der Variante.\nZeitachsen abgleichen. Prüfe Temperatur, Einstrahlung und PV-Profil auf Zeitzone, Sommerzeit, Schaltjahr und Stundenbeginn oder Stundenende. Vergleiche einen Tagesgang vor und nach dem Import.\nVerschattung zuordnen. Kläre, ob das Ertragsprofil den lokalen Horizont und die Eigenverschattung bereits berücksichtigt. Dokumentiere die Annahmen getrennt von der Fensterverschattung.",
     "crumbs": [
       "Modellieren",
       "Daten und Wetter"
@@ -2388,7 +2388,7 @@
   {
     "objectID": "interfaces.html#weitere-eingabewege",
     "href": "interfaces.html#weitere-eingabewege",
-    "title": "Daten und Schnittstellen",
+    "title": "Daten und Wetter",
     "section": "Weitere Eingabewege",
     "text": "Weitere Eingabewege\nDie PV-Eingabe beschreibt Dachflächen-Skalierung und detaillierte Stundenprofile. Die Ökobilanz beschreibt die Verknüpfung mit Eco2soft einschließlich CSV-Import.",
     "crumbs": [
@@ -2399,7 +2399,7 @@
   {
     "objectID": "interfaces.html#excel-python",
     "href": "interfaces.html#excel-python",
-    "title": "Daten und Schnittstellen",
+    "title": "Daten und Wetter",
     "section": "Excel ↔︎ Python",
     "text": "Excel ↔︎ Python\nProject.from_excel lädt gespeicherte Exporte. Schema und Exportversion müssen zueinander passen. Jahresergebnisse und Stundenexporte sind unterschiedliche Datenquellen. Das Python-Tutorial verwendet bestehende Import- und Reportingfunktionen.\nSchulung, Folie 31 · Handbuch mit Bedienung und Feldzuordnung",
     "crumbs": [
@@ -2410,7 +2410,7 @@
   {
     "objectID": "interfaces.html#use-case-daten",
     "href": "interfaces.html#use-case-daten",
-    "title": "Daten und Schnittstellen",
+    "title": "Daten und Wetter",
     "section": "Daten für Konzeptvergleich und Validierung",
     "text": "Daten für Konzeptvergleich und Validierung\n\n\n\n\n\n\n\n\nDatenpaket\nBenötigte Angaben\nWofür?\n\n\n\n\nQuartier\nStandort, Flächen nach Nutzung, Geometrie, Neubau-/Sanierungsanteile\nModellgrenze und Bezugsgrößen\n\n\nGebäude und Betrieb\nHülle, Nutzungsprofile, Solltemperaturen, Heizung, Kühlung, Warmwasser und Lüftung\nBedarf und thermische Flexibilität\n\n\nErzeugung und Speicher\nPV-Leistung und Profil, Batteriekapazität und Leistung, Wirkungsgrade, thermische Speicher\nVersorgung und Speicherbetrieb\n\n\nMobilität\nNutzungen, Fahrleistungsannahmen, EV-Anteil, Fahrzeuge, Ladepunkte und Leistungen\nFahrbedarf, Anwesenheit und Ladung\n\n\nZeitreihen zur Validierung\nMesswerte für Verbrauch, Erzeugung, Bezug, Einspeisung und Speicherzustände; Zeitstempel und Einheiten\nModell mit beobachtetem Betrieb vergleichen\n\n\nErgänzende Netzuntersuchung\nAnschlussleistung, Netztopologie, Transformator- und Leitungsdaten\nÜbergabe an ein ergänzendes Netzmodell\n\n\n\nFür jede Angabe Quelle, Zeitraum und Status festhalten: Messwert, Planungswert oder Annahme. Zeitreihen benötigen einen gemeinsamen Kalender, eine geklärte Zeitzone und eine dokumentierte Behandlung von Lücken. Feinere Messdaten können für den Stundenvergleich aggregiert werden; kurzzeitige Spitzen bleiben als eigene Information erhalten.",
     "crumbs": [
@@ -2500,7 +2500,7 @@
     "href": "mobility.html",
     "title": "Mobilität modellieren",
     "section": "",
-    "text": "PEXL übersetzt Standort, Nutzungsmischung und statistisches Mobilitätsverhalten eines Quartiers in einen Energiebedarf. Dem Quartier wird ein Anteil des österreichischen motorisierten Individualverkehrs (MIV) als Zielverkehr zugerechnet.\nEin national einheitlicher Budgetansatz je Nutzung stellt den Bezug zum österreichischen Gesamtsystem her. Aus der Nutzungsmischung ergibt sich der Mobilitäts-Kontextfaktor des Quartiers. Die Zuordnung schafft einen konsistenten Bewertungsrahmen; sie bedeutet keine automatische physische Deckung des Mobilitätsbedarfs.\nDie Stundenprofile zeigen, wann Fahrzeuge anwesend sind und laden können.\nEnglish · Standort · Berechnung · Bilanzgrenzen · Ladeflexibilität\n\nWo im PEXL? Blatt 🚗 Mobilität. Jahresergebnisse im Blatt 📊 Erg, Stundenverläufe im 📈 Dashboard.\n\n\n\n\nDer Standort bestimmt die statistischen Mobilitätsannahmen; das Berechnungsverfahren legt deren Anwendung fest.\n\n\n\nBerechnungsverfahren, Standortauswahl und abgeleitete Mobilitätskennwerte. Blaue Rahmen: Eingabe; grüne Rahmen: Ergebnis.\n\n\n\nMIV und Berechnungsverfahren: Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für das detaillierte Verfahren werden die Mobilitätsmaßnahmen im klimaaktiv Mobilitätstool erfasst. Der dort ermittelte Reduktionsfaktor der jährlichen MIV-Fahrleistung wird in PEXL unter „Skalierung statistischer MIV“ (mob_pkm_factor) übernommen. Leitfaden zum klimaaktiv Plus-Energie-Standard.\nStandortauswahl: Gemeinde und Mobilitätstyp beziehungsweise Vorauswahl prüfen. Der Ausschnitt zeigt Wien-Donaustadt und die verfügbaren Standorttypen.\nAbgeleitete Kennwerte: Mobilitätsregion, jährliche MIV-Fahrleistung und Budget/Kontextfaktor werden aus den zugrunde liegenden Annahmen bestimmt. Sie sind keine gemessenen Verkehrsdaten des Projekts.\n\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nMobilität nach Standort: Wähle den Standorttyp, etwa Urban oder Ländlich mit Pendelverkehr, und gleiche die Annahmen mit dem Quartier ab.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.\n\n\n\n\n\n\nDatengrundlagen und Projekteingaben bestimmen Fahrleistung und Fahrzeugbestand. Die stündliche Simulation verknüpft diese mit dem Energiesystem.\nBerechnung der Mobilitätsenergieflüsse\nSVG in Großansicht. Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.\nVariablennamen, Einheiten und hinterlegte Formeln stehen unter Simulationsvariablen und Parameter – Schema 1.14.1_dev. Die Farben der Grafik kennzeichnen die fachliche Funktion der Größen.\nStatistische Belegung, regionale Fahrleistungen, Zielverkehrsanteile und Ortsprofile bilden die Datengrundlage. Methodische Vertiefung zur stündlichen E-Mobilitätsmodellierung.\n\n\n\nDie physische Bilanz beschreibt Energieflüsse. Die Bewertungsbilanz ordnet Mobilitätsbedarf und Budgetbezug dem Quartier zu.\nErgänzende Bilanzgrafik öffnen.\nExterne Ladung ist keine lokale Stromdeckung. Der Mobilitäts-Kontextfaktor ist ein Bewertungsbeitrag und keine Energiequelle.\n\n\n\nFahrleistung und Fahrzeugzahl werden getrennt bestimmt. Mobilitätsmaßnahmen verändern den Fahrbedarf; Fahrzeugdichte und EV-Anteil bestimmen den elektrischen Fahrzeugbestand mit.\n\n\n\nMobilitätsmaßnahmen, Fahrzeugdichten, EV-Anteil und berechnete Fahrzeuggruppen.\n\n\n\nMIV-Skalierung: 100 % entspricht dem unverminderten statistischen Fahrbedarf. Ein nachgewiesener Maßnahmenfaktor wird hier übernommen.\nFahrzeugdichte: Autos je 100 m² Nutzung beeinflussen den Fahrzeugbestand und damit das Speicherangebot; sie sind keine Fahrleistungsangabe.\nEV-Anteil: Der gezeigte Wert beträgt 70 %. Er beeinflusst den elektrischen Anteil der Mobilität und die EV-Gruppen.\nFahrzeuggruppen: Durchschnittlich gleichzeitig anwesende Fahrzeuge und insgesamt unterschiedliche Fahrzeuge sind getrennte Größen. Die Anwesenheit verändert sich stündlich.\n\n\nDeklaration: Für die dargestellte Methodik wird im Betrachtungszeitraum ein durchschnittlicher E-Car-Anteil von 70 % angesetzt. Ein Überschreiten erfordert zusätzliche projektspezifische Nachweise. Mobilitätsmaßnahmen sind über das klimaaktiv Mobilitätstool nachzuweisen; maßgeblich bleiben die Vorgaben des verwendeten Methodenstands.\n\n\n\n\nLadeinfrastruktur und technische Parameter der Fahrzeugbatterien.\n\n\n\nLadepunktdichte und Anzahl: Die Dichte ist eine Eingabe; die Stationsanzahl wird berechnet und gerundet. Im Beispiel stehen 20 Ladepunkte je 100 gleichzeitig anwesende E-Cars und eine berechnete Station.\nStationsleistung: Die Abbildung enthält 0 kW je Station. Lokale Ladung setzt eine positive Stationsleistung voraus.\nBatterieparameter: 41 kWh je Fahrzeug, 2 % Selbstentladung je Woche, 90 % Ladeeffizienz, maximal 50 % der Batteriekapazität je Stunde und 0,17 kWh/km sind die gezeigten Annahmen. Die relative Ladegrenze entspricht bei 41 kWh rechnerisch 20,5 kW je Fahrzeug; weitere Grenzen können die tatsächlich übertragene Leistung reduzieren.\n\n\n\n\nEin Fahrzeug kann dem Quartier nur dann als Lade- oder Speicheroption dienen, wenn es vor Ort verfügbar ist.\n\n\n\nAnwesenheit im Wochenverlauf: Wohnen unten in Orange, Arbeit in der Mitte in Blau, Einkauf oben in Violett. Rot: Abfahrt; Grün: Ankunft.\n\n\nAbfahrende Fahrzeuge sind in der aktuellen Stunde noch anwesend. Ankommende Fahrzeuge gelten bis zum Stundenende als außerhalb.\nDie Kurven zeigen erwartete Anteile einer Gruppe – keine individuellen Fahrpläne.\n\n\n\n\n\n\n\n\n\n\nVorgang\nBedeutung\n\n\n\n\nMindestladung\nBis zur angesetzten Schwelle laden, soweit die technischen Grenzen es erlauben.\n\n\nFlexible Zusatzladung\nFreien Batteriespeicher bei passender PV-Verfügbarkeit oder Freigabe nutzen.\n\n\nBidirektionale Entladung\nGespeicherte Energie für Quartiersbedarfe abgeben; die Entladegrenze einhalten.\n\n\n\nDie nutzbare Speicherkapazität hängt von Fahrzeuganwesenheit, Ladezustand und Mindestladeständen ab. Ladeleistung und verfügbare Zeitfenster begrenzen die übertragbare Energie.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nVor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. In Schema 1.14.1_dev ist bidirektionale Entladung für die Wohngruppe schaltbar; für Arbeit und Handel ist sie deaktiviert. Die zugehörigen Formeln stehen im SIM-Katalog. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.\n\n\n\n\n\n\nLokale und externe Mindestladestände, bidirektionale Nutzung und Gleichzeitigkeit.\n\n\n\nLokale Mindestladung: Für Wohnen sind 60 %, für Arbeit und Einkauf jeweils 50 % eingestellt. Bis zu diesen Schwellen kann bei Bedarf auch Netzstrom zur Ladung eingesetzt werden; technische Grenzen bleiben wirksam.\nExterne Mindestladung: Die 40-%-Schwelle betrifft Fahrzeuge außerhalb des Quartiers. Diese Ladung ist getrennt von der lokalen Strombilanz auszuwerten.\nBidirektionale Nutzung: Der Schalter ist im Screenshot ausgeschaltet. Bei Aktivierung können Wohnfahrzeuge bis zur gezeigten Entladegrenze von 50 % Quartiersbedarfe versorgen. Lade- und Entladegrenze sind unterschiedliche Parameter.\nGleichzeitigkeit: Die Faktoren für Ausbildung, Einkaufen und Arbeit beeinflussen die Zuordnung statistischer Nutzungen zur realen Fahrzeuggruppe. Sie sind nicht mit den stündlichen Anwesenheitsprofilen gleichzusetzen.\n\n\n\n\n\nReferenz speichern: Gebäude, Wetter, PV, Nutzungen und Mobilitätsannahmen dokumentieren.\nEine Einstellung ändern: Zum Beispiel den Mindestladestand für Entladung bei aktivierter bidirektionaler Nutzung.\nBerechnen und speichern: Referenz und Maßnahmenvariante eindeutig benennen.\nDenselben Zeitraum vergleichen: Ladeflüsse, SoC, externe Ladung und Netzbezug gemeinsam lesen.\n\nDie Auswertung umfasst Tagesverläufe, Jahresbilanzen, Verluste und EV-Vollzyklen.\nVarianten speichern · Dashboard bedienen · Projektvarianten exportieren\n\n\n\n\n\n\n\n\n\n\nAuswertungsgrößen\nModellgrenzen\n\n\n\n\nNutzungsmix, Ladeinfrastruktur und Flexibilität\nKeine Optimierung individueller Ladepläne\n\n\nMittlere Ladezustände und stündliche Energieflüsse\nKeine fahrzeugindividuelle Prüfung des erforderlichen Ladezustands\n\n\nJahresbezug und stündlicher Netzaustausch\nKeine Auflösung von Viertelstunden- oder kürzeren Leistungsspitzen\n\n\nBatteriedurchsatz und Vollzyklen\nKeine Berechnung der Batterielebensdauer\n\n\n\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nWeniger lokale Ladung kann mehr externe Ladung bedeuten. Mehr flexible Ladung garantiert weder weniger Strombedarf noch geringere Emissionen. Immer dieselbe Bilanzgrenze und dieselben Bewertungsfaktoren vergleichen.\n\n\nWinter-/Sommerergebnisse und Forschung · Flexibilität · Kennzahlen",
+    "text": "Im Blatt Mobilität legst du fest, welchen Fahrbedarf PEXL dem Quartier zurechnet und welche Fahrzeuge vor Ort laden können. Prüfe Fahrenergie und Ladestrom in den jeweiligen Bilanzgrenzen.",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2510,8 +2510,8 @@
     "objectID": "mobility.html#ziel-und-bilanzierungsansatz",
     "href": "mobility.html#ziel-und-bilanzierungsansatz",
     "title": "Mobilität modellieren",
-    "section": "",
-    "text": "PEXL übersetzt Standort, Nutzungsmischung und statistisches Mobilitätsverhalten eines Quartiers in einen Energiebedarf. Dem Quartier wird ein Anteil des österreichischen motorisierten Individualverkehrs (MIV) als Zielverkehr zugerechnet.\nEin national einheitlicher Budgetansatz je Nutzung stellt den Bezug zum österreichischen Gesamtsystem her. Aus der Nutzungsmischung ergibt sich der Mobilitäts-Kontextfaktor des Quartiers. Die Zuordnung schafft einen konsistenten Bewertungsrahmen; sie bedeutet keine automatische physische Deckung des Mobilitätsbedarfs.\nDie Stundenprofile zeigen, wann Fahrzeuge anwesend sind und laden können.\nEnglish · Standort · Berechnung · Bilanzgrenzen · Ladeflexibilität\n\nWo im PEXL? Blatt 🚗 Mobilität. Jahresergebnisse im Blatt 📊 Erg, Stundenverläufe im 📈 Dashboard.",
+    "section": "Ziel und Bilanzierungsansatz",
+    "text": "Ziel und Bilanzierungsansatz\n\nWo im PEXL? Erstelle eine Kopie von HW. Aktiviere im Blatt 🚗 Mobilität den MIV. Prüfe Standort, Verfahren, Fahrzeugdichte, EV-Anteil und Ladepunkte, bevor du diese Kopie als Referenz speicherst.\n\nPEXL ordnet dem Quartier einen Anteil des österreichischen motorisierten Individualverkehrs (MIV) als Zielverkehr zu. Aus den österreichweit einheitlichen Budgets je Nutzung und dem Nutzungsmix ergibt sich der Mobilitäts-Kontextfaktor. Die Stundenprofile zeigen, wann die Fahrzeuge tatsächlich vor Ort laden können.",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2521,8 +2521,8 @@
     "objectID": "mobility.html#standort",
     "href": "mobility.html#standort",
     "title": "Mobilität modellieren",
-    "section": "",
-    "text": "Der Standort bestimmt die statistischen Mobilitätsannahmen; das Berechnungsverfahren legt deren Anwendung fest.\n\n\n\nBerechnungsverfahren, Standortauswahl und abgeleitete Mobilitätskennwerte. Blaue Rahmen: Eingabe; grüne Rahmen: Ergebnis.\n\n\n\nMIV und Berechnungsverfahren: Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für das detaillierte Verfahren werden die Mobilitätsmaßnahmen im klimaaktiv Mobilitätstool erfasst. Der dort ermittelte Reduktionsfaktor der jährlichen MIV-Fahrleistung wird in PEXL unter „Skalierung statistischer MIV“ (mob_pkm_factor) übernommen. Leitfaden zum klimaaktiv Plus-Energie-Standard.\nStandortauswahl: Gemeinde und Mobilitätstyp beziehungsweise Vorauswahl prüfen. Der Ausschnitt zeigt Wien-Donaustadt und die verfügbaren Standorttypen.\nAbgeleitete Kennwerte: Mobilitätsregion, jährliche MIV-Fahrleistung und Budget/Kontextfaktor werden aus den zugrunde liegenden Annahmen bestimmt. Sie sind keine gemessenen Verkehrsdaten des Projekts.\n\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nMobilität nach Standort: Wähle den Standorttyp, etwa Urban oder Ländlich mit Pendelverkehr, und gleiche die Annahmen mit dem Quartier ab.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.",
+    "section": "Standort und statistischer Mobilitätsbedarf",
+    "text": "Standort und statistischer Mobilitätsbedarf\nDer Standort bestimmt die statistischen Mobilitätsannahmen; das Berechnungsverfahren legt deren Anwendung fest.\n\n\n\nBerechnungsverfahren, Standortauswahl und abgeleitete Mobilitätskennwerte. Blaue Rahmen: Eingabe; grüne Rahmen: Ergebnis.\n\n\n\nMIV und Berechnungsverfahren: Die Abbildung zeigt aktivierte Mobilität und das Verfahren „Vereinfacht“. Für das detaillierte Verfahren werden die Mobilitätsmaßnahmen im klimaaktiv Mobilitätstool erfasst. Der dort ermittelte Reduktionsfaktor der jährlichen MIV-Fahrleistung wird in PEXL unter „Skalierung statistischer MIV“ (mob_pkm_factor) übernommen. Leitfaden zum klimaaktiv Plus-Energie-Standard.\nStandortauswahl: Gemeinde und Mobilitätstyp beziehungsweise Vorauswahl prüfen. Der Ausschnitt zeigt Wien-Donaustadt und die verfügbaren Standorttypen.\nAbgeleitete Kennwerte: Mobilitätsregion, jährliche MIV-Fahrleistung und Budget/Kontextfaktor werden aus den zugrunde liegenden Annahmen bestimmt. Sie sind keine gemessenen Verkehrsdaten des Projekts.\n\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nMobilität nach Standort: Wähle den Standorttyp, etwa Urban oder Ländlich mit Pendelverkehr, und gleiche die Annahmen mit dem Quartier ab.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2532,8 +2532,8 @@
     "objectID": "mobility.html#rechenweg",
     "href": "mobility.html#rechenweg",
     "title": "Mobilität modellieren",
-    "section": "",
-    "text": "Datengrundlagen und Projekteingaben bestimmen Fahrleistung und Fahrzeugbestand. Die stündliche Simulation verknüpft diese mit dem Energiesystem.\nBerechnung der Mobilitätsenergieflüsse\nSVG in Großansicht. Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.\nVariablennamen, Einheiten und hinterlegte Formeln stehen unter Simulationsvariablen und Parameter – Schema 1.14.1_dev. Die Farben der Grafik kennzeichnen die fachliche Funktion der Größen.\nStatistische Belegung, regionale Fahrleistungen, Zielverkehrsanteile und Ortsprofile bilden die Datengrundlage. Methodische Vertiefung zur stündlichen E-Mobilitätsmodellierung.",
+    "section": "Berechnung des zugerechneten Energiebedarfs",
+    "text": "Berechnung des zugerechneten Energiebedarfs\nDatengrundlagen und Projekteingaben bestimmen Fahrleistung und Fahrzeugbestand. Die stündliche Simulation verknüpft diese mit dem Energiesystem.\nBerechnung der Mobilitätsenergieflüsse\nSVG in Großansicht. Bei Mausfokus oder Auswahl mit der Tabulatortaste erscheinen Bedeutung und zugehörige IN-, SIM- oder OUT-Kennungen unter der Grafik.\nVariablennamen, Einheiten und hinterlegte Formeln stehen unter Simulationsvariablen und Parameter – Schema 1.14.2. Die Farben der Grafik kennzeichnen die fachliche Funktion der Größen.\nStatistische Belegung, regionale Fahrleistungen, Zielverkehrsanteile und Ortsprofile bilden die Datengrundlage. Methodische Vertiefung zur stündlichen E-Mobilitätsmodellierung.",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2543,8 +2543,8 @@
     "objectID": "mobility.html#bilanzgrenzen",
     "href": "mobility.html#bilanzgrenzen",
     "title": "Mobilität modellieren",
-    "section": "",
-    "text": "Die physische Bilanz beschreibt Energieflüsse. Die Bewertungsbilanz ordnet Mobilitätsbedarf und Budgetbezug dem Quartier zu.\nErgänzende Bilanzgrafik öffnen.\nExterne Ladung ist keine lokale Stromdeckung. Der Mobilitäts-Kontextfaktor ist ein Bewertungsbeitrag und keine Energiequelle.",
+    "section": "Physische Bilanz und verursacherbezogene Bewertung",
+    "text": "Physische Bilanz und verursacherbezogene Bewertung\nDie physische Bilanz beschreibt Energieflüsse. Die Bewertungsbilanz ordnet Mobilitätsbedarf und Budgetbezug dem Quartier zu.\nErgänzende Bilanzgrafik öffnen.\nExterne Ladung ist keine lokale Stromdeckung. Der Mobilitäts-Kontextfaktor ist ein Bewertungsbeitrag und keine Energiequelle.",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2554,8 +2554,8 @@
     "objectID": "mobility.html#fahrzeugbestand-und-ladeinfrastruktur",
     "href": "mobility.html#fahrzeugbestand-und-ladeinfrastruktur",
     "title": "Mobilität modellieren",
-    "section": "",
-    "text": "Fahrleistung und Fahrzeugzahl werden getrennt bestimmt. Mobilitätsmaßnahmen verändern den Fahrbedarf; Fahrzeugdichte und EV-Anteil bestimmen den elektrischen Fahrzeugbestand mit.\n\n\n\nMobilitätsmaßnahmen, Fahrzeugdichten, EV-Anteil und berechnete Fahrzeuggruppen.\n\n\n\nMIV-Skalierung: 100 % entspricht dem unverminderten statistischen Fahrbedarf. Ein nachgewiesener Maßnahmenfaktor wird hier übernommen.\nFahrzeugdichte: Autos je 100 m² Nutzung beeinflussen den Fahrzeugbestand und damit das Speicherangebot; sie sind keine Fahrleistungsangabe.\nEV-Anteil: Der gezeigte Wert beträgt 70 %. Er beeinflusst den elektrischen Anteil der Mobilität und die EV-Gruppen.\nFahrzeuggruppen: Durchschnittlich gleichzeitig anwesende Fahrzeuge und insgesamt unterschiedliche Fahrzeuge sind getrennte Größen. Die Anwesenheit verändert sich stündlich.\n\n\nDeklaration: Für die dargestellte Methodik wird im Betrachtungszeitraum ein durchschnittlicher E-Car-Anteil von 70 % angesetzt. Ein Überschreiten erfordert zusätzliche projektspezifische Nachweise. Mobilitätsmaßnahmen sind über das klimaaktiv Mobilitätstool nachzuweisen; maßgeblich bleiben die Vorgaben des verwendeten Methodenstands.\n\n\n\n\nLadeinfrastruktur und technische Parameter der Fahrzeugbatterien.\n\n\n\nLadepunktdichte und Anzahl: Die Dichte ist eine Eingabe; die Stationsanzahl wird berechnet und gerundet. Im Beispiel stehen 20 Ladepunkte je 100 gleichzeitig anwesende E-Cars und eine berechnete Station.\nStationsleistung: Die Abbildung enthält 0 kW je Station. Lokale Ladung setzt eine positive Stationsleistung voraus.\nBatterieparameter: 41 kWh je Fahrzeug, 2 % Selbstentladung je Woche, 90 % Ladeeffizienz, maximal 50 % der Batteriekapazität je Stunde und 0,17 kWh/km sind die gezeigten Annahmen. Die relative Ladegrenze entspricht bei 41 kWh rechnerisch 20,5 kW je Fahrzeug; weitere Grenzen können die tatsächlich übertragene Leistung reduzieren.",
+    "section": "Fahrzeugbestand und Ladeinfrastruktur",
+    "text": "Fahrzeugbestand und Ladeinfrastruktur\nFahrleistung und Fahrzeugzahl werden getrennt bestimmt. Mobilitätsmaßnahmen verändern den Fahrbedarf; Fahrzeugdichte und EV-Anteil bestimmen den elektrischen Fahrzeugbestand mit.\n\n\n\nMobilitätsmaßnahmen, Fahrzeugdichten, EV-Anteil und berechnete Fahrzeuggruppen.\n\n\n\nMIV-Skalierung: 100 % entspricht dem unverminderten statistischen Fahrbedarf. Ein nachgewiesener Maßnahmenfaktor wird hier übernommen.\nFahrzeugdichte: Autos je 100 m² Nutzung beeinflussen den Fahrzeugbestand und damit das Speicherangebot; sie sind keine Fahrleistungsangabe.\nEV-Anteil: Der gezeigte Wert beträgt 70 %. Er beeinflusst den elektrischen Anteil der Mobilität und die EV-Gruppen.\nFahrzeuggruppen: Durchschnittlich gleichzeitig anwesende Fahrzeuge und insgesamt unterschiedliche Fahrzeuge sind getrennte Größen. Die Anwesenheit verändert sich stündlich.\n\n\nDeklaration: Für die dargestellte Methodik wird im Betrachtungszeitraum ein durchschnittlicher E-Car-Anteil von 70 % angesetzt. Ein Überschreiten erfordert zusätzliche projektspezifische Nachweise. Mobilitätsmaßnahmen sind über das klimaaktiv Mobilitätstool nachzuweisen; maßgeblich bleiben die Vorgaben des verwendeten Methodenstands.\n\n\n\n\nLadeinfrastruktur und technische Parameter der Fahrzeugbatterien.\n\n\n\nLadepunktdichte und Anzahl: Die Dichte ist eine Eingabe; die Stationsanzahl wird berechnet und gerundet. Im Beispiel stehen 20 Ladepunkte je 100 gleichzeitig anwesende E-Cars und eine berechnete Station.\nStationsleistung: Die Abbildung enthält 0 kW je Station. Lokale Ladung setzt eine positive Stationsleistung voraus.\nBatterieparameter: 41 kWh je Fahrzeug, 2 % Selbstentladung je Woche, 90 % Ladeeffizienz, maximal 50 % der Batteriekapazität je Stunde und 0,17 kWh/km sind die gezeigten Annahmen. Die relative Ladegrenze entspricht bei 41 kWh rechnerisch 20,5 kW je Fahrzeug; weitere Grenzen können die tatsächlich übertragene Leistung reduzieren.",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2565,8 +2565,8 @@
     "objectID": "mobility.html#anwesenheit",
     "href": "mobility.html#anwesenheit",
     "title": "Mobilität modellieren",
-    "section": "",
-    "text": "Ein Fahrzeug kann dem Quartier nur dann als Lade- oder Speicheroption dienen, wenn es vor Ort verfügbar ist.\n\n\n\nAnwesenheit im Wochenverlauf: Wohnen unten in Orange, Arbeit in der Mitte in Blau, Einkauf oben in Violett. Rot: Abfahrt; Grün: Ankunft.\n\n\nAbfahrende Fahrzeuge sind in der aktuellen Stunde noch anwesend. Ankommende Fahrzeuge gelten bis zum Stundenende als außerhalb.\nDie Kurven zeigen erwartete Anteile einer Gruppe – keine individuellen Fahrpläne.",
+    "section": "Stündliche Fahrzeugverfügbarkeit und Ladezustände",
+    "text": "Stündliche Fahrzeugverfügbarkeit und Ladezustände\nEin Fahrzeug kann dem Quartier nur dann als Lade- oder Speicheroption dienen, wenn es vor Ort verfügbar ist.\n\n\n\nAnwesenheit im Wochenverlauf: Wohnen unten in Orange, Arbeit in der Mitte in Blau, Einkauf oben in Violett. Rot: Abfahrt; Grün: Ankunft.\n\n\nAbfahrende Fahrzeuge sind in der aktuellen Stunde noch anwesend. Ankommende Fahrzeuge gelten bis zum Stundenende als außerhalb.\nDie Kurven zeigen erwartete Anteile einer Gruppe – keine individuellen Fahrpläne.",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2576,8 +2576,8 @@
     "objectID": "mobility.html#verschiebepotenzial",
     "href": "mobility.html#verschiebepotenzial",
     "title": "Mobilität modellieren",
-    "section": "",
-    "text": "Vorgang\nBedeutung\n\n\n\n\nMindestladung\nBis zur angesetzten Schwelle laden, soweit die technischen Grenzen es erlauben.\n\n\nFlexible Zusatzladung\nFreien Batteriespeicher bei passender PV-Verfügbarkeit oder Freigabe nutzen.\n\n\nBidirektionale Entladung\nGespeicherte Energie für Quartiersbedarfe abgeben; die Entladegrenze einhalten.\n\n\n\nDie nutzbare Speicherkapazität hängt von Fahrzeuganwesenheit, Ladezustand und Mindestladeständen ab. Ladeleistung und verfügbare Zeitfenster begrenzen die übertragbare Energie.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nVor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. In Schema 1.14.1_dev ist bidirektionale Entladung für die Wohngruppe schaltbar; für Arbeit und Handel ist sie deaktiviert. Die zugehörigen Formeln stehen im SIM-Katalog. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.\n\n\n\n\n\n\nLokale und externe Mindestladestände, bidirektionale Nutzung und Gleichzeitigkeit.\n\n\n\nLokale Mindestladung: Für Wohnen sind 60 %, für Arbeit und Einkauf jeweils 50 % eingestellt. Bis zu diesen Schwellen kann bei Bedarf auch Netzstrom zur Ladung eingesetzt werden; technische Grenzen bleiben wirksam.\nExterne Mindestladung: Die 40-%-Schwelle betrifft Fahrzeuge außerhalb des Quartiers. Diese Ladung ist getrennt von der lokalen Strombilanz auszuwerten.\nBidirektionale Nutzung: Der Schalter ist im Screenshot ausgeschaltet. Bei Aktivierung können Wohnfahrzeuge bis zur gezeigten Entladegrenze von 50 % Quartiersbedarfe versorgen. Lade- und Entladegrenze sind unterschiedliche Parameter.\nGleichzeitigkeit: Die Faktoren für Ausbildung, Einkaufen und Arbeit beeinflussen die Zuordnung statistischer Nutzungen zur realen Fahrzeuggruppe. Sie sind nicht mit den stündlichen Anwesenheitsprofilen gleichzusetzen.",
+    "section": "Ladeflexibilität und bidirektionale Nutzung",
+    "text": "Ladeflexibilität und bidirektionale Nutzung\n\n\n\n\n\n\n\nVorgang\nBedeutung\n\n\n\n\nMindestladung\nBis zur angesetzten Schwelle laden, soweit die technischen Grenzen es erlauben.\n\n\nFlexible Zusatzladung\nFreien Batteriespeicher bei passender PV-Verfügbarkeit oder Freigabe nutzen.\n\n\nBidirektionale Entladung\nGespeicherte Energie für Quartiersbedarfe abgeben; die Entladegrenze einhalten.\n\n\n\nDie nutzbare Speicherkapazität hängt von Fahrzeuganwesenheit, Ladezustand und Mindestladeständen ab. Ladeleistung und verfügbare Zeitfenster begrenzen die übertragbare Energie.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nVor-Ort-Ladung, externe Ladung und Entladung besitzen unterschiedliche Mindestladestände. In Schema 1.14.2 ist bidirektionale Entladung für die Wohngruppe schaltbar; für Arbeit und Handel ist sie deaktiviert. Die zugehörigen Formeln stehen im SIM-Katalog. Momentanes Potenzial, tatsächlich genutzte Flexibilität und Wirkung gegenüber einer Referenz sind unterschiedliche Größen; stündliche Speicherpotenziale nicht zu einer Jahresverschiebemenge addieren.\n\n\n\n\n\n\nLokale und externe Mindestladestände, bidirektionale Nutzung und Gleichzeitigkeit.\n\n\n\nLokale Mindestladung: Für Wohnen sind 60 %, für Arbeit und Einkauf jeweils 50 % eingestellt. Bis zu diesen Schwellen kann bei Bedarf auch Netzstrom zur Ladung eingesetzt werden; technische Grenzen bleiben wirksam.\nExterne Mindestladung: Die 40-%-Schwelle betrifft Fahrzeuge außerhalb des Quartiers. Diese Ladung ist getrennt von der lokalen Strombilanz auszuwerten.\nBidirektionale Nutzung: Der Schalter ist im Screenshot ausgeschaltet. Bei Aktivierung können Wohnfahrzeuge bis zur gezeigten Entladegrenze von 50 % Quartiersbedarfe versorgen. Lade- und Entladegrenze sind unterschiedliche Parameter.\nGleichzeitigkeit: Die Faktoren für Ausbildung, Einkaufen und Arbeit beeinflussen die Zuordnung statistischer Nutzungen zur realen Fahrzeuggruppe. Sie sind nicht mit den stündlichen Anwesenheitsprofilen gleichzusetzen.",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2587,8 +2587,8 @@
     "objectID": "mobility.html#excel-mobilitaet",
     "href": "mobility.html#excel-mobilitaet",
     "title": "Mobilität modellieren",
-    "section": "",
-    "text": "Referenz speichern: Gebäude, Wetter, PV, Nutzungen und Mobilitätsannahmen dokumentieren.\nEine Einstellung ändern: Zum Beispiel den Mindestladestand für Entladung bei aktivierter bidirektionaler Nutzung.\nBerechnen und speichern: Referenz und Maßnahmenvariante eindeutig benennen.\nDenselben Zeitraum vergleichen: Ladeflüsse, SoC, externe Ladung und Netzbezug gemeinsam lesen.\n\nDie Auswertung umfasst Tagesverläufe, Jahresbilanzen, Verluste und EV-Vollzyklen.\nVarianten speichern · Dashboard bedienen · Projektvarianten exportieren",
+    "section": "Durchführung eines Variantenvergleichs",
+    "text": "Durchführung eines Variantenvergleichs\n\nReferenz speichern: Gebäude, Wetter, PV, Nutzungen und Mobilitätsannahmen dokumentieren.\nEine Einstellung ändern: Zum Beispiel den Mindestladestand für Entladung bei aktivierter bidirektionaler Nutzung.\nBerechnen und speichern: Referenz und Maßnahmenvariante eindeutig benennen.\nDenselben Zeitraum vergleichen: Ladeflüsse, SoC, externe Ladung und Netzbezug gemeinsam lesen.\n\nDie Auswertung umfasst Tagesverläufe, Jahresbilanzen, Verluste und EV-Vollzyklen.\nVarianten speichern · Dashboard bedienen · Projektvarianten exportieren",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2598,8 +2598,8 @@
     "objectID": "mobility.html#ergebnisinterpretation-und-modellgrenzen",
     "href": "mobility.html#ergebnisinterpretation-und-modellgrenzen",
     "title": "Mobilität modellieren",
-    "section": "",
-    "text": "Auswertungsgrößen\nModellgrenzen\n\n\n\n\nNutzungsmix, Ladeinfrastruktur und Flexibilität\nKeine Optimierung individueller Ladepläne\n\n\nMittlere Ladezustände und stündliche Energieflüsse\nKeine fahrzeugindividuelle Prüfung des erforderlichen Ladezustands\n\n\nJahresbezug und stündlicher Netzaustausch\nKeine Auflösung von Viertelstunden- oder kürzeren Leistungsspitzen\n\n\nBatteriedurchsatz und Vollzyklen\nKeine Berechnung der Batterielebensdauer\n\n\n\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nWeniger lokale Ladung kann mehr externe Ladung bedeuten. Mehr flexible Ladung garantiert weder weniger Strombedarf noch geringere Emissionen. Immer dieselbe Bilanzgrenze und dieselben Bewertungsfaktoren vergleichen.\n\n\nWinter-/Sommerergebnisse und Forschung · Flexibilität · Kennzahlen",
+    "section": "Ergebnisinterpretation und Modellgrenzen",
+    "text": "Ergebnisinterpretation und Modellgrenzen\n\n\n\n\n\n\n\nAuswertungsgrößen\nModellgrenzen\n\n\n\n\nNutzungsmix, Ladeinfrastruktur und Flexibilität\nKeine Optimierung individueller Ladepläne\n\n\nMittlere Ladezustände und stündliche Energieflüsse\nKeine fahrzeugindividuelle Prüfung des erforderlichen Ladezustands\n\n\nJahresbezug und stündlicher Netzaustausch\nKeine Auflösung von Viertelstunden- oder kürzeren Leistungsspitzen\n\n\nBatteriedurchsatz und Vollzyklen\nKeine Berechnung der Batterielebensdauer\n\n\n\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nWeniger lokale Ladung kann mehr externe Ladung bedeuten. Mehr flexible Ladung garantiert weder weniger Strombedarf noch geringere Emissionen. Immer dieselbe Bilanzgrenze und dieselben Bewertungsfaktoren vergleichen.\n\n\nWinter-/Sommerergebnisse und Forschung · Flexibilität · Kennzahlen",
     "crumbs": [
       "Modellieren",
       "Mobilität"
@@ -2663,9 +2663,9 @@
   {
     "objectID": "presets.html",
     "href": "presets.html",
-    "title": "Schnellauswahl mit Presets",
+    "title": "Presets",
     "section": "",
-    "text": "Preset-Katalog: Standardfälle und konkrete Werte nachschlagen\nPresets erleichtern die Eingabe typischer Gebäudekonfigurationen und technischer Systeme. Statt zahlreiche Parameter einzeln festzulegen, wird mit einer Auswahl ein zusammengehöriges Parameterpaket übernommen.\nDas ermöglicht einen schnellen Modellaufbau und vereinfacht die Untersuchung unterschiedlicher Planungsvarianten. Die übernommenen Werte können anschließend projektspezifisch angepasst werden.",
+    "text": "Ein Preset ändert mehrere Eingaben gemeinsam. Prüfe im Katalog, welche Felder es belegt und welche Werte aus deiner Ausgangsvariante erhalten bleiben.",
     "crumbs": [
       "Modellieren",
       "Presets"
@@ -2674,9 +2674,9 @@
   {
     "objectID": "presets.html#preset-anwenden",
     "href": "presets.html#preset-anwenden",
-    "title": "Schnellauswahl mit Presets",
+    "title": "Presets",
     "section": "Preset anwenden",
-    "text": "Preset anwenden\nPreset auswählen, übernommene Werte im Fachblatt prüfen und neu berechnen. Für einen Vergleich dem Variantenablauf folgen.\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nPresets können aktuelle Eingaben überschreiben. Sichere die Ausgangsvariante vor der Auswahl. Prüfe Leistungen, Anteile und Aktivierungsschalter für dein Projekt.",
+    "text": "Preset anwenden\n\nWo im PEXL? Öffne ▶ Quick Start → Schnellauswahl oder wähle das Preset direkt im Fachblatt. Im Preset-Katalog findest du die Belegung für deine Version.\n\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nSpeichere die Ausgangsvariante vor der Auswahl. Beim erneuten Anwenden des Presets überschreibt PEXL auch manuell angepasste Werte in den belegten Feldern.",
     "crumbs": [
       "Modellieren",
       "Presets"
@@ -2685,9 +2685,9 @@
   {
     "objectID": "presets.html#beispiel-heizsystem-ändern",
     "href": "presets.html#beispiel-heizsystem-ändern",
-    "title": "Schnellauswahl mit Presets",
+    "title": "Presets",
     "section": "Beispiel: Heizsystem ändern",
-    "text": "Beispiel: Heizsystem ändern\nIm folgenden Beispiel wird eine Variante mit einer anderen Wärmeversorgung untersucht.\n\nMenüband: klimaaktiv PEQ → Heizung → Auswahl Heizsystem\n\n\nDas Preset „Fernwärme Wien“ auswählen.\nIm Blatt 🔥H (“Heizung”) die übernommenen Parameter kontrollieren, insbesondere den Energieträger, die Maximale Heizleistung und die Erzeugungseffizienz.\nNeu berechnen.\nIm Ergebnisblatt die Verteilung der Endenergieträger und die Primärenergiebilanz prüfen.\nDas Ergebnis als eigene Variante sichern.\n\nDer Vergleich zeigt die Auswirkungen unterschiedlicher Wärmeversorgungskonzepte innerhalb der Modellannahmen.\n\n\n\n\n\n\nWichtigAchtung\n\n\n\nEin Preset ersetzt keine projektspezifische Anlagendimensionierung.",
+    "text": "Beispiel: Heizsystem ändern\n\nLade H und wähle im Menüband klimaaktiv PEQ → Heizung → Auswahl Heizsystem → Wärmepumpe (Luft-Wasser).\nPrüfe in Heizung die Werte für System 1. Die maximale Heizleistung beträgt 150 W/m², der Wirkungsgrad der Erzeugung 300 % (JAZ 3,0). Kontrolliere auch die Leistungsgrenze von System 2.\nPasse die Leistung an die Projektdaten an und speichere eine eigene Variante. Berechne sie neu und prüfe die wirksamen Eingaben nach dem Laden.\nFür einen Vergleich mit Fernwärme Wien gehst du erneut von H aus. Vergleiche die Energieträger in der Endenergiebilanz.\n\n\n\n\nExcel-Bedienung: Preset-Auswahl und Zuordnung zu Eingabevariablen. Die Presets_xx-Tabellen enthalten spaltenweise Presets und zeilenweise die angesteuerten Inputvariablen. Schulungsfolie 34.\n\n\n\nWarmwasser und OIB-Auswahl\nIn 1.14.2 tragen die beiden Optionen OIB RL6 v2023 und OIB RL6 v2025 noch den Zusatz „noch nicht hinterlegt“. Die Tabelle für den Warmwasserbedarf enthält für beide bereits Zahlen. Für Wohnen sind es gerundet 12,775 bzw. 12,750 kWh/(m² NGF a). Prüfe den übernommenen Wert im Blatt WW und belege den verwendeten Richtlinienstand für dein Projekt separat.",
     "crumbs": [
       "Modellieren",
       "Presets"
@@ -2696,7 +2696,7 @@
   {
     "objectID": "presets.html#verfügbare-eingabegruppen",
     "href": "presets.html#verfügbare-eingabegruppen",
-    "title": "Schnellauswahl mit Presets",
+    "title": "Presets",
     "section": "Verfügbare Eingabegruppen",
     "text": "Verfügbare Eingabegruppen\nDie Presets decken unterschiedliche Teile des Quartiersmodells ab.\n\n\n\nEingabegruppe\nWeiterführende Informationen\n\n\n\n\nGeometrie, Neubau und Sanierung\nQuartier und Projektparameter\n\n\nHüllqualität, Luftdichtheit, Verschattung und Bauweise\nBauphysik\n\n\nHeizung, Wärmeabgabe, Kühlung, Warmwasser und Lüftung\nHKLS\n\n\nPhotovoltaik\nPV-Flächen und Erzeugungsprofile\n\n\nFlexibilität und Speicher\nSpeicher und Regelung\n\n\nMobilität\nStandort, MIV und Elektrofahrzeuge\n\n\nÖkobilanz\nBauliche Maßnahmen und TGA",
     "crumbs": [
@@ -2707,7 +2707,7 @@
   {
     "objectID": "presets.html#custom-envelope",
     "href": "presets.html#custom-envelope",
-    "title": "Schnellauswahl mit Presets",
+    "title": "Presets",
     "section": "Eigenes Hüllpaket anlegen",
     "text": "Eigenes Hüllpaket anlegen\nWenn mehrere Gebäude dieselbe Sanierungsqualität erhalten, kannst du die gemeinsamen Kennwerte als Preset hinterlegen. Die Bauteilflächen bleiben gebäudespezifisch.\n\nWo im PEXL? Sichere die Ausgangsvariante. Öffne im Blatt Gebäudehülle und Bauphysik die Preset-Tabelle unterhalb der Eingaben. Die Abbildungen zeigen den Entwicklungsstand 1.14.4_dev.\n\n① Spalte ergänzen. Füge am rechten Tabellenrand eine Spalte mit eindeutiger Kennung und Anzeigenamen ein. Trage U-Werte, g-Werte und Wärmebrückenzuschlag gemäß den Zeilenbezeichnungen ein. Die Zahlen im Bild sind Demonstrationswerte.\n\n\n\n① Die neue Spalte „Eigene“ enthält das Paket „Beispielhülle“.\n\n\n② Paket anwenden. Berechne die Arbeitsmappe neu. Wähle „Beispielhülle“ in der Schnellauswahl und kontrolliere die übernommenen Werte. Speichere das Ergebnis als eigene Variante.\n\n\n\n② Die Schnellauswahl zeigt das Paket. Darunter lässt sich der U-Wert der Außenwand prüfen.\n\n\nPrüfe für die Ökobilanz zusätzlich die tatsächlich ausgeführten Maßnahmen und Mengen.",
     "crumbs": [
@@ -2718,7 +2718,7 @@
   {
     "objectID": "presets.html#presets-und-projektspezifische-eingaben",
     "href": "presets.html#presets-und-projektspezifische-eingaben",
-    "title": "Schnellauswahl mit Presets",
+    "title": "Presets",
     "section": "Presets und projektspezifische Eingaben",
     "text": "Presets und projektspezifische Eingaben\nInsbesondere technische Leistungen, Systemanteile, Sollwerte, Verluste und Aktivierungsschalter sind auf Plausibilität und Übereinstimmung mit dem untersuchten Projekt zu prüfen.\n\nFür die Deklaration: Beispielwerte und Schätzungen sind durch geeignete Projektangaben zu ersetzen. Als Deklarationswerte gekennzeichnete Parameter sind für die Nachweisführung verbindlich, können jedoch in freien Modellvarianten abweichend eingestellt werden.\n\nQuelle: PEXL-Schulung, Folien 8, 29 und 34.",
     "crumbs": [
@@ -2859,7 +2859,7 @@
     "href": "usage.html",
     "title": "Nutzungsparameter",
     "section": "",
-    "text": "Excel-Ort: Blatt 👤 (“Nutzungsparameter”).\nLege je Nutzung fest, wie viel Strom Geräte und Beleuchtung verbrauchen und welche Wärmegewinne daraus entstehen.\n\nIm Excel-Tool\n\n\n\n\n\n\n\nEingabebereich\nBearbeitung und Kontrolle\n\n\n\n\nNutzerstrom\nJahresverbrauch beziehungsweise Skalierung je Nutzung prüfen; zeitliches Profil und Jahresmenge unterscheiden\n\n\nInterne Lasten und innere Wärmen\nAnnahmen für Heiz- und Kühlfall prüfen; Wirkung auf Heizwärme- und Kühlbedarf kontrollieren\n\n\nAllgemeinstrom\nAnsatz für gemeinschaftliche Verbraucher prüfen\n\n\nBeleuchtung und Tageslichtsteuerung\nNutzung, Skalierung und Regelungsannahmen prüfen; Doppelzählung mit Nutzerstrom vermeiden\n\n\n\nNeu berechnen und Nutzerstrom sowie interne Gewinne im Ergebnisblatt vergleichen. Die zugrunde liegenden Flächen werden im Blatt 🏙 (“Quartier”) eingestellt.\n\n\nFür die Deklaration: Nutzerstrom und interne Wärmegewinne dürfen für Modellstudien verändert werden. Für die Nachweisführung gelten die ausgewiesenen Deklarationswerte. AUDIT unterstützt das Erkennen von Abweichungen.\n\nFachlicher Zusammenhang: Schulung, Folien 11, 30 und 35. Feldreferenz: Handbuch S. 72–73.\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nWarmwasserbedarf: Für den Deklarationsfall gibt es klimaaktiv Deklaration. Die OIB-Auswahlen sind im Export ausdrücklich als noch nicht hinterlegt bezeichnet.\nNutzerstrom: Für die Deklaration verwende Deklaration. Kein Nutzerstrom ist für Studienzwecke bezeichnet; SIA2024 trägt den Auswahltext Veraltet.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.",
+    "text": "Im Blatt Nutzungsparameter legst du den Jahresstrombedarf und die Gleichzeitigkeit der inneren Wärmen je Nutzung fest. PEXL übernimmt die zugehörigen Flächen aus Quartier.",
     "crumbs": [
       "Modellieren",
       "Nutzungsparameter"
@@ -3469,7 +3469,7 @@
     "href": "index.html",
     "title": "Wie wird ein Quartier klimaneutral?",
     "section": "",
-    "text": "Klimaneutralität 2040 · FH Technikum Wien\n\n\nPEXL simuliert den Energiebedarf und die lokale Erzeugung für jede Stunde des Jahres. So lassen sich flexibler Betrieb, graue Energie und Mobilität in einer gemeinsamen Energie- und Treibhausgasbilanz bewerten.\n\nMein Gebäude untersuchen →\n\nIm Typologien-Explorer ein ähnliches Gebäude auswählen und vorberechnete Varianten vergleichen."
+    "text": "Klimaneutralität 2040 · FH Technikum Wien\n\n\nPEXL simuliert den Energiebedarf und die lokale Erzeugung für jede Stunde des Jahres. So lassen sich flexibler Betrieb, graue Energie und Mobilität in einer gemeinsamen Energie- und Treibhausgasbilanz bewerten.\n\nMein Gebäude untersuchen →\n\nHeizsystem, Gebäudehülle und Photovoltaik vergleichen. 43.200 vorberechnete Varianten für Wien und Innsbruck."
   },
   {
     "objectID": "wissen.html#wie-verändert-die-sanierung-den-netzbezug",
@@ -3542,6 +3542,137 @@
     "crumbs": [
       "Analysieren",
       "Flexibilität"
+    ]
+  },
+  {
+    "objectID": "model.html#bezugsflaechen",
+    "href": "model.html#bezugsflaechen",
+    "title": "Quartier und Modell",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nAuf welche Fläche bezieht PEXL den Heizwärmebedarf?\nDas Wohnhaus hat 3.099,375 m² Bruttogrundfläche (BGF). Mit 80 % NGF/BGF rechnet PEXL für Wohnen mit 2.479,5 m² Nettogrundfläche (NGF).\nIn Variante HW weist die Wärmebilanz 39,39 kWh/(m² NGF a) aus. Multipliziert mit der NGF ergibt das 97,67 MWh/a für das Haus. Mit der BGF läge das Ergebnis um 25 % zu hoch.\n\nPEXL 1.14.2 · Varianten laden · NGF im Katalog",
+    "crumbs": [
+      "Modellieren",
+      "Quartier und Modell"
+    ]
+  },
+  {
+    "objectID": "interfaces.html#wetter-pv",
+    "href": "interfaces.html#wetter-pv",
+    "title": "Daten und Wetter",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nPassen die Stundenwerte von PV-Erzeugung und Verbrauch zusammen?\nAm 22. März vergleichen HW und S zwei Belegungen desselben Dachs. Beide rechnen mit Wien 2020. Von 11 bis 12 Uhr liefert Ost-West 35,8 kWh. Prüfe nach dem Profilimport im Dashboard, ob Erzeugung und Gebäudelast demselben Zeitintervall zugeordnet sind.\nDer Export umfasst 8.760 Stunden. Der Name Wien 2020 allein belegt weder ein Messjahr noch die Behandlung des 29. Februar. Eine Zuordnung zu Messdaten erfordert die Zeitdefinition der Quelldatei.\n\nPEXL 1.14.2 · Varianten laden · Stromdeckung im Dashboard",
+    "crumbs": [
+      "Modellieren",
+      "Daten und Wetter"
+    ]
+  },
+  {
+    "objectID": "usage.html#nutzerstrom",
+    "href": "usage.html#nutzerstrom",
+    "title": "Nutzungsparameter",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nWoher kommen die 50,90 MWh Nutzerstrom pro Jahr?\nFür Wohnen sind in HW 20,529 kWh/(m² NGF a) hinterlegt. Bei 2.479,5 m² NGF ergibt das rund 50,90 MWh/a. Der Allgemeinstrom für gemeinschaftliche Verbraucher kommt mit 1,752 kWh/(m² NGF a) bzw. 4,34 MWh/a hinzu.\nPEXL skaliert das hinterlegte Stundenprofil auf den Jahreswert. Willst du bei gleichem Verbrauch die zeitliche Überlagerung mit der PV-Erzeugung untersuchen, ändere die Verteilung im Profil und kontrolliere anschließend die Jahressumme.\n\nPEXL 1.14.2 · Varianten laden · Profilskalierung",
+    "crumbs": [
+      "Modellieren",
+      "Nutzungsparameter"
+    ]
+  },
+  {
+    "objectID": "usage.html#im-excel-tool",
+    "href": "usage.html#im-excel-tool",
+    "title": "Nutzungsparameter",
+    "section": "Strombedarf je Nutzung",
+    "text": "Strombedarf je Nutzung\n\nWo im PEXL? Öffne 👤 Nutzungsparameter. Trage in der Zeile Wohnen die Jahreswerte für Nutzerstrom und Allgemeinstrom getrennt ein. Das zeitliche Nutzerstromprofil findest du unter ZR.\n\n\n\n\nHW · Jahreswerte im Blatt Nutzungsparameter, auf zwei Dezimalstellen gerundet.\n\n\nPrüfe bei gemessenen Verbräuchen, ob der Zähler auch Allgemeinstrom oder Beleuchtung erfasst. Ordne jede Teilmenge nur einmal zu. Vergleiche nach dem Rechnen die Endenergiebilanz und die stündliche Stromdeckung.",
+    "crumbs": [
+      "Modellieren",
+      "Nutzungsparameter"
+    ]
+  },
+  {
+    "objectID": "usage.html#innere-wärmen-und-sonnenschutz",
+    "href": "usage.html#innere-wärmen-und-sonnenschutz",
+    "title": "Nutzungsparameter",
+    "section": "Innere Wärmen und Sonnenschutz",
+    "text": "Innere Wärmen und Sonnenschutz\nUnter Interne Lasten und Innere Wärmen stellst du die Gleichzeitigkeit für Winter und Sommer getrennt ein. In HW stehen beide Werte für Wohnen auf 100 %. Kontrolliere nach einer Änderung die internen Gewinne und den Heiz- und Kühlbedarf in der Wärmebilanz.\n\n\n\nHW · Gleichzeitigkeit und berechnete innere Wärmen nach Jahreszeit.\n\n\nDie 300 lx für Wohnen findest du in Bauphysik → Mobiler Sonnenschutz unter Maximale Beleuchtungsstärke für mobilen Sonnenschutz. Den Warmwasser-Wärmebedarf gibst du im Blatt WW ein.\n\n\n\nHW · Beleuchtungsstärke und Strahlungsdurchlass für den mobilen Sonnenschutz.\n\n\n\nDeklaration\nDie Werte stammen aus dem Beispielprojekt. Gleiche die Eingaben mit den Deklarationswerten deiner Version ab und prüfe Abweichungen in AUDIT.\n\nSchulung, Folien 11, 30 und 35 · Handbuch, S. 72–73\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\n\nWarmwasserbedarf: Für den Deklarationsfall gibt es klimaaktiv Deklaration. Die OIB-Auswahlen sind im Export ausdrücklich als noch nicht hinterlegt bezeichnet.\nNutzerstrom: Für die Deklaration verwende Deklaration. Kein Nutzerstrom ist für Studienzwecke bezeichnet; SIA2024 trägt den Auswahltext Veraltet.\n\nPrüfe die übernommenen Werte für dein Projekt. So wendest du Presets an.",
+    "crumbs": [
+      "Modellieren",
+      "Nutzungsparameter"
+    ]
+  },
+  {
+    "objectID": "envelope.html#wandflaeche",
+    "href": "envelope.html#wandflaeche",
+    "title": "Thermische Hülle",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nWelche Fläche gehört in „Außenwände (exkl. Fenster)“?\nIm Wiener Wohnhaus sind 1.477,85 m² opake Außenwand erfasst. Die 260,80 m² Fenster samt Rahmen sind bereits abgezogen. Excel zeigt die Wandfläche gerundet mit 1.478 m² an.\nB und H haben dieselbe Geometrie und dieselbe Gasheizung. Mit dem gesamten Hüllpaket sinkt der Heizwärmebedarf von 164,45 auf 39,39 kWh/(m² NGF a). Neben den U-Werten ändern sich die g-Werte und die Luftdichtheit.\n\nPEXL 1.14.2 · Varianten laden · Heizwärmebedarf im Katalog",
+    "crumbs": [
+      "Modellieren",
+      "Thermische Hülle"
+    ]
+  },
+  {
+    "objectID": "hvac.html#heizungswechsel",
+    "href": "hvac.html#heizungswechsel",
+    "title": "Haustechnik",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nWarum braucht das Haus mit Wärmepumpe noch Erdgas?\nVon B (Erdgas) zu W (Wärmepumpe) wechselt nur der Erzeuger für die Raumheizung. Der Heizwärmebedarf bleibt bei 407,75 MWh/a. Der Gasbezug sinkt von 515,49 auf 39,78 MWh/a. Dieser Rest entfällt auf die Warmwasserbereitung.\n\nBestandshülle · B und WSanierte Hülle · H und HW\n\n\nIm Bestand steigt der jährliche Netzbezug mit der Wärmepumpe um 135,85 MWh. Die PV-Anlage bleibt bei 70 kWp Ost-West.\n37,50 MWh Netz mit Gas 173,34 MWh Netz mit WP\n\n\nMit der verbesserten Hülle benötigt die Wärmepumpe bei gleicher Jahresarbeitszahl weniger Antriebsstrom. Der jährliche Netzbezug steigt gegenüber H um 31,96 MWh.\n31,97 MWh Netz mit Gas 63,93 MWh Netz mit WP\n\n\n\n\nDifferenzen aus ungerundeten Jahreswerten. PEXL 1.14.2 · Varianten laden · Stundenvergleich am 22. März",
+    "crumbs": [
+      "Modellieren",
+      "Haustechnik"
+    ]
+  },
+  {
+    "objectID": "systems.html#vorheizen",
+    "href": "systems.html#vorheizen",
+    "title": "Speicher und Regelung",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nWelcher Schalter macht aus HW die Variante F?\nFür F aktivierst du ausschließlich Lokale PV Überschüsse verwenden. Die Wärmepumpe darf bei PV-Überschuss bis zu 2 K über den Heizsollwert von 21 °C vorheizen. Diese Grenze ist bereits in HW eingetragen.\n\n\n\nEinstellung\nHW\nF\n\n\n\n\nLokale PV Überschüsse verwenden\naus\nein\n\n\nSignal verwenden\naus\naus\n\n\nHeizsystem für flexible Nutzung\nSystem 1\nSystem 1\n\n\nBatterie und flexible Warmwasserbereitung\naus\naus\n\n\n\nAuch wenn Wind AT 2020 ausgewählt ist, bleibt die externe Freigabe in beiden Varianten ausgeschaltet.\n\nPEXL 1.14.2 · Varianten laden · Stromdeckung vergleichen · Jahresbilanz",
+    "crumbs": [
+      "Modellieren",
+      "Speicher und Regelung"
+    ]
+  },
+  {
+    "objectID": "mobility.html#miv-aktiv",
+    "href": "mobility.html#miv-aktiv",
+    "title": "Mobilität modellieren",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nWarum erscheint bei 70 % E-Autos keine Ladeleistung?\nIm Wiener Wohnhaus ist ein EV-Anteil von 70 % gespeichert. In allen sieben Varianten ist MIV simulieren ausgeschaltet. Damit setzt PEXL die Anzahl der elektrischen Fahrzeuge für Wohnen auf null. Die Netzkurven der Varianten HW und F enthalten keine Fahrzeugladung.\nFür einen Ladevergleich brauchst du zwei neue Varianten mit aktivem MIV. Die folgenden Abbildungen zeigen eine eigene Konfiguration mit eingeschalteter Mobilität.\n\nPEXL 1.14.2 · Varianten laden · Eigene Mobilitätsvariante auswerten",
+    "crumbs": [
+      "Modellieren",
+      "Mobilität"
+    ]
+  },
+  {
+    "objectID": "climate.html#sanierungsanteil",
+    "href": "climate.html#sanierungsanteil",
+    "title": "Ökobilanz modellieren",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nIst die verbesserte Hülle schon als Sanierung erfasst?\nIn H und HW sinkt der U-Wert der Außenwand von 1,31 auf 0,134 W/(m² K). Im Blatt Quartier steht der Sanierungsanteil für Wohnen dennoch auf 0 %. Mit diesen Varianten lässt sich der Heizwärmebedarf vergleichen. Für eine Ökobilanz der Sanierung fehlen die projektbezogenen Maßnahmen und Mengen.\n\n\n\nHW · Sanierungsanteil der Wohnfläche im Blatt Quartier.\n\n\n\nQuartier. Lege in einer Kopie unter Sanierung oder Neubau den Sanierungsanteil an der BGF je Nutzung fest.\nBauphysik. Die 1.477,85 m² Außenwand beschreiben die gesamte opake Wand. Ermittle aus dem Plan, wie viele Quadratmeter tatsächlich gedämmt werden.\nTHG. Wähle für diese Fläche einen passenden Konstruktionstyp. Gleiche die enthaltenen Schichten und die funktionale Einheit ab. Prüfe bei HW zusätzlich, welche technischen Anlagen ersetzt werden.\n\nFür die Quartiersbilanz fehlt im Beispiel auch die Mobilität. Ergänze diese Eingaben vor dem Budgetvergleich.\n\nPEXL 1.14.2 · Varianten laden · Bilanzregeln im Hintergrundbericht",
+    "crumbs": [
+      "Modellieren",
+      "Ökobilanz"
+    ]
+  },
+  {
+    "objectID": "presets.html#heizsystem-pruefen",
+    "href": "presets.html#heizsystem-pruefen",
+    "title": "Presets",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nWarum steht nach der Auswahl der Wärmepumpe noch „Erdgas“ im Heizungsblatt?\nDas Preset Wärmepumpe (Luft-Wasser) setzt die Leistung von System 2 auf 0 W/m². Das Feld Energieträger lässt es unverändert. Wenn du von H ausgehst, bleibt dort Erdgas eingetragen. Das gilt auch für die gespeicherte Variante HW.\n\nPEXL 1.14.2 · Varianten laden · Gasbezug nach dem Heizungswechsel",
+    "crumbs": [
+      "Modellieren",
+      "Presets"
+    ]
+  },
+  {
+    "objectID": "assessment-explained.html#mit-dem-eigenen-projekt-weiterarbeiten",
+    "href": "assessment-explained.html#mit-dem-eigenen-projekt-weiterarbeiten",
+    "title": "Gebäudevergleich",
+    "section": "Mit dem eigenen Projekt weiterarbeiten",
+    "text": "Mit dem eigenen Projekt weiterarbeiten\nDer Vergleich verwendet 43.200 vorberechnete Varianten aus dem Gebäudekatalog V7 (PEXL 1.13.1_dev). Wetter, Speichermasse und Betriebsweise findest du unter Weitere Annahmen. Die Bilanzregeln erläutern die Systemgrenzen.\nFür die eigene Berechnung PEXL herunterladen oder das Wiener Wohnhaus in Excel laden. Der fünfgeschossige Wohnblock im Katalog hat 2.479,2 m² NGF. Das separate Excel-Beispiel mit 2.479,5 m² NGF verwendet Stable 1.14.2.\nFür die Bestandsanalyse stehen weiterhin der Typologien-Explorer mit 5.400 Fällen, das zugehörige Notebook und der Notebook-Download zur Verfügung. Auswertung mit Python",
+    "crumbs": [
+      "Mein Gebäude"
     ]
   }
 ]

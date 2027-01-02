@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Heizung, Kühlung, Warmwasser und Lüftung – PEXL</title>
+<title>Haustechnik – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -279,7 +279,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#heizung" id="toc-heizung" class="nav-link active" data-scroll-target="#heizung">Heizung</a></li>
+  <li><a href="#heizungswechsel" id="toc-heizungswechsel" class="nav-link active" data-scroll-target="#heizungswechsel">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  <li><a href="#heizung" id="toc-heizung" class="nav-link" data-scroll-target="#heizung">Heizung</a></li>
   <li><a href="#kuehlung" id="toc-kuehlung" class="nav-link" data-scroll-target="#kuehlung">Kühlung</a></li>
   <li><a href="#warmwasser" id="toc-warmwasser" class="nav-link" data-scroll-target="#warmwasser">Warmwasser</a></li>
   <li><a href="#lueftung" id="toc-lueftung" class="nav-link" data-scroll-target="#lueftung">Lüftung</a></li>
@@ -291,7 +292,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Heizung, Kühlung, Warmwasser und Lüftung</h1>
+<h1 class="title">Haustechnik</h1>
 </div>
 
 
@@ -308,13 +309,47 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="excel-operation">
-<p><strong>Wo findest du die Funktionen?</strong> Verwende die Blätter <span class="excel-menu darkred">🔥H</span> <strong>Heizung</strong>, <span class="excel-menu darkred">❄K</span> <strong>Kühlung</strong>, <span class="excel-menu darkred">💧WW</span> <strong>Warmwasser</strong> und <span class="excel-menu darkred">💨L</span> <strong>Lüftung</strong>. Über die Schnellauswahl im Menüband <strong>klimaaktiv PEQ</strong> oder im jeweiligen Blatt kannst du mit einer typischen Konfiguration beginnen und sie anschließend anpassen.</p>
+<div class="intro">
+<p>Modelliere <strong>Heizung</strong>, <strong>Kühlung</strong>, <strong>Warmwasser</strong> und <strong>Lüftung</strong> in den jeweiligen Fachblättern. Prüfe bei einem Erzeugerwechsel, welche Anwendungen der neue Erzeuger versorgen soll.</p>
 </div>
+<section id="heizungswechsel" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="heizungswechsel">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Warum braucht das Haus mit Wärmepumpe noch Erdgas?</strong></p>
+<p>Von B (Erdgas) zu W (Wärmepumpe) wechselt nur der Erzeuger für die Raumheizung. Der Heizwärmebedarf bleibt bei 407,75 MWh/a. Der Gasbezug sinkt von 515,49 auf 39,78 MWh/a. Dieser Rest entfällt auf die <a href="#warmwasser">Warmwasserbereitung</a>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Bestandshülle · B und W</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Sanierte Hülle · H und HW</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Im Bestand steigt der jährliche Netzbezug mit der Wärmepumpe um 135,85 MWh. Die PV-Anlage bleibt bei 70 kWp Ost-West.</p>
+<p><span class="messwert"><strong>37,50 MWh</strong> Netz mit Gas</span> <span class="messwert"><strong>173,34 MWh</strong> Netz mit WP</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>Mit der verbesserten Hülle benötigt die Wärmepumpe bei gleicher Jahresarbeitszahl weniger Antriebsstrom. Der jährliche Netzbezug steigt gegenüber H um 31,96 MWh.</p>
+<p><span class="messwert"><strong>31,97 MWh</strong> Netz mit Gas</span> <span class="messwert"><strong>63,93 MWh</strong> Netz mit WP</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>Differenzen aus ungerundeten Jahreswerten. PEXL 1.14.2 · <a href="./examples.html#varianten">Varianten laden</a> · <a href="./examples.html#wohnhaus-wien">Stundenvergleich am 22. März</a></p>
+</div>
+</section>
 <section id="heizung" class="level2">
 <h2 class="anchored" data-anchor-id="heizung">Heizung</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Lade B oder H. Wähle im Blatt <span class="excel-menu">🔥H Heizung</span> das <a href="./presets.html#heizsystem-pruefen">Preset Wärmepumpe (Luft-Wasser)</a>. Belasse die Einstellungen in <span class="excel-menu">💧WW Warmwasser</span> für diesen Vergleich unverändert.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/model/wien-erzeuger.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Heizsystem 1 mit 150 W/m², Jahresarbeitszahl 3,0, 5 % Verteilverlusten und 2 % Hilfsstromanteil."><img src="illustrations/model/wien-erzeuger.png" class="manual-figure img-fluid figure-img" alt="HW · Heizsystem 1 mit 150 W/m², Jahresarbeitszahl 3,0, 5 % Verteilverlusten und 2 % Hilfsstromanteil."></a></p>
+<figcaption>HW · Heizsystem 1 mit 150 W/m², Jahresarbeitszahl 3,0, 5 % Verteilverlusten und 2 % Hilfsstromanteil.</figcaption>
+</figure>
+</div>
+<p>Prüfe in W und HW die maximale Heizleistung von System 2. Bei 0 W/m² liefert es keine Raumwärme. Vergleiche nach dem Rechnen die Energieträger in der <a href="./results.html#endenergiebilanz">Endenergiebilanz</a>.</p>
+<section id="reihenfolge-und-wärmeabgabe" class="level3">
+<h3 class="anchored" data-anchor-id="reihenfolge-und-wärmeabgabe">Reihenfolge und Wärmeabgabe</h3>
 <p>Die Deckung des Heizbedarfs folgt der festen Reihenfolge <strong>System 1 → 2 → 3 → 4</strong>. System 1 und 3 sind elektrisch, System 2 und 4 thermisch mit auswählbarem Energieträger. Jedes System trägt innerhalb seiner Leistungsgrenze zur Deckung bei; der verbleibende Bedarf wird an das nächste System weitergegeben. Zusätzlich begrenzt das raumseitige Abgabesystem die insgesamt mögliche Wärmeabgabe.</p>
 <p>Die vier Positionen sind deshalb vor allem eine Möglichkeit, Grundlast und Spitzenlast passend anzuordnen. Sie bilden keine frei regelbare multivalente Anlage mit beliebiger Einsatzoptimierung ab.</p>
+</section>
 <section id="beispiel-fernwärme-für-die-grundlast-strom-für-die-spitze" class="level3">
 <h3 class="anchored" data-anchor-id="beispiel-fernwärme-für-die-grundlast-strom-für-die-spitze">Beispiel: Fernwärme für die Grundlast, Strom für die Spitze</h3>
 <p>Für dieses Konzept setzt du die Leistung von System 1 auf null. In System 2 wählst du Fernwärme und begrenzt die Leistung auf die gewünschte Grundlast. System 3 bildet die direktelektrische Spitzenheizung ab; ihre Erzeugungseffizienz entspricht Wärme zu Strom von 1:1. System 4 bleibt ungenutzt. So deckt die Fernwärme zuerst den Bedarf bis zu ihrer Grenze; die elektrische Heizung übernimmt den verbleibenden Anteil, soweit ihre Leistung und das Abgabesystem dies zulassen.</p>
@@ -324,7 +359,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="fig-heizung" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Heizungsblatt mit markierten Leistungs-, Effizienz- und Verlustfeldern, weiteren Erzeugern sowie maximaler Abgabeleistung und minimaler Raumsolltemperatur.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-heizung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="illustrations/hvac/heizung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Abbildung&nbsp;1: Heizung einstellen: 1 erstes elektrisches System, 2 weitere Systeme in fester Reihenfolge, 3 raumseitige Abgabe und Solltemperatur. Der Screenshot zeigt eine andere Beispielkonfiguration als das Fernwärme-Beispiel."><img src="illustrations/hvac/heizung.svg" class="img-fluid figure-img" alt="Heizungsblatt mit markierten Leistungs-, Effizienz- und Verlustfeldern, weiteren Erzeugern sowie maximaler Abgabeleistung und minimaler Raumsolltemperatur." width="700"></a>
+<a href="illustrations/hvac/heizung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Abbildung&nbsp;1: Heizung einstellen: 1 erstes elektrisches System, 2 weitere Systeme in fester Reihenfolge, 3 raumseitige Abgabe und Solltemperatur. Der Screenshot zeigt eine andere Beispielkonfiguration als das Fernwärme-Beispiel."><img src="illustrations/hvac/heizung.svg" class="img-fluid figure-img" alt="Heizungsblatt mit markierten Leistungs-, Effizienz- und Verlustfeldern, weiteren Erzeugern sowie maximaler Abgabeleistung und minimaler Raumsolltemperatur." width="700"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-heizung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Abbildung&nbsp;1: Heizung einstellen: 1 erstes elektrisches System, 2 weitere Systeme in fester Reihenfolge, 3 raumseitige Abgabe und Solltemperatur. Der Screenshot zeigt eine andere Beispielkonfiguration als das Fernwärme-Beispiel.
@@ -370,7 +405,7 @@ Abbildung&nbsp;1: Heizung einstellen: 1 erstes elektrisches System, 2 weitere Sy
 <div id="fig-kuehlung" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Kühlungsblatt mit markierten FreeCooling-Eingaben, Leistungs- und Effizienzfeldern der Kühlsysteme und raumseitiger Kühlleistung sowie maximaler Raumsolltemperatur.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-kuehlung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="illustrations/hvac/kuehlung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Abbildung&nbsp;2: Kühlung einstellen: 1 FreeCooling-Potenzial und Hilfsstrom, 2 nachfolgende Kühlsysteme, 3 raumseitige Leistung und Solltemperatur."><img src="illustrations/hvac/kuehlung.svg" class="img-fluid figure-img" alt="Kühlungsblatt mit markierten FreeCooling-Eingaben, Leistungs- und Effizienzfeldern der Kühlsysteme und raumseitiger Kühlleistung sowie maximaler Raumsolltemperatur." width="700"></a>
+<a href="illustrations/hvac/kuehlung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Abbildung&nbsp;2: Kühlung einstellen: 1 FreeCooling-Potenzial und Hilfsstrom, 2 nachfolgende Kühlsysteme, 3 raumseitige Leistung und Solltemperatur."><img src="illustrations/hvac/kuehlung.svg" class="img-fluid figure-img" alt="Kühlungsblatt mit markierten FreeCooling-Eingaben, Leistungs- und Effizienzfeldern der Kühlsysteme und raumseitiger Kühlleistung sowie maximaler Raumsolltemperatur." width="700"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kuehlung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Abbildung&nbsp;2: Kühlung einstellen: 1 FreeCooling-Potenzial und Hilfsstrom, 2 nachfolgende Kühlsysteme, 3 raumseitige Leistung und Solltemperatur.
@@ -421,6 +456,13 @@ Abbildung&nbsp;2: Kühlung einstellen: 1 FreeCooling-Potenzial und Hilfsstrom, 2
 </section>
 <section id="warmwasser" class="level2">
 <h2 class="anchored" data-anchor-id="warmwasser">Warmwasser</h2>
+<p>Im Blatt <span class="excel-menu">💧WW Warmwasser</span> steht links der Wärmebedarf je m² NGF. Rechts siehst du denselben Bedarf je m² BGF. Prüfe bei der <a href="./presets.html#oib-warmwasser">Auswahl eines Presets</a> die Bezugsfläche.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/model/wien-warmwasser.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="HW · Für Wohnen zeigt Excel 12,78 kWh/(m² NGF a) und 10,22 kWh/(m² BGF a)."><img src="illustrations/model/wien-warmwasser.png" class="manual-figure img-fluid figure-img" alt="HW · Für Wohnen zeigt Excel 12,78 kWh/(m² NGF a) und 10,22 kWh/(m² BGF a)."></a></p>
+<figcaption>HW · Für Wohnen zeigt Excel 12,78 kWh/(m² NGF a) und 10,22 kWh/(m² BGF a).</figcaption>
+</figure>
+</div>
 <p>Zwei Warmwassersysteme können über nutzungsbezogene Anteile zugeordnet werden. Beispielsweise kann <strong>eine Wärmepumpe die Wohnungen versorgen, während Durchlauferhitzer den Warmwasserbedarf der Büros decken</strong>. Ordne dazu den Nutzungen die entsprechenden Systemanteile zu und prüfe die zugehörigen Erzeugerparameter.</p>
 <p>Erzeugung, Verteilung und Speicherung sind getrennte Eingaben. Der Warmwasserwärmebedarf beschreibt die benötigte Wärme; der Endenergieeinsatz hängt zusätzlich von Effizienz und Verlusten ab. Kontrolliere deshalb Energieträger, Erzeugungseffizienz, Verteil- und Speicherverluste sowie Hilfsstrom für beide Systeme. Prüfe auch Speichergröße und Temperaturniveau. Die flexible Temperatursteigerung stellst du separat unter <a href="./systems.html#warmwasserspeicher">Speicher und Flexibilität</a> ein.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Noch keine eigenen Werte? Standardfälle nutzen">
@@ -451,7 +493,7 @@ Abbildung&nbsp;2: Kühlung einstellen: 1 FreeCooling-Potenzial und Hilfsstrom, 2
 <div id="fig-lueftung" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lüftungsblatt mit markierten Anteilen je Nutzung, getrennten Spalten für Wärmerückgewinnung im Winter und Sommer sowie Fensterstellungen und Luftwechsel für Nachtauskühlung.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-lueftung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="illustrations/hvac/lueftung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Abbildung&nbsp;3: Lüftung einstellen: 1 mechanische und natürliche Anteile, 2 Winter- und Sommerwerte der Wärmerückgewinnung, 3 Fensterstellung für Nachtauskühlung."><img src="illustrations/hvac/lueftung.svg" class="img-fluid figure-img" alt="Lüftungsblatt mit markierten Anteilen je Nutzung, getrennten Spalten für Wärmerückgewinnung im Winter und Sommer sowie Fensterstellungen und Luftwechsel für Nachtauskühlung." width="720"></a>
+<a href="illustrations/hvac/lueftung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Abbildung&nbsp;3: Lüftung einstellen: 1 mechanische und natürliche Anteile, 2 Winter- und Sommerwerte der Wärmerückgewinnung, 3 Fensterstellung für Nachtauskühlung."><img src="illustrations/hvac/lueftung.svg" class="img-fluid figure-img" alt="Lüftungsblatt mit markierten Anteilen je Nutzung, getrennten Spalten für Wärmerückgewinnung im Winter und Sommer sowie Fensterstellungen und Luftwechsel für Nachtauskühlung." width="720"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lueftung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Abbildung&nbsp;3: Lüftung einstellen: 1 mechanische und natürliche Anteile, 2 Winter- und Sommerwerte der Wärmerückgewinnung, 3 Fensterstellung für Nachtauskühlung.

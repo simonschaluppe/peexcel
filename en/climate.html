@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Modelling life-cycle assessment – PEXL</title>
+<title>Life cycle assessment – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed climate-document quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite climate-document quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -267,7 +267,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#how-the-balance-is-calculated" id="toc-how-the-balance-is-calculated" class="nav-link active" data-scroll-target="#how-the-balance-is-calculated">How the balance is calculated</a></li>
+  <li><a href="#sanierungsanteil" id="toc-sanierungsanteil" class="nav-link active" data-scroll-target="#sanierungsanteil">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#how-the-balance-is-calculated" id="toc-how-the-balance-is-calculated" class="nav-link" data-scroll-target="#how-the-balance-is-calculated">How the balance is calculated</a></li>
   <li><a href="#excel-thg" id="toc-excel-thg" class="nav-link" data-scroll-target="#excel-thg">Construction selection on the THG sheet</a></li>
   <li><a href="#tga" id="toc-tga" class="nav-link" data-scroll-target="#tga">Technical building systems</a></li>
   <li><a href="#systemgrenzen" id="toc-systemgrenzen" class="nav-link" data-scroll-target="#systemgrenzen">System boundaries and included contributions</a></li>
@@ -288,7 +289,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Modelling life-cycle assessment</h1>
+<h1 class="title">Life cycle assessment</h1>
 </div>
 
 
@@ -305,7 +306,29 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p>Life-cycle assessment combines construction, operation and user-induced mobility into a cumulative district GHG balance. For verification, the result is expressed per gross floor area (GFA) and compared with the <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">GHG budget</a>, derived from the national assessment of how to meet the Paris climate target.</p>
+<div class="intro">
+<p>On <strong>THG</strong>, link component quantities to construction types. PEXL accounts for construction, operation and user-induced mobility over the study period. Use gross floor area to compare the result with the <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">GHG budget</a>.</p>
+</div>
+<section id="sanierungsanteil" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="sanierungsanteil">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Is the upgraded envelope already counted as a retrofit?</strong></p>
+<p>In H and HW the wall U-value drops from 1.31 to 0.134 W/(m² K). The <a href="simulation-variables.html?version=1_14_2#in-renovation_ratio_residential">residential retrofit share</a> on <em>Quartier</em> remains at 0%. These variants support a heating demand comparison. A retrofit life-cycle assessment still needs the actual measures and quantities.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/model/wien-sanierung.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW · Residential retrofit share on Quartier."><img src="../illustrations/model/wien-sanierung.png" class="manual-figure img-fluid figure-img" alt="HW · Residential retrofit share on Quartier."></a></p>
+<figcaption>HW · Residential retrofit share on Quartier.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Quartier.</strong> In a copy, enter the share of gross floor area undergoing retrofit by use under <em>Sanierung oder Neubau</em>.</li>
+<li><strong>Bauphysik.</strong> The <a href="./envelope.html#wandflaeche">1,477.85 m² of external wall</a> describe the full opaque area. Use the plans to determine how many square metres will receive insulation.</li>
+<li><strong>THG.</strong> Choose an appropriate <a href="#konstruktionstyp-pruefen">assembly type</a> for that area. Check the layers included and the functional unit. For HW also identify any <a href="#tga">building services</a> being replaced.</li>
+</ol>
+<p>The example also omits <a href="./mobility.html#miv-aktiv">mobility</a>. Complete those inputs before <a href="./climate-analysis.html#budgetvergleich">comparing the district with its budget</a>.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Load variants</a> · <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html">Accounting rules in the background report, German</a></p>
+</div>
+</section>
 <section id="how-the-balance-is-calculated" class="level2">
 <h2 class="anchored" data-anchor-id="how-the-balance-is-calculated">How the balance is calculated</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -484,7 +507,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Operational boundary: energy imports, local PV use and exports."><img src="../illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Operational boundary: energy imports, local PV use and exports."></a></p>
+<p><a href="../illustrations/climate/operational-emissions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Operational boundary: energy imports, local PV use and exports."><img src="../illustrations/climate/operational-emissions.png" class="manual-figure img-fluid figure-img" alt="Operational boundary: energy imports, local PV use and exports."></a></p>
 <figcaption>Operational boundary: energy imports, local PV use and exports.</figcaption>
 </figure>
 </div>

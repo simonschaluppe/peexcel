@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Speicher und Flexibilität – PEXL</title>
+<title>Speicher und Regelung – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite thema-flex quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -279,8 +279,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#wie-die-speicher-zusammenwirken" id="toc-wie-die-speicher-zusammenwirken" class="nav-link active" data-scroll-target="#wie-die-speicher-zusammenwirken">Wie die Speicher zusammenwirken</a></li>
-  <li><a href="#excel-flexibilitaet" id="toc-excel-flexibilitaet" class="nav-link" data-scroll-target="#excel-flexibilitaet">Freigaben und Quellen</a></li>
+  <li><a href="#vorheizen" id="toc-vorheizen" class="nav-link active" data-scroll-target="#vorheizen">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  <li><a href="#excel-flexibilitaet" id="toc-excel-flexibilitaet" class="nav-link" data-scroll-target="#excel-flexibilitaet">Freigaben und Quellen <span id="im-excel-tool"></span></a></li>
+  <li><a href="#wie-die-speicher-zusammenwirken" id="toc-wie-die-speicher-zusammenwirken" class="nav-link" data-scroll-target="#wie-die-speicher-zusammenwirken">Wie die Speicher zusammenwirken</a></li>
   <li><a href="#thermische-gebäudemasse" id="toc-thermische-gebäudemasse" class="nav-link" data-scroll-target="#thermische-gebäudemasse">Thermische Gebäudemasse</a></li>
   <li><a href="#warmwasserspeicher" id="toc-warmwasserspeicher" class="nav-link" data-scroll-target="#warmwasserspeicher">Warmwasserspeicher</a></li>
   <li><a href="#elektrische-batterie" id="toc-elektrische-batterie" class="nav-link" data-scroll-target="#elektrische-batterie">Elektrische Batterie</a></li>
@@ -294,7 +295,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Speicher und Flexibilität</h1>
+<h1 class="title">Speicher und Regelung</h1>
 </div>
 
 
@@ -311,8 +312,61 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Excel-Ort:</strong> Blatt <span class="excel-menu darkred">🔋</span> (“Flexibilität und Speicher”).</p>
-<p>PV-Überschüsse und externe Signale können zusätzliche Speicherladung freigeben. Beim Vorheizen oder Vorkühlen begrenzt das vereinbarte Komfortband die Abweichung vom Sollwert. Größere Temperaturabweichungen können die Wärmeverluste oder den Kühlbedarf erhöhen.</p>
+<div class="intro">
+<p>Im Blatt <strong>Energieflexibilität</strong> wählst du die Freigabe für eine zusätzliche Beladung. Lege für jeden Speicher anschließend Leistung, Kapazität oder Temperaturgrenze fest.</p>
+</div>
+<section id="vorheizen" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="vorheizen">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Welcher Schalter macht aus HW die Variante F?</strong></p>
+<p>Für F aktivierst du ausschließlich <em>Lokale PV Überschüsse verwenden</em>. Die Wärmepumpe darf bei PV-Überschuss bis zu 2 K über den Heizsollwert von 21 °C vorheizen. Diese Grenze ist bereits in HW eingetragen.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Einstellung</th>
+<th style="text-align: right;">HW</th>
+<th style="text-align: right;">F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lokale PV Überschüsse verwenden</td>
+<td style="text-align: right;">aus</td>
+<td style="text-align: right;">ein</td>
+</tr>
+<tr class="even">
+<td>Signal verwenden</td>
+<td style="text-align: right;">aus</td>
+<td style="text-align: right;">aus</td>
+</tr>
+<tr class="odd">
+<td>Heizsystem für flexible Nutzung</td>
+<td style="text-align: right;">System 1</td>
+<td style="text-align: right;">System 1</td>
+</tr>
+<tr class="even">
+<td>Batterie und flexible Warmwasserbereitung</td>
+<td style="text-align: right;">aus</td>
+<td style="text-align: right;">aus</td>
+</tr>
+</tbody>
+</table>
+<p>Auch wenn <em>Wind AT 2020</em> ausgewählt ist, bleibt die externe Freigabe in beiden Varianten ausgeschaltet.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Varianten laden</a> · <a href="./flexibility.html#stromdeckung">Stromdeckung vergleichen</a> · <a href="./flexibility.html#jahresvergleich">Jahresbilanz</a></p>
+</div>
+</section>
+<section id="excel-flexibilitaet" class="level2">
+<h2 class="anchored" data-anchor-id="excel-flexibilitaet">Freigaben und Quellen <span id="im-excel-tool"></span></h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Lade HW und öffne <span class="excel-menu">🔋 Energieflexibilität</span>. Prüfe im <em>Heizfall</em> die maximale Sollwertüberschreitung und die Systemwahl. Aktiviere die PV-Nutzung in einer Kopie und berechne beide Varianten.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/wien-pv.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="F · Lokale PV-Überschüsse sind für die flexible Nutzung freigegeben."><img src="illustrations/flexibility/wien-pv.png" class="manual-figure img-fluid figure-img" alt="F · Lokale PV-Überschüsse sind für die flexible Nutzung freigegeben."></a></p>
+<figcaption>F · Lokale PV-Überschüsse sind für die flexible Nutzung freigegeben.</figcaption>
+</figure>
+</div>
+<p><a href="./flexibility.html#einen-vergleich-aufbauen">Alle drei Einstellungen im Bild</a> · <a href="./pv.html#dachflaechen-skalierung">PV-Erzeugung festlegen</a> · <a href="./envelope.html#speichermasse">Speichermasse prüfen</a></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Noch keine eigenen Werte? Standardfälle nutzen">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -334,11 +388,25 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
+<section id="eigenes-freigabesignal-verwenden" class="level3">
+<h3 class="anchored" data-anchor-id="eigenes-freigabesignal-verwenden">Eigenes Freigabesignal verwenden</h3>
+<p>Für eine preis-, wind- oder emissionsabhängige Steuerung leite aus der Ausgangsreihe zuerst ein stündliches Freigabeprofil ab. Im gezeigten Beispiel gibt <strong>1</strong> die signalgeführte Zusatzladung frei, <strong>0</strong> sperrt sie. Die reguläre Bedarfsdeckung bleibt möglich.</p>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Trage im Signalblatt die 8.760 Stundenwerte in zeitlicher Reihenfolge in eine freie Custom-Spalte ein. Prüfe, ob Excel die Werte als Zahlen erkennt. Gib der Spalte einen eindeutigen Namen und wähle ihn oben im Auswahlfeld. Aktiviere im Blatt <strong>Energieflexibilität</strong> die Signalnutzung für die gewünschte Anwendung und speichere die Einstellungen als Variante.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/signal-selection.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen."><img src="illustrations/flexibility/signal-selection.jpg" class="manual-figure img-fluid figure-img" alt="Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen."></a></p>
+<figcaption>Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen.</figcaption>
+</figure>
+</div>
+</section>
+</section>
 <section id="wie-die-speicher-zusammenwirken" class="level2">
 <h2 class="anchored" data-anchor-id="wie-die-speicher-zusammenwirken">Wie die Speicher zusammenwirken</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/systems/userflexmodel.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Zusammenspiel von Wärmepumpen, thermischer Gebäudemasse, stationärer Batterie und gepoolter E-Mobilität. Bei einem Freigabesignal werden nutzbare Speicher beladen; außerhalb der Freigabe können sie Bedarfe decken. Die Grafik zeigt das Prinzip, keinen für jedes Quartier identischen Fahrplan."><img src="illustrations/systems/userflexmodel.svg" class="manual-figure img-fluid figure-img" alt="Zusammenspiel von Wärmepumpen, thermischer Gebäudemasse, stationärer Batterie und gepoolter E-Mobilität. Bei einem Freigabesignal werden nutzbare Speicher beladen; außerhalb der Freigabe können sie Bedarfe decken. Die Grafik zeigt das Prinzip, keinen für jedes Quartier identischen Fahrplan."></a></p>
+<p><a href="illustrations/systems/userflexmodel.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Zusammenspiel von Wärmepumpen, thermischer Gebäudemasse, stationärer Batterie und gepoolter E-Mobilität. Bei einem Freigabesignal werden nutzbare Speicher beladen; außerhalb der Freigabe können sie Bedarfe decken. Die Grafik zeigt das Prinzip, keinen für jedes Quartier identischen Fahrplan."><img src="illustrations/systems/userflexmodel.svg" class="manual-figure img-fluid figure-img" alt="Zusammenspiel von Wärmepumpen, thermischer Gebäudemasse, stationärer Batterie und gepoolter E-Mobilität. Bei einem Freigabesignal werden nutzbare Speicher beladen; außerhalb der Freigabe können sie Bedarfe decken. Die Grafik zeigt das Prinzip, keinen für jedes Quartier identischen Fahrplan."></a></p>
 <figcaption>Zusammenspiel von Wärmepumpen, thermischer Gebäudemasse, stationärer Batterie und gepoolter E-Mobilität. Bei einem Freigabesignal werden nutzbare Speicher beladen; außerhalb der Freigabe können sie Bedarfe decken. Die Grafik zeigt das Prinzip, keinen für jedes Quartier identischen Fahrplan.</figcaption>
 </figure>
 </div>
@@ -350,7 +418,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Der Strompreis und die CO₂-Intensität können zu unterschiedlichen Freigabezeiten führen. Halte die Signalquelle und das Freigabekriterium fest.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/systems/dispatch.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Stromflüsse: Deckungsreihenfolge, Mindestbedarfe und flexible Speicherladung. Quelle: PEXL-Schulung; die tatsächlich aktiven Pfade hängen von der Modellkonfiguration ab."><img src="illustrations/systems/dispatch.png" class="manual-figure img-fluid figure-img" alt="Stromflüsse: Deckungsreihenfolge, Mindestbedarfe und flexible Speicherladung. Quelle: PEXL-Schulung; die tatsächlich aktiven Pfade hängen von der Modellkonfiguration ab."></a></p>
+<p><a href="illustrations/systems/dispatch.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Stromflüsse: Deckungsreihenfolge, Mindestbedarfe und flexible Speicherladung. Quelle: PEXL-Schulung; die tatsächlich aktiven Pfade hängen von der Modellkonfiguration ab."><img src="illustrations/systems/dispatch.png" class="manual-figure img-fluid figure-img" alt="Stromflüsse: Deckungsreihenfolge, Mindestbedarfe und flexible Speicherladung. Quelle: PEXL-Schulung; die tatsächlich aktiven Pfade hängen von der Modellkonfiguration ab."></a></p>
 <figcaption>Stromflüsse: Deckungsreihenfolge, Mindestbedarfe und flexible Speicherladung. Quelle: PEXL-Schulung; die tatsächlich aktiven Pfade hängen von der Modellkonfiguration ab.</figcaption>
 </figure>
 </div>
@@ -397,27 +465,6 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <p>Die Mindestversorgung bleibt Bestandteil der Simulation. Flexible Beladung nutzt den darüber hinaus verfügbaren Spielraum. Ein hoher Freigabeanteil allein sagt deshalb wenig über die tatsächlich verschobene Energiemenge aus.</p>
-</section>
-<section id="excel-flexibilitaet" class="level2">
-<h2 class="anchored" data-anchor-id="excel-flexibilitaet">Freigaben und Quellen</h2>
-<section id="im-excel-tool" class="level3 excel-operation">
-<h3 class="anchored" data-anchor-id="im-excel-tool">Im Excel-Tool</h3>
-<p>PV-Überschussnutzung und <span class="excel-field">Signal verwenden</span> getrennt prüfen. Festlegen, welche Anwendungen das Signal nutzen dürfen und welche Leistungsgrenzen gelten. <a href="./presets.html">Presets</a> dienen der Vorauswahl; entscheidend sind die tatsächlichen Schalter und Parameter.</p>
-</section>
-<p>Die PV-Erzeugung wird auf der eigenen Seite <a href="./pv.html">PV-Eingabe</a> konfiguriert. Konventioneller Netzbezug, flexibler Netzbezug und Eigenverbrauch sind in der Auswertung getrennt zu verfolgen.</p>
-<section id="eigenes-freigabesignal-verwenden" class="level3">
-<h3 class="anchored" data-anchor-id="eigenes-freigabesignal-verwenden">Eigenes Freigabesignal verwenden</h3>
-<p>Für eine preis-, wind- oder emissionsabhängige Steuerung leite aus der Ausgangsreihe zuerst ein stündliches Freigabeprofil ab. Im gezeigten Beispiel gibt <strong>1</strong> die signalgeführte Zusatzladung frei, <strong>0</strong> sperrt sie. Die reguläre Bedarfsdeckung bleibt möglich.</p>
-<div class="excel-operation">
-<p><strong>Wo im PEXL?</strong> Trage im Signalblatt die 8.760 Stundenwerte in zeitlicher Reihenfolge in eine freie Custom-Spalte ein. Prüfe, ob Excel die Werte als Zahlen erkennt. Gib der Spalte einen eindeutigen Namen und wähle ihn oben im Auswahlfeld. Aktiviere im Blatt <strong>Flexibilität und Speicher</strong> die Signalnutzung für die gewünschte Anwendung und speichere die Einstellungen als Variante.</p>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="illustrations/flexibility/signal-selection.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen."><img src="illustrations/flexibility/signal-selection.jpg" class="manual-figure img-fluid figure-img" alt="Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen."></a></p>
-<figcaption>Signalblatt in PEXL 1.14.4_dev. ① Aktives Profil auswählen. ② Eigenes Profil anhand seines Spaltennamens erkennen.</figcaption>
-</figure>
-</div>
-</section>
 </section>
 <section id="thermische-gebäudemasse" class="level2">
 <h2 class="anchored" data-anchor-id="thermische-gebäudemasse">Thermische Gebäudemasse</h2>
@@ -512,7 +559,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="dynamische-bewertung">Dynamische Bewertung</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/systems/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung."><img src="illustrations/systems/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung."></a></p>
+<p><a href="illustrations/systems/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung."><img src="illustrations/systems/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung."></a></p>
 <figcaption>Methodik: Importe, Exporte und zeitabhängige Bewertung der Energieträger. Quelle: PEXL-Schulung.</figcaption>
 </figure>
 </div>
@@ -543,7 +590,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Leite aus den Stundenpreisen ein Freigabesignal ab, etwa für Preise unter einem gewählten Schwellenwert. Für die Kostenrechnung multiplizierst du den stündlichen Netzbezug mit dem ursprünglichen Tarif der jeweiligen Stunde. Bewerte die Einspeisung mit der zugehörigen Vergütung. Verwende für Preise, Signale und Energieflüsse dieselbe Zeitachse.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Winterbetrieb. ① Gelbe Abschnitte geben die Beladung frei. ② Kurze Spitzen zeigen den zusätzlichen Strombedarf zum Vorheizen. ③ Die Raumtemperatur steigt bis nahe an die obere Komfortgrenze."><img src="illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="Winterbetrieb. ① Gelbe Abschnitte geben die Beladung frei. ② Kurze Spitzen zeigen den zusätzlichen Strombedarf zum Vorheizen. ③ Die Raumtemperatur steigt bis nahe an die obere Komfortgrenze."></a></p>
+<p><a href="illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Winterbetrieb. ① Gelbe Abschnitte geben die Beladung frei. ② Kurze Spitzen zeigen den zusätzlichen Strombedarf zum Vorheizen. ③ Die Raumtemperatur steigt bis nahe an die obere Komfortgrenze."><img src="illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="Winterbetrieb. ① Gelbe Abschnitte geben die Beladung frei. ② Kurze Spitzen zeigen den zusätzlichen Strombedarf zum Vorheizen. ③ Die Raumtemperatur steigt bis nahe an die obere Komfortgrenze."></a></p>
 <figcaption>Winterbetrieb. ① Gelbe Abschnitte geben die Beladung frei. ② Kurze Spitzen zeigen den zusätzlichen Strombedarf zum Vorheizen. ③ Die Raumtemperatur steigt bis nahe an die obere Komfortgrenze.</figcaption>
 </figure>
 </div>

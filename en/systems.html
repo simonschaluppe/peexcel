@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Storage and flexibility – PEXL</title>
+<title>Storage and control – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite thema-flex quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -267,8 +267,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#how-storage-options-work-together" id="toc-how-storage-options-work-together" class="nav-link active" data-scroll-target="#how-storage-options-work-together">How storage options work together</a></li>
+  <li><a href="#vorheizen" id="toc-vorheizen" class="nav-link active" data-scroll-target="#vorheizen">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
   <li><a href="#excel-flexibilitaet" id="toc-excel-flexibilitaet" class="nav-link" data-scroll-target="#excel-flexibilitaet">Enable settings and sources</a></li>
+  <li><a href="#how-storage-options-work-together" id="toc-how-storage-options-work-together" class="nav-link" data-scroll-target="#how-storage-options-work-together">How storage options work together</a></li>
   <li><a href="#thermal-building-mass" id="toc-thermal-building-mass" class="nav-link" data-scroll-target="#thermal-building-mass">Thermal building mass</a></li>
   <li><a href="#warmwasserspeicher" id="toc-warmwasserspeicher" class="nav-link" data-scroll-target="#warmwasserspeicher">Hot-water storage</a></li>
   <li><a href="#electric-battery" id="toc-electric-battery" class="nav-link" data-scroll-target="#electric-battery">Electric battery</a></li>
@@ -288,7 +289,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Storage and flexibility</h1>
+<h1 class="title">Storage and control</h1>
 </div>
 
 
@@ -305,10 +306,61 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Sheet <span class="excel-menu darkred">🔋</span> (<strong>Flexibilität und Speicher</strong>).</p>
+<div class="intro">
+<p>On <strong>Energieflexibilität</strong>, choose when additional charging is allowed. Set the power, capacity or temperature limits for each storage option.</p>
 </div>
-<p>PV surpluses and external signals can enable additional charging. During preheating or precooling, the agreed comfort band limits deviations from the setpoint. Wider offsets can increase heat loss or cooling demand.</p>
+<section id="vorheizen" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="vorheizen">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Which setting changes HW into F?</strong></p>
+<p>For F, enable only <em>Lokale PV Überschüsse verwenden</em> (use local PV surplus). With surplus PV, the heat pump may preheat up to 2 K above the 21 °C heating setpoint. HW already contains this limit.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th style="text-align: right;">HW</th>
+<th style="text-align: right;">F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Local PV surplus</td>
+<td style="text-align: right;">off</td>
+<td style="text-align: right;">on</td>
+</tr>
+<tr class="even">
+<td>External signal</td>
+<td style="text-align: right;">off</td>
+<td style="text-align: right;">off</td>
+</tr>
+<tr class="odd">
+<td>Heating system for flexible operation</td>
+<td style="text-align: right;">System 1</td>
+<td style="text-align: right;">System 1</td>
+</tr>
+<tr class="even">
+<td>Battery and flexible hot water heating</td>
+<td style="text-align: right;">off</td>
+<td style="text-align: right;">off</td>
+</tr>
+</tbody>
+</table>
+<p>Even with <em>Wind AT 2020</em> selected, the external signal remains disabled in both variants.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · <a href="./examples.html#varianten">Load variants</a> · <a href="./flexibility.html#stromdeckung">Compare electricity supply</a> · <a href="./flexibility.html#jahresvergleich">Annual balance</a></p>
+</div>
+</section>
+<section id="excel-flexibilitaet" class="level2">
+<h2 class="anchored" data-anchor-id="excel-flexibilitaet">Enable settings and sources</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> Load HW and open <span class="excel-menu">🔋 Energieflexibilität</span>. Under <em>Heizfall</em>, check the maximum setpoint offset and heating system. Enable PV surplus use in a copy and recalculate both variants.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/wien-pv.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="F · Local PV surplus is enabled for flexible operation."><img src="../illustrations/flexibility/wien-pv.png" class="manual-figure img-fluid figure-img" alt="F · Local PV surplus is enabled for flexible operation."></a></p>
+<figcaption>F · Local PV surplus is enabled for flexible operation.</figcaption>
+</figure>
+</div>
+<p><a href="./flexibility.html#setting-up-a-comparison">All three settings in Excel</a> · <a href="./pv.html#dachflaechen-skalierung">Set PV generation</a> · <a href="./envelope.html#speichermasse">Check thermal mass</a></p>
 <div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -330,11 +382,25 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 </div>
 </div>
+<section id="use-a-custom-enable-signal" class="level3">
+<h3 class="anchored" data-anchor-id="use-a-custom-enable-signal">Use a custom enable signal</h3>
+<p>For price-, wind- or emissions-based control, first convert the source series into an hourly enable profile. In this example <strong>1</strong> enables additional charging and <strong>0</strong> disables it. The system can still meet regular demand.</p>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> Enter the 8,760 hourly values in chronological order in a free custom column on the signal sheet. Check that Excel reads the entries as numbers. Give the column a unique name and select it in the dropdown above. On the <strong>Energieflexibilität</strong> sheet, enable signal use for the intended application and save the settings as a variant.</p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/signal-selection.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name."><img src="../illustrations/flexibility/signal-selection.jpg" class="manual-figure img-fluid figure-img" alt="Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name."></a></p>
+<figcaption>Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name.</figcaption>
+</figure>
+</div>
+</section>
+</section>
 <section id="how-storage-options-work-together" class="level2">
 <h2 class="anchored" data-anchor-id="how-storage-options-work-together">How storage options work together</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/systems/userflexmodel.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule."><img src="../illustrations/systems/userflexmodel.svg" class="manual-figure img-fluid figure-img" alt="Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule."></a></p>
+<p><a href="../illustrations/systems/userflexmodel.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule."><img src="../illustrations/systems/userflexmodel.svg" class="manual-figure img-fluid figure-img" alt="Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule."></a></p>
 <figcaption>Interaction of heat pumps, thermal building mass, stationary batteries and pooled electric mobility. When enabled, usable storage is charged; outside the enabled period it can meet demand. This illustrates the principle, not a universal operating schedule.</figcaption>
 </figure>
 </div>
@@ -346,26 +412,6 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p>Electricity prices and carbon intensity can favour different hours. Record the signal source and the criterion used.</p>
 <p><img src="../illustrations/systems/dispatch.png" class="manual-figure img-fluid" alt="Electricity flows: dispatch order, minimum demands and flexible storage charging. Source: PEXL training; active paths depend on the configuration."> | Flexibility potential | What happens? | What limits use? | What shows the effect? | |—|—|—|—| | Thermal building mass | Heating or cooling temporarily increases | Effective thermal mass, comfort band and system capacity | Room temperature and subsequent heating/cooling demand | | Hot-water storage | Additional heating of the buffer/storage tank | Volume, upper temperature and charging capacity | Storage state, charging and losses | | Stationary battery | Electricity is stored and used later | Capacity, C-rate and efficiencies | SoC, charging, discharging and full cycles | | Electric vehicles | Flexible charging; district supply when enabled | Presence, charging points, power and minimum SoC | Charging flows and SoC by use |</p>
 <p>Minimum supply remains part of the simulation. Flexible charging uses additional available headroom. A high enabled-time share alone says little about the energy actually shifted.</p>
-</section>
-<section id="excel-flexibilitaet" class="level2">
-<h2 class="anchored" data-anchor-id="excel-flexibilitaet">Enable settings and sources</h2>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Check PV-surplus use and <span class="excel-field">Signal verwenden</span> (use signal) separately. Specify which applications may use the signal and their power limits. <a href="./presets.html">Presets</a> provide an initial selection; actual switches and parameters are decisive.</p>
-</div>
-<p>Configure generation on the <a href="./pv.html">PV page</a>. Track conventional grid import, flexible grid import and self-consumption separately in the results.</p>
-<section id="use-a-custom-enable-signal" class="level3">
-<h3 class="anchored" data-anchor-id="use-a-custom-enable-signal">Use a custom enable signal</h3>
-<p>For price-, wind- or emissions-based control, first convert the source series into an hourly enable profile. In this example <strong>1</strong> enables additional charging and <strong>0</strong> disables it. The system can still meet regular demand.</p>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Enter the 8,760 hourly values in chronological order in a free custom column on the signal sheet. Check that Excel reads the entries as numbers. Give the column a unique name and select it in the dropdown above. On the <strong>Flexibility and storage</strong> sheet, enable signal use for the intended application and save the settings as a variant.</p>
-</div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/flexibility/signal-selection.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name."><img src="../illustrations/flexibility/signal-selection.jpg" class="manual-figure img-fluid figure-img" alt="Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name."></a></p>
-<figcaption>Signal sheet in PEXL 1.14.4_dev. ① Select the active profile. ② Identify the custom profile by its column name.</figcaption>
-</figure>
-</div>
-</section>
 </section>
 <section id="thermal-building-mass" class="level2">
 <h2 class="anchored" data-anchor-id="thermal-building-mass">Thermal building mass</h2>
@@ -460,7 +506,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <h2 class="anchored" data-anchor-id="dynamic-assessment">Dynamic assessment</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/systems/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."><img src="../illustrations/systems/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."></a></p>
+<p><a href="../illustrations/systems/dynamic-assessment.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."><img src="../illustrations/systems/dynamic-assessment.png" class="manual-figure img-fluid figure-img" alt="Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training."></a></p>
 <figcaption>Method: imports, exports and time-dependent assessment of energy carriers. Source: PEXL training.</figcaption>
 </figure>
 </div>
@@ -491,7 +537,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <p>Derive an enable signal from hourly prices, for example by enabling charging below a selected threshold. To calculate costs, multiply hourly imports by the original tariff for each hour. Apply the corresponding feed-in rate to exports. Align the time axes of prices, signals and energy flows.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Winter operation. ① Yellow intervals enable charging. ② Brief peaks show additional electricity use for preheating. ③ Room temperature rises towards the upper comfort limit."><img src="../illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="Winter operation. ① Yellow intervals enable charging. ② Brief peaks show additional electricity use for preheating. ③ Room temperature rises towards the upper comfort limit."></a></p>
+<p><a href="../illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Winter operation. ① Yellow intervals enable charging. ② Brief peaks show additional electricity use for preheating. ③ Room temperature rises towards the upper comfort limit."><img src="../illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="Winter operation. ① Yellow intervals enable charging. ② Brief peaks show additional electricity use for preheating. ③ Room temperature rises towards the upper comfort limit."></a></p>
 <figcaption>Winter operation. ① Yellow intervals enable charging. ② Brief peaks show additional electricity use for preheating. ③ Room temperature rises towards the upper comfort limit.</figcaption>
 </figure>
 </div>
