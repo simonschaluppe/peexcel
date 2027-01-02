@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Check project data, assessment boundaries and records for design, completion or monitored operation in PEXL.">
 
-<title>Verification checklist – PEXL</title>
+<title>Submission checklist – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -83,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite nachweis pruefliste quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -171,7 +172,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./checklist.html">Verification checklist</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./checklist.html">Checklist</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -185,20 +186,23 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./projekte-nachweisen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Declaration process</span></a>
+  <a href="./projekte-nachweisen.html" class="sidebar-item-text sidebar-link"><i class="bi bi-signpost-split" role="img">
+</i> 
+ <span class="menu-text">Process</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./declaration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Preparing verification in the tool</span></a>
+  <a href="./declaration.html" class="sidebar-item-text sidebar-link"><i class="bi bi-clipboard-data" role="img">
+</i> 
+ <span class="menu-text">Verify in PEXL</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./checklist.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Verification checklist</span></a>
+  <a href="./checklist.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-ui-checks" role="img">
+</i> 
+ <span class="menu-text">Checklist</span></a>
   </div>
 </li>
     </ul>
@@ -212,6 +216,8 @@ ul.task-list li input[type="checkbox"] {
    
   <ul class="collapse">
   <li><a href="#project-and-inputs" id="toc-project-and-inputs" class="nav-link active" data-scroll-target="#project-and-inputs">Project and inputs</a></li>
+  <li><a href="#stufe" id="toc-stufe" class="nav-link" data-scroll-target="#stufe">Quality level</a></li>
+  <li><a href="#phase" id="toc-phase" class="nav-link" data-scroll-target="#phase">Project phase</a></li>
   <li><a href="#calculation-and-review" id="toc-calculation-and-review" class="nav-link" data-scroll-target="#calculation-and-review">Calculation and review</a></li>
   <li><a href="#submission-package" id="toc-submission-package" class="nav-link" data-scroll-target="#submission-package">Submission package</a></li>
   </ul>
@@ -228,9 +234,14 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Verification checklist</h1>
+<h1 class="title">Submission checklist</h1>
 </div>
 
+<div>
+  <div class="description">
+    Check project data, assessment boundaries and records for design, completion or monitored operation in PEXL.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -245,33 +256,80 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p>Use this checklist before submission. Each completed item should be traceable to the saved project and its supporting documents.</p>
+<div class="intro">
+<p>Start with the common checks. Then select <strong>one quality level</strong> and <strong>one project phase</strong>. Each link takes you to the relevant check in PEXL.</p>
+</div>
+<p><a href="./projekte-nachweisen.html#stufen">Identify the level and phase</a> · <a href="#calculation-and-review">Go to final checks</a></p>
 <section id="project-and-inputs" class="level2">
 <h2 class="anchored" data-anchor-id="project-and-inputs">Project and inputs</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">Project boundary, uses, reference areas and intended quality level are documented.</label></li>
-<li><label><input type="checkbox">Input sources and their dates are recorded; assumptions and verified data are distinguishable.</label></li>
-<li><label><input type="checkbox">Weather and PV profiles are assigned correctly; custom data are available in the workbook.</label></li>
-<li><label><input type="checkbox">Construction quantities, units and system boundaries have been checked for omissions and double counting.</label></li>
+<li><label><input type="checkbox">The project, variant, <a href="./download.html">tool version</a>, method version and calculation date identify the submission.</label></li>
+<li><label><input type="checkbox">The <a href="./declaration.html#bilanzschema">district boundary</a> matches the site plan. Areas by use, net and gross floor areas, volumes and floor area ratio agree with the <a href="./model.html#bezugsflaechen">project records</a>.</label></li>
+<li><label><input type="checkbox">Sources and assumptions are distinguished for the <a href="./envelope.html">envelope</a>, <a href="./usage.html">uses</a> and <a href="./hvac.html">energy supply</a>.</label></li>
+<li><label><input type="checkbox">The submitted variant uses the intended <a href="./variants.html#shared-data">weather and PV profiles</a>. The workbook contains any custom profiles.</label></li>
 </ul>
+</section>
+<section id="stufe" class="level2">
+<h2 class="anchored" data-anchor-id="stufe">Quality level</h2>
+<section id="peq" class="level3">
+<h3 class="anchored" data-anchor-id="peq">PEQ · Building operation</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><a href="./mobility.html#miv-aktiv">MIV simulieren</a> is off. Demand, generation and context factors have been checked in the <a href="./results.html#bewertung">primary energy balance</a>.</label></li>
+<li><label><input type="checkbox">The project value, target and difference are documented for <a href="./declaration.html#peq">building operation</a>.</label></li>
+</ul>
+</section>
+<section id="peqm" class="level3">
+<h3 class="anchored" data-anchor-id="peqm">PEQ+M · With mobility</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">Private motorised transport is enabled. Location, travel demand, vehicle fleet and EV share are documented in the <a href="./mobility.html#excel-mobilitaet">mobility model</a>.</label></li>
+<li><label><input type="checkbox">Attributed travel energy, on-site charging and off-site charging are <a href="./mobility-analysis.html#ladebilanz">reported separately</a>. The <a href="./declaration.html#peqm">primary energy balance including mobility</a> is documented.</label></li>
+</ul>
+</section>
+<section id="knpeq" class="level3">
+<h3 class="anchored" data-anchor-id="knpeq">KN PEQ · Climate-neutral district</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">Both <a href="#peqm">PEQ+M</a> checks are complete. <a href="./climate.html#sanierungsanteil">Retrofit shares</a>, component quantities and building services are included without double counting.</label></li>
+<li><label><input type="checkbox"><a href="./declaration.html#knpeq">Cumulative emissions, budget and balance</a> refer to the same period and gross floor area. <a href="./climate-analysis.html#beitraege">Individual contributions</a> can be traced.</label></li>
+</ul>
+</section>
+</section>
+<section id="phase" class="level2">
+<h2 class="anchored" data-anchor-id="phase">Project phase</h2>
+<section id="planung" class="level3">
+<h3 class="anchored" data-anchor-id="planung">Design</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">The <a href="./comparison.html#vergleich-aufbauen">design and variants</a> are documented, including assumptions, pending measures and conditions for meeting the target.</label></li>
+</ul>
+</section>
+<section id="fertigstellung" class="level3">
+<h3 class="anchored" data-anchor-id="fertigstellung">Completion</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">As-built records document the measures implemented. Changes from the design have been entered and recalculated in a <a href="./variants.html#save-variant">separate variant</a>.</label></li>
+</ul>
+</section>
+<section id="betrieb" class="level3">
+<h3 class="anchored" data-anchor-id="betrieb">Operation and monitoring</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">At least one year of measurements, meter assignments and operating conditions are documented. <a href="./projekte-nachweisen.html#which-declaration-phase-applies">Measurements and model</a> cover comparable periods and boundaries. Calculated contributions are identified.</label></li>
+</ul>
+</section>
 </section>
 <section id="calculation-and-review" class="level2">
 <h2 class="anchored" data-anchor-id="calculation-and-review">Calculation and review</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">The submitted variant has been recalculated after the last input changes.</label></li>
-<li><label><input type="checkbox">Results and dashboard views refer to the same calculation state.</label></li>
-<li><label><input type="checkbox">Energy balances and GHG budget comparison have been reviewed.</label></li>
-<li><label><input type="checkbox">Declaration-value deviations and AUDIT notices have been resolved or submitted for professional clarification.</label></li>
+<li><label><input type="checkbox"><a href="./migration.html#importprotokoll">Active inputs</a> have been checked after any import. The <a href="./variants.html#batch">submitted variant has been recalculated</a> after the last change.</label></li>
+<li><label><input type="checkbox"><a href="./results.html">Results</a>, the <a href="./excel-dashboard.html">refreshed dashboard</a> and <a href="./declaration.html#excel-nachweise">verification</a> refer to the same variant.</label></li>
+<li><label><input type="checkbox"><a href="./declaration.html#qualitaetssicherung">AUDIT</a> has been checked. Corrections and decisions on deviations are documented.</label></li>
 </ul>
 </section>
 <section id="submission-package" class="level2">
 <h2 class="anchored" data-anchor-id="submission-package">Submission package</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">Project and variant names, tool version and declaration phase are identifiable.</label></li>
-<li><label><input type="checkbox">The workbook, results and required evidence are saved together.</label></li>
-<li><label><input type="checkbox">Any staged implementation has a documented timetable, responsibilities and prerequisites.</label></li>
+<li><label><input type="checkbox">The workbook, exported variant, results and sources are stored together. Records identify the version, quality level and phase.</label></li>
+<li><label><input type="checkbox"><a href="./projekte-nachweisen.html#on-the-way-staged-implementation">Staged implementation</a> includes a schedule, responsibilities and a list of measures.</label></li>
 </ul>
-<p><a href="./declaration.html">Verification in the tool</a> · <a href="./projekte-nachweisen.html">Declaration process</a> · <a href="./download.html">Reference documents</a></p>
+<p>The checkboxes are for use in your browser. To keep a completed copy, choose <strong>Print → Save as PDF</strong>.</p>
+<p><a href="./projekte-nachweisen.html#submission-in-three-steps">Submission and contact</a> · <a href="./download.html">Reference documents</a></p>
 
 
 </section>
@@ -745,8 +803,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./declaration.html" class="pagination-link" aria-label="Preparing verification in the tool">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preparing verification in the tool</span>
+      <a href="./declaration.html" class="pagination-link" aria-label="Verify in PEXL">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Verify in PEXL</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Check the primary energy balance, the GHG budget and deviations reported on AUDIT for the selected variant.">
 
-<title>Preparing verification in the tool – PEXL</title>
+<title>Verification in PEXL – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -87,7 +88,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite nachweis quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -175,7 +176,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./declaration.html">Preparing verification in the tool</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./declaration.html">Verify in PEXL</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -189,20 +190,23 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./projekte-nachweisen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Declaration process</span></a>
+  <a href="./projekte-nachweisen.html" class="sidebar-item-text sidebar-link"><i class="bi bi-signpost-split" role="img">
+</i> 
+ <span class="menu-text">Process</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./declaration.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Preparing verification in the tool</span></a>
+  <a href="./declaration.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-clipboard-data" role="img">
+</i> 
+ <span class="menu-text">Verify in PEXL</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./checklist.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Verification checklist</span></a>
+  <a href="./checklist.html" class="sidebar-item-text sidebar-link"><i class="bi bi-ui-checks" role="img">
+</i> 
+ <span class="menu-text">Checklist</span></a>
   </div>
 </li>
     </ul>
@@ -215,11 +219,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#what-may-vary-and-what-applies-to-verification" id="toc-what-may-vary-and-what-applies-to-verification" class="nav-link active" data-scroll-target="#what-may-vary-and-what-applies-to-verification">What may vary, and what applies to verification?</a></li>
-  <li><a href="#preparing-verification" id="toc-preparing-verification" class="nav-link" data-scroll-target="#preparing-verification">Preparing verification</a></li>
-  <li><a href="#excel-nachweise" id="toc-excel-nachweise" class="nav-link" data-scroll-target="#excel-nachweise">Verification sheets</a></li>
-  <li><a href="#qualitaetssicherung" id="toc-qualitaetssicherung" class="nav-link" data-scroll-target="#qualitaetssicherung">Quality assurance</a></li>
-  <li><a href="#bilanzschema" id="toc-bilanzschema" class="nav-link" data-scroll-target="#bilanzschema">Connecting system boundaries and balances</a></li>
+  <li><a href="#zielvergleich" id="toc-zielvergleich" class="nav-link active" data-scroll-target="#zielvergleich">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#preparing-verification" id="toc-preparing-verification" class="nav-link" data-scroll-target="#preparing-verification">Prepare the assessment</a></li>
+  <li><a href="#excel-nachweise" id="toc-excel-nachweise" class="nav-link" data-scroll-target="#excel-nachweise">Check the quality level</a></li>
+  <li><a href="#what-may-vary-and-what-applies-to-verification" id="toc-what-may-vary-and-what-applies-to-verification" class="nav-link" data-scroll-target="#what-may-vary-and-what-applies-to-verification">Project and declaration values</a></li>
+  <li><a href="#qualitaetssicherung" id="toc-qualitaetssicherung" class="nav-link" data-scroll-target="#qualitaetssicherung">Review deviations</a></li>
+  <li><a href="#bilanzschema" id="toc-bilanzschema" class="nav-link" data-scroll-target="#bilanzschema">System boundaries and balances</a></li>
   </ul>
 </nav>
     </div>
@@ -234,9 +239,14 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Preparing verification in the tool</h1>
+<h1 class="title">Verification in PEXL</h1>
 </div>
 
+<div>
+  <div class="description">
+    Check the primary energy balance, the GHG budget and deviations reported on AUDIT for the selected variant.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -251,7 +261,67 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p><strong>Declaration values are mandatory requirements for a declaration, not technical model limits.</strong> PEXL can calculate different assumptions. Document whether a variant is exploratory or prepared for klimaaktiv verification.</p>
+<div class="intro">
+<p>Load the <a href="./variants.html#load-variant">project variant</a>, check its active inputs and recalculate. The <strong>🏆Deklaration</strong> sheet shows how far the project value lies from the target for the selected <a href="./projekte-nachweisen.html#stufen">quality level</a>.</p>
+</div>
+<section id="zielvergleich" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="zielvergleich">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Why does the variant with lower grid imports miss the PEQ target?</strong></p>
+<p>70 kWp east–west · Heat pump · Private motorised transport off · <a href="./examples.html#varianten">Load HW and F</a></p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">HW · No preheating</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">F · Preheating</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/declaration/saldo-HW-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="HW narrowly meets the target."><img src="../illustrations/declaration/saldo-HW-en.svg" class="img-fluid figure-img" alt="HW is 0.055 kWh PE per m² NFA per year above target and F is 1.277 below. HW is highlighted."></a></p>
+<figcaption>HW narrowly meets the target.</figcaption>
+</figure>
+</div>
+<p><span class="messwert netz"><strong>63.93 MWh</strong> Grid imports</span> <span class="messwert"><strong>87.89</strong> PE demand</span> <span class="messwert"><strong>87.94</strong> PE supply</span> <span class="messwert"><strong>+0.055</strong> Difference</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/declaration/saldo-F-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="F misses the target."><img src="../illustrations/declaration/saldo-F-en.svg" class="img-fluid figure-img" alt="F is 1.277 kWh PE per m² NFA per year below target and HW is 0.055 above. F is highlighted."></a></p>
+<figcaption>F misses the target.</figcaption>
+</figure>
+</div>
+<p><span class="messwert netz"><strong>59.37 MWh</strong> Grid imports</span> <span class="messwert"><strong>89.22</strong> PE demand</span> <span class="messwert"><strong>87.94</strong> PE supply</span> <span class="messwert"><strong>−1.277</strong> Difference</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · Annual grid imports for the whole building. Primary energy (PE) in kWh PE/(m² NFA·yr). Differences use unrounded values.</p>
+</div>
+<p>With <a href="./flexibility.html#stromdeckung">PV preheating</a>, F imports <a href="./results.html#jahresvergleich">4.56 MWh less electricity per year</a>. The heat pump draws more electricity. Weighted PV generation and the density contribution stay the same. PE demand rises by <strong>1.33 kWh PE/(m² NFA·yr)</strong> while assessed supply remains constant. The balance falls below zero.</p>
+<div class="declaration-note">
+<p><strong>Declaration</strong></p>
+<p>HW meets the numerical PE criterion for building operation. For KN PEQ, the example lacks <a href="./mobility.html#miv-aktiv">mobility</a> and a <a href="./climate.html#sanierungsanteil">record of the retrofit measures</a>.</p>
+</div>
+</section>
+<section id="preparing-verification" class="level2">
+<h2 class="anchored" data-anchor-id="preparing-verification">Prepare the assessment</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> <span class="excel-menu">klimaaktiv PEQ</span> → <span class="excel-menu">Nachweis</span> → status for the desired level. In 1.14.2 all three indicators open the same <span class="excel-menu">🏆Deklaration</span> sheet.</p>
+</div>
+<ol type="1">
+<li>Check the <a href="./model.html#bezugsflaechen">district boundary and floor areas</a> against the plans. Use net floor area (NFA) for energy and gross floor area (GFA) for the GHG balance.</li>
+<li>Select the declaration scope in the green field. Then check <strong>MIV simulieren</strong> (simulate private motorised transport) on <a href="./mobility.html#excel-mobilitaet">Mobilität</a>. The presets for PEQ+M and KN PEQ both enable this switch.</li>
+<li>Review the <a href="#what-may-vary-and-what-applies-to-verification">declaration values</a>, recalculate the <a href="./variants.html#batch">variant</a> and check which variant is active before reading the result.</li>
+</ol>
+<details>
+<summary>
+What does “THG-Budget eingehalten” mean for HW?
+</summary>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/declaration/hw-status.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="HW on the declaration sheet, PEXL 1.14.2."><img src="../illustrations/declaration/hw-status.png" class="manual-figure img-fluid figure-img" alt="HW with the selector on Auswählen and green messages for both PE and GHG."></a></p>
+<figcaption>HW on the declaration sheet, PEXL 1.14.2.</figcaption>
+</figure>
+</div>
+<p>In HW the selector reads <em>Auswählen</em> (select). Both messages are green. Check the <a href="./mobility.html#miv-aktiv">active mobility switch</a>. It is set to <em>Nein</em> (no), so the GHG result cannot establish compliance with KN PEQ.</p>
+</details>
 <div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -271,92 +341,142 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 </div>
 </div>
-<section id="what-may-vary-and-what-applies-to-verification" class="level2">
-<h2 class="anchored" data-anchor-id="what-may-vary-and-what-applies-to-verification">What may vary, and what applies to verification?</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Topic</th>
-<th>Free modelling</th>
-<th>klimaaktiv declaration</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>PV LCA</td>
-<td>Can be modelled</td>
-<td>Not included in the klimaaktiv assessment method</td>
-</tr>
-<tr class="even">
-<td>Hourly conversion factors</td>
-<td>Custom assumptions possible</td>
-<td>Use prescribed declaration values</td>
-</tr>
-<tr class="odd">
-<td>User electricity</td>
-<td>Alternative assumptions possible</td>
-<td>Use prescribed declaration values</td>
-</tr>
-<tr class="even">
-<td>Internal heat gains</td>
-<td>Alternative assumptions possible</td>
-<td>Use prescribed declaration values</td>
-</tr>
-</tbody>
-</table>
-<p>These examples illustrate the principle. Specific values and fields are documented in the <strong>tool version in use</strong> and its supporting material.</p>
-</section>
-<section id="preparing-verification" class="level2">
-<h2 class="anchored" data-anchor-id="preparing-verification">Preparing verification</h2>
-<ol type="1">
-<li><strong>Version and objective:</strong> Document tool version, quality level and project boundary.</li>
-<li><strong>Evidence for inputs:</strong> Record sources for areas, energy certificate, weather, PV, mobility and component data.</li>
-<li><strong>Declaration values:</strong> Identify differing model assumptions and apply verification requirements.</li>
-<li><strong>Calculate and check:</strong> Review results and AUDIT; address errors and notices.</li>
-<li><strong>Assessment boundary:</strong> Distinguish physical flows, virtual context contributions and assessed emissions.</li>
-<li><strong>Save documentation:</strong> Keep variant, export, calculation state and verification documents together.</li>
-</ol>
-<p><a href="../downloads/handbuch.pdf">Manual</a> · <a href="../downloads/schulung.pdf">Training, slides 34–35</a> · <a href="./about.html">Contact</a></p>
 </section>
 <section id="excel-nachweise" class="level2">
-<h2 class="anchored" data-anchor-id="excel-nachweise">Verification sheets</h2>
-<p><strong>Where in PEXL?</strong> <span class="excel-menu darkred">PEQ</span> (positive energy district), <span class="excel-menu orange">PEQ+M</span> (PED with mobility) and <span class="excel-menu teal">KN PEQ</span> (climate-neutral PED).</p>
-<div class="excel-path">
-<p><strong>Ribbon:</strong> klimaaktiv PEQ → Nachweise → PEQ im Betrieb / PEQ mit Mobilität / Klimaneutrales PEQ</p>
+<h2 class="anchored" data-anchor-id="excel-nachweise">Check the quality level</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset stufentabs">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">PEQ</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">PEQ+M</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">KN PEQ</a></li></ul>
+<div class="tab-content stufentabs">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<p><span id="peq"></span><strong>Building operation and user loads</strong></p>
+<ul>
+<li><strong>Inputs.</strong> Set <em>MIV simulieren</em> to <strong>Nein</strong>. Check <a href="./hvac.html">energy supply</a> and <a href="./pv.html#dachbelegung">PV layout</a> against the project variant.</li>
+<li><strong>Result.</strong> Check that the <a href="simulation-variables.html?version=1_14_2#out-PEI_balance">PE difference</a> is greater than zero. Document demand, generation and context factors.</li>
+<li><strong>Evidence.</strong> Attach the floor area schedule and energy concept to the calculation.</li>
+</ul>
+<p><a href="./checklist.html#peq">PEQ checklist</a> · <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#sec-energie-bewertung">Assessing energy flows (German)</a></p>
 </div>
-<p>The sheets summarise project value, target or budget, and difference for each boundary. PEQ covers operation; PEQ+M adds motorised private transport; KN PEQ additionally covers life-cycle GHG assessment. Outputs support verification documentation but do not replace professional review.</p>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<p><span id="peqm"></span><strong>Building operation and attributed private motorised travel</strong></p>
+<ul>
+<li><strong>Inputs.</strong> Set <em>MIV simulieren</em> to <strong>Ja</strong>. Check <a href="./mobility.html#standort">location and travel demand</a>, fleet and EV share.</li>
+<li><strong>Result.</strong> The <a href="simulation-variables.html?version=1_14_2#out-declaration_achieved_pedm">PE balance including mobility</a> must be positive. Check the mobility contribution against attributed trips. <a href="./mobility-analysis.html#ladebilanz">On-site charging</a> covers only part of this demand.</li>
+<li><strong>Evidence.</strong> Document the mobility assumptions and measures included.</li>
+</ul>
+<p><a href="./checklist.html#peqm">PEQ+M checklist</a> · <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#mobilität-zugeordnete-fahrten-sind-nicht-gleich-lokale-ladevorgänge">Attributing trips (German)</a></p>
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<p><span id="knpeq"></span><strong>PEQ with mobility and life-cycle assessment</strong></p>
+<ul>
+<li><strong>Inputs.</strong> Use the variant with mobility enabled. Check <a href="./climate.html#excel-thg">retrofit shares, component quantities and building services</a> on <em>THG</em>.</li>
+<li><strong>Result.</strong> Verify PEQ+M first. Compare <a href="./climate-analysis.html#budgetvergleich">cumulative emissions</a> with the budget in kg CO₂eq/m² GFA. The sheet reports <strong>emissions minus budget</strong>. A negative balance indicates unused budget.</li>
+<li><strong>Evidence.</strong> Include quantity take-offs, assignments and records for construction, operation and mobility.</li>
+</ul>
+<p><a href="./checklist.html#knpeq">KN PEQ checklist</a> · <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html">Deriving the GHG budget (German)</a></p>
+</div>
+</div>
+</div>
+<section id="projektwert" class="level3">
+<h3 class="anchored" data-anchor-id="projektwert">Read the project value and target</h3>
+<div class="blattbild pe-bild">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/declaration/hw-pe.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="HW on the declaration sheet."><img src="../illustrations/declaration/hw-pe.png" class="img-fluid figure-img" alt="Import and export balance for HW. Project value −41.2, target −41.3, difference 0.05 kWh PE per m² NFA per year."></a></p>
+<figcaption>HW on the declaration sheet.</figcaption>
+</figure>
+</div>
+<p><span class="marke">1</span> <span class="marke">2</span> <span class="marke">3</span></p>
+</div>
+<ol type="1">
+<li><strong>Project value</strong> · Primary energy exports minus imports. HW gives −41.242 kWh PE/(m² NFA·yr).</li>
+<li><strong>Target</strong> · In HW, building density sets the target at −41.296 kWh PE/(m² NFA·yr).</li>
+<li><strong>Difference</strong> · PEXL subtracts the target from the project value. The sheet displays <strong>+0.05</strong>. Read this difference directly. Subtracting the rounded entries would give +0.1.</li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>At exact equality, the messages and status indicators in <strong>1.14.2</strong> differ. The sheet accepts a zero PE difference and, when assessing the budget, a zero GHG balance. The <a href="simulation-variables.html?version=1_14_2#out-declaration_achieved_ped">PEQ status formula</a> requires a positive difference. The <a href="simulation-variables.html?version=1_14_2#out-declaration_achieved_cnped">KN PEQ status</a> requires PEQ+M and less than 320 kg CO₂eq/m² GFA. Retain unrounded values in borderline cases and resolve the assessment before submission.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>What can we infer from the mobility example?</strong> In the <a href="./examples.html#sechs">six-storey retrofit</a>, using local PV surplus reduces the PE difference from +37.01 to +36.47 kWh PE/(m² NFA·yr). <a href="./climate-analysis.html#lebenszyklus">Cumulative emissions</a> rise from 143.52 to 144.19 kg CO₂eq/m² GFA. Both variants include private motorised travel. The values come from <strong>1.13.1_dev</strong>. Recalculate a submission using the version approved for that project.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="what-may-vary-and-what-applies-to-verification" class="level2">
+<h2 class="anchored" data-anchor-id="what-may-vary-and-what-applies-to-verification">Project and declaration values</h2>
+<p><strong>Project values</strong> describe the design or installation, such as PV capacity or floor areas by use. <strong>Declaration values</strong> specify assessment assumptions. Check user electricity, internal heat gains and conversion factors against the applicable requirements. Keep alternative research assumptions in a separate variant.</p>
+<p>A <a href="./migration.html#importprotokoll">ka discrepancy during import</a> refers to how two tool versions classify a variable. After loading, verify the active value on the relevant sheet. AUDIT compares input values with reference values.</p>
 </section>
 <section id="qualitaetssicherung" class="level2">
-<h2 class="anchored" data-anchor-id="qualitaetssicherung">Quality assurance</h2>
-<p>For verification, align entered areas and use shares with project documents. Also check calculated net floor areas, volumes and floor-area ratio. Document the sources so model and submitted project version can be traced.</p>
-<p><strong>Where in PEXL?</strong> <span class="excel-menu red">AUDIT</span> (quality assurance).</p>
-<p>AUDIT supports <strong>automated plausibility checks</strong>, showing deviations from predefined declaration values for the current variant. A deviation need not be a modelling error; review it for verification and justify it in the audit report. Justification alone does not replace professional acceptance of a deviation.</p>
+<h2 class="anchored" data-anchor-id="qualitaetssicherung">Review deviations</h2>
 <div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Save project/variant name, tool version and calculation state. Check data sources and boundaries; address AUDIT notices individually. Apply mandatory requirements or clarify deviations professionally. File results and export with verification documentation.</p>
+<p><strong>Where in PEXL?</strong> <span class="excel-menu">klimaaktiv PEQ</span> → <span class="excel-menu">Nachweis</span> → <span class="excel-action">Deklarationsabweichungen</span> → <span class="excel-menu">AUDIT</span></p>
 </div>
-<p>Source: <a href="../downloads/schulung.pdf#page=35">Training, slides 4 and 35</a> (German).</p>
+<div class="blattbild audit-bild">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/declaration/audit-werte.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Sample AUDIT report."><img src="../illustrations/declaration/audit-werte.png" class="img-fluid figure-img" alt="AUDIT in 1.14.2. Residential hot water demand with STAGE 7.00, reference 12.78 kWh per m² NFA per year and a difference of minus 45 percent."></a></p>
+<figcaption>Sample AUDIT report.</figcaption>
+</figure>
+</div>
+<p><span class="marke">1</span> <span class="marke">2</span> <span class="marke">3</span></p>
+</div>
+<ol type="1">
+<li><strong>Find the entry.</strong> The first row shows residential domestic hot water demand. Use <a href="simulation-variables.html?version=1_14_2#in-DHW_demand_residential_kWhm2">var_name</a> to locate the input.</li>
+<li><strong>Check the values.</strong> The report shows 7.00 under <em>Aktueller Wert (STAGE)</em> and 12.78 under <em>Declaration Value</em>. This is a separate 1.14.2 report, independent of the Vienna example.</li>
+<li><strong>Resolve the deviation.</strong> The difference is approximately −45%. Check the input against the active model and the reference against the applicable requirements. Record any correction or review decision and recalculate after changes.</li>
+</ol>
+<section id="nachweisstand-prüfen" class="level3">
+<h3 class="anchored" data-anchor-id="nachweisstand-prüfen">Save the assessment</h3>
+<p>Save the <a href="./variants.html#save-variant">variant and workbook</a> together with the export, results and evidence. An explanation in the report alone does not establish acceptance of a deviation.</p>
+</section>
 </section>
 <section id="bilanzschema" class="level2">
-<h2 class="anchored" data-anchor-id="bilanzschema">Connecting system boundaries and balances</h2>
-<p>The three levels extend the contributions assessed: <strong>PEQ in operation</strong> covers building operation and use, <strong>PEQ+M</strong> adds motorised private transport, and <strong>KN PEQ</strong> also includes embodied emissions. See <a href="./research.html#nationales-bilanzmodell">methodology and research</a> for the national allocation model.</p>
+<h2 class="anchored" data-anchor-id="bilanzschema">System boundaries and balances</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../illustrations/declaration/standard_systemgrenzen.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>Boundaries of the three assessment levels, local energy sources and context factors. German source labels.</figcaption>
+<figcaption>Boundaries for operation, mobility and the life cycle. German labels.</figcaption>
 </figure>
 </div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../illustrations/balances/bilanzschema.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>Balance diagram: energy imports, exports, context credits and primary-energy or GHG assessment. German source labels.</figcaption>
-</figure>
-</div>
-<p><strong>Reading guide:</strong> burgundy denotes building operation and grid supply, orange mobility, green eligible flexible renewable-surplus supply, and turquoise climate-neutral assessment. The zero factor applies to the eligible surplus supply, not to all grid electricity. The illustrated 320 kg CO₂eq/m² gross floor area is the training material’s cumulative reference budget for 2025–2075; the reduction pathway to 2050 is a separate concept. See <a href="./climate.html">periods and budget</a>.</p>
+<p>The <a href="../illustrations/balances/bilanzschema.svg">balance diagram</a> separates physical energy flows from context contributions. Its zero factor applies only to qualifying surplus imports. Check the hourly simulation resolution separately from the <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#stündliche-energiesimulation-monatliche-bewertungsfaktoren">time weighting in the reference method (German)</a>.</p>
+<p><a href="../downloads/handbuch.pdf">Manual</a> · <a href="../downloads/schulung.pdf#page=35">Training slides</a> · <a href="./checklist.html">Continue to the checklist →</a></p>
+<!-- Direkte Links auf eine Qualitätsstufe öffnen den zugehörigen Quarto-Reiter. -->
+<script>
+(() => {
+  function showLevel() {
+    const pane = document.getElementById(location.hash.slice(1))?.closest('.stufentabs .tab-pane');
+    if (!pane) return;
+    const tab = document.getElementById(pane.getAttribute('aria-labelledby'));
+    if (!tab) return;
+    if (!pane.classList.contains('active')) tab.click();
+    document.getElementById('excel-nachweise').scrollIntoView();
+  }
+  window.addEventListener('load', showLevel);
+  window.addEventListener('hashchange', showLevel);
+})();
+</script>
 
 
 </section>
@@ -830,13 +950,13 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./projekte-nachweisen.html" class="pagination-link" aria-label="Declaration process">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Declaration process</span>
+      <a href="./projekte-nachweisen.html" class="pagination-link" aria-label="Process">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Process</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./checklist.html" class="pagination-link" aria-label="Verification checklist">
-        <span class="nav-page-text">Verification checklist</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./checklist.html" class="pagination-link" aria-label="Checklist">
+        <span class="nav-page-text">Checklist</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

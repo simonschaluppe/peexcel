@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Projektstand, Bilanzgrenzen und Unterlagen für Planung, Ausführung oder Monitoring in PEXL prüfen.">
 
-<title>Checkliste vor der Einreichung – PEXL</title>
+<title>Checkliste zur Einreichung – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -95,7 +96,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite nachweis pruefliste quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -183,7 +184,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./checklist.html">Checkliste vor der Einreichung</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./checklist.html">Checkliste</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -197,20 +198,23 @@ ul.task-list li input[type="checkbox"] {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./projekte-nachweisen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Deklarationsablauf</span></a>
+  <a href="./projekte-nachweisen.html" class="sidebar-item-text sidebar-link"><i class="bi bi-signpost-split" role="img">
+</i> 
+ <span class="menu-text">Ablauf</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./declaration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Nachweis im Tool vorbereiten</span></a>
+  <a href="./declaration.html" class="sidebar-item-text sidebar-link"><i class="bi bi-clipboard-data" role="img">
+</i> 
+ <span class="menu-text">Nachweis in PEXL</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./checklist.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Checkliste vor der Einreichung</span></a>
+  <a href="./checklist.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-ui-checks" role="img">
+</i> 
+ <span class="menu-text">Checkliste</span></a>
   </div>
 </li>
     </ul>
@@ -224,6 +228,8 @@ ul.task-list li input[type="checkbox"] {
    
   <ul class="collapse">
   <li><a href="#projekt-und-eingaben" id="toc-projekt-und-eingaben" class="nav-link active" data-scroll-target="#projekt-und-eingaben">Projekt und Eingaben</a></li>
+  <li><a href="#stufe" id="toc-stufe" class="nav-link" data-scroll-target="#stufe">Qualitätsstufe</a></li>
+  <li><a href="#phase" id="toc-phase" class="nav-link" data-scroll-target="#phase">Projektphase</a></li>
   <li><a href="#berechnung-und-kontrolle" id="toc-berechnung-und-kontrolle" class="nav-link" data-scroll-target="#berechnung-und-kontrolle">Berechnung und Kontrolle</a></li>
   <li><a href="#einreichunterlagen" id="toc-einreichunterlagen" class="nav-link" data-scroll-target="#einreichunterlagen">Einreichunterlagen</a></li>
   </ul>
@@ -234,9 +240,14 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Checkliste vor der Einreichung</h1>
+<h1 class="title">Checkliste zur Einreichung</h1>
 </div>
 
+<div>
+  <div class="description">
+    Projektstand, Bilanzgrenzen und Unterlagen für Planung, Ausführung oder Monitoring in PEXL prüfen.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -251,33 +262,80 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Prüfe diese Punkte vor der Einreichung. Jeder erledigte Punkt sollte anhand der gespeicherten Arbeitsmappe und der Projektunterlagen nachvollziehbar sein.</p>
+<div class="intro">
+<p>Prüfe zuerst die gemeinsamen Punkte. Bearbeite dann <strong>eine Qualitätsstufe</strong> und <strong>eine Projektphase</strong>. Die Links führen zur jeweiligen Kontrolle in PEXL.</p>
+</div>
+<p><a href="./projekte-nachweisen.html#stufen">Stufe und Phase bestimmen</a> · <a href="#berechnung-und-kontrolle">Zur Abschlusskontrolle</a></p>
 <section id="projekt-und-eingaben" class="level2">
 <h2 class="anchored" data-anchor-id="projekt-und-eingaben">Projekt und Eingaben</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">Projektgrenze, Nutzungen, Bezugsflächen und angestrebte Qualitätsstufe sind dokumentiert.</label></li>
-<li><label><input type="checkbox">Quellen und Datenstände sind vermerkt; Annahmen und belegte Angaben sind unterscheidbar.</label></li>
-<li><label><input type="checkbox">Wetter- und PV-Profile sind richtig zugeordnet; eigene Daten liegen in der Arbeitsmappe vor.</label></li>
-<li><label><input type="checkbox">Bauteilmengen, Einheiten und Systemgrenzen sind auf Lücken und Doppelzählung geprüft.</label></li>
+<li><label><input type="checkbox">Projekt, Variante, <a href="./download.html">Toolversion</a>, Methodenstand und Datum der Berechnung sind eindeutig zugeordnet.</label></li>
+<li><label><input type="checkbox">Die <a href="./declaration.html#bilanzschema">Quartiersgrenze</a> stimmt mit dem Lageplan überein. Flächen je Nutzung, NGF, BGF, Volumen und Geschoßflächenzahl sind mit den <a href="./model.html#bezugsflaechen">Projektunterlagen</a> abgeglichen.</label></li>
+<li><label><input type="checkbox">Für <a href="./envelope.html">Hülle</a>, <a href="./usage.html">Nutzungen</a> und <a href="./hvac.html">Versorgung</a> sind Quellen und Annahmen getrennt gekennzeichnet.</label></li>
+<li><label><input type="checkbox">Die <a href="./variants.html#gemeinsame-daten">Wetter- und PV-Profile</a> der eingereichten Variante sind zugeordnet. Eigene Profile liegen in der Arbeitsmappe vor.</label></li>
 </ul>
+</section>
+<section id="stufe" class="level2">
+<h2 class="anchored" data-anchor-id="stufe">Qualitätsstufe</h2>
+<section id="peq" class="level3">
+<h3 class="anchored" data-anchor-id="peq">PEQ · Gebäudebetrieb</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><a href="./mobility.html#miv-aktiv">MIV simulieren</a> ist ausgeschaltet. Bedarf, Erzeugung und Kontextfaktoren sind in der <a href="./results.html#bewertung">Primärenergiebilanz</a> geprüft.</label></li>
+<li><label><input type="checkbox">Projektwert, Zielwert und Differenz sind für die <a href="./declaration.html#peq">Betriebsbilanz</a> dokumentiert.</label></li>
+</ul>
+</section>
+<section id="peqm" class="level3">
+<h3 class="anchored" data-anchor-id="peqm">PEQ+M · Mit Mobilität</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">MIV ist eingeschaltet. Standort, Fahrleistung, Fahrzeugbestand und EV-Anteil sind im <a href="./mobility.html#excel-mobilitaet">Mobilitätsmodell</a> belegt.</label></li>
+<li><label><input type="checkbox">Zugeordnete Fahrenergie, Ladung vor Ort und externe Ladung sind <a href="./mobility-analysis.html#ladebilanz">getrennt ausgewiesen</a>. Die <a href="./declaration.html#peqm">PE-Bilanz mit MIV</a> ist dokumentiert.</label></li>
+</ul>
+</section>
+<section id="knpeq" class="level3">
+<h3 class="anchored" data-anchor-id="knpeq">KN PEQ · Klimaneutrales Quartier</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">Die beiden Punkte zu <a href="#peqm">PEQ+M</a> sind erfüllt. Die <a href="./climate.html#sanierungsanteil">Sanierungsanteile</a>, Bauteilmengen und technischen Anlagen sind vollständig und ohne Doppelzählung erfasst.</label></li>
+<li><label><input type="checkbox"><a href="./declaration.html#knpeq">Kumulierte Emissionen, Budget und Saldo</a> sind für denselben Zeitraum und dieselbe BGF dokumentiert. Die <a href="./climate-analysis.html#beitraege">Bilanzbeiträge</a> sind nachvollziehbar.</label></li>
+</ul>
+</section>
+</section>
+<section id="phase" class="level2">
+<h2 class="anchored" data-anchor-id="phase">Projektphase</h2>
+<section id="planung" class="level3">
+<h3 class="anchored" data-anchor-id="planung">Planung</h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><a href="./comparison.html#vergleich-aufbauen">Konzept und Varianten</a> liegen vor. Planungsannahmen, noch offene Maßnahmen und Voraussetzungen für die Zielerreichung sind benannt.</label></li>
+</ul>
+</section>
+<section id="fertigstellung" class="level3">
+<h3 class="anchored" data-anchor-id="fertigstellung">Fertigstellung</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">Ausführungsunterlagen belegen die realisierten Maßnahmen. Änderungen gegenüber der Planung sind in einer <a href="./variants.html#save-variant">eigenen Variante</a> nachgeführt und neu berechnet.</label></li>
+</ul>
+</section>
+<section id="betrieb" class="level3">
+<h3 class="anchored" data-anchor-id="betrieb">Betrieb und Monitoring</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">Mindestens ein Messjahr, Zählerzuordnung und Betriebsbedingungen sind dokumentiert. <a href="./projekte-nachweisen.html#welche-deklarationsphase-passt-zum-projekt">Messung und Modell</a> verwenden vergleichbare Zeiträume und Systemgrenzen. Berechnete Beiträge sind gekennzeichnet.</label></li>
+</ul>
+</section>
 </section>
 <section id="berechnung-und-kontrolle" class="level2">
 <h2 class="anchored" data-anchor-id="berechnung-und-kontrolle">Berechnung und Kontrolle</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">Die eingereichte Variante ist nach der letzten Eingabeänderung neu berechnet.</label></li>
-<li><label><input type="checkbox">Ergebnisblatt und Dashboard beziehen sich auf denselben Rechenstand.</label></li>
-<li><label><input type="checkbox">Energiebilanzen und THG-Budgetvergleich sind geprüft.</label></li>
-<li><label><input type="checkbox">Abweichungen von Deklarationswerten und AUDIT-Hinweise sind bearbeitet oder zur fachlichen Klärung dokumentiert.</label></li>
+<li><label><input type="checkbox">Nach einem Import sind die <a href="./migration.html#importprotokoll">aktiven Werte</a> geprüft. Nach der letzten Änderung ist die <a href="./variants.html#batch">eingereichte Variante neu berechnet</a>.</label></li>
+<li><label><input type="checkbox"><a href="./results.html">Ergebnisblatt</a>, <a href="./excel-dashboard.html">aktualisiertes Dashboard</a> und <a href="./declaration.html#excel-nachweise">Nachweis</a> beziehen sich auf dieselbe Variante.</label></li>
+<li><label><input type="checkbox"><a href="./declaration.html#qualitaetssicherung">AUDIT</a> ist geprüft. Korrekturen und fachliche Entscheidungen zu Abweichungen sind nachvollziehbar festgehalten.</label></li>
 </ul>
 </section>
 <section id="einreichunterlagen" class="level2">
 <h2 class="anchored" data-anchor-id="einreichunterlagen">Einreichunterlagen</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">Projekt- und Variantenname, Toolversion und Deklarationsphase sind erkennbar.</label></li>
-<li><label><input type="checkbox">Arbeitsmappe, Ergebnisse und erforderliche Belege sind zusammen gesichert.</label></li>
-<li><label><input type="checkbox">Bei stufenweiser Umsetzung liegen Zeitplan, Zuständigkeiten und Voraussetzungen vor.</label></li>
+<li><label><input type="checkbox">Arbeitsmappe, Variantenexport, Ergebnisse und Quellen sind gemeinsam abgelegt. Version, Qualitätsstufe und Phase sind auf den Unterlagen erkennbar.</label></li>
+<li><label><input type="checkbox">Bei <a href="./projekte-nachweisen.html#auf-dem-weg-umsetzung-in-etappen">Umsetzung in Etappen</a> liegen Maßnahmenplan, Zuständigkeiten und Zeitplan vor.</label></li>
 </ul>
-<p><a href="./declaration.html">Nachweis im Tool vorbereiten</a> · <a href="./projekte-nachweisen.html">Deklarationsablauf</a> · <a href="./download.html">Referenzunterlagen</a></p>
+<p>Die Häkchen dienen der Kontrolle im Browser. Sichere den ausgefüllten Stand bei Bedarf über <strong>Drucken → Als PDF speichern</strong>.</p>
+<p><a href="./projekte-nachweisen.html#einreichung-in-drei-schritten">Einreichung und Kontakt</a> · <a href="./download.html">Referenzunterlagen</a></p>
 
 
 </section>
@@ -758,8 +816,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./declaration.html" class="pagination-link" aria-label="Nachweis im Tool vorbereiten">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Nachweis im Tool vorbereiten</span>
+      <a href="./declaration.html" class="pagination-link" aria-label="Nachweis in PEXL">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Nachweis in PEXL</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
