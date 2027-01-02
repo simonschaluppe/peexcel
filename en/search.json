@@ -2338,7 +2338,7 @@
     "href": "python.html",
     "title": "PEXL with Python",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nSet up Python Explore the data model Plan a study",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nSet up Python Explore the data model Plan a study Analysis",
     "crumbs": [
       "Python",
       "Gallery"
@@ -2393,8 +2393,8 @@
     "objectID": "python.html#berichte",
     "href": "python.html#berichte",
     "title": "PEXL with Python",
-    "section": "Standard reports",
-    "text": "Standard reports\nOpen a chart and use its legend to toggle individual contributions. All four reports compare the same three variants of the six-storey building from PEXL 1.13.1_dev. Charts are in German.\n\n Heat\n Final energy\n Primary energy\n GHG\n\nReport functions and code (DE) · Export charts with provenance (DE)",
+    "section": "Analysis",
+    "text": "Analysis\nHeat, final energy, primary energy and GHG · Hourly data and geometry · All notebooks by task",
     "crumbs": [
       "Python",
       "Gallery"
@@ -2482,7 +2482,7 @@
     "href": "python-parameterstudien.html#excel",
     "title": "Parameter studies",
     "section": "Calculate in Excel",
-    "text": "Calculate in Excel\n\nSet up Python on Windows and run python -m pip install -e \".[batch]\". Use a working copy of the development workbook with Excel and VBA.\nDownload the batch notebook (DE) into website. Save GWB_5G-SCEN.csv alongside it. Set workbook to your working copy and scenario_source to ROOT / \"website/GWB_5G-SCEN.csv\".\nIn the typology cell, change TYPOLOGY_PREFIX to \"GWB_5G|\" and PILOT_SIZE to None. Your CSV already defines the selection.\nSet RUN_INSPECTION = True and keep RUN_EXCEL = False. Run the setup and inspection cells. Check Default, the presets and the selected scenario names. An external list defines the selection even when Simulieren? is False.\nFor the test pair, set RUN_EXCEL = True after inspection and run the batch cell (DE). For the larger series, load the new CSV, repeat inspection and choose a new output_dir.",
+    "text": "Calculate in Excel\n\nSet up Excel automation. Use a working copy of the development workbook.\nDownload the batch notebook (DE) into website. Save GWB_5G-SCEN.csv alongside it. Set workbook to your working copy and scenario_source to ROOT / \"website/GWB_5G-SCEN.csv\".\nIn the typology cell, change TYPOLOGY_PREFIX to \"GWB_5G|\" and PILOT_SIZE to None. Your CSV already defines the selection.\nSet RUN_INSPECTION = True and keep RUN_EXCEL = False. Run the setup and inspection cells. Check Default, the presets and the selected scenario names. An external list defines the selection even when Simulieren? is False.\nFor the test pair, set RUN_EXCEL = True after inspection and run the batch cell (DE). For the larger series, load the new CSV, repeat inspection and choose a new output_dir.",
     "crumbs": [
       "Python",
       "Parameter studies"
@@ -2493,10 +2493,109 @@
     "href": "python-parameterstudien.html#auswerten",
     "title": "Parameter studies",
     "section": "Analyse the results",
-    "text": "Analyse the results\nCompare the two flexibility settings for each system and roof layout. IN and OUT cover annual results. To analyse peaks, set export_timeseries=True before simulation and check that all relevant grid flows are included.\nBatch notebook (DE) · Combine hourly exports (DE) · Gallery",
+    "text": "Analyse the results\nCompare the two flexibility settings for each system and roof layout. IN and OUT cover annual results. To analyse peaks, set export_timeseries=True before simulation and check that all relevant grid flows are included.\nBatch notebook (DE) · Combine hourly exports (DE) · Choose an analysis →",
     "crumbs": [
       "Python",
       "Parameter studies"
+    ]
+  },
+  {
+    "objectID": "python-einstieg.html",
+    "href": "python-einstieg.html",
+    "title": "First steps with Python",
+    "section": "",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
+    "crumbs": [
+      "Python",
+      "First steps"
+    ]
+  },
+  {
+    "objectID": "python-einstieg.html#umgebung",
+    "href": "python-einstieg.html#umgebung",
+    "title": "First steps with Python",
+    "section": "Set up the environment",
+    "text": "Set up the environment\nInstall Python 3.10 or later. Extract the PEXL repository and open a terminal in the folder containing pyproject.toml. Run the first two commands once.\n\nWindowsmacOS / Linux\n\n\npy -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install -e \".[analysis,publication]\" jupyterlab\n.\\.venv\\Scripts\\python.exe -m jupyterlab\n\n\npython3 -m venv .venv\n.venv/bin/python -m pip install -e \".[analysis,publication]\" jupyterlab\n.venv/bin/python -m jupyterlab\n\n\n\nIn JupyterLab, choose File → New → Notebook and select Python 3 (ipykernel). In VS Code, use Select Kernel to choose the project’s .venv environment.",
+    "crumbs": [
+      "Python",
+      "First steps"
+    ]
+  },
+  {
+    "objectID": "python-einstieg.html#probe",
+    "href": "python-einstieg.html#probe",
+    "title": "First steps with Python",
+    "section": "Check seven variants",
+    "text": "Check seven variants\nPaste the code into the first cell and press Shift + Enter.\nfrom pathlib import Path\nfrom pexl import Project\n\nroot = next(p for p in (Path.cwd(), *Path.cwd().parents)\n            if (p / \"src/pexl\").is_dir())\nprojekt = Project.from_excel(root / \"website/beispiele/Wien-5G-1.14.2.xlsx\")\naktiv = projekt.inn.select(\"FLEX_PV_is_used\").to_frame()\nprint(len(aktiv))\nprint(aktiv.index[aktiv[\"FLEX_PV_is_used\"] == 1].tolist())\n\n\n\n\n\n\nTipExpected output\n\n\n\n7 and ['Wien 5G | F']. Only F has FLEX_PV_is_used enabled in this PEXL 1.14.2 export.\n\n\n\n\nMissing module or file?\n\nRun import sys and print(sys.executable) to check that the kernel uses .venv. For StopIteration, open the notebook inside the extracted repository. For FileNotFoundError, check that the sample file is in website/beispiele/.\n\nCompare HW and F · Create a results table",
+    "crumbs": [
+      "Python",
+      "First steps"
+    ]
+  },
+  {
+    "objectID": "python-einstieg.html#excel",
+    "href": "python-einstieg.html#excel",
+    "title": "First steps with Python",
+    "section": "Set up Excel batches",
+    "text": "Set up Excel batches\nNew simulations require Windows, desktop Excel and a trusted PEXL workbook with VBA. Open a second terminal in the project folder to add the batch dependencies.\n.\\.venv\\Scripts\\python.exe -m pip install -e \".[batch]\"\nRestart the kernel. Open website/tutorial_batch.ipynb (DE) and keep RUN_EXCEL = False until you have checked the study’s test pair.",
+    "crumbs": [
+      "Python",
+      "First steps"
+    ]
+  },
+  {
+    "objectID": "python-auswertungen.html",
+    "href": "python-auswertungen.html",
+    "title": "Analysis with Python",
+    "section": "",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
+    "crumbs": [
+      "Python",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "python-auswertungen.html#berichte",
+    "href": "python-auswertungen.html#berichte",
+    "title": "Analysis with Python",
+    "section": "Standard reports",
+    "text": "Standard reports\nOpen a chart and use its legend to toggle individual contributions. All four reports compare the same three variants of the six-storey building from PEXL 1.13.1_dev. Charts are in German.\n\n Heat heat_balance\n Final energy final_energy_balance\n Primary energy primary_energy_balance\n GHG gwp_ee\n\n\n\nGenerate a report for all seven Vienna variants\n\nRun the first notebook cell, then set name to any report name shown below the charts.\nfrom pexl import reporting\nfrom pexl.plot import reports\n\nname = \"heat_balance\"\nbericht = reporting.materialize(projekt.view, name)\nreports.render(bericht).show()\nThe Vienna file comes from 1.14.2. materialize uses the installed report schema. If versions differ, check projekt.warnings and the export fields before using the results.\n\nPrimary energy and GHG notebook (DE) · Export charts (DE)",
+    "crumbs": [
+      "Python",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "python-auswertungen.html#export",
+    "href": "python-auswertungen.html#export",
+    "title": "Analysis with Python",
+    "section": "Choose a visualisation",
+    "text": "Choose a visualisation\n\nLoad profilesEnergy flowsBuilding section\n\n\nAspern F7 · SIM · 1.13.1_dev\nHourly mean conventional grid imports (E_grid) reach at least 100 kW in 959 of 8,760 hours. A duration curve shows frequency, a carpet plot shows timing. With external signals, check for additional grid flows.\nDuration curves (DE) · Carpet plot (DE) · Daily PV use (DE)\n\n\nDevelopment example · Annual results · 1.13.1_dev\nWhich generators and distribution paths supply space heating? Select a system in the Sankey notebook (DE) and check the available flows.\n\n\nVienna building · IN · 1.14.2\nCheck the storeys, areas and components in the schematic section. Using the development example, the notebook (DE) explains which assumptions complete the geometry.",
+    "crumbs": [
+      "Python",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "python-auswertungen.html#eigene",
+    "href": "python-auswertungen.html#eigene",
+    "title": "Analysis with Python",
+    "section": "Custom results table",
+    "text": "Custom results table\nUse projekt from First steps. Filter the output to HW and F and select two OUT fields.\nergebnis = projekt.out.select(\"PV_total\", \"PEI_balance\").to_frame()\npaar = ergebnis.loc[[\"Wien 5G | HW\", \"Wien 5G | F\"]]\nprint(paar.round(3))\nBoth variants have the same PV yield to three decimal places. The primary energy balance changes sign. Which input differs?\nCompare all 21 pairs (DE)",
+    "crumbs": [
+      "Python",
+      "Analysis"
+    ]
+  },
+  {
+    "objectID": "python-auswertungen.html#tutorials",
+    "href": "python-auswertungen.html#tutorials",
+    "title": "Analysis with Python",
+    "section": "Notebooks",
+    "text": "Notebooks\n\n\nAll guides by task\n\n\nGetting started\n\nFirst analysis (DE) · Compare grid imports and PE balances for the Vienna building.\n\n\n\nData\n\nEdit Excel projects (DE) · Change inputs and write project files.\nCombine time series (DE) · Merge hourly exports from several variants.\nImport baubook data (DE) · Retrieve products and reference values using your API credentials.\n\n\n\nAutomation\n\nBatch simulation (DE) · Run and monitor a series of Excel calculations.\n\n\n\nAnalysis\n\nPrimary energy and GHG (DE) · Compare variants in the Klimsta project.\nElectricity profiles (DE) · Identify direct and flexible PV use in Aspern F7.\nGrid exchange (DE) · Evaluate peak hours and duration curves for Aspern F7.\nEnergy flows (DE) · Draw Sankey diagrams for heating, cooling and hot water.\n\n\n\nVisualisation\n\nBuilding sections (DE) · Check geometry and components.\nExport charts (DE) · Generate HTML reports or images.\n\n\n\nApplications\n\nBuildings and districts (DE) · Use the V4 dataset to aggregate building measures into district balances.\nLocal scenario explorer · Explore your own project exports interactively.\n\nTo compare buildings in the browser, open My building.",
+    "crumbs": [
+      "Python",
+      "Analysis"
     ]
   }
 ]

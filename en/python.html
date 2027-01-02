@@ -27,41 +27,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -72,7 +37,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./python.html#setup" rel="next">
+<link href="./python-einstieg.html" rel="next">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -228,7 +193,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html#setup" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
+  <a href="./python-einstieg.html" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
 </i> 
  <span class="menu-text">First steps</span></a>
   </div>
@@ -249,7 +214,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html#tutorials" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
+  <a href="./python-auswertungen.html" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
 </i> 
  <span class="menu-text">Analysis</span></a>
   </div>
@@ -355,9 +320,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul class="collapse">
   <li><a href="#beispiele" id="toc-beispiele" class="nav-link active" data-scroll-target="#beispiele">Gallery</a></li>
-  <li><a href="#berichte" id="toc-berichte" class="nav-link" data-scroll-target="#berichte">Standard reports</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">First steps</a></li>
-  <li><a href="#tutorials" id="toc-tutorials" class="nav-link" data-scroll-target="#tutorials">Analysis and notebooks</a></li>
+  <li><a href="#berichte" id="toc-berichte" class="nav-link" data-scroll-target="#berichte">Analysis</a></li>
   </ul>
 </nav>
     </div>
@@ -397,7 +360,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <div class="intro">
 <p>Compare inputs across variants, run calculations in Excel and create your own charts. Python can analyse saved exports directly.</p>
 </div>
-<p><a href="#setup" class="btn btn-success">Set up Python</a> <a href="./python-datenmodell.html" class="btn btn-outline-success">Explore the data model</a> <a href="./python-parameterstudien.html" class="btn btn-outline-success">Plan a study</a></p>
+<p><a href="./python-einstieg.html" id="setup" class="btn btn-success">Set up Python</a> <a href="./python-datenmodell.html" class="btn btn-outline-success">Explore the data model</a> <a href="./python-parameterstudien.html" class="btn btn-outline-success">Plan a study</a> <a href="./python-auswertungen.html" class="btn btn-outline-success">Analysis</a></p>
 <section id="beispiele" class="level2">
 <h2 class="anchored" data-anchor-id="beispiele">Gallery</h2>
 <p>Examples and notebook downloads marked (DE) are in German.</p>
@@ -438,84 +401,11 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 </section>
 <section id="berichte" class="level2">
-<h2 class="anchored" data-anchor-id="berichte">Standard reports</h2>
-<p>Open a chart and use its legend to toggle individual contributions. All four reports compare the same three variants of the <a href="./examples.html#sechs">six-storey building</a> from PEXL 1.13.1_dev. Charts are in German.</p>
-<div class="py-berichte">
-<p><a href="../assets/results/heat_balance.html"><img src="../assets/results/heat_balance.svg" class="nolightbox img-fluid" alt="Heat"> <strong>Heat</strong></a></p>
-<p><a href="../assets/results/final_energy_balance.html"><img src="../assets/results/final_energy_balance.svg" class="nolightbox img-fluid" alt="Final energy"> <strong>Final energy</strong></a></p>
-<p><a href="../assets/results/primary_energy_balance.html"><img src="../assets/results/primary_energy_balance.svg" class="nolightbox img-fluid" alt="Primary energy"> <strong>Primary energy</strong></a></p>
-<p><a href="../assets/results/gwp_ee.html"><img src="../assets/results/gwp_ee.svg" class="nolightbox img-fluid" alt="GHG"> <strong>GHG</strong></a></p>
-</div>
-<p><a href="../tutorial_bewertung.html#vorhandene-reports-verwenden">Report functions and code (DE)</a> · <a href="../tutorial_grafikexport.html">Export charts with provenance (DE)</a></p>
-</section>
-<section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">First steps</h2>
-<ol type="1">
-<li><p>Download the <a href="https://github.com/simonschaluppe/peexcel/archive/refs/heads/master.zip">repository ZIP</a>, extract it and open a terminal in the folder containing <code>pyproject.toml</code>.</p></li>
-<li><p>Use Python 3.10 or later to install the packages in your environment.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">".[publication]"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p>Start Python in that folder. This check should return <strong>7</strong>.</p></li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pexl <span class="im">import</span> Project</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>projekt <span class="op">=</span> Project.from_excel(<span class="st">"website/beispiele/Wien-5G-1.14.2.xlsx"</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(projekt.scenarios))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Open downloaded notebooks in <code>website</code> and select the same environment as your kernel. <a href="./python-parameterstudien.html#excel">Batch simulations</a> also require Windows and Excel with VBA.</p>
-</section>
-<section id="tutorials" class="level2">
-<h2 class="anchored" data-anchor-id="tutorials">Analysis and notebooks</h2>
-<details>
-<summary>
-All guides by task
-</summary>
-<section id="getting-started" class="level3">
-<h3 class="anchored" data-anchor-id="getting-started">Getting started</h3>
-<ul>
-<li><a href="../tutorial_wien.html">First analysis (DE)</a> · Compare grid imports and PE balances for the Vienna building.</li>
-</ul>
-</section>
-<section id="data" class="level3">
-<h3 class="anchored" data-anchor-id="data">Data</h3>
-<ul>
-<li><a href="../tutorial_excel.html">Edit Excel projects (DE)</a> · Change inputs and write project files.</li>
-<li><a href="../tutorial_zeitreihen.html">Combine time series (DE)</a> · Merge hourly exports from several variants.</li>
-<li><a href="../tutorial_baubook.html">Import baubook data (DE)</a> · Retrieve products and reference values using your API credentials.</li>
-</ul>
-</section>
-<section id="automation" class="level3">
-<h3 class="anchored" data-anchor-id="automation">Automation</h3>
-<ul>
-<li><a href="../tutorial_batch.html">Batch simulation (DE)</a> · Run and monitor a series of Excel calculations.</li>
-</ul>
-</section>
-<section id="analysis" class="level3">
-<h3 class="anchored" data-anchor-id="analysis">Analysis</h3>
-<ul>
-<li><a href="../tutorial_bewertung.html">Primary energy and GHG (DE)</a> · Compare variants in the Klimsta project.</li>
-<li><a href="../tutorial_stromprofile.html">Electricity profiles (DE)</a> · Identify direct and flexible PV use in Aspern F7.</li>
-<li><a href="../tutorial_netzlast.html">Grid exchange (DE)</a> · Evaluate peak hours and duration curves for Aspern F7.</li>
-<li><a href="../tutorial_sankey.html">Energy flows (DE)</a> · Draw Sankey diagrams for heating, cooling and hot water.</li>
-</ul>
-</section>
-<section id="visualisation" class="level3">
-<h3 class="anchored" data-anchor-id="visualisation">Visualisation</h3>
-<ul>
-<li><a href="../tutorial_gebaeudeschnitt.html">Building sections (DE)</a> · Check geometry and components.</li>
-<li><a href="../tutorial_grafikexport.html">Export charts (DE)</a> · Generate HTML reports or images.</li>
-</ul>
-</section>
-<section id="applications" class="level3">
-<h3 class="anchored" data-anchor-id="applications">Applications</h3>
-<ul>
-<li><a href="../demo_usecase_web.html">Buildings and districts (DE)</a> · Use the V4 dataset to aggregate building measures into district balances.</li>
-<li><a href="./dashboard.html">Local scenario explorer</a> · Explore your own project exports interactively.</li>
-</ul>
-<p>To compare buildings in the browser, open <a href="./assessment-explained.html">My building</a>.</p>
-</section></details>
+<h2 class="anchored" data-anchor-id="berichte">Analysis</h2>
+<p><a href="./python-auswertungen.html#berichte">Heat, final energy, primary energy and GHG</a> · <a href="./python-auswertungen.html#export">Hourly data and geometry</a> · <a href="./python-auswertungen.html#tutorials" id="tutorials">All notebooks by task</a></p>
 
 
 </section>
-
 
 </main> <!-- /main -->
 <script>
@@ -988,7 +878,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./python.html#setup" class="pagination-link" aria-label="First steps">
+      <a href="./python-einstieg.html" class="pagination-link" aria-label="First steps">
         <span class="nav-page-text">First steps</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>

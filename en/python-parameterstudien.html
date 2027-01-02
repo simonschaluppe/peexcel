@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./python.html#tutorials" rel="next">
+<link href="./python-auswertungen.html" rel="next">
 <link href="./python-datenmodell.html" rel="prev">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
@@ -229,7 +229,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html#setup" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
+  <a href="./python-einstieg.html" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
 </i> 
  <span class="menu-text">First steps</span></a>
   </div>
@@ -250,7 +250,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html#tutorials" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
+  <a href="./python-auswertungen.html" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
 </i> 
  <span class="menu-text">Analysis</span></a>
   </div>
@@ -426,7 +426,7 @@ Code · Select the two rows directly in the repository
 <section id="excel" class="level2">
 <h2 class="anchored" data-anchor-id="excel">Calculate in Excel</h2>
 <ol type="1">
-<li>Set up <a href="./python.html#setup">Python</a> on Windows and run <code>python -m pip install -e ".[batch]"</code>. Use a working copy of the <a href="https://github.com/simonschaluppe/peexcel/tree/master/excel/development">development workbook</a> with Excel and VBA.</li>
+<li>Set up <a href="./python-einstieg.html#excel">Excel automation</a>. Use a working copy of the <a href="https://github.com/simonschaluppe/peexcel/tree/master/excel/development">development workbook</a>.</li>
 <li>Download the <a href="../downloads/tutorial_batch.ipynb" download="">batch notebook (DE)</a> into <code>website</code>. Save <code>GWB_5G-SCEN.csv</code> alongside it. Set <code>workbook</code> to your working copy and <code>scenario_source</code> to <code>ROOT / "website/GWB_5G-SCEN.csv"</code>.</li>
 <li>In the typology cell, change <code>TYPOLOGY_PREFIX</code> to <code>"GWB_5G|"</code> and <code>PILOT_SIZE</code> to <code>None</code>. Your CSV already defines the selection.</li>
 <li>Set <code>RUN_INSPECTION = True</code> and keep <code>RUN_EXCEL = False</code>. Run the setup and inspection cells. Check <code>Default</code>, the presets and the selected scenario names. An external list defines the selection even when <code>Simulieren?</code> is <code>False</code>.</li>
@@ -436,7 +436,7 @@ Code · Select the two rows directly in the repository
 <section id="auswerten" class="level2">
 <h2 class="anchored" data-anchor-id="auswerten">Analyse the results</h2>
 <p>Compare the two flexibility settings for each system and roof layout. IN and OUT cover annual results. To analyse peaks, set <code>export_timeseries=True</code> before simulation and check that all relevant <a href="./flexibility.html#regelungsvergleich">grid flows</a> are included.</p>
-<p><a href="../tutorial_batch.html">Batch notebook (DE)</a> · <a href="../tutorial_zeitreihen.html">Combine hourly exports (DE)</a> · <a href="./python.html#beispiele">Gallery</a></p>
+<p><a href="../tutorial_batch.html">Batch notebook (DE)</a> · <a href="../tutorial_zeitreihen.html">Combine hourly exports (DE)</a> · <a href="./python-auswertungen.html">Choose an analysis →</a></p>
 <script src="../python-studie.js" defer=""></script>
 
 
@@ -916,7 +916,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./python.html#tutorials" class="pagination-link" aria-label="Analysis">
+      <a href="./python-auswertungen.html" class="pagination-link" aria-label="Analysis">
         <span class="nav-page-text">Analysis</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>

@@ -27,41 +27,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -72,7 +37,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./python.html#setup" rel="next">
+<link href="./python-einstieg.html" rel="next">
 <link href="./illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -240,7 +205,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html#setup" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
+  <a href="./python-einstieg.html" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
 </i> 
  <span class="menu-text">Erste Schritte</span></a>
   </div>
@@ -261,7 +226,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html#tutorials" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
+  <a href="./python-auswertungen.html" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
 </i> 
  <span class="menu-text">Auswertungen</span></a>
   </div>
@@ -367,9 +332,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul class="collapse">
   <li><a href="#beispiele" id="toc-beispiele" class="nav-link active" data-scroll-target="#beispiele">Galerie</a></li>
-  <li><a href="#berichte" id="toc-berichte" class="nav-link" data-scroll-target="#berichte">Standardberichte</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Erste Schritte</a></li>
-  <li><a href="#tutorials" id="toc-tutorials" class="nav-link" data-scroll-target="#tutorials">Auswertungen und Notebooks</a></li>
+  <li><a href="#berichte" id="toc-berichte" class="nav-link" data-scroll-target="#berichte">Auswertungen</a></li>
   </ul>
 </nav>
     </div>
@@ -403,7 +366,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="intro">
 <p>Prüfe die Eingaben ganzer Variantenserien, steuere die Berechnung in Excel und erstelle aus den Ergebnissen eigene Diagramme. Gespeicherte Exporte kannst du direkt in Python auswerten.</p>
 </div>
-<p><a href="#setup" class="btn btn-success">Python einrichten</a> <a href="./python-datenmodell.html" class="btn btn-outline-success">Datenmodell erkunden</a> <a href="./python-parameterstudien.html" class="btn btn-outline-success">Studie planen</a></p>
+<p><a href="./python-einstieg.html" id="setup" class="btn btn-success">Python einrichten</a> <a href="./python-datenmodell.html" class="btn btn-outline-success">Datenmodell erkunden</a> <a href="./python-parameterstudien.html" class="btn btn-outline-success">Studie planen</a> <a href="./python-auswertungen.html" class="btn btn-outline-success">Auswertungen</a></p>
 <section id="beispiele" class="level2">
 <h2 class="anchored" data-anchor-id="beispiele">Galerie</h2>
 <div class="py-raster">
@@ -443,84 +406,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 <section id="berichte" class="level2">
-<h2 class="anchored" data-anchor-id="berichte">Standardberichte</h2>
-<p>Öffne eine Bilanz und blende einzelne Beiträge in der Legende ein oder aus. Alle vier Berichte vergleichen dieselben drei Varianten am <a href="./examples.html#sechs">Sechsgeschosser</a> aus PEXL 1.13.1_dev.</p>
-<div class="py-berichte">
-<p><a href="assets/results/heat_balance.html"><img src="assets/results/heat_balance.svg" class="nolightbox img-fluid" alt="Wärme"> <strong>Wärme</strong></a></p>
-<p><a href="assets/results/final_energy_balance.html"><img src="assets/results/final_energy_balance.svg" class="nolightbox img-fluid" alt="Endenergie"> <strong>Endenergie</strong></a></p>
-<p><a href="assets/results/primary_energy_balance.html"><img src="assets/results/primary_energy_balance.svg" class="nolightbox img-fluid" alt="Primärenergie"> <strong>Primärenergie</strong></a></p>
-<p><a href="assets/results/gwp_ee.html"><img src="assets/results/gwp_ee.svg" class="nolightbox img-fluid" alt="THG"> <strong>THG</strong></a></p>
-</div>
-<p><a href="./tutorial_bewertung.html#vorhandene-reports-verwenden">Berichtsfunktionen und Code</a> · <a href="./tutorial_grafikexport.html">Grafik mit Quellenangabe exportieren</a></p>
-</section>
-<section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">Erste Schritte</h2>
-<ol type="1">
-<li><p>Lade das <a href="https://github.com/simonschaluppe/peexcel/archive/refs/heads/master.zip">Repository als ZIP</a> herunter, entpacke es und öffne ein Terminal im Ordner mit <code>pyproject.toml</code>.</p></li>
-<li><p>Installiere mit Python ab 3.10 die Pakete in deiner Arbeitsumgebung.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">".[publication]"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p>Starte Python im selben Verzeichnis. Diese Prüfung sollte <strong>7</strong> ergeben.</p></li>
-</ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pexl <span class="im">import</span> Project</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>projekt <span class="op">=</span> Project.from_excel(<span class="st">"website/beispiele/Wien-5G-1.14.2.xlsx"</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(projekt.scenarios))</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Öffne heruntergeladene Notebooks im Ordner <code>website</code>. Wähle im Notebook-Editor dieselbe Umgebung als Kernel. Für <a href="./python-parameterstudien.html#excel">Batchsimulationen</a> brauchst du zusätzlich Windows und Excel mit VBA.</p>
-</section>
-<section id="tutorials" class="level2">
-<h2 class="anchored" data-anchor-id="tutorials">Auswertungen und Notebooks</h2>
-<details>
-<summary>
-Alle Anleitungen nach Aufgabe
-</summary>
-<section id="einstieg" class="level3">
-<h3 class="anchored" data-anchor-id="einstieg">Einstieg</h3>
-<ul>
-<li><a href="./tutorial_wien.html">Erste Auswertung</a> · Netzbezug und PE-Saldo am Wiener Fünfgeschosser vergleichen.</li>
-</ul>
-</section>
-<section id="daten" class="level3">
-<h3 class="anchored" data-anchor-id="daten">Daten</h3>
-<ul>
-<li><a href="./tutorial_excel.html">Excel-Projekte bearbeiten</a> · Eingaben ändern und Projektdateien schreiben.</li>
-<li><a href="./tutorial_zeitreihen.html">Zeitreihen verbinden</a> · Stundenexporte mehrerer Varianten zusammenführen.</li>
-<li><a href="./tutorial_baubook.html">baubook importieren</a> · Produkte und Referenzwerte mit eigenem API-Zugang abrufen.</li>
-</ul>
-</section>
-<section id="automatisieren" class="level3">
-<h3 class="anchored" data-anchor-id="automatisieren">Automatisieren</h3>
-<ul>
-<li><a href="./tutorial_batch.html">Batchsimulation</a> · Excel-Berechnungen starten und überwachen.</li>
-</ul>
-</section>
-<section id="auswerten" class="level3">
-<h3 class="anchored" data-anchor-id="auswerten">Auswerten</h3>
-<ul>
-<li><a href="./tutorial_bewertung.html">Primärenergie und THG</a> · Varianten des Klimsta-Projekts vergleichen.</li>
-<li><a href="./tutorial_stromprofile.html">Stromprofile</a> · Direkte und flexible PV-Nutzung in Aspern F7 aufschlüsseln.</li>
-<li><a href="./tutorial_netzlast.html">Netzbezug und Einspeisung</a> · Spitzenstunden und Dauerlinien für Aspern F7 ermitteln.</li>
-<li><a href="./tutorial_sankey.html">Energieflüsse</a> · Heizung, Kühlung und Warmwasser als Sankey-Diagramm darstellen.</li>
-</ul>
-</section>
-<section id="visualisieren" class="level3">
-<h3 class="anchored" data-anchor-id="visualisieren">Visualisieren</h3>
-<ul>
-<li><a href="./tutorial_gebaeudeschnitt.html">Gebäudeschnitte</a> · Geometrie und Bauteile kontrollieren.</li>
-<li><a href="./tutorial_grafikexport.html">Grafiken exportieren</a> · HTML-Berichte oder Bilddateien erzeugen.</li>
-</ul>
-</section>
-<section id="anwendungsbeispiele" class="level3">
-<h3 class="anchored" data-anchor-id="anwendungsbeispiele">Anwendungsbeispiele</h3>
-<ul>
-<li><a href="./demo_usecase_web.html">Gebäude und Quartiere</a> · Von Gebäudetypen und Maßnahmen zur Quartiersbilanz mit dem V4-Datensatz.</li>
-<li><a href="./dashboard.html">Lokaler Szenarioexplorer</a> · Eigene Projektexporte interaktiv untersuchen.</li>
-</ul>
-<p>Für einen Gebäudevergleich ohne lokale Installation öffne <a href="./assessment-explained.html">Mein Gebäude</a>.</p>
-</section></details>
+<h2 class="anchored" data-anchor-id="berichte">Auswertungen</h2>
+<p><a href="./python-auswertungen.html#berichte">Wärme, Endenergie, Primärenergie und THG</a> · <a href="./python-auswertungen.html#export">Stundenwerte und Geometrie</a> · <a href="./python-auswertungen.html#tutorials" id="tutorials">Alle Notebooks nach Aufgabe</a></p>
 
 
 </section>
-
 
 </main> <!-- /main -->
 <script>
@@ -1000,7 +890,7 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./python.html#setup" class="pagination-link" aria-label="Erste Schritte">
+      <a href="./python-einstieg.html" class="pagination-link" aria-label="Erste Schritte">
         <span class="nav-page-text">Erste Schritte</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
