@@ -99,13 +99,26 @@ website:
       search: false
       collapse-level: 1
       contents:
-        - {href: python.qmd, text: Overview}
-        - section: Data and tools
-          contents: [{href: ../tutorial_excel.html, text: Excel projects (DE)}, {href: ../tutorial_zeitreihen.html, text: Time-series exports (DE)}, {href: ../tutorial_baubook.html, text: Baubook data (DE)}]
-        - section: Simulation and analysis
-          contents: [{href: ../demo_usecase_web.html, text: Understanding PEXL (DE)}, {href: ../tutorial_batch.html, text: Batch simulation (DE)}, {href: ../tutorial_bewertung.html, text: Energy and GHG assessment (DE)}, {href: ../tutorial_stromprofile.html, text: Electrical profiles (DE)}, {href: ../tutorial_netzlast.html, text: Grid exchange (DE)}, {href: ../tutorial_sankey.html, text: Sankey diagrams (DE)}]
-        - section: Visualisation
-          contents: [{href: ../tutorial_gebaeudeschnitt.html, text: Building sections (DE)}, {href: ../tutorial_grafikexport.html, text: Exporting figures (DE)}, dashboard.qmd]
+        - {href: "python.qmd", text: Gallery, icon: grid}
+        - {href: "python.html#setup", text: First steps, icon: terminal}
+        - {href: "python-datenmodell.qmd", text: Data model, icon: diagram-3}
+        - {href: "python-parameterstudien.qmd", text: Parameter studies, icon: sliders}
+        - {href: "python.html#tutorials", text: Analysis, icon: bar-chart-line}
+        - section: Notebooks
+          contents:
+            - {href: ../tutorial_wien.html, text: First analysis (DE), icon: bar-chart-line}
+            - {href: ../tutorial_excel.html, text: Edit Excel projects (DE)}
+            - {href: ../tutorial_zeitreihen.html, text: Combine time series (DE)}
+            - {href: ../tutorial_baubook.html, text: Import baubook data (DE)}
+            - {href: ../tutorial_batch.html, text: Batch simulation (DE)}
+            - {href: ../tutorial_bewertung.html, text: Primary energy and GHG (DE)}
+            - {href: ../tutorial_stromprofile.html, text: Electricity profiles (DE)}
+            - {href: ../tutorial_netzlast.html, text: Grid exchange (DE)}
+            - {href: ../tutorial_sankey.html, text: Energy flows (DE)}
+            - {href: ../tutorial_gebaeudeschnitt.html, text: Building sections (DE)}
+            - {href: ../tutorial_grafikexport.html, text: Export charts (DE)}
+            - {href: ../demo_usecase_web.html, text: Buildings and districts (DE)}
+            - {href: dashboard.qmd, text: Local scenario explorer}
     - id: projekt
       title: Project
       style: docked

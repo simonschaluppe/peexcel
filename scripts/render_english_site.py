@@ -9,6 +9,14 @@ import subprocess
 import filecmp
 
 ROOT = Path(__file__).resolve().parents[1]
+# Old reading URLs still resolve, even in a clean build.
+CONTRIBUTOR_GUIDES = {
+    "tutorial_schema.html": "tutorial_schema.ipynb",
+    "tutorial_website.html": "tutorial_website.ipynb",
+    "tutorials/howto_website.html": "tutorial_website.ipynb",
+}
+INTERNAL_DOWNLOADS = {"tutorial_schema.ipynb", "tutorial_website.ipynb", "howto_website.ipynb"}
+
 
 def build():
     """Render only English prose, preserving existing shared result artifacts."""
@@ -32,7 +40,7 @@ def build():
     output = website / "_site"
     for name in ("assets", "illustrations", "downloads", "tutorials"):
         for source in (website / name).rglob("*"):
-            if not source.is_file():
+            if not source.is_file() or source.name in INTERNAL_DOWNLOADS:
                 continue
             target = output / source.relative_to(website)
             if target.exists() and filecmp.cmp(source, target, shallow=False):
@@ -47,7 +55,19 @@ def build():
 
 
 def _write_tutorial_redirects(output):
-    """Keep two existing URLs pointing at the maintained tutorial pages."""
+    """Preserve old links without indexing internal guides as tutorials."""
+    for legacy, notebook in CONTRIBUTOR_GUIDES.items():
+        target = output / legacy
+        target.parent.mkdir(parents=True, exist_ok=True)
+        url = f"https://github.com/simonschaluppe/peexcel/blob/master/website/{notebook}"
+        target.write_text(
+            '<!doctype html><html lang="de"><meta charset="utf-8">'
+            '<meta name="robots" content="noindex"><title>PEXL · Projektdokumentation</title>'
+            f'<meta http-equiv="refresh" content="0;url={url}">'
+            f'<p><a href="{url}">Zur Projektdokumentation auf GitHub</a></p></html>',
+            encoding="utf-8",
+        )
+
     for legacy, current in (("assessment.html", "tutorial_bewertung.html"),
                             ("batch-python.html", "tutorial_batch.html")):
         (output / legacy).write_text(

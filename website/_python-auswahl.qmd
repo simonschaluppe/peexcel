@@ -1,0 +1,10 @@
+```python
+import pandas as pd
+
+datei = "data/exports/typologies/building_sector/scenarios_5400_SCEN.csv"
+scen = pd.read_csv(datei, sep=";", dtype=str, keep_default_na=False)
+paar = scen[scen["Scenario Name"].str.startswith("GWB_5G|1960-79|WP_Luft|PV70|")]
+assert len(paar) == 2
+daten = paar.drop(columns=["Scenario Name", "Kommentar"])
+print(daten.iloc[0].compare(daten.iloc[1]))
+```

@@ -30,7 +30,9 @@ Für jede neue persistierte Struktur oder öffentliche Schnittstelle schon im Vo
 
 Neue How-tos nur bei konkretem didaktischem Bedarf oder ausdrücklichem Auftrag. Dieselben Funktionen wie in Anwendung, Skript oder CLI aufrufen. Ausführbarkeit und gespeicherte Ergebnisse erhalten.
 
-Online-Tutorials und ihre Downloads zeigen den fachlichen Code (`code-fold: false` auf Dokumentebene). Nur reine Setup-Zellen für Imports, Repository-Suche und Pfade mit `#| code-fold: true` und „Vorbereitung für lokale Ausführung“ bzw. „Setup for local execution“ einklappen. Gemischte Zellen trennen. Datenimport, Parameter, Analyse und Diagramme bleiben sichtbar.
+Für Python auf der Website gilt die [Aufgabenteilung zwischen Quarto und How-to](../docs/development/website_editorial_workflow.md#python-für-studium-und-projektarbeit). Kurze Quarto-Seiten dürfen Codeauszüge einklappen. Pro Aufgabe eine ausführbare Anleitung mit der Funktion pflegen.
+
+Vollständige Notebook-Tutorials und ihre Downloads zeigen den fachlichen Code (`code-fold: false` auf Dokumentebene). Nur reine Setup-Zellen für Imports, Repository-Suche und Pfade mit `#| code-fold: true` und „Vorbereitung für lokale Ausführung“ bzw. „Setup for local execution“ einklappen. Gemischte Zellen trennen. Datenimport, Parameter, Analyse und Diagramme bleiben sichtbar.
 
 Nur ausgewählte Quellen lesen, z. B. in PowerShell ab Repository-Wurzel
 

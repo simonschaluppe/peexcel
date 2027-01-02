@@ -30,19 +30,16 @@ Für die Übernahme, Vorschau, Abnahme und Veröffentlichung gilt der Ablauf obe
 
 ## Darstellung und Bildablage
 
-### Code in Online-Tutorials
+### Python für Studium und Projektarbeit
 
-Seit 24.11.2026 gilt für alle veröffentlichten Notebook-Tutorials: Inhaltliche
-Codezellen werden standardmäßig offen angezeigt (`format.html.code-fold: false`).
-Nur die technische Vorbereitung wird mit `#| code-fold: true` eingeklappt und
-mit `#| code-summary: "Vorbereitung für lokale Ausführung"` beschriftet
-(englisch: „Setup for local execution“). Enthält die erste Zelle bereits
-Datenimport, Beispielparameter oder Auswertungen, diese in eine folgende,
-sichtbare Zelle verschieben. Bestehende Ausgaben bleiben bei der inhaltlichen Zelle.
-Code wird weder entfernt noch beim Website-Build neu ausgeführt. Downloadbare
-Notebooks behalten denselben ausführbaren Ablauf. Vor Veröffentlichung das
-gerenderte HTML prüfen: genau eine eingeklappte Vorbereitung, alle inhaltlichen
-Codeblöcke sichtbar. Die englische Website verlinkt dieselben deutschen Tutorials.
+Die Wissensplattform zeigt, wie Masterstudierende und Projektmitarbeitende mit PEXL eine eigene Untersuchung aufsetzen. Die Galerie zeigt ein Ergebnis oder einen Versuchsplan. Erste Schritte führen bis zum ersten prüfbaren Ergebnis. Das Datenmodell verbindet Projekt, Variante, Eingaben, Ergebnisse und optionale Stundenreihen mit dem Variablenkatalog. Parameterstudien führen vom Vergleichspaar zur Serie. Auswertungen unterscheiden Standardberichte und weiterführende Analysen. Kurze Einstiege dürfen auf derselben Quarto-Seite stehen.
+
+- Je Beispiel zuerst eine konkrete Aufgabe und eine echte Darstellung. Datenquelle, Modellversion und benötigten Export knapp nennen. Über das Ergebnis zum passenden Code und zum ausführbaren Notebook verlinken. Fachliche Interpretation und Bedienung bleiben auf der zuständigen Fachseite.
+- Die Quarto-Seite bleibt von Hand wartbar. Kurze Codebeispiele dürfen aufklappbar sein. Pro Aufgabe eine maßgebliche ausführbare Anleitung im Repository pflegen. Bei Änderungen der Funktion das How-to mit seinen Beispieldaten prüfen und den Webauszug abgleichen. Keine zweite vollständige Anleitung für die Website verfassen.
+- Bestehende eigenständige Tutorials bleiben bis zur geprüften Ablösung verlinkt. In vollständigen Notebook-Anleitungen bleibt Fachcode sichtbar (`format.html.code-fold: false`). Nur die technische Vorbereitung wird als „Vorbereitung für lokale Ausführung“ bzw. „Setup for local execution“ eingeklappt. Deutsche Notebooks auf englischen Seiten mit (DE) kennzeichnen. Frühere Adressen, Downloads und Querverweise beim Übergang testen.
+- Die Website führt keine Notebooks aus. Gespeicherte Ausgaben und Grafiken stammen aus einem geprüften Lauf. Die vollständige Batchsimulation benötigt Windows, Excel und VBA. Ein Versuchsplan enthält Szenariodefinitionen. Ergebniswerte nur aus einem zugeordneten Rechenlauf zeigen. Vor dem Hochskalieren eines Batches die variierten Eingaben und das Referenzergebnis an einem kleinen Ausschnitt prüfen.
+- Der Katalog beschreibt Felder einer bestimmten Version. Maßgeblich für eine Auswertung sind die im konkreten Export enthaltenen Werte und Kanäle. Abgeleitete IN-Felder und Metadaten bei einem Variantenvergleich kenntlich machen. Berichte einzeln anhand der verfügbaren Funktionen und Quelldaten prüfen.
+- Schemaprüfung und Websitepflege bleiben in der Projektdokumentation. Technische Details stehen im [Publikationsablauf](publication.md). Für die neue Aufgabenteilung gilt [#432](https://github.com/simonschaluppe/peexcel/issues/432).
 
 ### Abbildungen und Erläuterungen
 

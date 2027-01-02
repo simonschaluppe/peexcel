@@ -1,0 +1,85 @@
+---
+title: "The data model"
+description: "Read a project, compare inputs across scenarios and locate annual and hourly results."
+body-classes: fachseite python-lernen py-modell
+code-fold: false
+---
+
+::: {.intro}
+A `Project` groups the variants in an export. Each variant is a `Scenario`. Use `.v` for individual values and `.timeseries` for the hourly data included in the export.
+:::
+
+::: {.py-modellbaum}
+[**Project** Vienna · 5 storeys · 7 variants](examples.qmd#varianten)
+
+[**Scenario** B · H · W · **HW** · S · F · OW50](#vergleich)
+
+[**IN** Inputs and derived values · `.inn`](simulation-variables.html?version=1_14_2#parameterkatalog)
+
+[**OUT** Annual results and indicators · `.out`](simulation-variables.html?version=1_14_2#kennzahlenkatalog)
+
+[**SIM** Hourly data if exported · `.timeseries`](#stunden)
+:::
+
+## Compare variants [Vienna · PEXL 1.14.2]{.fallname} {#vergleich .praxisbeispiel}
+
+**What changed between two variants?**
+
+Compare the stored IN fields excluding the scenario name. Choose a pair from the [Vienna project](../beispiele/Wien-5G-1.14.2.xlsx).
+
+::: {.panel-tabset}
+
+### HW ↔ F
+
+[**1** field differs]{.py-zahl}
+
+[`FLEX_PV_is_used`](simulation-variables.html?version=1_14_2#in-FLEX_PV_is_used) switches from off to on. Both variants have 70 kWp facing east and west. Use this pair to investigate [PV preheating](flexibility.qmd#stromdeckung).
+
+[Check the annual balance →](results.qmd#jahresvergleich)
+
+### HW ↔ S
+
+[**8** fields differ]{.py-zahl}
+
+The 70 kWp east–west and 50 kWp south-facing layouts use different profiles and capacities. Module area and scaling also change with capacity. Together these fields describe a single change of roof layout.
+
+[Compare roof layouts →](pv.qmd#dachbelegung)
+
+### OW50 ↔ S
+
+[**2** fields differ]{.py-zahl}
+
+At 50 kWp, only the [profile name](simulation-variables.html?version=1_14_2#in-PV_simplified_name) and [profile ID](simulation-variables.html?version=1_14_2#in-PV_id) differ. Both describe the same profile selection. Compare the two orientations at equal capacity.
+
+[Check the PV profiles →](pv.qmd#dachbelegung)
+
+:::
+
+## Find the differences {#vergleichscode}
+
+After [setup](python.qmd#setup), run this example from the repository root. Replace `HW` and `F` with your chosen pair.
+
+<details>
+<summary>Show the code for all IN fields that differ</summary>
+
+{{< include ../_python-vergleich.qmd >}}
+
+</details>
+
+## From catalogue to result {#katalog}
+
+Select the export version in the [variable catalogue](simulation-variables.html?version=1_14_2#kataloge). The variable name links the Excel field to its meaning and unit in PEXL.
+
+| Question | Catalogue | Python |
+|---|---|---|
+| Is PV flexibility enabled? | [IN](simulation-variables.html?version=1_14_2#in-FLEX_PV_is_used) | `s.v.FLEX_PV_is_used` |
+| How far is the balance from the PE target? | [OUT](simulation-variables.html?version=1_14_2#out-PEI_balance) | `s.v.PEI_balance` |
+| How does PV yield vary by hour? | [SIM](simulation-variables.html?version=1_13_1_dev#sim-PV_yield) | `s.timeseries.to_frame()["PV_yield"]` |
+
+Here `s` is a scenario. For older exports, check `projekt.warnings` and `s.legacy` for fields outside the active Python schema.
+
+### When do I need hourly data? {#stunden}
+
+The Vienna export contains annual results. To explore SIM, use [Aspern F7](examples.qmd#aspern-f7) from 1.13.1_dev with 8,760 hours. Run `s.timeseries.to_frame().columns` to list the channels in your export.
+
+[Edit projects (DE)](../tutorial_excel.html) · [Combine hourly data (DE)](../tutorial_zeitreihen.html) · [Plan a parameter study →](python-parameterstudien.qmd)

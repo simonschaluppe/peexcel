@@ -1,0 +1,47 @@
+---
+title: "Parameterstudien"
+description: "Eine Variantenserie für einen Fünfgeschosser planen, SCEN-Zeilen auswählen und die Batchsimulation in Excel vorbereiten."
+body-classes: fachseite python-lernen py-studie
+code-fold: false
+---
+
+::: {.intro}
+Wie verändert die Regelung den Netzbezug bei unterschiedlichen Heizsystemen und PV-Belegungen? Beginne mit zwei Varianten. Erweitere die Auswahl erst, wenn der erste Vergleich plausibel ist.
+:::
+
+## Versuchsplan [GWB_5G · 5 Geschosse]{.fallname} {#plan .praxisbeispiel}
+
+::: {#studienplan}
+Den vollständigen Versuchsplan findest du als CSV unter der Auswahl.
+:::
+
+[Alle 180 Varianten als CSV](beispiele/GWB_5G-180.csv){download=""} · [Quelle mit 5.400 Szenarien](https://github.com/simonschaluppe/peexcel/blob/master/data/exports/typologies/building_sector/scenarios_5400_SCEN.csv)
+
+Die Auswahl liefert **Eingaben für Excel**. Sie enthält vollständige SCEN-Zeilen des Gebäudetypus GWB_5G. Die sieben berechneten [Wiener Varianten](python-datenmodell.qmd#vergleich) gehören zu einem eigenen Projekt.
+
+## Testpaar prüfen {#auswahlcode}
+
+Im Testpaar bleiben Baualter 1960–79, Luft-Wasser-Wärmepumpe und 70 % PV-Dachanteil gleich. Nur das Flexibilitätspreset wechselt von *Keine Flexibilität* auf *PV und Externes Signal*. Damit untersuchst du die kombinierte Regelung. Für die isolierte Wirkung des Vorheizens eignet sich [HW ↔ F](python-datenmodell.qmd#vergleich).
+
+<details>
+<summary>Code · Die beiden Zeilen direkt im Repository auswählen</summary>
+
+{{< include _python-auswahl.qmd >}}
+
+</details>
+
+## In Excel berechnen {#excel}
+
+1. Richte [Python](python.qmd#setup) unter Windows ein. Installiere zusätzlich `python -m pip install -e ".[batch]"`. Verwende eine Arbeitskopie der [Entwicklungsmappe](https://github.com/simonschaluppe/peexcel/tree/master/excel/development) mit Excel und VBA.
+2. Lade das [Batch-Notebook](downloads/tutorial_batch.ipynb){download=""} in `website`. Lege die Auswahl `GWB_5G-SCEN.csv` daneben. Setze `workbook` auf die Arbeitskopie und `scenario_source` auf `ROOT / "website/GWB_5G-SCEN.csv"`.
+3. Setze in der Zelle zur Typologieauswahl `TYPOLOGY_PREFIX = "GWB_5G|"` und `PILOT_SIZE = None`. Die CSV enthält bereits deine Auswahl.
+4. Setze `RUN_INSPECTION = True` und lasse `RUN_EXCEL = False`. Führe die Zellen bis zur Prüfung aus. Kontrolliere die Basis `Default`, die Presets und die ausgewählten Namen. Die übergebene Liste bestimmt den Umfang, auch wenn `Simulieren?` auf `False` steht.
+5. Setze nach der Prüfung `RUN_EXCEL = True` und führe die [Batch-Zelle](tutorial_batch.ipynb#jahresergebnisse-berechnen-und-sichern) für das Testpaar aus. Lade für die größere Serie die neue CSV, wiederhole die Prüfung und wähle einen neuen `output_dir`.
+
+## Ergebnisse auswerten {#auswerten}
+
+Vergleiche je System und Dachbelegung die zwei Flexibilitätseinstellungen. Für Jahressummen reichen IN und OUT. Für Leistungsspitzen aktiviere vor dem Rechenlauf `export_timeseries=True` und prüfe, ob alle relevanten [Bezugsflüsse](flexibility.qmd#regelungsvergleich) exportiert wurden.
+
+[Batch-Notebook lesen](tutorial_batch.ipynb) · [Stundenexporte verbinden](tutorial_zeitreihen.ipynb) · [Zur Galerie](python.qmd#beispiele)
+
+<script src="python-studie.js" defer></script>

@@ -4,6 +4,8 @@ project:
   render:
     - "*.qmd"
     - "tutorial_*.ipynb"
+    - "!tutorial_schema.ipynb"
+    - "!tutorial_website.ipynb"
     - "demo_usecase_web.ipynb"
     - "!downloads/**"
     - "!assets/**"
@@ -15,9 +17,13 @@ project:
     - python ../scripts/render_english_site.py
   resources:
     - output-catalog.js
+    - python-studie.js
     - illustrations/**
     - assets/**
     - downloads/**
+    - "!downloads/tutorial_schema.ipynb"
+    - "!downloads/tutorial_website.ipynb"
+    - "!downloads/howto_website.ipynb"
     - beispiele/**
     - gebaeude/**
     - tutorials/**
@@ -114,13 +120,26 @@ website:
       search: false
       collapse-level: 1
       contents:
-        - {href: python.qmd, text: Übersicht und Einstieg}
-        - section: Einstieg und Daten
-          contents: [tutorial_excel.ipynb, tutorial_zeitreihen.ipynb, tutorial_baubook.ipynb]
-        - section: Simulieren und analysieren
-          contents: [demo_usecase_web.ipynb, tutorial_batch.ipynb, tutorial_bewertung.ipynb, tutorial_stromprofile.ipynb, tutorial_netzlast.ipynb, tutorial_sankey.ipynb]
-        - section: Visualisieren und weitergeben
-          contents: [tutorial_gebaeudeschnitt.ipynb, tutorial_grafikexport.ipynb, dashboard.qmd]
+        - {href: "python.qmd", text: Galerie, icon: grid}
+        - {href: "python.html#setup", text: Erste Schritte, icon: terminal}
+        - {href: "python-datenmodell.qmd", text: Datenmodell, icon: diagram-3}
+        - {href: "python-parameterstudien.qmd", text: Parameterstudien, icon: sliders}
+        - {href: "python.html#tutorials", text: Auswertungen, icon: bar-chart-line}
+        - section: Notebooks
+          contents:
+            - {href: tutorial_wien.ipynb, text: Erste Auswertung, icon: bar-chart-line}
+            - {href: tutorial_excel.ipynb, text: Excel-Projekte bearbeiten}
+            - {href: tutorial_zeitreihen.ipynb, text: Zeitreihen verbinden}
+            - {href: tutorial_baubook.ipynb, text: baubook importieren}
+            - {href: tutorial_batch.ipynb, text: Batchsimulation}
+            - {href: tutorial_bewertung.ipynb, text: Primärenergie und THG}
+            - {href: tutorial_stromprofile.ipynb, text: Stromprofile}
+            - {href: tutorial_netzlast.ipynb, text: Netzbezug und Einspeisung}
+            - {href: tutorial_sankey.ipynb, text: Energieflüsse}
+            - {href: tutorial_gebaeudeschnitt.ipynb, text: Gebäudeschnitte}
+            - {href: tutorial_grafikexport.ipynb, text: Grafiken exportieren}
+            - {href: demo_usecase_web.ipynb, text: Gebäude und Quartiere}
+            - {href: dashboard.qmd, text: Lokaler Szenarioexplorer}
     - id: projekt
       title: Über das Projekt
       style: docked

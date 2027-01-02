@@ -10,35 +10,44 @@ VBA erhält nur `reloadBase`, keinen Exportpfad. Details und Abnahmegrenzen steh
 in [der Batch-API-Dokumentation](batch_api.md). Die älteren Batch-Beschreibungen
 weiter unten dokumentieren den abgelösten Workflow.
 
-## Aktueller Tutorial-Publikationsweg (23.10.2026)
+## Aktueller Tutorial-Publikationsweg
 
-Die deutschen Reinschriften liegen als gepflegte `website/tutorial_*.ipynb` vor.
-Quarto rendert diese Dateien direkt gemäß `website/_quarto.yml`, einschließlich
-vorher lokal erzeugter Ausgaben. `execute.enabled: false` verhindert eine erneute
-Ausführung beim Website-Build. Der Asset-Schritt kopiert die Tutorialdateien
-unverändert in `downloads/`; er erzeugt keine Notebook-Seitenkopien mehr.
+Die [Redaktionsregel für Python](website_editorial_workflow.md#python-für-studium-und-projektarbeit)
+ordnet die Aufgaben den kurzen Quarto-Seiten und je einer ausführbaren Quelle zu.
+Für neue Aufgaben das vorhandene How-to mit der Funktion pflegen und aus der
+Quarto-Seite verlinken. Die folgenden Schritte betreffen bestehende direkte
+Notebook-Seiten, solange diese selbst die geprüfte Anleitung bereitstellen.
 
-Die ursprünglichen `notebooks/howto_*` bleiben unverändert. Bestehende Downloads
-für die englischen Seiten bleiben verfügbar; alte HTML-Lesefassungsadressen
-führen zu den entsprechenden deutschen Tutorials. `prepare_assessment` bleibt
-für das bestehende Arbeitsnotebook aufrufbar, liefert jetzt aber die direkt
-gepflegte Tutorialquelle zurück. Die URLs `assessment.html` und
-`batch-python.html` werden über `output-file` im jeweiligen Notebook erhalten.
+Quarto rendert die deutschen `website/tutorial_*.ipynb` mit vorhandenen Ergebnissen.
+Das Beispiel `notebooks/demo_usecase_web.ipynb` wird zusätzlich für die Website
+bereitgestellt. Die Sidebar `python` in [der deutschen Konfiguration](../../website/_quarto.yml)
+bestimmt die öffentlichen Notebook-Downloads. Der reguläre Vorlauf
+`scripts/stage_web_demo.py` kopiert die Quellen unverändert und stellt Plotly
+bereit. Auch `scripts/website_assets.py` verwendet dieselbe Auswahl. Der
+vollständige Neuaufbau der Lehrmaterialien ist ein eigener Arbeitsschritt.
 
-Der vom Nutzer deaktivierte Pre-render-Hook bleibt deaktiviert. Für einen
-vollständigen lokalen Build zuerst `python scripts/website_assets.py`, danach
-`quarto render website` ausführen. Nach einer erneuten Notebook-Ausführung den
-Asset-Schritt wiederholen, damit die Downloads denselben Stand haben.
-`website/tutorial_website.ipynb` beschreibt diesen Ablauf ausführbar, mit bewusst
-getrenntem Build-Schalter. Die ältere Dokumentation unten ist Implementierungshistorie;
-bei Widersprüchen gilt dieser Abschnitt.
+1. Das Tutorial im Ordner `website` mit den dokumentierten Beispieldaten ausführen.
+   Lokale Pfade und private Ausgaben vor dem Speichern prüfen. Externe Dienste
+   und Excel-Automatisierung bleiben bei den entsprechenden Anleitungen deaktiviert.
+2. `execute.enabled: false` und `format.html.code-fold: false` im Notebook setzen.
+   Nur die Vorbereitung einklappen. Tutorial in beiden Python-Navigationen und
+   jeweils unter `#tutorials` in der [deutschen](../../website/python.qmd) und
+   [englischen](../../website/en/python.qmd) Übersicht einordnen. Deutsche
+   Tutorials in der englischen Fassung mit (DE) kennzeichnen. Von der Fachseite
+   zum konkreten Datensatz und aus der Auswertung dorthin zurück verlinken.
+3. Mit `python -m pytest -q tests/test_tutorials.py` prüfen. Für einen freigegebenen
+   Website-Build `quarto render website --no-execute` verwenden. Bei Änderungen
+   an der Auswahl vollständig rendern, damit Suche und Downloads den aktuellen
+   Stand abbilden. Beim Sprachwechsel führt die deutsche Notebook-Seite zur
+   englischen Python-Übersicht.
+4. `scripts/render_english_site.py` rendert die englischen Seiten und erhält
+   die bisherigen Leseadressen für Bewertung und Batchsimulation. Alte URLs
+   der internen Anleitungen führen zu den Quellen im Repository.
 
-Die zusätzliche redaktionelle Quelle pro Thema ist eine bewusste Nutzerentscheidung:
-Original-Arbeitsnotebooks erhalten, Website-Tutorials auf Deutsch und ohne doppelte
-Einstiege anbieten. Die Pflege betrifft Texte, API-Aufrufe und überprüfte Ausgaben;
-Berechnungen und Renderer werden wiederverwendet. Der präzisierte Umfang steht in
-[der Tutorial-Entscheidung](python_howto_quarto_proposal.md).
-
+Anleitungen für Mitwirkende finden sich unter [Schema prüfen](../../website/tutorial_schema.ipynb)
+und [Tutorials und Website pflegen](../../website/tutorial_website.ipynb).
+Beide sind vom öffentlichen Renderumfang, den Downloads und der Suche ausgenommen.
+Die ursprünglichen Arbeitsnotebooks unter `notebooks/howto_*` bleiben erhalten.
 
 ## Bestandsaufnahme und minimaler Implementierungsplan
 

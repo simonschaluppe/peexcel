@@ -10,6 +10,7 @@ import nbformat
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from section_teaching_preview import build_preview
 from component_teaching import build_catalog
+from stage_web_demo import stage_downloads
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS = {
@@ -22,7 +23,7 @@ DOCUMENTS = {
     "klimaaktiv PEQ-Tool Dokumentation.pdf": "tool-dokumentation.pdf",
 }
 NOTEBOOKS = ("howto_excel", "howto_publication", "howto_section_teaching_preview",
-             "howto_website", "howto_analyze_electricity_balance", "howto_visualize_project")
+             "howto_analyze_electricity_balance", "howto_visualize_project")
 
 
 
@@ -80,7 +81,6 @@ def build(output=None):
         "howto_excel": "tutorial_excel.html",
         "howto_publication": "tutorial_grafikexport.html",
         "howto_section_teaching_preview": "tutorial_gebaeudeschnitt.html",
-        "howto_website": "tutorial_website.html",
         "howto_analyze_electricity_balance": "tutorial_stromprofile.html",
         "howto_visualize_project": "tutorial_gebaeudeschnitt.html",
     }
@@ -93,8 +93,7 @@ def build(output=None):
             f'<p><a href="../{destination}">Zum überarbeiteten Tutorial</a></p></html>',
             encoding="utf-8",
         )
-    for source in sorted((ROOT / "website").glob("tutorial_*.ipynb")):
-        shutil.copyfile(source, output / "downloads" / source.name)
+    stage_downloads(output)
     # Legacy download URLs remain valid for already shared links.
     for name in ("howto_assess", "howto_batch_simulate"):
         notebook = nbformat.read(ROOT / "notebooks" / f"{name}.ipynb", as_version=4)

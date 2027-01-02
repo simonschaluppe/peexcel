@@ -313,3 +313,36 @@ Die drei Plaketten in `branding/` sind dieselben wie im Gebäudevergleich. Die S
 - `declaration/saldo-{HW,F}-{de,en}.svg` zeigt die Differenz zwischen Projektwert und Zielwert im Export `beispiele/Wien-5G-1.14.2.xlsx`. Für beide Varianten `PEI_saldo_project − PEI_saldo_target` mit `PEI_balance` und hier zusätzlich mit `PEI_virtual_supply − PEI_demand` abgleichen. Nur die aktive Variante ist in der PEQ-Farbe hervorgehoben. Beide Grafiken haben dieselbe Nullachse und Teilung von −1,5 bis +0,5 kWh PE/(m² NGF·a). Beschriftungen auf drei Dezimalstellen runden. Beim Versionswechsel auch die Statusformeln in OUT und die Kurztexte im Deklarationsblatt am Grenzwert vergleichen.
 - `declaration/hw-pe.png` und `hw-status.png` stammen aus dem Blatt 🏆Deklaration der neu berechneten Variante HW in Stable 1.14.2. Die Auswahl steht beim Auslesen auf „Auswählen“. Der MIV ist ausgeschaltet. Für eine neue Ansicht dieselbe Variante mit unveränderten Parametern prüfen und die Druckbereiche für Import/Export und Status ohne Spalten- und Zeilenköpfe lokal als PDF ausgeben.
 - `declaration/audit-werte.png` zeigt den vorhandenen Prüfbericht der unveränderten Stable-Arbeitsmappe 1.14.2 mit den ersten drei Einträgen ab Label_de. Der Ausschnitt gehört zu einem separaten Stand. Die darin sichtbaren Referenzwerte sind keine allgemeine Vorgabenliste. Die Nummern für beide Blattansichten werden über die Klasse `blattbild` in Quarto gesetzt. Bei neuem Bildausschnitt die Positionen in `fachseiten.css` kontrollieren.
+
+## Python · Einstieg und Tutorials
+
+Die SVG-Paare in `python/` zeigen dieselben Werte auf Deutsch und Englisch.
+`wien` vergleicht `Grid_total_flexandnotflex × NFA_total / 1000` in MWh/a
+und `PEI_saldo_project − PEI_saldo_target` in kWh PE/(m² NGF·a) für HW und F.
+`pv` zeigt `PV_total × NFA_total / 1000` für HW, S und OW50. Quelle ist der
+[Wiener Export 1.14.2](../beispiele/Wien-5G-1.14.2.xlsx).
+`f7` zeigt die ersten 1.200 Rangstunden beider getrennt sortierten Dauerlinien
+aus [Aspern F7](../tutorial_netzlast.ipynb), Export 1.13.1_dev. Für die Zählung
+ab 100 kW werden alle 8.760 Stunden berücksichtigt. Bei Änderungen die Bilder,
+die Textalternativen und die gespeicherten Notebook-Ausgaben zusammen prüfen.
+
+### Galerie und Parameterstudie
+
+`python/galerie/vergleich.svg` zählt die unterschiedlichen IN-Felder ohne
+`project_scenario_name` in den Paaren HW/F, HW/S und OW50/S. Für `schnitt.svg`
+die Variante HW mit `section_layout_from_scenario(s, seed=42)` und `render_svg`
+verwenden. Der Sankey-Ausschnitt zeigt die Pfade aus `HEATING_SYSTEM` für das
+erste Szenario von `Project.example()`. Die Breite folgt den Flüssen.
+`carpet.svg` fasst den konventionellen Netzbezug aus Aspern F7 nach Tagesstunde
+in 52 aufeinanderfolgenden Abschnitten zusammen. `dauer.svg` zeigt die sortierten
+Stundenmittel beider Richtungen über 8.760 Stunden. Die Standardberichte
+verwenden die vorhandenen Grafiken und interaktiven Ansichten in `assets/results`.
+
+`plan.svg` zeigt drei Gruppen mit je zehn Systemkombinationen und drei Paaren
+pro Zeile. Die Farben unterscheiden die Flexibilitätseinstellungen. Die CSV
+`website/beispiele/GWB_5G-180.csv` ist ein Auszug der vollständigen SCEN-Zeilen
+aus `data/exports/typologies/building_sector/scenarios_5400_SCEN.csv`. Maßgeblich
+sind die Präfixe `GWB_5G|1945-59|`, `GWB_5G|1960-79|` und `GWB_5G|1980-89|`.
+Reihenfolge, Spalten und Werte erhalten. Die Auswahl im Browser liest allein den
+Schlüssel in der ersten Spalte und gibt jeweils die ganze Zeile aus. Nach Änderungen
+`tests/test_tutorials.py` und die CSV-Exporte für 2, 6 und 180 Zeilen prüfen.

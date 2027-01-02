@@ -1,8 +1,11 @@
 # Python & Automatisierung: Vorschlag zur Vereinheitlichung
 
-Stand: 23.10.2026. Status: **durch die nachfolgende Nutzerentscheidung ersetzt**.
+**Historischer Vorschlag vom 23.10.2026.** Für die Aufgabenteilung zwischen
+kurzen Quarto-Seiten und je einer ausführbaren Quelle gilt die
+[Redaktionsregel für Python](website_editorial_workflow.md#python-für-studium-und-projektarbeit).
+Die folgenden Aufstellungen dokumentieren den damaligen Bestand.
 
-## Verbindliche Präzisierung
+## Frühere Entscheidung zur Trennung der Tutorials
 
 Die bestehenden `notebooks/howto_*` bleiben unverändert. Die Website erhält
 redaktionell eigenständige deutsche `website/tutorial_*.ipynb`, die Quarto direkt

@@ -1,0 +1,85 @@
+---
+title: "Das Datenmodell"
+description: "Varianten als Projekt einlesen, Ein- und Ausgabefelder vergleichen und Stundenreihen zuordnen."
+body-classes: fachseite python-lernen py-modell
+code-fold: false
+---
+
+::: {.intro}
+Ein `Project` bündelt die Varianten eines Exports. Jede Variante ist ein `Scenario`. Über `.v` erreichst du einzelne Werte, über `.timeseries` die mitgelieferten Stundenreihen.
+:::
+
+::: {.py-modellbaum}
+[**Project** Wien · 5 Geschosse · 7 Varianten](examples.qmd#varianten)
+
+[**Scenario** B · H · W · **HW** · S · F · OW50](#vergleich)
+
+[**IN** Eingaben und abgeleitete Werte · `.inn`](simulation-variables.html?version=1_14_2#parameterkatalog)
+
+[**OUT** Jahreswerte und Kennzahlen · `.out`](simulation-variables.html?version=1_14_2#kennzahlenkatalog)
+
+[**SIM** Stundenreihen bei Zeitreihenexport · `.timeseries`](#stunden)
+:::
+
+## Varianten vergleichen [Wien · PEXL 1.14.2]{.fallname} {#vergleich .praxisbeispiel}
+
+**Was wurde zwischen zwei Varianten tatsächlich geändert?**
+
+Vergleiche die gespeicherten IN-Felder ohne den Variantennamen. Wähle ein Paar aus dem [Wiener Projekt](beispiele/Wien-5G-1.14.2.xlsx).
+
+::: {.panel-tabset}
+
+### HW ↔ F
+
+[**1** abweichendes Feld]{.py-zahl}
+
+[`FLEX_PV_is_used`](simulation-variables.html?version=1_14_2#in-FLEX_PV_is_used) wechselt von aus auf ein. Die Dachbelegung bleibt bei 70 kWp Ost-West. Das Paar eignet sich zur Untersuchung des [PV-Vorheizens](flexibility.qmd#stromdeckung).
+
+[Auswirkung auf die Jahresbilanz →](results.qmd#jahresvergleich)
+
+### HW ↔ S
+
+[**8** abweichende Felder]{.py-zahl}
+
+70 kWp Ost-West und 50 kWp Süd nutzen unterschiedliche Profile und Leistungen. Mit der Leistung ändern sich unter anderem die Modulfläche und die Skalierung. Die acht Felder beschreiben zusammen den Wechsel der Dachbelegung.
+
+[Dachbelegungen vergleichen →](pv.qmd#dachbelegung)
+
+### OW50 ↔ S
+
+[**2** abweichende Felder]{.py-zahl}
+
+Bei jeweils 50 kWp unterscheiden sich nur [Profilname](simulation-variables.html?version=1_14_2#in-PV_simplified_name) und [Profil-ID](simulation-variables.html?version=1_14_2#in-PV_id). Beide bezeichnen dieselbe Profilauswahl. Damit vergleichst du Ost-West und Süd bei gleicher Leistung.
+
+[PV-Profile prüfen →](pv.qmd#dachbelegung)
+
+:::
+
+## Unterschiede auslesen {#vergleichscode}
+
+Das Beispiel läuft nach der [Einrichtung](python.qmd#setup) im Hauptordner des Repositorys. Ersetze `HW` und `F` durch das gewünschte Variantenpaar.
+
+<details>
+<summary>Code für alle abweichenden IN-Felder</summary>
+
+{{< include _python-vergleich.qmd >}}
+
+</details>
+
+## Vom Katalog zum Ergebnis {#katalog}
+
+Wähle die Version der Exportdatei im [Variablenkatalog](simulation-variables.html?version=1_14_2#kataloge). Der Variablenname verbindet das Feld in Excel mit seiner Bedeutung und Einheit in PEXL.
+
+| Fragestellung | Katalog | Zugriff in Python |
+|---|---|---|
+| Ist die PV-Flexibilität aktiv? | [IN](simulation-variables.html?version=1_14_2#in-FLEX_PV_is_used) | `s.v.FLEX_PV_is_used` |
+| Wie groß ist die Differenz zum PE-Ziel? | [OUT](simulation-variables.html?version=1_14_2#out-PEI_balance) | `s.v.PEI_balance` |
+| Wie verläuft der PV-Ertrag stündlich? | [SIM](simulation-variables.html?version=1_13_1_dev#sim-PV_yield) | `s.timeseries.to_frame()["PV_yield"]` |
+
+Hier steht `s` für eine Variante. Bei älteren Exporten zeigen `projekt.warnings` und `s.legacy`, welche Felder das aktive Python-Schema nicht zuordnet.
+
+### Wann brauche ich den Stundenexport? {#stunden}
+
+Der Wiener Export enthält Jahreswerte. Für den SIM-Zugriff verwende [Aspern F7](examples.qmd#aspern-f7) aus 1.13.1_dev mit 8.760 Stunden. Die tatsächlich gespeicherten Kanäle siehst du mit `s.timeseries.to_frame().columns`.
+
+[Projekte bearbeiten](tutorial_excel.ipynb) · [Stundenreihen verbinden](tutorial_zeitreihen.ipynb) · [Parameterstudie planen →](python-parameterstudien.qmd)

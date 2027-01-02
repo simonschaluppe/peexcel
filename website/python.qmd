@@ -1,68 +1,139 @@
 ---
-title: "Python & Automatisierung"
-description: "Python-Tutorials für Datenimport, Automatisierung, Analyse und Visualisierung mit PEXL."
+title: "PEXL mit Python"
+description: "Projekte vergleichen, Parameterstudien entwerfen und Ergebnisse für Studium und Forschung auswerten."
+body-classes: fachseite python-lernen py-galerie
+code-fold: false
 ---
 
-Wähle ein Tutorial nach deiner Aufgabe. Jede Anleitung erklärt Voraussetzungen,
-Datenquelle und Arbeitsschritte und enthält einen Notebook-Download mit den
-gespeicherten Ergebnissen. Du kannst sie auf der Website lesen oder im geklonten
-Repository selbst ausführen.
+::: {.intro}
+Prüfe die Eingaben ganzer Variantenserien, steuere die Berechnung in Excel und erstelle aus den Ergebnissen eigene Diagramme. Gespeicherte Exporte kannst du direkt in Python auswerten.
+:::
 
+[Python einrichten](#setup){.btn .btn-success} [Datenmodell erkunden](python-datenmodell.qmd){.btn .btn-outline-success} [Studie planen](python-parameterstudien.qmd){.btn .btn-outline-success}
 
-## Übersicht und Einstieg
+## Galerie {#beispiele}
 
-Diese Tutorials ergänzen die Excel-Anwendung um programmatische Arbeitsabläufe.
-Die Bedienung des Tools und die fachlichen Modellgrundlagen findest du unter
-[Starten](excel-overview.qmd), [Modellieren](model.qmd), [Analysieren](results.qmd)
-und [Deklarieren](projekte-nachweisen.qmd).
-[Begriffe, Parameter und Kennzahlen](glossary.qmd) erklärt die Fachbegriffe und erschließt den vollständigen OUT-Bestand.
+:::: {.py-raster}
+::: {.py-karte}
+[![1, 8 und 2 abweichende IN-Felder in drei Wiener Vergleichen](illustrations/python/galerie/vergleich.svg){.nolightbox} **Varianten prüfen**](python-datenmodell.qmd#vergleich)
 
-## Python vorbereiten {#setup}
+Welche Eingaben ändern sich zwischen HW und F?
 
-Im geklonten Repository einmalig installieren:
+[Code](python-datenmodell.qmd#vergleichscode) · [Notebook](downloads/tutorial_excel.ipynb){download=""}
+:::
 
-```bash
-python -m pip install -e ".[publication]"
+::: {.py-karte}
+[![Je 30 Vergleichspaare für drei Baualtersklassen](illustrations/python/galerie/plan.svg){.nolightbox} **Serien planen**](python-parameterstudien.qmd)
+
+Vom Testpaar zu 180 Varianten für fünf Geschosse.
+
+[Code](python-parameterstudien.qmd#auswahlcode) · [Notebook](downloads/tutorial_batch.ipynb){download=""}
+:::
+
+::: {.py-karte}
+[![Querschnitt des Wiener Fünfgeschossers HW](illustrations/python/galerie/schnitt.svg){.nolightbox} **Gebäudeschnitt**](illustrations/python/galerie/schnitt.svg)
+
+Wie bildet PEXL die Geometrie des Wiener Wohnhauses ab?
+
+[Code](tutorial_gebaeudeschnitt.ipynb#szenario-und-darstellungsannahmen) · [Notebook](downloads/tutorial_gebaeudeschnitt.ipynb){download=""}
+:::
+
+::: {.py-karte}
+[![Heizsysteme und Verteilung im Entwicklungsbeispiel](illustrations/python/galerie/sankey.svg){.nolightbox} **Sankey-Diagramm**](tutorial_sankey.ipynb#heizung-und-kühlung-untersuchen)
+
+Welche Pfade versorgen die Raumheizung?
+
+[Code](tutorial_sankey.ipynb#heizung-und-kühlung-untersuchen) · [Notebook](downloads/tutorial_sankey.ipynb){download=""}
+:::
+
+::: {.py-karte}
+[![Netzbezug nach Tagesstunde über das Jahr, Vorschau in Wochenmitteln](illustrations/python/galerie/carpet.svg){.nolightbox} **Carpet Plot**](tutorial_netzlast.ipynb#zeitliche-lage-prüfen)
+
+Zu welchen Tageszeiten bezieht Aspern F7 Netzstrom?
+
+[Code](tutorial_netzlast.ipynb#zeitliche-lage-prüfen) · [Notebook](downloads/tutorial_netzlast.ipynb){download=""}
+:::
+
+::: {.py-karte}
+[![Absteigend sortierte Stundenwerte für Netzbezug und PV-Einspeisung in Aspern F7](illustrations/python/galerie/dauer.svg){.nolightbox} **Dauerlinien**](tutorial_netzlast.ipynb#dauerlinien-vergleichen)
+
+Wie viele Stunden erreicht der Bezug mindestens 100 kW?
+
+[Code](tutorial_netzlast.ipynb#dauerlinien-vergleichen) · [Notebook](downloads/tutorial_netzlast.ipynb){download=""}
+:::
+
+::::
+
+::: {.bildquelle}
+Die Galerie zeigt das [Wiener Wohnhaus](examples.qmd#varianten) aus PEXL 1.14.2, den Versuchsplan GWB_5G sowie das Heizsystem des Entwicklungsbeispiels und die Stundenwerte aus [Aspern F7](examples.qmd#aspern-f7) aus 1.13.1_dev.
+:::
+
+## Standardberichte {#berichte}
+
+Öffne eine Bilanz und blende einzelne Beiträge in der Legende ein oder aus. Alle vier Berichte vergleichen dieselben drei Varianten am [Sechsgeschosser](examples.qmd#sechs) aus PEXL 1.13.1_dev.
+
+::: {.py-berichte}
+[![Wärme](assets/results/heat_balance.svg){.nolightbox} **Wärme**](assets/results/heat_balance.html)
+
+[![Endenergie](assets/results/final_energy_balance.svg){.nolightbox} **Endenergie**](assets/results/final_energy_balance.html)
+
+[![Primärenergie](assets/results/primary_energy_balance.svg){.nolightbox} **Primärenergie**](assets/results/primary_energy_balance.html)
+
+[![THG](assets/results/gwp_ee.svg){.nolightbox} **THG**](assets/results/gwp_ee.html)
+:::
+
+[Berichtsfunktionen und Code](tutorial_bewertung.ipynb#vorhandene-reports-verwenden) · [Grafik mit Quellenangabe exportieren](tutorial_grafikexport.ipynb)
+
+## Erste Schritte {#setup}
+
+1. Lade das [Repository als ZIP](https://github.com/simonschaluppe/peexcel/archive/refs/heads/master.zip) herunter, entpacke es und öffne ein Terminal im Ordner mit `pyproject.toml`.
+2. Installiere mit Python ab 3.10 die Pakete in deiner Arbeitsumgebung.
+
+    ```bash
+    python -m pip install -e ".[publication]"
+    ```
+
+3. Starte Python im selben Verzeichnis. Diese Prüfung sollte **7** ergeben.
+
+```python
+from pexl import Project
+
+projekt = Project.from_excel("website/beispiele/Wien-5G-1.14.2.xlsx")
+print(len(projekt.scenarios))
 ```
 
-Die Tutorials verwenden die vorhandenen `pexl`-Funktionen. Python liest und
-analysiert gespeicherte Exporte; die Berechnung geänderter Eingaben erfolgt in
-Excel. Die Website zeigt gespeicherte Ausgaben und führt selbst keine Simulation aus.
+Öffne heruntergeladene Notebooks im Ordner `website`. Wähle im Notebook-Editor dieselbe Umgebung als Kernel. Für [Batchsimulationen](python-parameterstudien.qmd#excel) brauchst du zusätzlich Windows und Excel mit VBA.
 
-## Einstieg und Daten
+## Auswertungen und Notebooks {#tutorials}
 
-| Tutorial | Anwendung | Voraussetzung |
-|---|---|---|
-| [Excel-Projekte bearbeiten](tutorial_excel.ipynb) | Laden, Variablen und Szenarien auswählen, Eingaben ändern und exportieren | Mitgeliefertes Entwicklungsbeispiel |
-| [Zeitreihenexporte verbinden](tutorial_zeitreihen.ipynb) | Einzeldateien zusammenführen und Stundenbestand prüfen | Mitgelieferter F7-Export; eigene Dateien optional |
-| [Baubook-Daten importieren](tutorial_baubook.ipynb) | Produkte, Kategorien und Referenzwerte abrufen | Eigener API-Zugang; keine gespeicherten API-Ergebnisse |
+<details>
+<summary>Alle Anleitungen nach Aufgabe</summary>
 
-## Simulieren und analysieren
+### Einstieg
+- [Erste Auswertung](tutorial_wien.ipynb) · Netzbezug und PE-Saldo am Wiener Fünfgeschosser vergleichen.
 
-| Tutorial | Anwendung | Voraussetzung |
-|---|---|---|
-| [PEXL verstehen – von Excel-Presets zu Parquet und Diagrammen](demo_usecase_web.ipynb) | Gebäude und Maßnahmen vergleichen, Quartiersbedarf berechnen, Bilanzen, Sankeys und THG auswerten | V4-Daten, Schema- und Aspern-Export im Repository |
-| [Batchsimulation mit Python](tutorial_batch.ipynb) | Excel-Szenarien berechnen und Exporte prüfen | Windows, Excel/VBA, pywin32; lokal auszuführen |
-| [Primärenergie und THG bewerten](tutorial_bewertung.ipynb) | Varianten vergleichen und einen Bewertungs-Explorer erzeugen | Mitgelieferter Projektexport |
-| [Elektrische Flussprofile](tutorial_stromprofile.ipynb) | Saisonale und chronologische Teilflüsse untersuchen | Mitgelieferter F7-Export |
-| [Netzbezug und PV-Einspeisung](tutorial_netzlast.ipynb) | Spitzen, Zeitmuster und Dauerlinien vergleichen | Mitgelieferter F7-Export |
-| [Sankey-Diagramme](tutorial_sankey.ipynb) | Warmwasser-, Heizungs- und Kühlungspfade lesen | Mitgeliefertes Entwicklungsbeispiel |
+### Daten
+- [Excel-Projekte bearbeiten](tutorial_excel.ipynb) · Eingaben ändern und Projektdateien schreiben.
+- [Zeitreihen verbinden](tutorial_zeitreihen.ipynb) · Stundenexporte mehrerer Varianten zusammenführen.
+- [baubook importieren](tutorial_baubook.ipynb) · Produkte und Referenzwerte mit eigenem API-Zugang abrufen.
 
-Zum fachlichen Einstieg ohne Programmierung: [Gebäudevergleich öffnen](assessment-explained.qmd).
+### Automatisieren
+- [Batchsimulation](tutorial_batch.ipynb) · Excel-Berechnungen starten und überwachen.
 
-## Visualisieren und weitergeben
+### Auswerten
+- [Primärenergie und THG](tutorial_bewertung.ipynb) · Varianten des Klimsta-Projekts vergleichen.
+- [Stromprofile](tutorial_stromprofile.ipynb) · Direkte und flexible PV-Nutzung in Aspern F7 aufschlüsseln.
+- [Netzbezug und Einspeisung](tutorial_netzlast.ipynb) · Spitzenstunden und Dauerlinien für Aspern F7 ermitteln.
+- [Energieflüsse](tutorial_sankey.ipynb) · Heizung, Kühlung und Warmwasser als Sankey-Diagramm darstellen.
 
-| Tutorial | Anwendung | Voraussetzung |
-|---|---|---|
-| [Gebäudeschnitte visualisieren](tutorial_gebaeudeschnitt.ipynb) | Schematische Geometrie und Overlays erklären | Mitgeliefertes Entwicklungsbeispiel |
-| [Grafiken exportieren](tutorial_grafikexport.ipynb) | Berichte mit Datenherkunft als HTML, optional SVG/PNG ausgeben | Für SVG/PNG zusätzlich Chrome/Kaleido |
+### Visualisieren
+- [Gebäudeschnitte](tutorial_gebaeudeschnitt.ipynb) · Geometrie und Bauteile kontrollieren.
+- [Grafiken exportieren](tutorial_grafikexport.ipynb) · HTML-Berichte oder Bilddateien erzeugen.
 
-Der [lokale Szenarioexplorer](dashboard.qmd) ergänzt die Tutorials als Anwendung
-für wiederkehrende Auswertungen.
+### Anwendungsbeispiele
+- [Gebäude und Quartiere](demo_usecase_web.ipynb) · Von Gebäudetypen und Maßnahmen zur Quartiersbilanz mit dem V4-Datensatz.
+- [Lokaler Szenarioexplorer](dashboard.qmd) · Eigene Projektexporte interaktiv untersuchen.
 
-## Entwicklung und Dokumentation
+Für einen Gebäudevergleich ohne lokale Installation öffne [Mein Gebäude](assessment-explained.qmd).
 
-| Tutorial | Anwendung | Voraussetzung |
-|---|---|---|
-| [Schema prüfen](tutorial_schema.ipynb) | Bindings isoliert erzeugen und Versionsunterschiede untersuchen | Mitgelieferte Schemaexporte |
-| [Tutorials und Website pflegen](tutorial_website.ipynb) | Notebook aufnehmen, Quarto bauen, Vorschau prüfen | Quarto CLI; Build als bewusster separater Schritt |
+</details>

@@ -1,0 +1,8 @@
+```python
+from pexl import Project
+
+projekt = Project.from_excel("website/beispiele/Wien-5G-1.14.2.xlsx")
+werte = projekt.inn.to_frame().drop(columns="project_scenario_name")
+a, b = "HW", "F"
+print(werte.loc[f"Wien 5G | {a}"].compare(werte.loc[f"Wien 5G | {b}"]))
+```
