@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>PV inputs – PEXL</title>
+<title>Photovoltaics – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite thema-pv quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -267,9 +267,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#dachflaechen-skalierung" id="toc-dachflaechen-skalierung" class="nav-link active" data-scroll-target="#dachflaechen-skalierung">Simplified inputs: roof-area scaling</a></li>
-  <li><a href="#profilimport" id="toc-profilimport" class="nav-link" data-scroll-target="#profilimport">Detailed inputs: hourly generation profile</a></li>
-  <li><a href="#importing-pv-profiles-from-a-project-file" id="toc-importing-pv-profiles-from-a-project-file" class="nav-link" data-scroll-target="#importing-pv-profiles-from-a-project-file">Importing PV profiles from a project file</a></li>
+  <li><a href="#dachbelegung" id="toc-dachbelegung" class="nav-link active" data-scroll-target="#dachbelegung">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#dachflaechen-skalierung" id="toc-dachflaechen-skalierung" class="nav-link" data-scroll-target="#dachflaechen-skalierung">Size the system</a></li>
+  <li><a href="#jahresvergleich" id="toc-jahresvergleich" class="nav-link" data-scroll-target="#jahresvergleich">Annual balance</a></li>
+  <li><a href="#profilimport" id="toc-profilimport" class="nav-link" data-scroll-target="#profilimport">Import a profile</a></li>
+  <li><a href="#stundenwerte" id="toc-stundenwerte" class="nav-link" data-scroll-target="#stundenwerte">Check hourly values</a></li>
   </ul>
 </nav>
     </div>
@@ -284,7 +286,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">PV inputs</h1>
+<h1 class="title">Photovoltaics</h1>
 </div>
 
 
@@ -301,88 +303,323 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p>For an initial estimate, use roof-area scaling. If you have simulated the PV system, use its <a href="#profilimport">hourly generation profile</a>.</p>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Select and size the system on <span class="excel-menu darkred">🌞 PV</span> (<strong>Photovoltaik</strong>). Enter hourly profiles on <strong>PV-Import</strong>. Quick selection is also available on the <strong>klimaaktiv PEQ</strong> ribbon.</p>
+<div class="intro">
+<p>Select a <a href="#dachflaechen-skalierung">standard profile</a> in the <strong>PV</strong> sheet and size the system using the roof area. If you have an hourly yield series for the project, use <a href="#profilimport">detailed mode</a>.</p>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="No project values yet? Start with standard cases">
+<section id="dachbelegung" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="dachbelegung">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Which roof layout saves more grid electricity?</strong></p>
+<p>We assume wider row spacing for south (30°) than for east–west (15°) to limit shading between rows.</p>
+<p>22 March · same roof · identical demand</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">70 kWp · East–west</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">50 kWp · South</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/pv/wien-HW-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="The 15° east–west array generates 35.8 kWh from 11:00 to noon. The building imports 6.8 kWh from 17:00 to 18:00."><img src="../illustrations/pv/wien-HW-en.svg" class="img-fluid figure-img" alt="The 15° east–west array generates 35.8 kWh from 11:00 to noon. The building imports 6.8 kWh from 17:00 to 18:00."></a></p>
+<figcaption>The 15° east–west array generates 35.8 kWh from 11:00 to noon. The building imports 6.8 kWh from 17:00 to 18:00.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>241.6 kWh</strong> PV yield</span> <span class="messwert"><strong>107.0 kWh</strong> Direct PV</span> <span class="messwert"><strong>134.6 kWh</strong> Export</span> <span class="messwert"><strong>135.2 kWh</strong> Grid import</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/pv/wien-S-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="The 30° south-facing array generates 38.5 kWh from 11:00 to noon. The building imports 9.0 kWh from 17:00 to 18:00."><img src="../illustrations/pv/wien-S-en.svg" class="img-fluid figure-img" alt="The 30° south-facing array generates 38.5 kWh from 11:00 to noon. The building imports 9.0 kWh from 17:00 to 18:00."></a></p>
+<figcaption>The 30° south-facing array generates 38.5 kWh from 11:00 to noon. The building imports 9.0 kWh from 17:00 to 18:00.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>233.5 kWh</strong> PV yield</span> <span class="messwert"><strong>99.3 kWh</strong> Direct PV</span> <span class="messwert"><strong>134.1 kWh</strong> Export</span> <span class="messwert"><strong>142.8 kWh</strong> Grid import</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>Hourly values and daily totals for the whole building. <a href="#jahresvergleich">Annual balance</a> · <a href="#stundenwerte">Data and time period</a> · <a href="./examples.html#varianten">Load HW and S</a></p>
+</div>
+<p>From 11:00 to noon the smaller south-facing array generates more electricity than the east–west array (38.5 versus 35.8 kWh). Both cover the full 9.9 kWh of demand. From 17:00 to 18:00 the building imports 6.8 kWh with east–west and 9.0 kWh with south.</p>
+</section>
+<section id="dachflaechen-skalierung" class="level2">
+<h2 class="anchored" data-anchor-id="dachflaechen-skalierung">Size the system</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> Open <span class="excel-menu">🌞 PV</span> → enable <span class="excel-field">PV Simulation</span> → set <span class="excel-field">PV Modus</span> to <span class="excel-value">Vereinfacht</span>.</p>
+</div>
+<div class="bedienfolge">
+<div class="bedienschritt">
+<p><strong>1. Enable PV</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/pv/wien-modus.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="PV enabled in simplified mode."><img src="../illustrations/pv/wien-modus.png" class="img-fluid figure-img" alt="PV enabled in simplified mode."></a></p>
+<figcaption>PV enabled in simplified mode.</figcaption>
+</figure>
+</div>
+<p>Check <em>PV Simulation</em> and set <em>PV Modus</em> to <strong>Vereinfacht</strong> for both variants.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>2. Set up 70 kWp facing east and west</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/pv/wien-flaeche.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="East–west at 15° with a displayed roof share of 56.5%, 350 m² of modules and 70 kWp."><img src="../illustrations/pv/wien-flaeche.png" class="img-fluid figure-img" alt="East–west at 15° with a displayed roof share of 56.5%, 350 m² of modules and 70 kWp."></a></p>
+<figcaption>East–west at 15° with a displayed roof share of 56.5%, 350 m² of modules and 70 kWp.</figcaption>
+</figure>
+</div>
+<p>Under <em>Auswahl</em>, select the Vienna profile <strong>Dach Ost-West 15°</strong>. At 5 m²/kWp you need 350 m² of modules on the 619.875 m² roof. Enter <code>=350/619.875</code> as the roof share. Excel displays <strong>56.5%</strong> after rounding. Save this variant.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>3. Set up 50 kWp facing south</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/pv/wien-sued.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="South at 30° high performance with a displayed roof share of 40.3%, 250 m² of modules and 50 kWp."><img src="../illustrations/pv/wien-sued.png" class="img-fluid figure-img" alt="South at 30° high performance with a displayed roof share of 40.3%, 250 m² of modules and 50 kWp."></a></p>
+<figcaption>South at 30° high performance with a displayed roof share of 40.3%, 250 m² of modules and 50 kWp.</figcaption>
+</figure>
+</div>
+<p>In a copy, select <strong>Dach Süd 30° high performance</strong>. For 250 m² of modules, enter <code>=250/619.875</code>. Excel displays <strong>40.3%</strong>. Keep the efficiency at <strong>90%</strong> in both <a href="./comparison.html">variants</a> and recalculate.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>4. Check annual generation</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/pv/wien-ertrag.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="The PV sheet shows 31.85 kWh/m² NFA and 78.98 MWh/yr for east–west before the efficiency factor."><img src="../illustrations/pv/wien-ertrag.png" class="img-fluid figure-img" alt="The PV sheet shows 31.85 kWh/m² NFA and 78.98 MWh/yr for east–west before the efficiency factor."></a></p>
+<figcaption>The PV sheet shows 31.85 kWh/m² NFA and 78.98 MWh/yr for east–west before the efficiency factor.</figcaption>
+</figure>
+</div>
+<p>On the <strong>PV</strong> sheet, <em>Ertrag absolut</em> shows <strong>78.98 MWh/yr</strong> for east–west and <strong>68.55 MWh/yr</strong> for south. PEXL applies the efficiency factor in the hourly calculation. The results sheet therefore shows <strong>71.08</strong> and <strong>61.69 MWh/yr</strong>, respectively.</p>
+</div>
+</div>
+<p>Row spacing is a design assumption. In simplified mode you specify the resulting module area through the roof share. PEXL does not model shading between rows in this mode.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="No project data yet? Use a preset">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>No project values yet? Start with standard cases
+<span class="screen-reader-only">Note</span>No project data yet? Use a preset
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ul>
-<li><strong><a href="./simulation-variables.html#preset-PV_system">Photovoltaics</a>:</strong> For an initial area assumption, you might select <span class="excel-value">30% der Dachfläche</span> (30% of roof area). This does not replace checking usable roof area and generation profile.</li>
-</ul>
-<p>Check the applied values for your project. <a href="./presets.html">How to apply presets</a>.</p>
+<p>A <a href="simulation-variables.html?version=1_14_2#preset-PV_system">PV preset</a> sets the roof share. Check the resulting area and selected profile. <a href="./presets.html">Using presets</a></p>
 </div>
 </div>
 </div>
-<section id="dachflaechen-skalierung" class="level2">
-<h2 class="anchored" data-anchor-id="dachflaechen-skalierung">Simplified inputs: roof-area scaling</h2>
-<p>Set <span class="excel-field">PV Modus</span> to <strong>Vereinfacht</strong> (simplified). Select a suitable generation profile, for example an east–west system. Available roof area and the proportion used for PV determine sizing. Check the resulting PV area, total capacity and yield.</p>
-<div id="fig-pv-skalierung" class="quarto-float quarto-figure quarto-figure-center anchored" alt="PV sheet with highlighted simulation mode, profile selection with areas and capacity, and preset list.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-pv-skalierung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../illustrations/pv/skalierung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Sizing PV: 1 mode, 2 profile and sizing, 3 available presets."><img src="../illustrations/pv/skalierung.svg" class="img-fluid figure-img" alt="PV sheet with highlighted simulation mode, profile selection with areas and capacity, and preset list."></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pv-skalierung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Sizing PV: 1 mode, 2 profile and sizing, 3 available presets.
-</figcaption>
+</section>
+<section id="jahresvergleich" class="level2">
+<h2 class="anchored" data-anchor-id="jahresvergleich">Annual balance</h2>
+<p>Both variants use <strong>92.20 MWh of electricity per year</strong> with the same hourly demand. PV flexibility, batteries and mobility are disabled.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Annual total</th>
+<th style="text-align: right;">East–west · 70 kWp</th>
+<th style="text-align: right;">South · 50 kWp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PV yield</td>
+<td style="text-align: right;">71.08 MWh</td>
+<td style="text-align: right;">61.69 MWh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">On-site PV use</td>
+<td style="text-align: right;">28.27 MWh</td>
+<td style="text-align: right;">26.55 MWh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Self-consumption ratio</td>
+<td style="text-align: right;">39.8%</td>
+<td style="text-align: right;">43.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Export</td>
+<td style="text-align: right;">42.82 MWh</td>
+<td style="text-align: right;">35.15 MWh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Grid import</strong></td>
+<td style="text-align: right;"><strong>63.93 MWh</strong></td>
+<td style="text-align: right;"><strong>65.65 MWh</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>East–west cuts annual grid imports by 1.72 MWh.</strong> Of the additional 9.39 MWh generated, the building uses 1.72 MWh on site and exports 7.67 MWh. South has lower imports only in December and January.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/pv/profilvergleich-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Monthly grid imports with south minus imports with east–west, calculated from unrounded hourly data."><img src="../illustrations/pv/profilvergleich-en.svg" class="img-fluid figure-img" alt="Monthly grid imports with south minus imports with east–west, calculated from unrounded hourly data."></a></p>
+<figcaption>Monthly grid imports with south minus imports with east–west, calculated from unrounded hourly data.</figcaption>
 </figure>
 </div>
-<ol type="1">
-<li><strong>Select the mode:</strong> PV simulation and mode determine how generation is represented.</li>
-<li><strong>Check sizing:</strong> The profile describes generation timing. The roof-area share scales the system; the fields below show area, capacity and yield. Current inputs are decisive. After manual changes, a previously selected preset name may differ from the actual share, as the screenshot illustrates.</li>
-<li><strong>Get started quickly:</strong> Presets help compare roof-area shares. Start with a preset and adapt the inputs to your project.</li>
-</ol>
-<p>Recalculate and check on the <a href="./results.html#endenergiebilanz">results sheet</a> how much PV electricity is used directly, stored or exported. Higher annual yield alone does not tell you whether additional generation coincides with demand.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="What happens at 50 kWp for both layouts?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What happens at 50 kWp for both layouts?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Apply the roof share of the south-facing array to the east–west profile. At equal capacity, <strong>south reduces annual imports by 736 kWh</strong>. The Vienna profiles differ in orientation, tilt and system specification.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Annual totals at 50 kWp</th>
+<th style="text-align: right;">East–west 15°</th>
+<th style="text-align: right;">South 30°</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PV yield</td>
+<td style="text-align: right;">50.77 MWh</td>
+<td style="text-align: right;">61.69 MWh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">On-site PV use</td>
+<td style="text-align: right;">25.81 MWh</td>
+<td style="text-align: right;">26.55 MWh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Export</td>
+<td style="text-align: right;">24.96 MWh</td>
+<td style="text-align: right;">35.15 MWh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Grid import</td>
+<td style="text-align: right;">66.38 MWh</td>
+<td style="text-align: right;">65.65 MWh</td>
+</tr>
+</tbody>
+</table>
+<p>Increasing the east–west capacity from 50 to 70 kWp reduces imports by <strong>2,457 kWh</strong> and reverses the ranking. All differences use unrounded hourly values.</p>
+</div>
+</div>
+</div>
+<p><a href="./flexibility.html#stromdeckung">Explore preheating with the 70 kWp east–west array →</a></p>
 </section>
 <section id="profilimport" class="level2">
-<h2 class="anchored" data-anchor-id="profilimport">Detailed inputs: hourly generation profile</h2>
-<p>If the system has been simulated specifically for the project, import its hourly profile. Document location, orientation, installed capacity and losses already included. <strong>PV-Import</strong> places standard profiles alongside <strong>Import User Profil PV</strong>.</p>
-<div id="fig-pv-profile" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Standard profiles on the left and the highlighted orange user-profile area with names and hourly values on the right.">
+<h2 class="anchored" data-anchor-id="profilimport">Import a profile</h2>
+<div id="fig-pv-profile" class="manual-figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pv-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../illustrations/pv/profile.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Entering profiles: 1 standard profiles, 2 user-profile columns, 3 associated hourly values."><img src="../illustrations/pv/profile.svg" class="img-fluid figure-img" alt="Standard profiles on the left and the highlighted orange user-profile area with names and hourly values on the right."></a>
+<a href="../illustrations/pv/profile.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;1: Standard profiles (1), user profile names (2) and hourly values (3) on the PV-Import sheet."><img src="../illustrations/pv/profile.svg" class="manual-figure img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pv-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Entering profiles: 1 standard profiles, 2 user-profile columns, 3 associated hourly values.
+Figure&nbsp;1: Standard profiles (1), user profile names (2) and hourly values (3) on the PV-Import sheet.
 </figcaption>
 </figure>
 </div>
 <ol type="1">
-<li><strong>Existing profiles:</strong> The left-hand group contains profiles for different orientations and system types.</li>
-<li><strong>Name your profiles:</strong> Use the orange columns and assign unambiguous names.</li>
-<li><strong>Enter hourly values:</strong> Paste the annual series of 8,760 hours into the appropriate column. Only the first hours are shown. Check units and timing: mean hourly power in kW is numerically equal to energy in kWh over exactly one hour. Treat normalised and absolute profiles according to their reference capacity.</li>
+<li><strong>Choose a column.</strong> Open <span class="excel-menu">PV-Import</span>. Find <em>Import User Profil PV</em> to the right of the standard profiles.</li>
+<li><strong>Name the profile.</strong> Give the free column a unique name. Record the reference capacity, site, period and losses already included.</li>
+<li><strong>Enter 8,760 hourly values.</strong> Check the time convention, first and last hour against the <a href="./interfaces.html#wetter">weather dataset</a>. In <strong>PV</strong>, select <em>Detailliert (mit Ertragsprofil)</em> and choose the new name under <em>Importiertes PV Profil</em>.</li>
 </ol>
-<p>Select the profile on the PV sheet and check scaling and loss factors. Do not apply losses already included in the external simulation again. Weather and PV series must align in time; resolve missing hours or different calendars before importing.</p>
-<p>Recalculate. Compare annual totals and typical daily profiles in the <a href="./excel-dashboard.html">Excel dashboard</a> with the external simulation to check magnitude and timing.</p>
+<section id="check-the-scaling" class="level3">
+<h3 class="anchored" data-anchor-id="check-the-scaling">Check the scaling</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Settings for 70 kWp east–west</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Simplified</td>
+<td style="text-align: left;">350 m² of modules at 5 m²/kWp</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Detailed, series for 1 kWp</td>
+<td style="text-align: left;">Scale factor 70</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Detailed, series for the whole system</td>
+<td style="text-align: left;">Scale factor 1</td>
+</tr>
+</tbody>
+</table>
+<p>With the same normalised east–west series and 90% efficiency, <a href="simulation-variables.html?version=1_14_2#sim-PV_yield">hourly yield</a>, direct use, export and grid import agree in both modes across all 8,760 hours.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>PEXL applies the efficiency factor in detailed mode too. When the imported profile includes all losses, set efficiency to <strong>100%</strong>. A 90% setting would reduce the yield by another 10%.</p>
+</div>
+</div>
 </section>
-<section id="importing-pv-profiles-from-a-project-file" class="level2">
-<h2 class="anchored" data-anchor-id="importing-pv-profiles-from-a-project-file">Importing PV profiles from a project file</h2>
-<p>When <a href="./variants.html#import-variants">importing a project file</a>, <strong>PV-Import: Varianten wählen</strong> may appear. Tick the required profiles and confirm with <strong>OK</strong>. The <a href="./migration.html#select-import">migration guide</a> shows the dialog and explains its selection controls.</p>
-<p>This step transfers previously exported profiles. Entering an externally simulated hourly series on the <strong>PV-Import</strong> sheet is described above under <a href="#profilimport">Detailed input</a>. After importing, check profile selection, scaling and loss factors, then recalculate affected variants.</p>
-<p>The screenshots come from a supplied development version and show example values. Click to enlarge.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<p><a href="./interfaces.html#wetter">Weather data</a> · <a href="./systems.html">Storage and flexibility</a> · <a href="./climate.html">PV LCA and assessment boundary</a></p>
-<p><a href="./examples.html#aspern-f7">See the Aspern F7 hourly example</a> · <a href="../tutorial_stromprofile.html">Analyse exported profiles with Python</a>.</p>
+<section id="combine-two-arrays-in-one-profile" class="level3">
+<h3 class="anchored" data-anchor-id="combine-two-arrays-in-one-profile">Combine two arrays in one profile</h3>
+<p>Splitting the <strong>roof area</strong> equally gives <strong>35 kWp east–west</strong> and <strong>25 kWp south</strong> under the same assumptions. Weight the two 1 kWp profiles by capacity for each hour. Enter <code>(35 × east–west + 25 × south) / 60</code> in <em>PV-Import</em> and set the scale factor to <strong>60</strong>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Configuration</th>
+<th style="text-align: right;">Yield</th>
+<th style="text-align: right;">On-site use</th>
+<th style="text-align: right;">Grid import</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Half the roof each</td>
+<td style="text-align: right;">66.39 MWh</td>
+<td style="text-align: right;">27.74 MWh</td>
+<td style="text-align: right;"><strong>64.46 MWh</strong></td>
+</tr>
+</tbody>
+</table>
+<p>PEXL matches combined hourly generation to demand. Grid imports fall between those of the two single layouts. This example combines the Vienna standard profiles. No independent simulation of this specific roof geometry is available.</p>
+</section>
+<section id="importing-pv-profiles-from-a-project-file" class="level3">
+<h3 class="anchored" data-anchor-id="importing-pv-profiles-from-a-project-file">Import stored profiles</h3>
+<p>During <a href="./variants.html#import-variants">project import</a>, select the required profiles in the <a href="./migration.html#select-import">import dialog</a>. Load the variant and check the profile name, scale and efficiency on <strong>PV</strong>.</p>
+</section>
+</section>
+<section id="stundenwerte" class="level2">
+<h2 class="anchored" data-anchor-id="stundenwerte">Check hourly values</h2>
+<p>The <a href="./examples.html#wohnhaus-wien">Vienna apartment building</a> has 2,479.5 m² of net floor area, an improved envelope and an air-to-water heat pump. Gas supplies domestic hot water. The 22 March profile captures the midday peak and evening load. The <a href="./flexibility.html#stromdeckung">PV flexibility case</a> uses the same day.</p>
+<p><strong>Excel</strong> · Compare 22 March in the <a href="./excel-dashboard.html#electricity-supply">dashboard</a> and the annual totals on the <a href="./results.html#endenergiebilanz">results sheet</a>.</p>
+<p><strong>Python</strong> · In the <a href="../tutorial_stromprofile.html">hourly export</a>, convert <code>PV_yield</code> from Wh/m² of net floor area to kWh per hour for the building by multiplying by <code>NFA_total</code> and dividing by 1,000.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>PEXL 1.14.2</strong> uses the calculated capacity factor in simplified mode and the entered scaling factor in detailed mode. <a href="simulation-variables.html?version=1_14_2#in-PV_id">PV_id</a> selects the series in each mode.</p>
+<pre class="text"><code>PV_module_area = hull_roof_m2 * PV_roof_share
+PV_kWp = PV_module_area / PV_m2_per_kWp
+PV_yield = PV_is_used * PV_scale_sim * PV_efficiency
+           * pv_profiles[@Selected] * 1000 * per_NFA
+PV_total = PV_total_direct + PV_total_flex + PV_to_Egrid</code></pre>
+<p>The <a href="simulation-variables.html?version=1_14_2#out-PV_own_consumption">self-consumption ratio</a> includes direct and flexible use. Only direct use is active here. <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#sec-energie-bewertung">Accounting rules in the PED background report (DE)</a></p>
+</div>
+</div>
+</div>
+<div class="declaration-note">
+<p><strong>Declaration</strong></p>
+<p>“Wien 2020” and both Vienna PV profiles in PEXL 1.14.2 are sample data. The reference period and time alignment remain unverified. For <a href="./declaration.html">project documentation</a>, import <a href="./interfaces.html#wetter">weather data</a> and <a href="#profilimport">PV profiles</a> for the site and check the <a href="./climate.html">assessment boundary</a>.</p>
+</div>
 
 
 </section>
 
-
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
-
-<ol>
-<li id="fn1"><p>Screenshots and explanations by the project team; <a href="../downloads/schulung.pdf#page=31">PEXL training, slides 9, 15 and 31</a> (German).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script>
 
 document.querySelectorAll('iframe[data-fit]').forEach(frame=>{

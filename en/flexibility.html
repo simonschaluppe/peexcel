@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Analysing flexibility – PEXL</title>
+<title>Flexibility – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite thema-flex quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -239,10 +239,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#setting-up-a-comparison" id="toc-setting-up-a-comparison" class="nav-link active" data-scroll-target="#setting-up-a-comparison">Setting up a comparison</a></li>
-  <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">How are electricity demand, the enable signal and thermal charging related?</a></li>
-  <li><a href="#research-example-using-hours-with-lower-emissions" id="toc-research-example-using-hours-with-lower-emissions" class="nav-link" data-scroll-target="#research-example-using-hours-with-lower-emissions">Research example: using hours with lower emissions</a></li>
-  <li><a href="#what-to-check-in-hourly-profiles" id="toc-what-to-check-in-hourly-profiles" class="nav-link" data-scroll-target="#what-to-check-in-hourly-profiles">What to check in hourly profiles</a></li>
+  <li><a href="#stromdeckung" id="toc-stromdeckung" class="nav-link active" data-scroll-target="#stromdeckung">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#setting-up-a-comparison" id="toc-setting-up-a-comparison" class="nav-link" data-scroll-target="#setting-up-a-comparison">Configure preheating</a></li>
+  <li><a href="#jahresvergleich" id="toc-jahresvergleich" class="nav-link" data-scroll-target="#jahresvergleich">Annual balance</a></li>
+  <li><a href="#stundenwerte" id="toc-stundenwerte" class="nav-link" data-scroll-target="#stundenwerte">Check hourly values <span id="what-to-check-in-hourly-profiles"></span></a></li>
+  <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">Assess an external signal</a></li>
   </ul>
 </nav>
     </div>
@@ -257,7 +258,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Analysing flexibility</h1>
+<h1 class="title">Flexibility</h1>
 </div>
 
 
@@ -274,95 +275,208 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p><a href="./systems.html">Configure inputs</a> · <a href="./excel-dashboard.html">Open hourly profiles</a> · <a href="./comparison.html">Compare variants</a></p>
-<section id="setting-up-a-comparison" class="level2">
-<h2 class="anchored" data-anchor-id="setting-up-a-comparison">Setting up a comparison</h2>
-<p>Use the <a href="./comparison.html">variant-comparison workflow</a>. Change one flexibility parameter at a time: temperature band, battery capacity, C-rate or bidirectional EV use. Compare annual balances and the same winter and summer periods, including temperatures and states of charge.</p>
-</section>
-<section id="signal-response" class="level2">
-<h2 class="anchored" data-anchor-id="signal-response">How are electricity demand, the enable signal and thermal charging related?</h2>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> In the <a href="./excel-dashboard.html">dashboard</a>, select a winter period with heating demand. Read the enable signal, electricity demand and room temperature for the same hours.</p>
+<div class="intro">
+<p>In the <a href="./examples.html#wohnhaus-wien">Vienna apartment building</a>, the heat pump uses surplus PV to preheat the building. Compare grid imports and room temperature with the same <a href="./pv.html#dachbelegung">PV system</a> and weather.</p>
 </div>
+<section id="stromdeckung" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="stromdeckung">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>How much grid electricity does preheating save?</strong></p>
+<p>22 March · 70 kWp · East–west 15°</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">PV flexibility off</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">PV flexibility on</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis."><img src="../illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis."></a></p>
-<figcaption>January detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis.</figcaption>
+<p><a href="../illustrations/flexibility/wien-HW-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="The zone stays at 21 °C. Imports rise again in the evening."><img src="../illustrations/flexibility/wien-HW-en.svg" class="img-fluid figure-img" alt="The zone stays at 21 °C. Imports rise again in the evening."></a></p>
+<figcaption>The zone stays at 21 °C. Imports rise again in the evening.</figcaption>
 </figure>
 </div>
-<p>In this building, one enable window lasts about six hours. Additional electricity use for preheating is visible for only about one to two hours. The room has cooled only slightly since the previous window and soon reaches the upper comfort limit again. Little thermal storage capacity remains for the rest of the window.</p>
-<p>Check <strong>the gap before the signal</strong> as well. If the temperature reaches the regular setpoint early, regular heating may resume before the next enable period. For precooling, read the same traces with the temperature change reversed. <a href="./systems.html#signal-timing">Match the signal to the building</a>.</p>
+<p><span class="messwert"><strong>135.2 kWh</strong> Grid import</span> <span class="messwert"><strong>107.0 kWh</strong> Direct PV</span> <span class="messwert"><strong>0.0 kWh</strong> Flexible PV</span> <span class="messwert"><strong>134.6 kWh</strong> Export</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/wien-F-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Surplus PV powers preheating. The residential zone reaches 23 °C at 14:00."><img src="../illustrations/flexibility/wien-F-en.svg" class="img-fluid figure-img" alt="Surplus PV powers preheating. The residential zone reaches 23 °C at 14:00."></a></p>
+<figcaption>Surplus PV powers preheating. The residential zone reaches 23 °C at 14:00.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>70.4 kWh</strong> Grid import</span> <span class="messwert"><strong>81.3 kWh</strong> Direct PV</span> <span class="messwert"><strong>129.7 kWh</strong> Flexible PV</span> <span class="messwert"><strong>30.5 kWh</strong> Export</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>Hourly values and daily totals for the whole building. <a href="#jahresvergleich">Annual balance</a> · <a href="#stundenwerte">Data and time period</a> · <a href="./examples.html#varianten">Load HW and F</a></p>
+</div>
+<p><strong>Why are imports already lower before sunrise?</strong> PEXL carries the thermal state over from the previous day. At midnight the room temperature is 22.8 °C with preheating and 21.0 °C without it. With preheating the zone reaches 23.0 °C again at 14:00.</p>
 </section>
-<section id="research-example-using-hours-with-lower-emissions" class="level2">
-<h2 class="anchored" data-anchor-id="research-example-using-hours-with-lower-emissions">Research example: using hours with lower emissions</h2>
-<p>The <strong>Quartier 4</strong> case study investigates thermal flexibility with a heat pump and thermally activated building components, supplemented by a stationary battery and bidirectional EV use. Building demand, PV generation, uses and mobility demand remain unchanged. Emission factors, enable signals and storage options vary. <a href="https://doi.org/10.3390/designs9060123">Schneider et al.&nbsp;(2025), Declaration-Ready Climate-Neutral PEDs, section 3.3</a></p>
-<p>The monthly-assessed reference <strong>23M</strong> already uses thermal flexibility and a wind-peak signal. <strong>23H 48-10</strong> uses hourly emission factors and enables flexible use when the current factor is at least 10% below the mean of the next 48 hours. This foresight is a case-study assumption; practical control would need forecasts.</p>
+<section id="setting-up-a-comparison" class="level2">
+<h2 class="anchored" data-anchor-id="setting-up-a-comparison">Configure preheating</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> Open <span class="excel-menu">🔋 Energieflexibilität</span>. Check <span class="excel-field">Lokale PV Überschüsse verwenden</span> (use local PV surplus) and <span class="excel-field">Signal verwenden</span> (use external signal) separately.</p>
+</div>
+<div class="bedienfolge">
+<div class="bedienschritt">
+<p><strong>1. Disable the external signal</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/wien-signal.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="External signal disabled."><img src="../illustrations/flexibility/wien-signal.png" class="img-fluid figure-img" alt="External signal disabled."></a></p>
+<figcaption>External signal disabled.</figcaption>
+</figure>
+</div>
+<p>Keep <em>Signal verwenden</em> off. Set the <a href="./pv.html#dachflaechen-skalierung">east–west system</a> to 70 kWp. Leave the battery, flexible hot water and mobility off.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>2. Set the temperature limit</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/wien-band.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Heating allowance of 2 K and System 1 with a capacity limit of 150 W/m²."><img src="../illustrations/flexibility/wien-band.png" class="img-fluid figure-img" alt="Heating allowance of 2 K and System 1 with a capacity limit of 150 W/m²."></a></p>
+<figcaption>Heating allowance of 2 K and System 1 with a capacity limit of 150 W/m².</figcaption>
+</figure>
+</div>
+<p>Select the air-to-water heat pump in <strong>System 1</strong>. Under <em>Heizfall</em>, set a <strong>2 K</strong> increase. The 21 °C setpoint gives an upper limit of 23 °C. Keep this setting for both variants.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>3. Enable PV preheating in the copy</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/wien-pv.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Use of local PV surplus enabled for the second variant."><img src="../illustrations/flexibility/wien-pv.png" class="img-fluid figure-img" alt="Use of local PV surplus enabled for the second variant."></a></p>
+<figcaption>Use of local PV surplus enabled for the second variant.</figcaption>
+</figure>
+</div>
+<p>Save the reference with <em>Lokale PV Überschüsse verwenden</em> off. Duplicate it and enable only this setting, as shown. Recalculate both <a href="./comparison.html">variants</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Caution">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Caution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If <em>Signal verwenden</em> is also enabled, PEXL can draw additional electricity from the grid for flexible loads. This changes two control settings at once. <a href="./systems.html#excel-flexibilitaet">Enable settings and sources</a></p>
+</div>
+</div>
+</section>
+<section id="jahresvergleich" class="level2">
+<h2 class="anchored" data-anchor-id="jahresvergleich">Annual balance</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 26%">
-<col style="width: 26%">
-<col style="width: 26%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Variant</th>
-<th style="text-align: right;">Change in operational emissions balance relative to 23M</th>
-<th style="text-align: right;">Change in electricity imports</th>
-<th style="text-align: right;">Effective emissions intensity of imports</th>
+<th style="text-align: left;">Annual total</th>
+<th style="text-align: right;">Preheating off</th>
+<th style="text-align: right;">Preheating on</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>23M: monthly factors, thermal flexibility</td>
-<td style="text-align: right;">Reference</td>
-<td style="text-align: right;">Reference</td>
-<td style="text-align: right;">188.9 g CO₂e/kWh</td>
+<td style="text-align: left;">PV yield</td>
+<td style="text-align: right;">71.08 MWh</td>
+<td style="text-align: right;">71.08 MWh</td>
 </tr>
 <tr class="even">
-<td>23H 48-10: hourly factors and GHG signal</td>
-<td style="text-align: right;">−9.0%</td>
-<td style="text-align: right;">+0.9%</td>
-<td style="text-align: right;">160.6 g CO₂e/kWh</td>
+<td style="text-align: left;">Direct PV use</td>
+<td style="text-align: right;">28.27 MWh</td>
+<td style="text-align: right;">27.26 MWh</td>
 </tr>
 <tr class="odd">
-<td>Plus stationary battery</td>
-<td style="text-align: right;">−10.4%</td>
-<td style="text-align: right;">+2.3%</td>
-<td style="text-align: right;">154.2 g CO₂e/kWh</td>
+<td style="text-align: left;">Flexible PV use</td>
+<td style="text-align: right;">0.00 MWh</td>
+<td style="text-align: right;">7.37 MWh</td>
 </tr>
 <tr class="even">
-<td>Plus stationary battery and bidirectional EV use</td>
-<td style="text-align: right;">−10.0%</td>
-<td style="text-align: right;">+5.1%</td>
-<td style="text-align: right;">151.3 g CO₂e/kWh</td>
+<td style="text-align: left;">Export</td>
+<td style="text-align: right;">42.82 MWh</td>
+<td style="text-align: right;">36.45 MWh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electricity demand</td>
+<td style="text-align: right;">92.20 MWh</td>
+<td style="text-align: right;">94.00 MWh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Grid import</strong></td>
+<td style="text-align: right;"><strong>63.93 MWh</strong></td>
+<td style="text-align: right;"><strong>59.37 MWh</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Source: Schneider et al.&nbsp;(2025), section 3.3, table 9. The operational emissions balance includes the paper’s B6–D2 life-cycle assessment; electricity imports are annual values. Relative changes are taken from the paper.</p>
+<p><strong>Preheating cuts annual grid imports by 4.56 MWh.</strong> The heat pump uses 7.37 MWh of surplus PV for preheating. Direct use falls by 1.01 MWh. Overall, on-site PV use rises by 6.37 MWh while electricity demand increases by 1.81 MWh. All differences use unrounded annual values.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>This simulation uses a constant heat pump COP of 3. Space heating demand rises from 39.39 to 41.35 kWh/(m² NFA·yr). Gas continues to supply domestic hot water. All flexible PV use in this case goes to space heating.</p>
+<pre class="text"><code>PV_surplus = PV_yield - PV_total_direct_use
+PV_to_Eh_flex_1el = FLEX_PV_is_used
+                    * MIN(PV_surplus, Eh_el1_flex_potential)
+Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
+<p><a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex">Total grid import</a> includes signal-controlled grid electricity, which is zero in this case. <a href="simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential">Electrical flexibility potential</a> limits how much surplus the heat pump can use.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="stundenwerte" class="level2">
+<h2 class="anchored" data-anchor-id="stundenwerte">Check hourly values <span id="what-to-check-in-hourly-profiles"></span></h2>
+<p><strong>Excel</strong> · Select 22 March in the <a href="./excel-dashboard.html#electricity-supply">dashboard</a>. From 11:00 to noon the building uses <strong>8.3 kWh</strong> directly. The heat pump uses the remaining <strong>27.5 kWh</strong> for preheating. At noon the room temperature is 22.9 °C. Then check the <a href="./results.html#endenergiebilanz">annual results</a>.</p>
+<p><strong>Python</strong> · In the <a href="../tutorial_stromprofile.html">hourly export</a>, <code>PV_total_direct_use</code>, <code>PV_total_flex_use</code> and <code>PV_to_Egrid</code> show how PV generation is allocated. To obtain kWh per hour for the building, multiply the values in Wh/m² by 2,479.5 m² of net floor area and divide by 1,000.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · Weather profile “Wien 2020” · 8,760 consecutive hours. We use 22 March, the same day as in the <a href="./pv.html#dachbelegung">PV comparison</a>, to show how the heat pump uses midday surplus and when the zone reaches the temperature limit.</p>
+</div>
+</section>
+<section id="signal-response" class="level2">
+<h2 class="anchored" data-anchor-id="signal-response">Assess an external signal</h2>
+<p>With <a href="./systems.html#signal-timing">signal-based control</a>, check the enable window and the hours preceding it. This winter extract shows a <strong>separate example with an external signal</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."><img src="../illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025)."></a></p>
-<figcaption>Quartier 4 research example: annual electricity contributions and effective emissions intensities for different factors, signals and storage options. Original figure 11 from Schneider et al.&nbsp;(2025).</figcaption>
+<p><a href="../illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="January in the dashboard. Enable signal (1), electricity use (2) and room temperature (3) on the same time axis."><img src="../illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="January in the dashboard. Enable signal (1), electricity use (2) and room temperature (3) on the same time axis."></a></p>
+<figcaption>January in the dashboard. Enable signal (1), electricity use (2) and room temperature (3) on the same time axis.</figcaption>
 </figure>
 </div>
-<p><strong>The result:</strong> Lower emissions do not necessarily require lower electricity imports. Storage losses and additional charging can increase imports while shifting use to lower-emission hours improves assessed climate impact. Additional EV use does not achieve the lowest operational emissions balance here, even though import intensity falls further.</p>
-<p>Assessment factors and control signals change together. Differences therefore cannot be attributed solely to storage. The paper sometimes calls the last variant V2G; here, the described supply to the building or district is termed bidirectional EV use.</p>
-</section>
-<section id="what-to-check-in-hourly-profiles" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-check-in-hourly-profiles">What to check in hourly profiles</h2>
-<ul>
-<li><strong>Enablement and charging:</strong> Does additional use actually occur during enabled hours?</li>
-<li><strong>Comfort:</strong> Do room temperatures remain within the chosen band?</li>
-<li><strong>Storage use:</strong> Does useful discharge follow charging, or do losses and high residual charge dominate?</li>
-<li><strong>Grid exchange:</strong> Are imports and feed-in shifted in time? A better GHG balance does not prove a lower grid peak.</li>
-<li><strong>Annual effect:</strong> How do self-consumption, imports, losses, full cycles and GHG balance change together?</li>
-</ul>
-<p>The simulation resolves the year hourly. Subhourly peaks, grid voltages and transformer loading require finer or additional analysis.</p>
-<div class="declaration-note">
-<p><strong>Declaration:</strong> This research example illustrates temporal assessment. Verification uses prescribed factors and assumptions; research variants do not replace them.</p>
+<ol type="1">
+<li><strong>Enable signal</strong> · The window lasts about six hours.</li>
+<li><strong>Power input</strong> · The heat pump draws additional power for only one to two hours.</li>
+<li><strong>Temperature</strong> · Room temperature has fallen only slightly since the previous window. It soon reaches the upper limit again.</li>
+</ol>
+<div id="research-example-using-hours-with-lower-emissions">
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p><a href="./results.html#kennzahlen">Indicators and boundaries</a> · <a href="./mobility-analysis.html">Mobility behaviour</a></p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><a href="https://doi.org/10.3390/designs9060123">Schneider et al.&nbsp;(2025), section 3.3</a> compare emission factors, signals and storage in Quartier 4. The <strong>23H 48-10</strong> strategy enables additional consumption when the current emission factor is at least 10% below the mean of the next 48 hours. Practical control would require forecasts.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Quartier 4. Electricity contributions and emission intensities for different signals and storage options. Schneider et al.&nbsp;(2025), Fig. 11."><img src="../illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Quartier 4. Electricity contributions and emission intensities for different signals and storage options. Schneider et al.&nbsp;(2025), Fig. 11."></a></p>
+<figcaption>Quartier 4. Electricity contributions and emission intensities for different signals and storage options. Schneider et al.&nbsp;(2025), Fig. 11.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="declaration-note">
+<p><strong>Declaration</strong></p>
+<p>Use the specified factors and signals for <a href="./declaration.html">project documentation</a>. The two Vienna variants compare operating strategies.</p>
+</div>
 
 
 </section>

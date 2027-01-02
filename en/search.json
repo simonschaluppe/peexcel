@@ -624,7 +624,7 @@
     "href": "examples.html#varianten",
     "title": "Worked examples",
     "section": "Load variants",
-    "text": "Load variants\n\nWhere in PEXL? 1.14.2 · Variantenverwaltung → Importieren → Wien 5G\n\nDownload Wien 5G project file\nThe file contains seven variants and their annual results. Open PEXL 1.14.2 and import the file to run the simulations.\n\n\nWhere are the ribbon commands?\n\n\n\n\nVariant management with Simulieren (8), Vergleichen (9) and Importieren (13).\n\n\nUse Importieren (13), then Simulieren (8) and Vergleichen (9). The screenshot shows the ribbon in 1.14.1_dev. All three commands are also available in 1.14.2. The selection dialogs show how to import individual variants.\n\n\nImport. Select project variants B, H, W and HW. Include S, OW50 and F to explore the PV and preheating cases.\nLoad. Load B and check the active model. It has five storeys, 2,479.5 m² of net floor area, gas heating and 70 kWp of east–west PV. Check the active inputs if the values differ.\nRecalculate. Run the four main variants. Select 22 March in the dashboard. Compare B with W and then H with HW. Check annual values in the final-energy balance.\nInspect the inputs. Compare space heating in B and W and the envelope in W and HW. The heat pump supplies space heating only. Gas still provides hot water.",
+    "text": "Load variants\n\nWhere in PEXL? 1.14.2 · Variantenverwaltung → Importieren → Wien 5G\n\nDownload Wien 5G project file\nThe file contains seven variants and their annual results. Open PEXL 1.14.2 and import the file to run the simulations.\n\n\nWhere are the ribbon commands?\n\n\n\n\nVariant management with Simulieren (8), Vergleichen (9) and Importieren (13).\n\n\nUse Importieren (13), then Simulieren (8) and Vergleichen (9). The screenshot shows the ribbon in 1.14.1_dev. All three commands are also available in 1.14.2. The selection dialogs show how to import individual variants.\n\n\nImport. Select project variants B, H, W and HW. Include S, OW50 and F to explore the PV and preheating cases.\nLoad. Load B and check the active model. It has five storeys, 2,479.5 m² of net floor area, gas heating and 70 kWp of east–west PV. Check the active inputs if the values differ.\nRecalculate. Run the four main variants. Select 22 March in the dashboard. Compare B with W and then H with HW. Check annual values in the final-energy balance.\nInspect the inputs. Compare space heating in B and W and the envelope in W and HW. The heat pump supplies space heating only. Gas still provides hot water.\n\n\nTwo more comparisons with the same building\n\nPV layout · Compare HW (70 kWp east–west) and S (50 kWp south). Use OW50 to compare both profiles at 50 kWp.\nPV preheating · Compare HW and F. Both use 70 kWp east–west. Only F enables preheating with surplus PV.",
     "crumbs": [
       "My building",
       "Worked examples"
@@ -1319,9 +1319,9 @@
   {
     "objectID": "flexibility.html",
     "href": "flexibility.html",
-    "title": "Analysing flexibility",
+    "title": "Flexibility",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nConfigure inputs · Open hourly profiles · Compare variants",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Analysis",
       "Flexibility"
@@ -1330,9 +1330,9 @@
   {
     "objectID": "flexibility.html#setting-up-a-comparison",
     "href": "flexibility.html#setting-up-a-comparison",
-    "title": "Analysing flexibility",
-    "section": "Setting up a comparison",
-    "text": "Setting up a comparison\nUse the variant-comparison workflow. Change one flexibility parameter at a time: temperature band, battery capacity, C-rate or bidirectional EV use. Compare annual balances and the same winter and summer periods, including temperatures and states of charge.",
+    "title": "Flexibility",
+    "section": "Configure preheating",
+    "text": "Configure preheating\n\nWhere in PEXL? Open 🔋 Energieflexibilität. Check Lokale PV Überschüsse verwenden (use local PV surplus) and Signal verwenden (use external signal) separately.\n\n\n\n1. Disable the external signal\n\n\n\nExternal signal disabled.\n\n\nKeep Signal verwenden off. Set the east–west system to 70 kWp. Leave the battery, flexible hot water and mobility off.\n\n\n2. Set the temperature limit\n\n\n\nHeating allowance of 2 K and System 1 with a capacity limit of 150 W/m².\n\n\nSelect the air-to-water heat pump in System 1. Under Heizfall, set a 2 K increase. The 21 °C setpoint gives an upper limit of 23 °C. Keep this setting for both variants.\n\n\n3. Enable PV preheating in the copy\n\n\n\nUse of local PV surplus enabled for the second variant.\n\n\nSave the reference with Lokale PV Überschüsse verwenden off. Duplicate it and enable only this setting, as shown. Recalculate both variants.\n\n\n\n\n\n\n\n\nWarningCaution\n\n\n\nIf Signal verwenden is also enabled, PEXL can draw additional electricity from the grid for flexible loads. This changes two control settings at once. Enable settings and sources",
     "crumbs": [
       "Analysis",
       "Flexibility"
@@ -1341,9 +1341,9 @@
   {
     "objectID": "flexibility.html#signal-response",
     "href": "flexibility.html#signal-response",
-    "title": "Analysing flexibility",
-    "section": "How are electricity demand, the enable signal and thermal charging related?",
-    "text": "How are electricity demand, the enable signal and thermal charging related?\n\nWhere in PEXL? In the dashboard, select a winter period with heating demand. Read the enable signal, electricity demand and room temperature for the same hours.\n\n\n\n\nJanuary detail. ① Enable signal, ② electricity demand and use, ③ room temperature on the same time axis.\n\n\nIn this building, one enable window lasts about six hours. Additional electricity use for preheating is visible for only about one to two hours. The room has cooled only slightly since the previous window and soon reaches the upper comfort limit again. Little thermal storage capacity remains for the rest of the window.\nCheck the gap before the signal as well. If the temperature reaches the regular setpoint early, regular heating may resume before the next enable period. For precooling, read the same traces with the temperature change reversed. Match the signal to the building.",
+    "title": "Flexibility",
+    "section": "Assess an external signal",
+    "text": "Assess an external signal\nWith signal-based control, check the enable window and the hours preceding it. This winter extract shows a separate example with an external signal.\n\n\n\nJanuary in the dashboard. Enable signal (1), electricity use (2) and room temperature (3) on the same time axis.\n\n\n\nEnable signal · The window lasts about six hours.\nPower input · The heat pump draws additional power for only one to two hours.\nTemperature · Room temperature has fallen only slightly since the previous window. It soon reaches the upper limit again.\n\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nSchneider et al. (2025), section 3.3 compare emission factors, signals and storage in Quartier 4. The 23H 48-10 strategy enables additional consumption when the current emission factor is at least 10% below the mean of the next 48 hours. Practical control would require forecasts.\n\n\n\nQuartier 4. Electricity contributions and emission intensities for different signals and storage options. Schneider et al. (2025), Fig. 11.\n\n\n\n\n\n\n\nDeclaration\nUse the specified factors and signals for project documentation. The two Vienna variants compare operating strategies.",
     "crumbs": [
       "Analysis",
       "Flexibility"
@@ -1814,9 +1814,9 @@
   {
     "objectID": "pv.html",
     "href": "pv.html",
-    "title": "PV inputs",
+    "title": "Photovoltaics",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nFor an initial estimate, use roof-area scaling. If you have simulated the PV system, use its hourly generation profile.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Modelling",
       "Photovoltaics"
@@ -1825,9 +1825,9 @@
   {
     "objectID": "pv.html#dachflaechen-skalierung",
     "href": "pv.html#dachflaechen-skalierung",
-    "title": "PV inputs",
-    "section": "Simplified inputs: roof-area scaling",
-    "text": "Simplified inputs: roof-area scaling\nSet PV Modus to Vereinfacht (simplified). Select a suitable generation profile, for example an east–west system. Available roof area and the proportion used for PV determine sizing. Check the resulting PV area, total capacity and yield.\n\n\n\n\n\n\nFigure 1: Sizing PV: 1 mode, 2 profile and sizing, 3 available presets.\n\n\n\n\nSelect the mode: PV simulation and mode determine how generation is represented.\nCheck sizing: The profile describes generation timing. The roof-area share scales the system; the fields below show area, capacity and yield. Current inputs are decisive. After manual changes, a previously selected preset name may differ from the actual share, as the screenshot illustrates.\nGet started quickly: Presets help compare roof-area shares. Start with a preset and adapt the inputs to your project.\n\nRecalculate and check on the results sheet how much PV electricity is used directly, stored or exported. Higher annual yield alone does not tell you whether additional generation coincides with demand.",
+    "title": "Photovoltaics",
+    "section": "Size the system",
+    "text": "Size the system\n\nWhere in PEXL? Open 🌞 PV → enable PV Simulation → set PV Modus to Vereinfacht.\n\n\n\n1. Enable PV\n\n\n\nPV enabled in simplified mode.\n\n\nCheck PV Simulation and set PV Modus to Vereinfacht for both variants.\n\n\n2. Set up 70 kWp facing east and west\n\n\n\nEast–west at 15° with a displayed roof share of 56.5%, 350 m² of modules and 70 kWp.\n\n\nUnder Auswahl, select the Vienna profile Dach Ost-West 15°. At 5 m²/kWp you need 350 m² of modules on the 619.875 m² roof. Enter =350/619.875 as the roof share. Excel displays 56.5% after rounding. Save this variant.\n\n\n3. Set up 50 kWp facing south\n\n\n\nSouth at 30° high performance with a displayed roof share of 40.3%, 250 m² of modules and 50 kWp.\n\n\nIn a copy, select Dach Süd 30° high performance. For 250 m² of modules, enter =250/619.875. Excel displays 40.3%. Keep the efficiency at 90% in both variants and recalculate.\n\n\n4. Check annual generation\n\n\n\nThe PV sheet shows 31.85 kWh/m² NFA and 78.98 MWh/yr for east–west before the efficiency factor.\n\n\nOn the PV sheet, Ertrag absolut shows 78.98 MWh/yr for east–west and 68.55 MWh/yr for south. PEXL applies the efficiency factor in the hourly calculation. The results sheet therefore shows 71.08 and 61.69 MWh/yr, respectively.\n\n\nRow spacing is a design assumption. In simplified mode you specify the resulting module area through the roof share. PEXL does not model shading between rows in this mode.\n\n\n\n\n\n\nNoteNo project data yet? Use a preset\n\n\n\n\n\nA PV preset sets the roof share. Check the resulting area and selected profile. Using presets",
     "crumbs": [
       "Modelling",
       "Photovoltaics"
@@ -1836,9 +1836,9 @@
   {
     "objectID": "pv.html#profilimport",
     "href": "pv.html#profilimport",
-    "title": "PV inputs",
-    "section": "Detailed inputs: hourly generation profile",
-    "text": "Detailed inputs: hourly generation profile\nIf the system has been simulated specifically for the project, import its hourly profile. Document location, orientation, installed capacity and losses already included. PV-Import places standard profiles alongside Import User Profil PV.\n\n\n\n\n\n\nFigure 2: Entering profiles: 1 standard profiles, 2 user-profile columns, 3 associated hourly values.\n\n\n\n\nExisting profiles: The left-hand group contains profiles for different orientations and system types.\nName your profiles: Use the orange columns and assign unambiguous names.\nEnter hourly values: Paste the annual series of 8,760 hours into the appropriate column. Only the first hours are shown. Check units and timing: mean hourly power in kW is numerically equal to energy in kWh over exactly one hour. Treat normalised and absolute profiles according to their reference capacity.\n\nSelect the profile on the PV sheet and check scaling and loss factors. Do not apply losses already included in the external simulation again. Weather and PV series must align in time; resolve missing hours or different calendars before importing.\nRecalculate. Compare annual totals and typical daily profiles in the Excel dashboard with the external simulation to check magnitude and timing.",
+    "title": "Photovoltaics",
+    "section": "Import a profile",
+    "text": "Import a profile\n\n\n\n\n\n\nFigure 1: Standard profiles (1), user profile names (2) and hourly values (3) on the PV-Import sheet.\n\n\n\n\nChoose a column. Open PV-Import. Find Import User Profil PV to the right of the standard profiles.\nName the profile. Give the free column a unique name. Record the reference capacity, site, period and losses already included.\nEnter 8,760 hourly values. Check the time convention, first and last hour against the weather dataset. In PV, select Detailliert (mit Ertragsprofil) and choose the new name under Importiertes PV Profil.\n\n\nCheck the scaling\n\n\n\nInput\nSettings for 70 kWp east–west\n\n\n\n\nSimplified\n350 m² of modules at 5 m²/kWp\n\n\nDetailed, series for 1 kWp\nScale factor 70\n\n\nDetailed, series for the whole system\nScale factor 1\n\n\n\nWith the same normalised east–west series and 90% efficiency, hourly yield, direct use, export and grid import agree in both modes across all 8,760 hours.\n\n\n\n\n\n\nWarningCaution\n\n\n\nPEXL applies the efficiency factor in detailed mode too. When the imported profile includes all losses, set efficiency to 100%. A 90% setting would reduce the yield by another 10%.\n\n\n\n\nCombine two arrays in one profile\nSplitting the roof area equally gives 35 kWp east–west and 25 kWp south under the same assumptions. Weight the two 1 kWp profiles by capacity for each hour. Enter (35 × east–west + 25 × south) / 60 in PV-Import and set the scale factor to 60.\n\n\n\nConfiguration\nYield\nOn-site use\nGrid import\n\n\n\n\nHalf the roof each\n66.39 MWh\n27.74 MWh\n64.46 MWh\n\n\n\nPEXL matches combined hourly generation to demand. Grid imports fall between those of the two single layouts. This example combines the Vienna standard profiles. No independent simulation of this specific roof geometry is available.\n\n\nImport stored profiles\nDuring project import, select the required profiles in the import dialog. Load the variant and check the profile name, scale and efficiency on PV.",
     "crumbs": [
       "Modelling",
       "Photovoltaics"
@@ -2113,6 +2113,72 @@
     "crumbs": [
       "Start",
       "Variants"
+    ]
+  },
+  {
+    "objectID": "pv.html#dachbelegung",
+    "href": "pv.html#dachbelegung",
+    "title": "Photovoltaics",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhich roof layout saves more grid electricity?\nWe assume wider row spacing for south (30°) than for east–west (15°) to limit shading between rows.\n22 March · same roof · identical demand\n\n70 kWp · East–west50 kWp · South\n\n\n\n\n\nThe 15° east–west array generates 35.8 kWh from 11:00 to noon. The building imports 6.8 kWh from 17:00 to 18:00.\n\n\n241.6 kWh PV yield 107.0 kWh Direct PV 134.6 kWh Export 135.2 kWh Grid import\n\n\n\n\n\nThe 30° south-facing array generates 38.5 kWh from 11:00 to noon. The building imports 9.0 kWh from 17:00 to 18:00.\n\n\n233.5 kWh PV yield 99.3 kWh Direct PV 134.1 kWh Export 142.8 kWh Grid import\n\n\n\n\nHourly values and daily totals for the whole building. Annual balance · Data and time period · Load HW and S\n\nFrom 11:00 to noon the smaller south-facing array generates more electricity than the east–west array (38.5 versus 35.8 kWh). Both cover the full 9.9 kWh of demand. From 17:00 to 18:00 the building imports 6.8 kWh with east–west and 9.0 kWh with south.",
+    "crumbs": [
+      "Modelling",
+      "Photovoltaics"
+    ]
+  },
+  {
+    "objectID": "pv.html#jahresvergleich",
+    "href": "pv.html#jahresvergleich",
+    "title": "Photovoltaics",
+    "section": "Annual balance",
+    "text": "Annual balance\nBoth variants use 92.20 MWh of electricity per year with the same hourly demand. PV flexibility, batteries and mobility are disabled.\n\n\n\nAnnual total\nEast–west · 70 kWp\nSouth · 50 kWp\n\n\n\n\nPV yield\n71.08 MWh\n61.69 MWh\n\n\nOn-site PV use\n28.27 MWh\n26.55 MWh\n\n\nSelf-consumption ratio\n39.8%\n43.0%\n\n\nExport\n42.82 MWh\n35.15 MWh\n\n\nGrid import\n63.93 MWh\n65.65 MWh\n\n\n\nEast–west cuts annual grid imports by 1.72 MWh. Of the additional 9.39 MWh generated, the building uses 1.72 MWh on site and exports 7.67 MWh. South has lower imports only in December and January.\n\n\n\nMonthly grid imports with south minus imports with east–west, calculated from unrounded hourly data.\n\n\n\n\n\n\n\n\nNoteWhat happens at 50 kWp for both layouts?\n\n\n\n\n\nApply the roof share of the south-facing array to the east–west profile. At equal capacity, south reduces annual imports by 736 kWh. The Vienna profiles differ in orientation, tilt and system specification.\n\n\n\nAnnual totals at 50 kWp\nEast–west 15°\nSouth 30°\n\n\n\n\nPV yield\n50.77 MWh\n61.69 MWh\n\n\nOn-site PV use\n25.81 MWh\n26.55 MWh\n\n\nExport\n24.96 MWh\n35.15 MWh\n\n\nGrid import\n66.38 MWh\n65.65 MWh\n\n\n\nIncreasing the east–west capacity from 50 to 70 kWp reduces imports by 2,457 kWh and reverses the ranking. All differences use unrounded hourly values.\n\n\n\nExplore preheating with the 70 kWp east–west array →",
+    "crumbs": [
+      "Modelling",
+      "Photovoltaics"
+    ]
+  },
+  {
+    "objectID": "pv.html#stundenwerte",
+    "href": "pv.html#stundenwerte",
+    "title": "Photovoltaics",
+    "section": "Check hourly values",
+    "text": "Check hourly values\nThe Vienna apartment building has 2,479.5 m² of net floor area, an improved envelope and an air-to-water heat pump. Gas supplies domestic hot water. The 22 March profile captures the midday peak and evening load. The PV flexibility case uses the same day.\nExcel · Compare 22 March in the dashboard and the annual totals on the results sheet.\nPython · In the hourly export, convert PV_yield from Wh/m² of net floor area to kWh per hour for the building by multiplying by NFA_total and dividing by 1,000.\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nPEXL 1.14.2 uses the calculated capacity factor in simplified mode and the entered scaling factor in detailed mode. PV_id selects the series in each mode.\nPV_module_area = hull_roof_m2 * PV_roof_share\nPV_kWp = PV_module_area / PV_m2_per_kWp\nPV_yield = PV_is_used * PV_scale_sim * PV_efficiency\n           * pv_profiles[@Selected] * 1000 * per_NFA\nPV_total = PV_total_direct + PV_total_flex + PV_to_Egrid\nThe self-consumption ratio includes direct and flexible use. Only direct use is active here. Accounting rules in the PED background report (DE)\n\n\n\n\nDeclaration\n“Wien 2020” and both Vienna PV profiles in PEXL 1.14.2 are sample data. The reference period and time alignment remain unverified. For project documentation, import weather data and PV profiles for the site and check the assessment boundary.",
+    "crumbs": [
+      "Modelling",
+      "Photovoltaics"
+    ]
+  },
+  {
+    "objectID": "flexibility.html#stromdeckung",
+    "href": "flexibility.html#stromdeckung",
+    "title": "Flexibility",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nHow much grid electricity does preheating save?\n22 March · 70 kWp · East–west 15°\n\nPV flexibility offPV flexibility on\n\n\n\n\n\nThe zone stays at 21 °C. Imports rise again in the evening.\n\n\n135.2 kWh Grid import 107.0 kWh Direct PV 0.0 kWh Flexible PV 134.6 kWh Export\n\n\n\n\n\nSurplus PV powers preheating. The residential zone reaches 23 °C at 14:00.\n\n\n70.4 kWh Grid import 81.3 kWh Direct PV 129.7 kWh Flexible PV 30.5 kWh Export\n\n\n\n\nHourly values and daily totals for the whole building. Annual balance · Data and time period · Load HW and F\n\nWhy are imports already lower before sunrise? PEXL carries the thermal state over from the previous day. At midnight the room temperature is 22.8 °C with preheating and 21.0 °C without it. With preheating the zone reaches 23.0 °C again at 14:00.",
+    "crumbs": [
+      "Analysis",
+      "Flexibility"
+    ]
+  },
+  {
+    "objectID": "flexibility.html#jahresvergleich",
+    "href": "flexibility.html#jahresvergleich",
+    "title": "Flexibility",
+    "section": "Annual balance",
+    "text": "Annual balance\n\n\n\nAnnual total\nPreheating off\nPreheating on\n\n\n\n\nPV yield\n71.08 MWh\n71.08 MWh\n\n\nDirect PV use\n28.27 MWh\n27.26 MWh\n\n\nFlexible PV use\n0.00 MWh\n7.37 MWh\n\n\nExport\n42.82 MWh\n36.45 MWh\n\n\nElectricity demand\n92.20 MWh\n94.00 MWh\n\n\nGrid import\n63.93 MWh\n59.37 MWh\n\n\n\nPreheating cuts annual grid imports by 4.56 MWh. The heat pump uses 7.37 MWh of surplus PV for preheating. Direct use falls by 1.01 MWh. Overall, on-site PV use rises by 6.37 MWh while electricity demand increases by 1.81 MWh. All differences use unrounded annual values.\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nThis simulation uses a constant heat pump COP of 3. Space heating demand rises from 39.39 to 41.35 kWh/(m² NFA·yr). Gas continues to supply domestic hot water. All flexible PV use in this case goes to space heating.\nPV_surplus = PV_yield - PV_total_direct_use\nPV_to_Eh_flex_1el = FLEX_PV_is_used\n                    * MIN(PV_surplus, Eh_el1_flex_potential)\nGrid_total_flexandnotflex = VRGrid_to_building + Grid_to_min\nTotal grid import includes signal-controlled grid electricity, which is zero in this case. Electrical flexibility potential limits how much surplus the heat pump can use.",
+    "crumbs": [
+      "Analysis",
+      "Flexibility"
+    ]
+  },
+  {
+    "objectID": "flexibility.html#stundenwerte",
+    "href": "flexibility.html#stundenwerte",
+    "title": "Flexibility",
+    "section": "Check hourly values ",
+    "text": "Check hourly values \nExcel · Select 22 March in the dashboard. From 11:00 to noon the building uses 8.3 kWh directly. The heat pump uses the remaining 27.5 kWh for preheating. At noon the room temperature is 22.9 °C. Then check the annual results.\nPython · In the hourly export, PV_total_direct_use, PV_total_flex_use and PV_to_Egrid show how PV generation is allocated. To obtain kWh per hour for the building, multiply the values in Wh/m² by 2,479.5 m² of net floor area and divide by 1,000.\n\nPEXL 1.14.2 · Weather profile “Wien 2020” · 8,760 consecutive hours. We use 22 March, the same day as in the PV comparison, to show how the heat pump uses midday surplus and when the zone reaches the temperature limit.",
+    "crumbs": [
+      "Analysis",
+      "Flexibility"
     ]
   }
 ]

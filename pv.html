@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>PV-Eingabe – PEXL</title>
+<title>Photovoltaik – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite thema-pv quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -279,9 +279,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#dachflaechen-skalierung" id="toc-dachflaechen-skalierung" class="nav-link active" data-scroll-target="#dachflaechen-skalierung">Vereinfachte Eingabe: Dachflächen-Skalierung</a></li>
-  <li><a href="#profilimport" id="toc-profilimport" class="nav-link" data-scroll-target="#profilimport">Detaillierte Eingabe: stündliches Erzeugungsprofil</a></li>
-  <li><a href="#pv-profile-aus-einer-projektdatei-übernehmen" id="toc-pv-profile-aus-einer-projektdatei-übernehmen" class="nav-link" data-scroll-target="#pv-profile-aus-einer-projektdatei-übernehmen">PV-Profile aus einer Projektdatei übernehmen</a></li>
+  <li><a href="#dachbelegung" id="toc-dachbelegung" class="nav-link active" data-scroll-target="#dachbelegung">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  <li><a href="#dachflaechen-skalierung" id="toc-dachflaechen-skalierung" class="nav-link" data-scroll-target="#dachflaechen-skalierung">Anlage dimensionieren</a></li>
+  <li><a href="#jahresvergleich" id="toc-jahresvergleich" class="nav-link" data-scroll-target="#jahresvergleich">Jahresbilanz</a></li>
+  <li><a href="#profilimport" id="toc-profilimport" class="nav-link" data-scroll-target="#profilimport">Eigenes Profil importieren</a></li>
+  <li><a href="#stundenwerte" id="toc-stundenwerte" class="nav-link" data-scroll-target="#stundenwerte">Stundenwerte prüfen</a></li>
   </ul>
 </nav>
     </div>
@@ -290,7 +292,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">PV-Eingabe</h1>
+<h1 class="title">Photovoltaik</h1>
 </div>
 
 
@@ -307,10 +309,90 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Für eine erste Abschätzung skaliere die Dachfläche. Liegt eine Anlagensimulation vor, verwende das <a href="#profilimport">stündliche Erzeugungsprofil</a>.</p>
-<div class="excel-operation">
-<p><strong>Wo findest du die Funktionen?</strong> Im Blatt <span class="excel-menu darkred">🌞 PV</span> (“Photovoltaik”) wählst und dimensionierst du die Anlage. Eigene Stundenprofile hinterlegst du im Blatt <span class="excel-menu darkred">PV-Import</span>. Die Schnellauswahl erreichst du auch über das Menüband <strong>klimaaktiv PEQ</strong>.</p>
+<div class="intro">
+<p>Im Blatt <strong>PV</strong> wählst du ein <a href="#dachflaechen-skalierung">Standardprofil</a> und dimensionierst die Anlage über die Dachfläche. Für eine projektspezifische Ertragsreihe verwendest du den <a href="#profilimport">detaillierten Modus</a>.</p>
 </div>
+<section id="dachbelegung" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="dachbelegung">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Welche Dachbelegung spart mehr Netzstrom?</strong></p>
+<p>Um die Eigenverschattung zu begrenzen, nehmen wir für Süd (30°) größere Reihenabstände an als für Ost-West (15°).</p>
+<p>22. März · gleiches Dach · identische Last</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">70 kWp · Ost-West</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">50 kWp · Süd</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/pv/wien-HW-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Ost-West mit 15° Neigung erzeugt von 11 bis 12 Uhr 35,8 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 6,8 kWh aus dem Netz."><img src="illustrations/pv/wien-HW-de.svg" class="img-fluid figure-img" alt="Ost-West mit 15° Neigung erzeugt von 11 bis 12 Uhr 35,8 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 6,8 kWh aus dem Netz."></a></p>
+<figcaption>Ost-West mit 15° Neigung erzeugt von 11 bis 12 Uhr 35,8 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 6,8 kWh aus dem Netz.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>241,6 kWh</strong> PV-Ertrag</span> <span class="messwert"><strong>107,0 kWh</strong> PV direkt</span> <span class="messwert"><strong>134,6 kWh</strong> Einspeisung</span> <span class="messwert"><strong>135,2 kWh</strong> Netzbezug</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/pv/wien-S-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Süd mit 30° Neigung erzeugt von 11 bis 12 Uhr 38,5 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 9,0 kWh aus dem Netz."><img src="illustrations/pv/wien-S-de.svg" class="img-fluid figure-img" alt="Süd mit 30° Neigung erzeugt von 11 bis 12 Uhr 38,5 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 9,0 kWh aus dem Netz."></a></p>
+<figcaption>Süd mit 30° Neigung erzeugt von 11 bis 12 Uhr 38,5 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 9,0 kWh aus dem Netz.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>233,5 kWh</strong> PV-Ertrag</span> <span class="messwert"><strong>99,3 kWh</strong> PV direkt</span> <span class="messwert"><strong>134,1 kWh</strong> Einspeisung</span> <span class="messwert"><strong>142,8 kWh</strong> Netzbezug</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>Stundenwerte und Tagessummen für das gesamte Gebäude. <a href="#jahresvergleich">Jahresbilanz</a> · <a href="#stundenwerte">Daten und Zeitraum</a> · <a href="./examples.html#varianten">HW und S laden</a></p>
+</div>
+<p>Von 11 bis 12 Uhr liefert Süd trotz geringerer Leistung mehr Strom als Ost-West (38,5 gegenüber 35,8 kWh). Beide decken die benötigten 9,9 kWh vollständig. Von 17 bis 18 Uhr bezieht das Gebäude mit Ost-West 6,8 kWh aus dem Netz, mit Süd 9,0 kWh.</p>
+</section>
+<section id="dachflaechen-skalierung" class="level2">
+<h2 class="anchored" data-anchor-id="dachflaechen-skalierung">Anlage dimensionieren</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Blatt <span class="excel-menu">🌞 PV</span> → <span class="excel-field">PV Simulation</span> aktivieren → <span class="excel-field">PV Modus</span> auf <span class="excel-value">Vereinfacht</span> setzen.</p>
+</div>
+<div class="bedienfolge">
+<div class="bedienschritt">
+<p><strong>1. PV aktivieren</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/pv/wien-modus.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Die PV-Simulation ist im vereinfachten Modus aktiviert."><img src="illustrations/pv/wien-modus.png" class="img-fluid figure-img" alt="Die PV-Simulation ist im vereinfachten Modus aktiviert."></a></p>
+<figcaption>Die PV-Simulation ist im vereinfachten Modus aktiviert.</figcaption>
+</figure>
+</div>
+<p>Prüfe <em>PV Simulation</em> und wähle für beide Varianten unter <em>PV Modus</em> die Einstellung <strong>Vereinfacht</strong>.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>2. Ost-West mit 70 kWp anlegen</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/pv/wien-flaeche.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Ost-West 15° mit 56,5 % angezeigtem Dachanteil, 350 m² PV-Fläche und 70 kWp."><img src="illustrations/pv/wien-flaeche.png" class="img-fluid figure-img" alt="Ost-West 15° mit 56,5 % angezeigtem Dachanteil, 350 m² PV-Fläche und 70 kWp."></a></p>
+<figcaption>Ost-West 15° mit 56,5 % angezeigtem Dachanteil, 350 m² PV-Fläche und 70 kWp.</figcaption>
+</figure>
+</div>
+<p>Wähle unter <em>Auswahl</em> das Wiener Profil <strong>Dach Ost-West 15°</strong>. Bei 5 m²/kWp belegst du 350 m² der 619,875 m² Dachfläche. Gib als Dachanteil <code>=350/619,875</code> ein. Excel zeigt gerundet <strong>56,5 %</strong> an. Speichere diese Variante.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>3. Süd mit 50 kWp anlegen</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/pv/wien-sued.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Süd 30° high performance mit 40,3 % angezeigtem Dachanteil, 250 m² PV-Fläche und 50 kWp."><img src="illustrations/pv/wien-sued.png" class="img-fluid figure-img" alt="Süd 30° high performance mit 40,3 % angezeigtem Dachanteil, 250 m² PV-Fläche und 50 kWp."></a></p>
+<figcaption>Süd 30° high performance mit 40,3 % angezeigtem Dachanteil, 250 m² PV-Fläche und 50 kWp.</figcaption>
+</figure>
+</div>
+<p>Wähle in einer Kopie <strong>Dach Süd 30° high performance</strong> und gib für 250 m² Modulfläche <code>=250/619,875</code> ein. Excel zeigt <strong>40,3 %</strong> an. Belasse die Effizienz in beiden <a href="./comparison.html">Varianten</a> bei <strong>90 %</strong> und berechne sie neu.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>4. Jahresertrag abgleichen</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/pv/wien-ertrag.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Das Blatt PV zeigt für Ost-West 31,85 kWh/m² NGF und 78,98 MWh/a vor Anwendung des Effizienzfaktors."><img src="illustrations/pv/wien-ertrag.png" class="img-fluid figure-img" alt="Das Blatt PV zeigt für Ost-West 31,85 kWh/m² NGF und 78,98 MWh/a vor Anwendung des Effizienzfaktors."></a></p>
+<figcaption>Das Blatt PV zeigt für Ost-West 31,85 kWh/m² NGF und 78,98 MWh/a vor Anwendung des Effizienzfaktors.</figcaption>
+</figure>
+</div>
+<p>Im Blatt <strong>PV</strong> steht unter <em>Ertrag absolut</em> für Ost-West <strong>78,98 MWh/a</strong>, für Süd <strong>68,55 MWh/a</strong>. PEXL wendet die Effizienz in der Stundenrechnung an. Auf dem Ergebnisblatt stehen daher <strong>71,08</strong> bzw. <strong>61,69 MWh/a</strong>.</p>
+</div>
+</div>
+<p>Die Reihenabstände sind eine Planungsannahme. Im vereinfachten Modus gibst du die daraus abgeleitete Modulfläche über den Dachanteil vor. PEXL berechnet hier keine gegenseitige Verschattung der Modulreihen.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Noch keine eigenen Werte? Standardfälle nutzen">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -323,72 +405,231 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ul>
-<li><strong><a href="./simulation-variables.html#preset-PV_system">Photovoltaik</a>:</strong> Für eine erste Flächenannahme kannst du etwa <span class="excel-value">30% der Dachfläche</span> wählen. Das ersetzt keine Prüfung der nutzbaren Dachfläche und des Ertragsprofils.</li>
-</ul>
-<p>Prüfe die übernommenen Werte für dein Projekt. <a href="./presets.html">So wendest du Presets an</a>.</p>
+<p>Eine Vorauswahl der <a href="simulation-variables.html?version=1_14_2#preset-PV_system">PV-Presets</a> setzt den Dachanteil. Kontrolliere die übernommene Fläche und das tatsächlich ausgewählte Profil. <a href="./presets.html">Presets anwenden</a></p>
 </div>
 </div>
 </div>
-<section id="dachflaechen-skalierung" class="level2">
-<h2 class="anchored" data-anchor-id="dachflaechen-skalierung">Vereinfachte Eingabe: Dachflächen-Skalierung</h2>
-<p>Wähle im Feld <span class="excel-field">PV Modus</span> die Einstellung <strong>Vereinfacht</strong>. Wähle anschließend das passende Erzeugungsprofil, beispielsweise eine Ost-West-Anlage. Die verfügbare Dachfläche und der für PV genutzte Anteil bestimmen die Dimensionierung. Kontrolliere danach die resultierende PV-Fläche, die Gesamtleistung und den Ertrag.</p>
-<div id="fig-pv-skalierung" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Ausschnitt des PV-Blatts mit drei markierten Bereichen: PV-Simulation und Modus, Profilauswahl mit Flächen und Gesamtleistung sowie Liste der PV-Presets.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-pv-skalierung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="illustrations/pv/skalierung.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Abbildung&nbsp;1: PV vereinfacht dimensionieren: 1 Modus, 2 Profil und Dimensionierung, 3 verfügbare Presets."><img src="illustrations/pv/skalierung.svg" class="img-fluid figure-img" alt="Ausschnitt des PV-Blatts mit drei markierten Bereichen: PV-Simulation und Modus, Profilauswahl mit Flächen und Gesamtleistung sowie Liste der PV-Presets."></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pv-skalierung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;1: PV vereinfacht dimensionieren: 1 Modus, 2 Profil und Dimensionierung, 3 verfügbare Presets.
-</figcaption>
+</section>
+<section id="jahresvergleich" class="level2">
+<h2 class="anchored" data-anchor-id="jahresvergleich">Jahresbilanz</h2>
+<p>Der Strombedarf beträgt in beiden Rechnungen <strong>92,20 MWh im Jahr</strong>. Der Stundenverlauf ist identisch. PV-Flexibilität, Batterie und Mobilität bleiben aus.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Jahressumme</th>
+<th style="text-align: right;">Ost-West · 70 kWp</th>
+<th style="text-align: right;">Süd · 50 kWp</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PV-Ertrag</td>
+<td style="text-align: right;">71,08 MWh</td>
+<td style="text-align: right;">61,69 MWh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eigenverbrauch</td>
+<td style="text-align: right;">28,27 MWh</td>
+<td style="text-align: right;">26,55 MWh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Eigenverbrauchsanteil</td>
+<td style="text-align: right;">39,8 %</td>
+<td style="text-align: right;">43,0 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Einspeisung</td>
+<td style="text-align: right;">42,82 MWh</td>
+<td style="text-align: right;">35,15 MWh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Netzbezug</strong></td>
+<td style="text-align: right;"><strong>63,93 MWh</strong></td>
+<td style="text-align: right;"><strong>65,65 MWh</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ost-West spart 1,72 MWh Netzbezug im Jahr.</strong> Von 9,39 MWh zusätzlichem Ertrag nutzt das Gebäude 1,72 MWh selbst und speist 7,67 MWh zusätzlich ein. Nur im Dezember und Jänner bezieht es mit Süd weniger Netzstrom.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/pv/profilvergleich-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Netzbezug der Südvariante abzüglich Ost-West, monatsweise aus ungerundeten Stundenwerten."><img src="illustrations/pv/profilvergleich-de.svg" class="img-fluid figure-img" alt="Netzbezug der Südvariante abzüglich Ost-West, monatsweise aus ungerundeten Stundenwerten."></a></p>
+<figcaption>Netzbezug der Südvariante abzüglich Ost-West, monatsweise aus ungerundeten Stundenwerten.</figcaption>
 </figure>
 </div>
-<ol type="1">
-<li><strong>Modus wählen:</strong> Über die PV-Simulation und den Modus legst du fest, wie die Erzeugung angesetzt wird.</li>
-<li><strong>Dimensionierung prüfen:</strong> Das gewählte Profil beschreibt den zeitlichen Verlauf. Der angesetzte Dachflächenanteil skaliert die Anlage; die Felder darunter zeigen die resultierende Fläche, Leistung und den Ertrag. Maßgeblich sind die aktuellen Eingabewerte. Eine zuvor gewählte Preset-Bezeichnung kann nach manuellen Änderungen vom eingestellten Anteil abweichen, wie im Screenshot zu sehen.</li>
-<li><strong>Schnell einsteigen:</strong> Presets erleichtern den Vergleich verschiedener Dachflächenanteile. Du kannst mit einer Vorgabe starten und die Eingaben anschließend an dein Projekt anpassen.</li>
-</ol>
-<p>Berechne die Variante neu und prüfe im <a href="./results.html#endenergiebilanz">Ergebnisblatt</a>, wie viel PV-Strom direkt genutzt, gespeichert oder eingespeist wird. Ein größerer Jahresertrag allein sagt noch nicht, ob die zusätzliche Erzeugung zeitlich zum Bedarf passt.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Wie fällt der Vergleich bei jeweils 50 kWp aus?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Wie fällt der Vergleich bei jeweils 50 kWp aus?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Übernimm für Ost-West den Dachanteil der Südvariante. Bei gleicher Leistung bezieht das Gebäude mit <strong>Süd 736 kWh weniger</strong> aus dem Netz. Die Wiener Profile unterscheiden sich in Ausrichtung, Neigung und Anlagenspezifikation.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Jahreswerte bei 50 kWp</th>
+<th style="text-align: right;">Ost-West 15°</th>
+<th style="text-align: right;">Süd 30°</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PV-Ertrag</td>
+<td style="text-align: right;">50,77 MWh</td>
+<td style="text-align: right;">61,69 MWh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eigenverbrauch</td>
+<td style="text-align: right;">25,81 MWh</td>
+<td style="text-align: right;">26,55 MWh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Einspeisung</td>
+<td style="text-align: right;">24,96 MWh</td>
+<td style="text-align: right;">35,15 MWh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Netzbezug</td>
+<td style="text-align: right;">66,38 MWh</td>
+<td style="text-align: right;">65,65 MWh</td>
+</tr>
+</tbody>
+</table>
+<p>Erhöhst du die Ost-West-Leistung von 50 auf 70 kWp, sinkt der Netzbezug um <strong>2.457 kWh</strong>. Damit kehrt sich die Reihenfolge um. Alle Differenzen beruhen auf ungerundeten Stundenwerten.</p>
+</div>
+</div>
+</div>
+<p><a href="./flexibility.html#stromdeckung">Mit 70 kWp Ost-West das Vorheizen untersuchen →</a></p>
 </section>
 <section id="profilimport" class="level2">
-<h2 class="anchored" data-anchor-id="profilimport">Detaillierte Eingabe: stündliches Erzeugungsprofil</h2>
-<p>Wenn die Anlage projektspezifisch simuliert wurde, kannst du ihr Stundenprofil übernehmen. Dokumentiere dazu Standort, Ausrichtung, installierte Leistung und bereits berücksichtigte Verluste. Im Blatt <strong>PV-Import</strong> stehen Standardprofile und ein eigener Bereich <strong>Import User Profil PV</strong> nebeneinander.</p>
-<div id="fig-pv-profile" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Ausschnitt von PV-Import. Links sind Standardprofile, rechts ist der orange Bereich Import User Profil PV mit Profilnamen und Stundenwerten markiert.">
+<h2 class="anchored" data-anchor-id="profilimport">Eigenes Profil importieren</h2>
+<div id="fig-pv-profile" class="manual-figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-pv-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="illustrations/pv/profile.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Abbildung&nbsp;2: Eigene PV-Profile eintragen: 1 vorhandene Standardprofile, 2 Spalten für eigene Profile, 3 zugehörige Stundenwerte."><img src="illustrations/pv/profile.svg" class="img-fluid figure-img" alt="Ausschnitt von PV-Import. Links sind Standardprofile, rechts ist der orange Bereich Import User Profil PV mit Profilnamen und Stundenwerten markiert."></a>
+<a href="illustrations/pv/profile.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Abbildung&nbsp;1: Standardprofile (1), Namen der Nutzerprofile (2) und Stundenwerte (3) im Blatt PV-Import."><img src="illustrations/pv/profile.svg" class="manual-figure img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pv-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;2: Eigene PV-Profile eintragen: 1 vorhandene Standardprofile, 2 Spalten für eigene Profile, 3 zugehörige Stundenwerte.
+Abbildung&nbsp;1: Standardprofile (1), Namen der Nutzerprofile (2) und Stundenwerte (3) im Blatt PV-Import.
 </figcaption>
 </figure>
 </div>
 <ol type="1">
-<li><strong>Vorhandene Profile:</strong> Die linke Gruppe enthält bereits hinterlegte Profile für unterschiedliche Ausrichtungen und Anlagenarten.</li>
-<li><strong>Eigene Profile benennen:</strong> Verwende die Spalten im orange gekennzeichneten Bereich für deine eigenen Profile und gib ihnen eindeutige Namen.</li>
-<li><strong>Stundenwerte hinterlegen:</strong> Übernimm die Jahresreihe mit 8.760 Stunden in die zugehörige Spalte. Der Ausschnitt zeigt nur die ersten Stunden. Prüfe Einheit und Zeitbezug: Eine mittlere Stundenleistung in kW entspricht bei genau einer Stunde numerisch der Energie in kWh dieses Intervalls. Normierte und absolute Profile müssen entsprechend ihrer Bezugsleistung behandelt werden.</li>
+<li><strong>Zielspalte wählen.</strong> Öffne <span class="excel-menu">PV-Import</span>. Rechts neben den Standardprofilen liegt der Bereich <em>Import User Profil PV</em>.</li>
+<li><strong>Profil benennen.</strong> Gib der freien Spalte einen eindeutigen Namen. Dokumentiere Bezugsleistung, Standort, Zeitraum und bereits berücksichtigte Verluste.</li>
+<li><strong>8.760 Stunden einfügen.</strong> Vergleiche Zeitbasis, erste und letzte Stunde mit den <a href="./interfaces.html#wetter">Wetterdaten</a>. Wähle im Blatt <strong>PV</strong> den Modus <em>Detailliert (mit Ertragsprofil)</em> und unter <em>Importiertes PV Profil</em> den neuen Namen.</li>
 </ol>
-<p>Wähle das hinterlegte Profil anschließend im PV-Blatt aus und kontrolliere Skalierung und Verlustfaktoren. Verluste, die bereits in der externen Simulation berücksichtigt wurden, dürfen nicht erneut abgezogen werden. Wetter- und PV-Zeitreihe müssen zeitlich zusammenpassen; fehlende Stunden oder abweichende Kalender müssen vor der Übernahme geklärt werden.</p>
-<p>Berechne die Variante neu. Vergleiche die Jahressumme und typische Tagesverläufe im <a href="./excel-dashboard.html">Excel-Dashboard</a> mit der externen PV-Simulation. Damit prüfst du sowohl die Größenordnung als auch die zeitliche Zuordnung der Erzeugung.</p>
+<section id="skalierung-kontrollieren" class="level3">
+<h3 class="anchored" data-anchor-id="skalierung-kontrollieren">Skalierung kontrollieren</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Eingangsdaten</th>
+<th style="text-align: left;">Einstellung für 70 kWp Ost-West</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Vereinfacht</td>
+<td style="text-align: left;">350 m² Modulfläche bei 5 m²/kWp</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Detailliert, Ertragsreihe für 1 kWp</td>
+<td style="text-align: left;">Skalierungsfaktor 70</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Detailliert, Ertragsreihe für die gesamte Anlage</td>
+<td style="text-align: left;">Skalierungsfaktor 1</td>
+</tr>
+</tbody>
+</table>
+<p>Bei identischer normierter Ost-West-Reihe und 90 % Effizienz stimmen der <a href="simulation-variables.html?version=1_14_2#sim-PV_yield">Stundenertrag</a>, die Direktnutzung, die Einspeisung und der Netzbezug in beiden Modi in allen 8.760 Stunden überein.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Achtung">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warnung</span>Achtung
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>PEXL wendet die eingestellte Effizienz auch im detaillierten Modus an. Sind sämtliche Verluste bereits im Importprofil berücksichtigt, setze die Effizienz auf <strong>100 %</strong>. Mit 90 % würdest du den Ertrag erneut um 10 % reduzieren.</p>
+</div>
+</div>
 </section>
-<section id="pv-profile-aus-einer-projektdatei-übernehmen" class="level2">
-<h2 class="anchored" data-anchor-id="pv-profile-aus-einer-projektdatei-übernehmen">PV-Profile aus einer Projektdatei übernehmen</h2>
-<p>Beim <a href="./variants.html#import-variants">Import einer Projektdatei</a> kann der Dialog <strong>PV-Import: Varianten wählen</strong> erscheinen. Wähle dort die benötigten Profile über die Häkchen und bestätige mit <strong>OK</strong>. Die <a href="./migration.html#select-import">Migrationsanleitung</a> zeigt den Dialog und erklärt die Auswahlknöpfe.</p>
-<p>Dieser Schritt übernimmt bereits exportierte Profile. Das Eintragen einer extern simulierten Stundenreihe im Blatt <strong>PV-Import</strong> ist oben unter <a href="#profilimport">Detaillierte Eingabe</a> beschrieben. Prüfe nach der Übernahme Profilauswahl, Skalierung und Verlustfaktoren und berechne die betroffenen Varianten neu.</p>
-<p>Die Bedienansichten stammen aus einer bereitgestellten Entwicklungsfassung und zeigen Beispielwerte. Zum Vergrößern kannst du die Bilder anklicken.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<p><a href="./interfaces.html#wetter">Wetterdaten</a> · <a href="./systems.html">Speicher und Flexibilität</a> · <a href="./climate.html">PV-LCA und Bewertungsgrenze</a></p>
-<p><a href="./examples.html#aspern-f7">Stundenbeispiel Aspern F7 ansehen</a> · <a href="./tutorial_stromprofile.html">Exportierte Profile mit Python auswerten</a>.</p>
+<section id="zwei-teilanlagen-als-gemeinsames-profil" class="level3">
+<h3 class="anchored" data-anchor-id="zwei-teilanlagen-als-gemeinsames-profil">Zwei Teilanlagen als gemeinsames Profil</h3>
+<p>Teilst du die <strong>Dachfläche</strong> zu gleichen Teilen auf, entfallen unter denselben Annahmen <strong>35 kWp auf Ost-West</strong> und <strong>25 kWp auf Süd</strong>. Gewichte die beiden 1-kWp-Reihen je Stunde mit ihrer Leistung. Trage <code>(35 × Ost-West + 25 × Süd) / 60</code> in <em>PV-Import</em> ein und setze den Skalierungsfaktor auf <strong>60</strong>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modellvariante</th>
+<th style="text-align: right;">Ertrag</th>
+<th style="text-align: right;">Eigenverbrauch</th>
+<th style="text-align: right;">Netzbezug</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Je 50 % der Dachfläche</td>
+<td style="text-align: right;">66,39 MWh</td>
+<td style="text-align: right;">27,74 MWh</td>
+<td style="text-align: right;"><strong>64,46 MWh</strong></td>
+</tr>
+</tbody>
+</table>
+<p>PEXL verrechnet die gemeinsame Erzeugung jeder Stunde mit dem Bedarf. Der Netzbezug liegt zwischen beiden Einzelvarianten. Die Rechnung kombiniert die Wiener Standardprofile. Eine externe Simulation der konkreten Dachgeometrie liegt dafür nicht vor.</p>
+</section>
+<section id="pv-profile-aus-einer-projektdatei-übernehmen" class="level3">
+<h3 class="anchored" data-anchor-id="pv-profile-aus-einer-projektdatei-übernehmen">Gespeicherte Profile übernehmen</h3>
+<p>Wähle beim <a href="./variants.html#import-variants">Projektimport</a> die benötigten Profile im <a href="./migration.html#select-import">Auswahldialog</a>. Lade die Variante und kontrolliere Profilname, Skalierung und Effizienz im Blatt <strong>PV</strong>.</p>
+</section>
+</section>
+<section id="stundenwerte" class="level2">
+<h2 class="anchored" data-anchor-id="stundenwerte">Stundenwerte prüfen</h2>
+<p>Der <a href="./examples.html#wohnhaus-wien">Wiener Wohnbau</a> hat 2.479,5 m² NGF, eine verbesserte Hülle und eine Luft-Wasser-Wärmepumpe. Die Warmwasserbereitung bleibt bei Erdgas. Der 22. März zeigt Mittagsspitze und Abendlast und ist zugleich der Vergleichstag für die <a href="./flexibility.html#stromdeckung">PV-Flexibilität</a>.</p>
+<p><strong>Excel</strong> · Vergleiche im <a href="./excel-dashboard.html#strom-deckung">Dashboard</a> die Stunden des 22. März und im <a href="./results.html#endenergiebilanz">Ergebnisblatt</a> die Jahressummen.</p>
+<p><strong>Python</strong> · Im <a href="./tutorial_stromprofile.html">Stundenexport</a> rechnest du <code>PV_yield</code> von Wh/m² NGF auf kWh je Stunde für das Gebäude um. Multipliziere mit <code>NFA_total</code> und dividiere durch 1.000.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>PEXL 1.14.2</strong> verwendet im vereinfachten Modus den berechneten Leistungsfaktor, im detaillierten Modus den eingetragenen Faktor. <a href="simulation-variables.html?version=1_14_2#in-PV_id">PV_id</a> bestimmt jeweils die ausgewählte Reihe.</p>
+<pre class="text"><code>PV_module_area = hull_roof_m2 * PV_roof_share
+PV_kWp = PV_module_area / PV_m2_per_kWp
+PV_yield = PV_is_used * PV_scale_sim * PV_efficiency
+           * pv_profiles[@Selected] * 1000 * per_NFA
+PV_total = PV_total_direct + PV_total_flex + PV_to_Egrid</code></pre>
+<p>Der <a href="simulation-variables.html?version=1_14_2#out-PV_own_consumption">Eigenverbrauchsanteil</a> umfasst die direkte und die flexible Nutzung. Hier ist nur die Direktnutzung aktiv. <a href="https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#sec-energie-bewertung">Bilanzierungsregeln im Hintergrundbericht</a></p>
+</div>
+</div>
+</div>
+<div class="declaration-note">
+<p><strong>Deklaration</strong></p>
+<p>„Wien 2020“ und die beiden Wiener PV-Profile in PEXL 1.14.2 sind Beispieldaten. Bezugszeitraum und zeitliche Zuordnung sind ungeklärt. Importiere für den <a href="./declaration.html">Projektnachweis</a> standortbezogene <a href="./interfaces.html#wetter">Wetterdaten</a> und <a href="#profilimport">PV-Profile</a>. Prüfe die <a href="./climate.html">Bilanzgrenze</a>.</p>
+</div>
 
 
 </section>
 
-
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Fußnoten</h2>
-
-<ol>
-<li id="fn1"><p>Bedienansichten und Erläuterungen des Projektteams; ergänzend <a href="downloads/schulung.pdf#page=31">PEXL-Schulung, Folien 9, 15 und 31</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script>
 
 document.querySelectorAll('iframe[data-fit]').forEach(frame=>{

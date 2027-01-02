@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Flexibilität analysieren – PEXL</title>
+<title>Flexibilität – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite thema-flex quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -251,10 +251,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#einen-vergleich-aufbauen" id="toc-einen-vergleich-aufbauen" class="nav-link active" data-scroll-target="#einen-vergleich-aufbauen">Einen Vergleich aufbauen</a></li>
-  <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">Wie hängen Strombedarf, Flexibilitätssignal und thermische Speicherladung zusammen?</a></li>
-  <li><a href="#forschungsbeispiel-emissionsärmere-stunden-nutzen" id="toc-forschungsbeispiel-emissionsärmere-stunden-nutzen" class="nav-link" data-scroll-target="#forschungsbeispiel-emissionsärmere-stunden-nutzen">Forschungsbeispiel: emissionsärmere Stunden nutzen</a></li>
-  <li><a href="#was-im-stundenverlauf-zu-prüfen-ist" id="toc-was-im-stundenverlauf-zu-prüfen-ist" class="nav-link" data-scroll-target="#was-im-stundenverlauf-zu-prüfen-ist">Was im Stundenverlauf zu prüfen ist</a></li>
+  <li><a href="#stromdeckung" id="toc-stromdeckung" class="nav-link active" data-scroll-target="#stromdeckung">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  <li><a href="#einen-vergleich-aufbauen" id="toc-einen-vergleich-aufbauen" class="nav-link" data-scroll-target="#einen-vergleich-aufbauen">Vorheizen einstellen</a></li>
+  <li><a href="#jahresvergleich" id="toc-jahresvergleich" class="nav-link" data-scroll-target="#jahresvergleich">Jahresbilanz</a></li>
+  <li><a href="#stundenwerte" id="toc-stundenwerte" class="nav-link" data-scroll-target="#stundenwerte">Stundenwerte prüfen <span id="was-im-stundenverlauf-zu-prüfen-ist"></span></a></li>
+  <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">Externes Signal auswerten</a></li>
   </ul>
 </nav>
     </div>
@@ -263,7 +264,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Flexibilität analysieren</h1>
+<h1 class="title">Flexibilität</h1>
 </div>
 
 
@@ -280,95 +281,208 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><a href="./systems.html">Eingaben konfigurieren</a> · <a href="./excel-dashboard.html">Stundenverläufe öffnen</a> · <a href="./comparison.html">Varianten vergleichen</a></p>
-<section id="einen-vergleich-aufbauen" class="level2">
-<h2 class="anchored" data-anchor-id="einen-vergleich-aufbauen">Einen Vergleich aufbauen</h2>
-<p>Verwende den <a href="./comparison.html">Arbeitsablauf für Variantenvergleiche</a>. Ändere gezielt eine Flexibilitätseinstellung: Temperaturband, Batteriekapazität, C-Rate oder bidirektionale Fahrzeugnutzung. Vergleiche Jahresbilanzen und dieselben Winter- und Sommerzeiträume einschließlich Temperaturen und Ladezuständen.</p>
-</section>
-<section id="signal-response" class="level2">
-<h2 class="anchored" data-anchor-id="signal-response">Wie hängen Strombedarf, Flexibilitätssignal und thermische Speicherladung zusammen?</h2>
-<div class="excel-operation">
-<p><strong>Wo im PEXL?</strong> Wähle im <a href="./excel-dashboard.html">Dashboard</a> einen Winterzeitraum mit Heizbetrieb. Lies das Freigabesignal, den Strombedarf und die Raumtemperatur für dieselben Stunden ab.</p>
+<div class="intro">
+<p>Im <a href="./examples.html#wohnhaus-wien">Wiener Wohnbau</a> nutzt die Wärmepumpe PV-Überschüsse zum Vorheizen. Vergleiche den Netzbezug und die Raumtemperatur bei gleicher <a href="./pv.html#dachbelegung">PV-Anlage</a> und unverändertem Wetter.</p>
 </div>
+<section id="stromdeckung" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="stromdeckung">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Wie viel Netzstrom spart das Vorheizen?</strong></p>
+<p>22. März · 70 kWp · Ost-West 15°</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Ohne PV-Flexibilität</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Mit PV-Flexibilität</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Jännerausschnitt. ① Freigabesignal, ② Strombedarf und Nutzung, ③ Raumtemperatur auf derselben Zeitachse."><img src="illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="Jännerausschnitt. ① Freigabesignal, ② Strombedarf und Nutzung, ③ Raumtemperatur auf derselben Zeitachse."></a></p>
-<figcaption>Jännerausschnitt. ① Freigabesignal, ② Strombedarf und Nutzung, ③ Raumtemperatur auf derselben Zeitachse.</figcaption>
+<p><a href="illustrations/flexibility/wien-HW-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Die Raumtemperatur bleibt bei 21 °C. Am Abend steigt der Netzbezug wieder an."><img src="illustrations/flexibility/wien-HW-de.svg" class="img-fluid figure-img" alt="Die Raumtemperatur bleibt bei 21 °C. Am Abend steigt der Netzbezug wieder an."></a></p>
+<figcaption>Die Raumtemperatur bleibt bei 21 °C. Am Abend steigt der Netzbezug wieder an.</figcaption>
 </figure>
 </div>
-<p>Im gezeigten Gebäude dauert ein Freigabefenster rund sechs Stunden. Zusätzliche elektrische Aufnahme zum Vorheizen ist nur etwa ein bis zwei Stunden sichtbar. Die Raumtemperatur ist seit der vorigen Freigabe wenig gesunken und erreicht beim Nachheizen rasch wieder die obere Komfortgrenze. Für den Rest des Fensters steht kaum noch thermische Speicherkapazität zur Verfügung.</p>
-<p>Prüfe deshalb <strong>auch die Pause vor dem Signal</strong>. Erreicht das Gebäude schon früh wieder den regulären Sollwert, kann bis zur nächsten Freigabe reguläres Heizen erforderlich sein. Für Vorkühlung gilt dieselbe Lesereihenfolge mit umgekehrter Temperaturänderung. <a href="./systems.html#signal-timing">Signal und Gebäude aufeinander abstimmen</a>.</p>
+<p><span class="messwert"><strong>135,2 kWh</strong> Netzbezug</span> <span class="messwert"><strong>107,0 kWh</strong> PV direkt</span> <span class="messwert"><strong>0,0 kWh</strong> PV flexibel</span> <span class="messwert"><strong>134,6 kWh</strong> Einspeisung</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/wien-F-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Die Wärmepumpe nutzt PV-Überschüsse zum Vorheizen. Um 14 Uhr erreicht die Wohnzone 23 °C."><img src="illustrations/flexibility/wien-F-de.svg" class="img-fluid figure-img" alt="Die Wärmepumpe nutzt PV-Überschüsse zum Vorheizen. Um 14 Uhr erreicht die Wohnzone 23 °C."></a></p>
+<figcaption>Die Wärmepumpe nutzt PV-Überschüsse zum Vorheizen. Um 14 Uhr erreicht die Wohnzone 23 °C.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>70,4 kWh</strong> Netzbezug</span> <span class="messwert"><strong>81,3 kWh</strong> PV direkt</span> <span class="messwert"><strong>129,7 kWh</strong> PV flexibel</span> <span class="messwert"><strong>30,5 kWh</strong> Einspeisung</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>Stundenwerte und Tagessummen für das gesamte Gebäude. <a href="#jahresvergleich">Jahresbilanz</a> · <a href="#stundenwerte">Daten und Zeitraum</a> · <a href="./examples.html#varianten">HW und F laden</a></p>
+</div>
+<p><strong>Warum sinkt der Netzbezug schon vor Sonnenaufgang?</strong> PEXL übernimmt den thermischen Zustand des Vortags. Um Mitternacht beträgt die Raumtemperatur mit Vorheizen 22,8 °C, ohne Vorheizen 21,0 °C. Um 14 Uhr erreicht die Wohnzone mit Vorheizen wieder 23,0 °C.</p>
 </section>
-<section id="forschungsbeispiel-emissionsärmere-stunden-nutzen" class="level2">
-<h2 class="anchored" data-anchor-id="forschungsbeispiel-emissionsärmere-stunden-nutzen">Forschungsbeispiel: emissionsärmere Stunden nutzen</h2>
-<p>Die Fallstudie zu <strong>Quartier 4</strong> untersucht thermische Flexibilität mit Wärmepumpe und Bauteilaktivierung, ergänzt um eine stationäre Batterie und bidirektionale EV-Nutzung. Gebäudebedarf, PV-Erzeugung, Nutzungen und Mobilitätsbedarf bleiben als Grundlagen gleich. Verglichen werden unterschiedliche Emissionsfaktoren, Freigabesignale und Speicheroptionen. <a href="https://doi.org/10.3390/designs9060123">Schneider et al.&nbsp;(2025), Declaration-Ready Climate-Neutral PEDs, Abschnitt 3.3</a></p>
-<p>Die monatlich bewertete Referenz <strong>23M</strong> nutzt bereits thermische Flexibilität und ein Windspitzensignal. <strong>23H 48-10</strong> verwendet stündliche Emissionsfaktoren und gibt flexible Nutzung frei, wenn der aktuelle Faktor mindestens 10 % unter dem Mittel der kommenden 48 Stunden liegt. Dieser Blick auf zukünftige Werte ist eine Annahme der Fallstudie; eine praktische Regelung benötigt dafür Prognosen.</p>
+<section id="einen-vergleich-aufbauen" class="level2">
+<h2 class="anchored" data-anchor-id="einen-vergleich-aufbauen">Vorheizen einstellen</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Öffne das Blatt <span class="excel-menu">🔋 Energieflexibilität</span>. Prüfe <span class="excel-field">Lokale PV Überschüsse verwenden</span> und <span class="excel-field">Signal verwenden</span> getrennt.</p>
+</div>
+<div class="bedienfolge">
+<div class="bedienschritt">
+<p><strong>1. Externes Signal ausschalten</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/wien-signal.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Das externe Signal ist deaktiviert."><img src="illustrations/flexibility/wien-signal.png" class="img-fluid figure-img" alt="Das externe Signal ist deaktiviert."></a></p>
+<figcaption>Das externe Signal ist deaktiviert.</figcaption>
+</figure>
+</div>
+<p>Lass <em>Signal verwenden</em> deaktiviert. Wähle die <a href="./pv.html#dachflaechen-skalierung">Ost-West-Anlage</a> mit 70 kWp. Batterie, flexible Warmwasserbereitung und Mobilität bleiben aus.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>2. Temperaturgrenze festlegen</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/wien-band.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Heizfall mit 2 K Spielraum und System 1 mit 150 W/m² Leistungsgrenze."><img src="illustrations/flexibility/wien-band.png" class="img-fluid figure-img" alt="Heizfall mit 2 K Spielraum und System 1 mit 150 W/m² Leistungsgrenze."></a></p>
+<figcaption>Heizfall mit 2 K Spielraum und System 1 mit 150 W/m² Leistungsgrenze.</figcaption>
+</figure>
+</div>
+<p>Wähle die Luft-Wasser-Wärmepumpe in <strong>System 1</strong>. Stelle im <em>Heizfall</em> die maximale Sollwertüberschreitung auf <strong>2 K</strong>. Bei 21 °C Heizsollwert ergibt das 23 °C. Lass diese Einstellung in beiden Varianten gleich.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>3. PV-Nutzung in der Kopie einschalten</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/wien-pv.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Die lokale PV-Überschussnutzung ist in der zweiten Variante aktiv."><img src="illustrations/flexibility/wien-pv.png" class="img-fluid figure-img" alt="Die lokale PV-Überschussnutzung ist in der zweiten Variante aktiv."></a></p>
+<figcaption>Die lokale PV-Überschussnutzung ist in der zweiten Variante aktiv.</figcaption>
+</figure>
+</div>
+<p>Speichere die Referenz mit deaktivierter Option <em>Lokale PV Überschüsse verwenden</em>. Lege eine Kopie an und aktiviere dort nur diese Option wie abgebildet. Berechne beide <a href="./comparison.html">Varianten</a> neu.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Achtung">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warnung</span>Achtung
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Bei zusätzlicher Aktivierung von <em>Signal verwenden</em> kann PEXL auch Netzstrom für die flexible Beladung einsetzen. Der Vergleich würde dann zwei Regelungen gleichzeitig verändern. <a href="./systems.html#excel-flexibilitaet">Freigaben und Quellen</a></p>
+</div>
+</div>
+</section>
+<section id="jahresvergleich" class="level2">
+<h2 class="anchored" data-anchor-id="jahresvergleich">Jahresbilanz</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 26%">
-<col style="width: 26%">
-<col style="width: 26%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Variante</th>
-<th style="text-align: right;">Änderung der betrieblichen Emissionsbilanz gegenüber 23M</th>
-<th style="text-align: right;">Änderung des Stromimports</th>
-<th style="text-align: right;">Effektive Emissionsintensität des Imports</th>
+<th style="text-align: left;">Jahressumme</th>
+<th style="text-align: right;">Ohne Vorheizen</th>
+<th style="text-align: right;">Mit Vorheizen</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>23M: monatliche Faktoren, thermische Flexibilität</td>
-<td style="text-align: right;">Referenz</td>
-<td style="text-align: right;">Referenz</td>
-<td style="text-align: right;">188,9 g CO₂e/kWh</td>
+<td style="text-align: left;">PV-Ertrag</td>
+<td style="text-align: right;">71,08 MWh</td>
+<td style="text-align: right;">71,08 MWh</td>
 </tr>
 <tr class="even">
-<td>23H 48-10: stündliche Faktoren und THG-Signal</td>
-<td style="text-align: right;">−9,0 %</td>
-<td style="text-align: right;">+0,9 %</td>
-<td style="text-align: right;">160,6 g CO₂e/kWh</td>
+<td style="text-align: left;">PV direkt genutzt</td>
+<td style="text-align: right;">28,27 MWh</td>
+<td style="text-align: right;">27,26 MWh</td>
 </tr>
 <tr class="odd">
-<td>Zusätzlich stationäre Batterie</td>
-<td style="text-align: right;">−10,4 %</td>
-<td style="text-align: right;">+2,3 %</td>
-<td style="text-align: right;">154,2 g CO₂e/kWh</td>
+<td style="text-align: left;">PV flexibel genutzt</td>
+<td style="text-align: right;">0,00 MWh</td>
+<td style="text-align: right;">7,37 MWh</td>
 </tr>
 <tr class="even">
-<td>Zusätzlich stationäre Batterie und bidirektionale EV-Nutzung</td>
-<td style="text-align: right;">−10,0 %</td>
-<td style="text-align: right;">+5,1 %</td>
-<td style="text-align: right;">151,3 g CO₂e/kWh</td>
+<td style="text-align: left;">Einspeisung</td>
+<td style="text-align: right;">42,82 MWh</td>
+<td style="text-align: right;">36,45 MWh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Strombedarf</td>
+<td style="text-align: right;">92,20 MWh</td>
+<td style="text-align: right;">94,00 MWh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Netzbezug</strong></td>
+<td style="text-align: right;"><strong>63,93 MWh</strong></td>
+<td style="text-align: right;"><strong>59,37 MWh</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Quelle: Schneider et al.&nbsp;(2025), Abschnitt 3.3, Tabelle 9. Die betriebliche Emissionsbilanz umfasst die dort ausgewiesene Lebenszyklusbewertung B6–D2; die Stromimporte sind Jahreswerte. Relative Änderungen sind aus dem Paper übernommen.</p>
+<p><strong>Mit Vorheizen sinkt der Netzbezug um 4,56 MWh im Jahr.</strong> Die Wärmepumpe nutzt 7,37 MWh PV-Strom flexibel. Gleichzeitig sinkt die Direktnutzung um 1,01 MWh. Insgesamt nutzt das Gebäude 6,37 MWh mehr PV-Strom bei einem um 1,81 MWh höheren Strombedarf. Alle Differenzen beruhen auf ungerundeten Jahreswerten.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Die Wärmepumpe arbeitet in dieser Modellrechnung mit konstantem COP 3. Der Heizwärmebedarf steigt von 39,39 auf 41,35 kWh/(m² NGF·a). Die Warmwasserbereitung bleibt bei Erdgas. Für den untersuchten Fall deckt die flexible PV-Nutzung ausschließlich das Vorheizen.</p>
+<pre class="text"><code>PV_surplus = PV_yield - PV_total_direct_use
+PV_to_Eh_flex_1el = FLEX_PV_is_used
+                    * MIN(PV_surplus, Eh_el1_flex_potential)
+Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
+<p>Der <a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex">gesamte Netzbezug</a> umfasst auch den signalgeführten Netzbezug. Dieser ist hier null. Das <a href="simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential">elektrische Potenzial</a> begrenzt die Aufnahme bei verfügbarem PV-Überschuss.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="stundenwerte" class="level2">
+<h2 class="anchored" data-anchor-id="stundenwerte">Stundenwerte prüfen <span id="was-im-stundenverlauf-zu-prüfen-ist"></span></h2>
+<p><strong>Excel</strong> · Stelle im <a href="./excel-dashboard.html#strom-deckung">Dashboard</a> den 22. März ein. Von 11 bis 12 Uhr nutzt das Gebäude <strong>8,3 kWh</strong> direkt. Die übrigen <strong>27,5 kWh</strong> gehen vollständig ins Vorheizen. Am Stundenende beträgt die Raumtemperatur 22,9 °C. Prüfe anschließend die <a href="./results.html#endenergiebilanz">Jahresbilanz im Ergebnisblatt</a>.</p>
+<p><strong>Python</strong> · Im <a href="./tutorial_stromprofile.html">Stundenexport</a> zeigen <code>PV_total_direct_use</code>, <code>PV_total_flex_use</code> und <code>PV_to_Egrid</code> die Aufteilung des PV-Ertrags. Für kWh je Stunde im gesamten Gebäude multiplizierst du die Werte in Wh/m² mit 2.479,5 m² NGF und dividierst durch 1.000.</p>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · Wetterprofil „Wien 2020“ · 8.760 aufeinanderfolgende Stunden. Der 22. März zeigt an demselben Tag wie der <a href="./pv.html#dachbelegung">PV-Vergleich</a>, wie die Wärmepumpe den Mittagsüberschuss nutzt und wann sie die Temperaturgrenze erreicht.</p>
+</div>
+</section>
+<section id="signal-response" class="level2">
+<h2 class="anchored" data-anchor-id="signal-response">Externes Signal auswerten</h2>
+<p>Für eine <a href="./systems.html#signal-timing">signalgeführte Regelung</a> prüfst du zusätzlich die Freigabe und den Zeitraum davor. Der folgende Winterausschnitt zeigt einen <strong>eigenständigen Fall mit externem Signal</strong>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Forschungsbeispiel Quartier 4: jährliche Strombeiträge und effektive Emissionsintensitäten bei unterschiedlichen Faktoren, Signalen und Speicheroptionen. Originalabbildung 11 aus Schneider et al.&nbsp;(2025), englische Beschriftung."><img src="illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Forschungsbeispiel Quartier 4: jährliche Strombeiträge und effektive Emissionsintensitäten bei unterschiedlichen Faktoren, Signalen und Speicheroptionen. Originalabbildung 11 aus Schneider et al.&nbsp;(2025), englische Beschriftung."></a></p>
-<figcaption>Forschungsbeispiel Quartier 4: jährliche Strombeiträge und effektive Emissionsintensitäten bei unterschiedlichen Faktoren, Signalen und Speicheroptionen. Originalabbildung 11 aus Schneider et al.&nbsp;(2025), englische Beschriftung.</figcaption>
+<p><a href="illustrations/flexibility/signal-response.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Jänner im Dashboard. Freigabe (1), elektrische Aufnahme (2) und Raumtemperatur (3) auf derselben Zeitachse."><img src="illustrations/flexibility/signal-response.jpg" class="manual-figure img-fluid figure-img" alt="Jänner im Dashboard. Freigabe (1), elektrische Aufnahme (2) und Raumtemperatur (3) auf derselben Zeitachse."></a></p>
+<figcaption>Jänner im Dashboard. Freigabe (1), elektrische Aufnahme (2) und Raumtemperatur (3) auf derselben Zeitachse.</figcaption>
 </figure>
 </div>
-<p><strong>Das Ergebnis:</strong> Weniger Emissionen erfordern nicht zwingend weniger Strombezug. Speicherverluste und zusätzliche Beladung können den Bezug erhöhen, während die Verschiebung in emissionsärmere Stunden die bewertete Klimawirkung verbessert. Die zusätzliche EV-Nutzung erzielt in diesem Beispiel nicht die niedrigste betriebliche Emissionsbilanz, obwohl die Importintensität weiter sinkt.</p>
-<p>Bewertungsfaktoren und Steuersignale ändern sich gemeinsam. Die Unterschiede dürfen daher nicht allein als Speichereffekt interpretiert werden. Das Paper bezeichnet die letzte Variante teilweise als V2G; hier wird die beschriebene Versorgung des Gebäudes beziehungsweise Quartiers als bidirektionale EV-Nutzung eingeordnet.</p>
-</section>
-<section id="was-im-stundenverlauf-zu-prüfen-ist" class="level2">
-<h2 class="anchored" data-anchor-id="was-im-stundenverlauf-zu-prüfen-ist">Was im Stundenverlauf zu prüfen ist</h2>
-<ul>
-<li><strong>Freigabe und Beladung:</strong> Fällt zusätzliche Nutzung tatsächlich in die freigegebenen Stunden?</li>
-<li><strong>Komfort:</strong> Bleiben Raumtemperaturen innerhalb des eingestellten Bandes?</li>
-<li><strong>Speichernutzung:</strong> Folgt auf Beladung eine nutzbare Entladung, oder dominieren Verluste und hohe Restladestände?</li>
-<li><strong>Netzaustausch:</strong> Werden Bezug und Einspeisung zeitlich verändert? Eine günstigere THG-Bilanz beweist noch keine geringere Netzspitze.</li>
-<li><strong>Jahreswirkung:</strong> Wie ändern sich Eigenverbrauch, Strombezug, Verluste, Vollzyklen und THG-Bilanz gemeinsam?</li>
-</ul>
-<p>Die Simulation löst das Jahr in Stunden auf. Kurzzeitige Spitzen innerhalb einer Stunde, Netzspannungen und Trafobelastungen benötigen eine entsprechend feinere beziehungsweise ergänzende Untersuchung.</p>
-<div class="declaration-note">
-<p><strong>Für die Deklaration:</strong> Das Forschungsbeispiel erläutert die Wirkung zeitlicher Bewertung. Für einen Nachweis gelten die vorgeschriebenen Faktoren und Annahmen; die untersuchten Forschungsvarianten ersetzen diese Vorgaben nicht.</p>
+<ol type="1">
+<li><strong>Freigabe</strong> · Das Fenster dauert rund sechs Stunden.</li>
+<li><strong>Stromaufnahme</strong> · Die Wärmepumpe nimmt nur etwa ein bis zwei Stunden zusätzliche Leistung auf.</li>
+<li><strong>Temperatur</strong> · Seit der letzten Freigabe ist die Raumtemperatur nur wenig gesunken. Die obere Grenze ist rasch erreicht.</li>
+</ol>
+<div id="forschungsbeispiel-emissionsärmere-stunden-nutzen">
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p><a href="./results.html#kennzahlen">Kennzahlen und Bilanzgrenzen</a> · <a href="./mobility-analysis.html">Mobilitätsverhalten</a></p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><a href="https://doi.org/10.3390/designs9060123">Schneider et al.&nbsp;(2025), Abschnitt 3.3</a> untersuchen im Quartier 4 verschiedene Emissionsfaktoren, Signale und Speicher. Die Strategie <strong>23H 48-10</strong> gibt zusätzliche Nutzung frei, wenn der aktuelle Emissionsfaktor mindestens 10 % unter dem Mittel der kommenden 48 Stunden liegt. Eine praktische Umsetzung braucht entsprechende Prognosen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/flexibility/flexibility-study.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Quartier 4. Strombeiträge und Emissionsintensitäten bei unterschiedlichen Signalen und Speicheroptionen. Schneider et al.&nbsp;(2025), Abb. 11."><img src="illustrations/flexibility/flexibility-study.png" class="manual-figure img-fluid figure-img" alt="Quartier 4. Strombeiträge und Emissionsintensitäten bei unterschiedlichen Signalen und Speicheroptionen. Schneider et al.&nbsp;(2025), Abb. 11."></a></p>
+<figcaption>Quartier 4. Strombeiträge und Emissionsintensitäten bei unterschiedlichen Signalen und Speicheroptionen. Schneider et al.&nbsp;(2025), Abb. 11.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="declaration-note">
+<p><strong>Deklaration</strong></p>
+<p>Verwende für den <a href="./declaration.html">Projektnachweis</a> die vorgeschriebenen Faktoren und Freigaben. Die beiden Regelungen im Wiener Beispiel dienen dem Betriebsvergleich.</p>
+</div>
 
 
 </section>

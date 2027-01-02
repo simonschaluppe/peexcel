@@ -1539,7 +1539,7 @@
     "href": "examples.html#varianten",
     "title": "Praxisbeispiele",
     "section": "Varianten laden",
-    "text": "Varianten laden\n\nWo im PEXL? 1.14.2 · Variantenverwaltung → Importieren → Projekt Wien 5G\n\nProjektdatei Wien 5G herunterladen\nDie Datei enthält sieben Varianten und die zugehörigen Jahreswerte. Öffne zum Rechnen PEXL 1.14.2 und importiere dort die Datei.\n\n\nWo finde ich die Befehle im Menüband?\n\n\n\n\nVariantenverwaltung mit Simulieren (8), Vergleichen (9) und Importieren (13).\n\n\nZuerst Importieren (13), anschließend Simulieren (8) und Vergleichen (9). Die Abbildung zeigt das Menüband aus 1.14.1_dev. Die drei Befehle gibt es auch in 1.14.2. Die Dialoge zur Auswahl zeigen, wie du einzelne Varianten übernimmst.\n\n\nImportieren. Wähle die Projektvarianten B, H, W und HW. Für den Dachvergleich und das Vorheizen kannst du S, OW50 und F gleich mit übernehmen.\nLaden. Lade B und kontrolliere das aktive Modell. Es hat fünf Geschosse, 2.479,5 m² Nutzfläche, eine Gasheizung und 70 kWp Ost-West. Prüfe bei Abweichungen die wirksamen Eingaben.\nNachrechnen. Berechne die vier Grundvarianten. Wähle im Dashboard den 22. März. Vergleiche B mit W und anschließend H mit HW. In der Endenergiebilanz findest du die Jahreswerte.\nEingaben nachvollziehen. Vergleiche die Raumheizung in B und W und die thermische Hülle in W und HW. Die Wärmepumpe versorgt nur die Raumheizung. Für Warmwasser bleibt die Gasheizung aktiv.",
+    "text": "Varianten laden\n\nWo im PEXL? 1.14.2 · Variantenverwaltung → Importieren → Projekt Wien 5G\n\nProjektdatei Wien 5G herunterladen\nDie Datei enthält sieben Varianten und die zugehörigen Jahreswerte. Öffne zum Rechnen PEXL 1.14.2 und importiere dort die Datei.\n\n\nWo finde ich die Befehle im Menüband?\n\n\n\n\nVariantenverwaltung mit Simulieren (8), Vergleichen (9) und Importieren (13).\n\n\nZuerst Importieren (13), anschließend Simulieren (8) und Vergleichen (9). Die Abbildung zeigt das Menüband aus 1.14.1_dev. Die drei Befehle gibt es auch in 1.14.2. Die Dialoge zur Auswahl zeigen, wie du einzelne Varianten übernimmst.\n\n\nImportieren. Wähle die Projektvarianten B, H, W und HW. Für den Dachvergleich und das Vorheizen kannst du S, OW50 und F gleich mit übernehmen.\nLaden. Lade B und kontrolliere das aktive Modell. Es hat fünf Geschosse, 2.479,5 m² Nutzfläche, eine Gasheizung und 70 kWp Ost-West. Prüfe bei Abweichungen die wirksamen Eingaben.\nNachrechnen. Berechne die vier Grundvarianten. Wähle im Dashboard den 22. März. Vergleiche B mit W und anschließend H mit HW. In der Endenergiebilanz findest du die Jahreswerte.\nEingaben nachvollziehen. Vergleiche die Raumheizung in B und W und die thermische Hülle in W und HW. Die Wärmepumpe versorgt nur die Raumheizung. Für Warmwasser bleibt die Gasheizung aktiv.\n\n\nZwei weitere Vergleiche am selben Wohnhaus\n\nDachbelegung · Vergleiche HW (70 kWp Ost-West) mit S (50 kWp Süd). Mit OW50 kannst du beide Profile bei 50 kWp gegenüberstellen.\nPV-geführtes Vorheizen · Vergleiche HW und F. Beide nutzen 70 kWp Ost-West. Nur in F ist das Vorheizen mit PV-Überschüssen freigegeben.",
     "crumbs": [
       "Mein Gebäude",
       "Praxisbeispiele"
@@ -2234,9 +2234,9 @@
   {
     "objectID": "flexibility.html",
     "href": "flexibility.html",
-    "title": "Flexibilität analysieren",
+    "title": "Flexibilität",
     "section": "",
-    "text": "Eingaben konfigurieren · Stundenverläufe öffnen · Varianten vergleichen",
+    "text": "Im Wiener Wohnbau nutzt die Wärmepumpe PV-Überschüsse zum Vorheizen. Vergleiche den Netzbezug und die Raumtemperatur bei gleicher PV-Anlage und unverändertem Wetter.",
     "crumbs": [
       "Analysieren",
       "Flexibilität"
@@ -2245,9 +2245,9 @@
   {
     "objectID": "flexibility.html#einen-vergleich-aufbauen",
     "href": "flexibility.html#einen-vergleich-aufbauen",
-    "title": "Flexibilität analysieren",
-    "section": "Einen Vergleich aufbauen",
-    "text": "Einen Vergleich aufbauen\nVerwende den Arbeitsablauf für Variantenvergleiche. Ändere gezielt eine Flexibilitätseinstellung: Temperaturband, Batteriekapazität, C-Rate oder bidirektionale Fahrzeugnutzung. Vergleiche Jahresbilanzen und dieselben Winter- und Sommerzeiträume einschließlich Temperaturen und Ladezuständen.",
+    "title": "Flexibilität",
+    "section": "Vorheizen einstellen",
+    "text": "Vorheizen einstellen\n\nWo im PEXL? Öffne das Blatt 🔋 Energieflexibilität. Prüfe Lokale PV Überschüsse verwenden und Signal verwenden getrennt.\n\n\n\n1. Externes Signal ausschalten\n\n\n\nDas externe Signal ist deaktiviert.\n\n\nLass Signal verwenden deaktiviert. Wähle die Ost-West-Anlage mit 70 kWp. Batterie, flexible Warmwasserbereitung und Mobilität bleiben aus.\n\n\n2. Temperaturgrenze festlegen\n\n\n\nHeizfall mit 2 K Spielraum und System 1 mit 150 W/m² Leistungsgrenze.\n\n\nWähle die Luft-Wasser-Wärmepumpe in System 1. Stelle im Heizfall die maximale Sollwertüberschreitung auf 2 K. Bei 21 °C Heizsollwert ergibt das 23 °C. Lass diese Einstellung in beiden Varianten gleich.\n\n\n3. PV-Nutzung in der Kopie einschalten\n\n\n\nDie lokale PV-Überschussnutzung ist in der zweiten Variante aktiv.\n\n\nSpeichere die Referenz mit deaktivierter Option Lokale PV Überschüsse verwenden. Lege eine Kopie an und aktiviere dort nur diese Option wie abgebildet. Berechne beide Varianten neu.\n\n\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nBei zusätzlicher Aktivierung von Signal verwenden kann PEXL auch Netzstrom für die flexible Beladung einsetzen. Der Vergleich würde dann zwei Regelungen gleichzeitig verändern. Freigaben und Quellen",
     "crumbs": [
       "Analysieren",
       "Flexibilität"
@@ -2256,9 +2256,9 @@
   {
     "objectID": "flexibility.html#signal-response",
     "href": "flexibility.html#signal-response",
-    "title": "Flexibilität analysieren",
-    "section": "Wie hängen Strombedarf, Flexibilitätssignal und thermische Speicherladung zusammen?",
-    "text": "Wie hängen Strombedarf, Flexibilitätssignal und thermische Speicherladung zusammen?\n\nWo im PEXL? Wähle im Dashboard einen Winterzeitraum mit Heizbetrieb. Lies das Freigabesignal, den Strombedarf und die Raumtemperatur für dieselben Stunden ab.\n\n\n\n\nJännerausschnitt. ① Freigabesignal, ② Strombedarf und Nutzung, ③ Raumtemperatur auf derselben Zeitachse.\n\n\nIm gezeigten Gebäude dauert ein Freigabefenster rund sechs Stunden. Zusätzliche elektrische Aufnahme zum Vorheizen ist nur etwa ein bis zwei Stunden sichtbar. Die Raumtemperatur ist seit der vorigen Freigabe wenig gesunken und erreicht beim Nachheizen rasch wieder die obere Komfortgrenze. Für den Rest des Fensters steht kaum noch thermische Speicherkapazität zur Verfügung.\nPrüfe deshalb auch die Pause vor dem Signal. Erreicht das Gebäude schon früh wieder den regulären Sollwert, kann bis zur nächsten Freigabe reguläres Heizen erforderlich sein. Für Vorkühlung gilt dieselbe Lesereihenfolge mit umgekehrter Temperaturänderung. Signal und Gebäude aufeinander abstimmen.",
+    "title": "Flexibilität",
+    "section": "Externes Signal auswerten",
+    "text": "Externes Signal auswerten\nFür eine signalgeführte Regelung prüfst du zusätzlich die Freigabe und den Zeitraum davor. Der folgende Winterausschnitt zeigt einen eigenständigen Fall mit externem Signal.\n\n\n\nJänner im Dashboard. Freigabe (1), elektrische Aufnahme (2) und Raumtemperatur (3) auf derselben Zeitachse.\n\n\n\nFreigabe · Das Fenster dauert rund sechs Stunden.\nStromaufnahme · Die Wärmepumpe nimmt nur etwa ein bis zwei Stunden zusätzliche Leistung auf.\nTemperatur · Seit der letzten Freigabe ist die Raumtemperatur nur wenig gesunken. Die obere Grenze ist rasch erreicht.\n\n\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nSchneider et al. (2025), Abschnitt 3.3 untersuchen im Quartier 4 verschiedene Emissionsfaktoren, Signale und Speicher. Die Strategie 23H 48-10 gibt zusätzliche Nutzung frei, wenn der aktuelle Emissionsfaktor mindestens 10 % unter dem Mittel der kommenden 48 Stunden liegt. Eine praktische Umsetzung braucht entsprechende Prognosen.\n\n\n\nQuartier 4. Strombeiträge und Emissionsintensitäten bei unterschiedlichen Signalen und Speicheroptionen. Schneider et al. (2025), Abb. 11.\n\n\n\n\n\n\n\nDeklaration\nVerwende für den Projektnachweis die vorgeschriebenen Faktoren und Freigaben. Die beiden Regelungen im Wiener Beispiel dienen dem Betriebsvergleich.",
     "crumbs": [
       "Analysieren",
       "Flexibilität"
@@ -2729,9 +2729,9 @@
   {
     "objectID": "pv.html",
     "href": "pv.html",
-    "title": "PV-Eingabe",
+    "title": "Photovoltaik",
     "section": "",
-    "text": "Für eine erste Abschätzung skaliere die Dachfläche. Liegt eine Anlagensimulation vor, verwende das stündliche Erzeugungsprofil.",
+    "text": "Im Blatt PV wählst du ein Standardprofil und dimensionierst die Anlage über die Dachfläche. Für eine projektspezifische Ertragsreihe verwendest du den detaillierten Modus.",
     "crumbs": [
       "Modellieren",
       "Photovoltaik"
@@ -2740,9 +2740,9 @@
   {
     "objectID": "pv.html#dachflaechen-skalierung",
     "href": "pv.html#dachflaechen-skalierung",
-    "title": "PV-Eingabe",
-    "section": "Vereinfachte Eingabe: Dachflächen-Skalierung",
-    "text": "Vereinfachte Eingabe: Dachflächen-Skalierung\nWähle im Feld PV Modus die Einstellung Vereinfacht. Wähle anschließend das passende Erzeugungsprofil, beispielsweise eine Ost-West-Anlage. Die verfügbare Dachfläche und der für PV genutzte Anteil bestimmen die Dimensionierung. Kontrolliere danach die resultierende PV-Fläche, die Gesamtleistung und den Ertrag.\n\n\n\n\n\n\nAbbildung 1: PV vereinfacht dimensionieren: 1 Modus, 2 Profil und Dimensionierung, 3 verfügbare Presets.\n\n\n\n\nModus wählen: Über die PV-Simulation und den Modus legst du fest, wie die Erzeugung angesetzt wird.\nDimensionierung prüfen: Das gewählte Profil beschreibt den zeitlichen Verlauf. Der angesetzte Dachflächenanteil skaliert die Anlage; die Felder darunter zeigen die resultierende Fläche, Leistung und den Ertrag. Maßgeblich sind die aktuellen Eingabewerte. Eine zuvor gewählte Preset-Bezeichnung kann nach manuellen Änderungen vom eingestellten Anteil abweichen, wie im Screenshot zu sehen.\nSchnell einsteigen: Presets erleichtern den Vergleich verschiedener Dachflächenanteile. Du kannst mit einer Vorgabe starten und die Eingaben anschließend an dein Projekt anpassen.\n\nBerechne die Variante neu und prüfe im Ergebnisblatt, wie viel PV-Strom direkt genutzt, gespeichert oder eingespeist wird. Ein größerer Jahresertrag allein sagt noch nicht, ob die zusätzliche Erzeugung zeitlich zum Bedarf passt.",
+    "title": "Photovoltaik",
+    "section": "Anlage dimensionieren",
+    "text": "Anlage dimensionieren\n\nWo im PEXL? Blatt 🌞 PV → PV Simulation aktivieren → PV Modus auf Vereinfacht setzen.\n\n\n\n1. PV aktivieren\n\n\n\nDie PV-Simulation ist im vereinfachten Modus aktiviert.\n\n\nPrüfe PV Simulation und wähle für beide Varianten unter PV Modus die Einstellung Vereinfacht.\n\n\n2. Ost-West mit 70 kWp anlegen\n\n\n\nOst-West 15° mit 56,5 % angezeigtem Dachanteil, 350 m² PV-Fläche und 70 kWp.\n\n\nWähle unter Auswahl das Wiener Profil Dach Ost-West 15°. Bei 5 m²/kWp belegst du 350 m² der 619,875 m² Dachfläche. Gib als Dachanteil =350/619,875 ein. Excel zeigt gerundet 56,5 % an. Speichere diese Variante.\n\n\n3. Süd mit 50 kWp anlegen\n\n\n\nSüd 30° high performance mit 40,3 % angezeigtem Dachanteil, 250 m² PV-Fläche und 50 kWp.\n\n\nWähle in einer Kopie Dach Süd 30° high performance und gib für 250 m² Modulfläche =250/619,875 ein. Excel zeigt 40,3 % an. Belasse die Effizienz in beiden Varianten bei 90 % und berechne sie neu.\n\n\n4. Jahresertrag abgleichen\n\n\n\nDas Blatt PV zeigt für Ost-West 31,85 kWh/m² NGF und 78,98 MWh/a vor Anwendung des Effizienzfaktors.\n\n\nIm Blatt PV steht unter Ertrag absolut für Ost-West 78,98 MWh/a, für Süd 68,55 MWh/a. PEXL wendet die Effizienz in der Stundenrechnung an. Auf dem Ergebnisblatt stehen daher 71,08 bzw. 61,69 MWh/a.\n\n\nDie Reihenabstände sind eine Planungsannahme. Im vereinfachten Modus gibst du die daraus abgeleitete Modulfläche über den Dachanteil vor. PEXL berechnet hier keine gegenseitige Verschattung der Modulreihen.\n\n\n\n\n\n\nHinweisNoch keine eigenen Werte? Standardfälle nutzen\n\n\n\n\n\nEine Vorauswahl der PV-Presets setzt den Dachanteil. Kontrolliere die übernommene Fläche und das tatsächlich ausgewählte Profil. Presets anwenden",
     "crumbs": [
       "Modellieren",
       "Photovoltaik"
@@ -2751,9 +2751,9 @@
   {
     "objectID": "pv.html#profilimport",
     "href": "pv.html#profilimport",
-    "title": "PV-Eingabe",
-    "section": "Detaillierte Eingabe: stündliches Erzeugungsprofil",
-    "text": "Detaillierte Eingabe: stündliches Erzeugungsprofil\nWenn die Anlage projektspezifisch simuliert wurde, kannst du ihr Stundenprofil übernehmen. Dokumentiere dazu Standort, Ausrichtung, installierte Leistung und bereits berücksichtigte Verluste. Im Blatt PV-Import stehen Standardprofile und ein eigener Bereich Import User Profil PV nebeneinander.\n\n\n\n\n\n\nAbbildung 2: Eigene PV-Profile eintragen: 1 vorhandene Standardprofile, 2 Spalten für eigene Profile, 3 zugehörige Stundenwerte.\n\n\n\n\nVorhandene Profile: Die linke Gruppe enthält bereits hinterlegte Profile für unterschiedliche Ausrichtungen und Anlagenarten.\nEigene Profile benennen: Verwende die Spalten im orange gekennzeichneten Bereich für deine eigenen Profile und gib ihnen eindeutige Namen.\nStundenwerte hinterlegen: Übernimm die Jahresreihe mit 8.760 Stunden in die zugehörige Spalte. Der Ausschnitt zeigt nur die ersten Stunden. Prüfe Einheit und Zeitbezug: Eine mittlere Stundenleistung in kW entspricht bei genau einer Stunde numerisch der Energie in kWh dieses Intervalls. Normierte und absolute Profile müssen entsprechend ihrer Bezugsleistung behandelt werden.\n\nWähle das hinterlegte Profil anschließend im PV-Blatt aus und kontrolliere Skalierung und Verlustfaktoren. Verluste, die bereits in der externen Simulation berücksichtigt wurden, dürfen nicht erneut abgezogen werden. Wetter- und PV-Zeitreihe müssen zeitlich zusammenpassen; fehlende Stunden oder abweichende Kalender müssen vor der Übernahme geklärt werden.\nBerechne die Variante neu. Vergleiche die Jahressumme und typische Tagesverläufe im Excel-Dashboard mit der externen PV-Simulation. Damit prüfst du sowohl die Größenordnung als auch die zeitliche Zuordnung der Erzeugung.",
+    "title": "Photovoltaik",
+    "section": "Eigenes Profil importieren",
+    "text": "Eigenes Profil importieren\n\n\n\n\n\n\nAbbildung 1: Standardprofile (1), Namen der Nutzerprofile (2) und Stundenwerte (3) im Blatt PV-Import.\n\n\n\n\nZielspalte wählen. Öffne PV-Import. Rechts neben den Standardprofilen liegt der Bereich Import User Profil PV.\nProfil benennen. Gib der freien Spalte einen eindeutigen Namen. Dokumentiere Bezugsleistung, Standort, Zeitraum und bereits berücksichtigte Verluste.\n8.760 Stunden einfügen. Vergleiche Zeitbasis, erste und letzte Stunde mit den Wetterdaten. Wähle im Blatt PV den Modus Detailliert (mit Ertragsprofil) und unter Importiertes PV Profil den neuen Namen.\n\n\nSkalierung kontrollieren\n\n\n\n\n\n\n\nEingangsdaten\nEinstellung für 70 kWp Ost-West\n\n\n\n\nVereinfacht\n350 m² Modulfläche bei 5 m²/kWp\n\n\nDetailliert, Ertragsreihe für 1 kWp\nSkalierungsfaktor 70\n\n\nDetailliert, Ertragsreihe für die gesamte Anlage\nSkalierungsfaktor 1\n\n\n\nBei identischer normierter Ost-West-Reihe und 90 % Effizienz stimmen der Stundenertrag, die Direktnutzung, die Einspeisung und der Netzbezug in beiden Modi in allen 8.760 Stunden überein.\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nPEXL wendet die eingestellte Effizienz auch im detaillierten Modus an. Sind sämtliche Verluste bereits im Importprofil berücksichtigt, setze die Effizienz auf 100 %. Mit 90 % würdest du den Ertrag erneut um 10 % reduzieren.\n\n\n\n\nZwei Teilanlagen als gemeinsames Profil\nTeilst du die Dachfläche zu gleichen Teilen auf, entfallen unter denselben Annahmen 35 kWp auf Ost-West und 25 kWp auf Süd. Gewichte die beiden 1-kWp-Reihen je Stunde mit ihrer Leistung. Trage (35 × Ost-West + 25 × Süd) / 60 in PV-Import ein und setze den Skalierungsfaktor auf 60.\n\n\n\nModellvariante\nErtrag\nEigenverbrauch\nNetzbezug\n\n\n\n\nJe 50 % der Dachfläche\n66,39 MWh\n27,74 MWh\n64,46 MWh\n\n\n\nPEXL verrechnet die gemeinsame Erzeugung jeder Stunde mit dem Bedarf. Der Netzbezug liegt zwischen beiden Einzelvarianten. Die Rechnung kombiniert die Wiener Standardprofile. Eine externe Simulation der konkreten Dachgeometrie liegt dafür nicht vor.\n\n\nGespeicherte Profile übernehmen\nWähle beim Projektimport die benötigten Profile im Auswahldialog. Lade die Variante und kontrolliere Profilname, Skalierung und Effizienz im Blatt PV.",
     "crumbs": [
       "Modellieren",
       "Photovoltaik"
@@ -3477,5 +3477,71 @@
     "title": "Wissensplattform",
     "section": "Wie verändert die Sanierung den Netzbezug?",
     "text": "Wie verändert die Sanierung den Netzbezug?\nVon 16 bis 17 Uhr liefert die Dachanlage 9,2 kWh. Mit Wärmepumpe bezieht das Wohnhaus in dieser Stunde zusätzlich 14,3 kWh aus dem Netz. Nach der Sanierung der Hülle sind es 0,7 kWh.\nBeide Tagesverläufe vergleichen →"
+  },
+  {
+    "objectID": "pv.html#dachbelegung",
+    "href": "pv.html#dachbelegung",
+    "title": "Photovoltaik",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nWelche Dachbelegung spart mehr Netzstrom?\nUm die Eigenverschattung zu begrenzen, nehmen wir für Süd (30°) größere Reihenabstände an als für Ost-West (15°).\n22. März · gleiches Dach · identische Last\n\n70 kWp · Ost-West50 kWp · Süd\n\n\n\n\n\nOst-West mit 15° Neigung erzeugt von 11 bis 12 Uhr 35,8 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 6,8 kWh aus dem Netz.\n\n\n241,6 kWh PV-Ertrag 107,0 kWh PV direkt 134,6 kWh Einspeisung 135,2 kWh Netzbezug\n\n\n\n\n\nSüd mit 30° Neigung erzeugt von 11 bis 12 Uhr 38,5 kWh. Von 17 bis 18 Uhr bezieht das Gebäude 9,0 kWh aus dem Netz.\n\n\n233,5 kWh PV-Ertrag 99,3 kWh PV direkt 134,1 kWh Einspeisung 142,8 kWh Netzbezug\n\n\n\n\nStundenwerte und Tagessummen für das gesamte Gebäude. Jahresbilanz · Daten und Zeitraum · HW und S laden\n\nVon 11 bis 12 Uhr liefert Süd trotz geringerer Leistung mehr Strom als Ost-West (38,5 gegenüber 35,8 kWh). Beide decken die benötigten 9,9 kWh vollständig. Von 17 bis 18 Uhr bezieht das Gebäude mit Ost-West 6,8 kWh aus dem Netz, mit Süd 9,0 kWh.",
+    "crumbs": [
+      "Modellieren",
+      "Photovoltaik"
+    ]
+  },
+  {
+    "objectID": "pv.html#jahresvergleich",
+    "href": "pv.html#jahresvergleich",
+    "title": "Photovoltaik",
+    "section": "Jahresbilanz",
+    "text": "Jahresbilanz\nDer Strombedarf beträgt in beiden Rechnungen 92,20 MWh im Jahr. Der Stundenverlauf ist identisch. PV-Flexibilität, Batterie und Mobilität bleiben aus.\n\n\n\nJahressumme\nOst-West · 70 kWp\nSüd · 50 kWp\n\n\n\n\nPV-Ertrag\n71,08 MWh\n61,69 MWh\n\n\nEigenverbrauch\n28,27 MWh\n26,55 MWh\n\n\nEigenverbrauchsanteil\n39,8 %\n43,0 %\n\n\nEinspeisung\n42,82 MWh\n35,15 MWh\n\n\nNetzbezug\n63,93 MWh\n65,65 MWh\n\n\n\nOst-West spart 1,72 MWh Netzbezug im Jahr. Von 9,39 MWh zusätzlichem Ertrag nutzt das Gebäude 1,72 MWh selbst und speist 7,67 MWh zusätzlich ein. Nur im Dezember und Jänner bezieht es mit Süd weniger Netzstrom.\n\n\n\nNetzbezug der Südvariante abzüglich Ost-West, monatsweise aus ungerundeten Stundenwerten.\n\n\n\n\n\n\n\n\nHinweisWie fällt der Vergleich bei jeweils 50 kWp aus?\n\n\n\n\n\nÜbernimm für Ost-West den Dachanteil der Südvariante. Bei gleicher Leistung bezieht das Gebäude mit Süd 736 kWh weniger aus dem Netz. Die Wiener Profile unterscheiden sich in Ausrichtung, Neigung und Anlagenspezifikation.\n\n\n\nJahreswerte bei 50 kWp\nOst-West 15°\nSüd 30°\n\n\n\n\nPV-Ertrag\n50,77 MWh\n61,69 MWh\n\n\nEigenverbrauch\n25,81 MWh\n26,55 MWh\n\n\nEinspeisung\n24,96 MWh\n35,15 MWh\n\n\nNetzbezug\n66,38 MWh\n65,65 MWh\n\n\n\nErhöhst du die Ost-West-Leistung von 50 auf 70 kWp, sinkt der Netzbezug um 2.457 kWh. Damit kehrt sich die Reihenfolge um. Alle Differenzen beruhen auf ungerundeten Stundenwerten.\n\n\n\nMit 70 kWp Ost-West das Vorheizen untersuchen →",
+    "crumbs": [
+      "Modellieren",
+      "Photovoltaik"
+    ]
+  },
+  {
+    "objectID": "pv.html#stundenwerte",
+    "href": "pv.html#stundenwerte",
+    "title": "Photovoltaik",
+    "section": "Stundenwerte prüfen",
+    "text": "Stundenwerte prüfen\nDer Wiener Wohnbau hat 2.479,5 m² NGF, eine verbesserte Hülle und eine Luft-Wasser-Wärmepumpe. Die Warmwasserbereitung bleibt bei Erdgas. Der 22. März zeigt Mittagsspitze und Abendlast und ist zugleich der Vergleichstag für die PV-Flexibilität.\nExcel · Vergleiche im Dashboard die Stunden des 22. März und im Ergebnisblatt die Jahressummen.\nPython · Im Stundenexport rechnest du PV_yield von Wh/m² NGF auf kWh je Stunde für das Gebäude um. Multipliziere mit NFA_total und dividiere durch 1.000.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nPEXL 1.14.2 verwendet im vereinfachten Modus den berechneten Leistungsfaktor, im detaillierten Modus den eingetragenen Faktor. PV_id bestimmt jeweils die ausgewählte Reihe.\nPV_module_area = hull_roof_m2 * PV_roof_share\nPV_kWp = PV_module_area / PV_m2_per_kWp\nPV_yield = PV_is_used * PV_scale_sim * PV_efficiency\n           * pv_profiles[@Selected] * 1000 * per_NFA\nPV_total = PV_total_direct + PV_total_flex + PV_to_Egrid\nDer Eigenverbrauchsanteil umfasst die direkte und die flexible Nutzung. Hier ist nur die Direktnutzung aktiv. Bilanzierungsregeln im Hintergrundbericht\n\n\n\n\nDeklaration\n„Wien 2020“ und die beiden Wiener PV-Profile in PEXL 1.14.2 sind Beispieldaten. Bezugszeitraum und zeitliche Zuordnung sind ungeklärt. Importiere für den Projektnachweis standortbezogene Wetterdaten und PV-Profile. Prüfe die Bilanzgrenze.",
+    "crumbs": [
+      "Modellieren",
+      "Photovoltaik"
+    ]
+  },
+  {
+    "objectID": "flexibility.html#stromdeckung",
+    "href": "flexibility.html#stromdeckung",
+    "title": "Flexibilität",
+    "section": "Praxisbeispiel Wien · 5 Geschosse",
+    "text": "Praxisbeispiel Wien · 5 Geschosse\nWie viel Netzstrom spart das Vorheizen?\n22. März · 70 kWp · Ost-West 15°\n\nOhne PV-FlexibilitätMit PV-Flexibilität\n\n\n\n\n\nDie Raumtemperatur bleibt bei 21 °C. Am Abend steigt der Netzbezug wieder an.\n\n\n135,2 kWh Netzbezug 107,0 kWh PV direkt 0,0 kWh PV flexibel 134,6 kWh Einspeisung\n\n\n\n\n\nDie Wärmepumpe nutzt PV-Überschüsse zum Vorheizen. Um 14 Uhr erreicht die Wohnzone 23 °C.\n\n\n70,4 kWh Netzbezug 81,3 kWh PV direkt 129,7 kWh PV flexibel 30,5 kWh Einspeisung\n\n\n\n\nStundenwerte und Tagessummen für das gesamte Gebäude. Jahresbilanz · Daten und Zeitraum · HW und F laden\n\nWarum sinkt der Netzbezug schon vor Sonnenaufgang? PEXL übernimmt den thermischen Zustand des Vortags. Um Mitternacht beträgt die Raumtemperatur mit Vorheizen 22,8 °C, ohne Vorheizen 21,0 °C. Um 14 Uhr erreicht die Wohnzone mit Vorheizen wieder 23,0 °C.",
+    "crumbs": [
+      "Analysieren",
+      "Flexibilität"
+    ]
+  },
+  {
+    "objectID": "flexibility.html#jahresvergleich",
+    "href": "flexibility.html#jahresvergleich",
+    "title": "Flexibilität",
+    "section": "Jahresbilanz",
+    "text": "Jahresbilanz\n\n\n\nJahressumme\nOhne Vorheizen\nMit Vorheizen\n\n\n\n\nPV-Ertrag\n71,08 MWh\n71,08 MWh\n\n\nPV direkt genutzt\n28,27 MWh\n27,26 MWh\n\n\nPV flexibel genutzt\n0,00 MWh\n7,37 MWh\n\n\nEinspeisung\n42,82 MWh\n36,45 MWh\n\n\nStrombedarf\n92,20 MWh\n94,00 MWh\n\n\nNetzbezug\n63,93 MWh\n59,37 MWh\n\n\n\nMit Vorheizen sinkt der Netzbezug um 4,56 MWh im Jahr. Die Wärmepumpe nutzt 7,37 MWh PV-Strom flexibel. Gleichzeitig sinkt die Direktnutzung um 1,01 MWh. Insgesamt nutzt das Gebäude 6,37 MWh mehr PV-Strom bei einem um 1,81 MWh höheren Strombedarf. Alle Differenzen beruhen auf ungerundeten Jahreswerten.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nDie Wärmepumpe arbeitet in dieser Modellrechnung mit konstantem COP 3. Der Heizwärmebedarf steigt von 39,39 auf 41,35 kWh/(m² NGF·a). Die Warmwasserbereitung bleibt bei Erdgas. Für den untersuchten Fall deckt die flexible PV-Nutzung ausschließlich das Vorheizen.\nPV_surplus = PV_yield - PV_total_direct_use\nPV_to_Eh_flex_1el = FLEX_PV_is_used\n                    * MIN(PV_surplus, Eh_el1_flex_potential)\nGrid_total_flexandnotflex = VRGrid_to_building + Grid_to_min\nDer gesamte Netzbezug umfasst auch den signalgeführten Netzbezug. Dieser ist hier null. Das elektrische Potenzial begrenzt die Aufnahme bei verfügbarem PV-Überschuss.",
+    "crumbs": [
+      "Analysieren",
+      "Flexibilität"
+    ]
+  },
+  {
+    "objectID": "flexibility.html#stundenwerte",
+    "href": "flexibility.html#stundenwerte",
+    "title": "Flexibilität",
+    "section": "Stundenwerte prüfen ",
+    "text": "Stundenwerte prüfen \nExcel · Stelle im Dashboard den 22. März ein. Von 11 bis 12 Uhr nutzt das Gebäude 8,3 kWh direkt. Die übrigen 27,5 kWh gehen vollständig ins Vorheizen. Am Stundenende beträgt die Raumtemperatur 22,9 °C. Prüfe anschließend die Jahresbilanz im Ergebnisblatt.\nPython · Im Stundenexport zeigen PV_total_direct_use, PV_total_flex_use und PV_to_Egrid die Aufteilung des PV-Ertrags. Für kWh je Stunde im gesamten Gebäude multiplizierst du die Werte in Wh/m² mit 2.479,5 m² NGF und dividierst durch 1.000.\n\nPEXL 1.14.2 · Wetterprofil „Wien 2020“ · 8.760 aufeinanderfolgende Stunden. Der 22. März zeigt an demselben Tag wie der PV-Vergleich, wie die Wärmepumpe den Mittagsüberschuss nutzt und wann sie die Temperaturgrenze erreicht.",
+    "crumbs": [
+      "Analysieren",
+      "Flexibilität"
+    ]
   }
 ]

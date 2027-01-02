@@ -101,7 +101,14 @@ main :not(pre)>code {font-size:.87em;color:#224c5a;background:#edf3f5;overflow-w
 .fachseite .messwert {white-space:nowrap}
 .fachseite .messwert strong {font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--akzenttext)}
 .fachseite .messwert+.messwert {margin-left:1.2rem}
-
+.thema-flex .messwert:first-child strong {color:var(--netz)}
+.thema-flex .messwert+.messwert strong {color:#13783c}
+.thema-pv .panel-tabset .nav-link {min-width:5.7rem}
+.thema-pv .tab-pane>p:last-child {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:0}
+.thema-pv .messwert {margin:0}
+.thema-pv .messwert+.messwert {border-left:1px solid var(--linie);margin:0}
+.thema-pv .messwert strong {display:block;font-size:1.18rem;line-height:1.23}
+.thema-pv .messwert:last-child strong {color:var(--akzenttext)}
 .fachseite .bildquelle p,.fachseite figcaption {font-size:.84rem;color:var(--sekundaer);line-height:1.44}
 .fachseite .excel-operation {background:#f0f9f1;border-left:4px solid #18a450;padding:.83rem 1rem;color:#113720;display:flex;gap:.6rem;align-items:flex-start}
 .fachseite .excel-operation:before {margin-top:.1rem}
@@ -121,7 +128,9 @@ main :not(pre)>code {font-size:.87em;color:#224c5a;background:#edf3f5;overflow-w
 .fachseite pre code {font-size:.88rem}
 @media(max-width:720px) {
   .fachseite main.content {font-size:.97rem}
-
+  .thema-pv .panel-tabset .nav-link {min-width:0}
+  .thema-pv .messwert {font-size:.72rem}
+  .thema-pv .messwert strong {font-size:clamp(.72rem,3.8vw,1.04rem)}
   .fachseite .intro p {font-size:1rem}
   .fachseite main h2 {font-size:1.47rem}
   .fachseite .praxisbeispiel>p>strong {font-size:1.12rem}
@@ -142,7 +151,7 @@ main :not(pre)>code {font-size:.87em;color:#224c5a;background:#edf3f5;overflow-w
 
 @media(max-width:420px) {
   .fachseite main.content {margin-inline:-.75rem}
-
+  .thema-pv .messwert {font-size:.67rem}
   .fachseite .fallname {margin-left:.25rem;padding-left:.5rem}
   .fachseite .panel-tabset .nav-link {font-size:.75rem}
 }
@@ -155,7 +164,10 @@ main :not(pre)>code {font-size:.87em;color:#224c5a;background:#edf3f5;overflow-w
 .fachseite .praxisbeispiel .messwert {margin:0;font-size:.81rem;line-height:1.55;white-space:normal}
 .fachseite .praxisbeispiel .messwert+.messwert {border-left:1px solid var(--linie);margin:0}
 .fachseite .praxisbeispiel .messwert strong {white-space:nowrap;display:block;font-size:clamp(.97rem,1.45vw,1.22rem);line-height:1.3;color:#10683c}
-
+.thema-pv .praxisbeispiel .messwert:last-child strong,.thema-flex .praxisbeispiel .messwert:first-child strong {color:var(--netz)}
+.thema-flex .praxisbeispiel .messwert:nth-child(3) strong {color:var(--akzenttext)}
+.thema-flex .excel-operation {background:#f6fae8;border-left-color:#98b400}
+.thema-flex .excel-field {background:#ebf3c6}
 .fachseite main .excel-operation {margin:1rem 0 1.15rem;display:block}
 .fachseite main .excel-operation:before {float:left;margin-right:.65rem}
 .fachseite .praxisbeispiel .bildquelle p {font-size:.82rem;margin-bottom:.62rem}
@@ -190,6 +202,22 @@ main :not(pre)>code {font-size:.87em;color:#224c5a;background:#edf3f5;overflow-w
    .fachseite .praxisbeispiel .panel-tabset .nav-link {font-size:.72rem}
 }
 
+/* Nummerierte Ansichten aus der Arbeitsmappe. QMD enthält Nummer und Beschreibung. */
+.fachseite .bedienfolge {container-type:inline-size;margin:.45rem 0 1.15rem}
+.fachseite .bedienschritt {display:grid;grid-template-columns: minmax(0, .98fr) minmax(0, 1.12fr);gap:.22rem 1.4rem;grid-template-areas:"titel bild" "text bild";align-items:start;border-bottom:1px solid var(--linie);padding:1.04rem 0}
+.fachseite .bedienschritt:first-child {padding-top:.3rem}
+.fachseite .bedienschritt>p {font-size:.94rem;margin:0}
+.fachseite .bedienschritt>p:first-child {grid-area:titel;font-size:1.02rem;color:var(--akzenttext)}
+.fachseite .bedienschritt>p:last-child {grid-area:text}
+.fachseite .bedienschritt>.quarto-figure,.fachseite .bedienschritt>figure {grid-area:bild;align-self:center;border:1px solid var(--linie);padding:.8rem .52rem;margin:0;border-radius:4px;background:white}
+.fachseite .bedienschritt :is(figure,p:has(img)) {margin:0}
+.fachseite .bedienschritt figcaption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fachseite .bedienschritt :is(img,a:has(img)) {width:100%;height:auto;display:block}
+.fachseite .excel-value {color:#185132}
+@container (max-width:735px) {
+  .fachseite .bedienschritt {grid-template-columns:1fr;grid-template-areas:"titel" "bild" "text";gap:.52rem}
+  .fachseite .bedienschritt>.quarto-figure {width:100%;max-width:540px}
+}
 /* Wien 5G */
 .thema-wohnhaus .praxisbeispiel .messwert strong {color:var(--tinte)}
 .thema-wohnhaus .praxisbeispiel .messwert:nth-child(3) strong {color:#10683c}
