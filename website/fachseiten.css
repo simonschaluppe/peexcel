@@ -240,3 +240,75 @@ html:lang(de) #quarto-sidebar .sidebar-link[href$="mobility-analysis.html"] .men
 .thema-wohnhaus #varianten a[download]:is(:focus-visible,:hover) {
   background:var(--tinte);border-color:var(--tinte);text-decoration:underline;
 }
+
+/* Deklarieren. Die drei Stufen teilen sich die Farben des Gebäudevergleichs. */
+.nachweis #title-block-header .description {display:none}
+.nachweis #title-block-header h1.title {font-size:clamp(1.82rem,9vw,3.35rem)}
+.nachweis #excel-nachweise {scroll-margin-top:8rem}
+.nachweis .stufenwahl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.15rem;margin:1.25rem 0 1rem}
+.nachweis .betrieb {--stufe:var(--peq)}
+.nachweis .verkehr {--stufe:var(--peq-m)}
+.nachweis .klimaneutral {--stufe:var(--kn-peq)}
+.nachweis .stufe {border-top:4px solid var(--stufe);padding:.8rem 0 0}
+.nachweis .stufe p {margin:0 0 .35rem;font-size:.94rem;line-height:1.46}
+.nachweis .stufe p:first-child a {display:flex;align-items:center;gap:.44rem;color:var(--tinte);font-size:1.1rem;text-decoration-color:var(--stufe)}
+.nachweis .stufe img {width:clamp(3.35rem,5vw,4.55rem);height:auto}
+.nachweis .stufe p:last-child {color:var(--sekundaer);margin:0}
+.nachweis .stufentabs .nav-item:nth-child(1) {--stufe:var(--peq);--beschriftung:white}
+.nachweis .stufentabs .nav-item:nth-child(2) {--stufe:var(--peq-m)}
+.nachweis .stufentabs .nav-item:nth-child(3) {--stufe:var(--kn-peq)}
+.nachweis .stufentabs .nav-link {border-top:3px solid var(--stufe)}
+.nachweis .stufentabs .nav-link.active {background:var(--stufe);border-color:var(--stufe);color:var(--beschriftung,var(--tinte))}
+.nachweis .stufentabs .tab-content {border-top-color:var(--linie)}
+.nachweis :is(.phasen,.stufentabs) .tab-pane>p:last-child {display:block;text-align:left;line-height:1.6}
+.nachweis .praxisbeispiel .messwert:not(.netz) strong {color:var(--tinte)}
+.nachweis .praxisbeispiel .messwert:last-child strong {color:var(--peq)}
+.nachweis .tab-pane>p:first-child {margin:0 0 .42rem}
+.nachweis .stufentabs li+li:not(.nav-item) {margin-top:.45rem}
+.nachweis .blattbild {position:relative;margin:1.5rem auto 1rem;border:1px solid var(--linie)}
+.nachweis .blattbild :is(figure,.quarto-figure,p) {margin:0}
+.nachweis .blattbild img {width:100%;height:auto;display:block}
+.nachweis .blattbild figcaption {display:none}
+.nachweis .blattbild .marke {position:absolute;display:grid;place-items:center;pointer-events:none;
+  font-size:clamp(.65rem,1.3vw,.89rem);width:1.6em;height:1.6em;line-height:1;
+  background:var(--tinte);color:white;border-radius:50%;font-weight:700;box-shadow:0 0 0 2px white}
+.nachweis .pe-bild {width:calc(100% - 2rem);max-width:31rem;margin-left:2rem}
+.nachweis .pe-bild .marke {left:0;transform:translate(-122%,-50%)}
+.nachweis .pe-bild .marke:nth-child(1) {top:50%}
+.nachweis .pe-bild .marke:nth-child(2) {top:64%}
+.nachweis .pe-bild .marke:nth-child(3) {top:78.5%}
+.nachweis .audit-bild {margin-top:2.5rem}
+.nachweis .audit-bild .marke {top:0;transform:translate(-50%,-115%)}
+.nachweis .audit-bild .marke:nth-child(1) {left:34%}
+.nachweis .audit-bild .marke:nth-child(2) {left:72%}
+.nachweis .audit-bild .marke:nth-child(3) {left:58%}
+.pruefliste main ul.task-list {padding:0;list-style:none}
+.pruefliste main ul.task-list>li {padding:.58rem 0 .58rem 1.8rem;border-bottom:1px solid var(--linie);break-inside:avoid}
+.pruefliste main ul.task-list label {display:block;cursor:pointer;line-height:1.52}
+.pruefliste main ul.task-list input[type=checkbox] {width:1.08rem;height:1.08rem;margin:.23rem 0 0 -1.75rem;position:absolute;accent-color:var(--akzenttext);cursor:pointer}
+.pruefliste main li:has(input:checked) {background:#f0f9f1}
+.pruefliste main :is(#peq,#peqm,#knpeq) h3 {border-left:5px solid var(--stufe);padding-left:.6rem}
+.pruefliste #peq {--stufe:var(--peq)}
+.pruefliste #peqm {--stufe:var(--peq-m)}
+.pruefliste #knpeq {--stufe:var(--kn-peq)}
+@media(max-width:720px) {
+  .nachweis .stufenwahl {display:block;margin:0}
+  .nachweis .stufe {border:0;border-left:4px solid var(--stufe);display:grid;grid-template-columns:5.7rem 1fr;gap:.22rem .6rem;padding:.28rem .3rem;margin-bottom:.9rem}
+  .nachweis .stufe p {margin:0;font-size:.9rem}
+  .nachweis .stufe p:first-child {grid-row:span 2;align-self:center}
+  .nachweis .stufe p:first-child a {font-size:.89rem;flex-direction:column;gap:.22rem}
+  .nachweis .stufe img {width:3.35rem}
+  .nachweis .panel-tabset .nav-link {white-space:normal;height:100%}
+  .nachweis .praxisbeispiel h2 .anchorjs-link {display:none}
+  .nachweis .fallname {display:block;margin:0;padding:0;border:0}
+}
+@media print {
+  .pruefliste #phase {break-before:page}
+  .pruefliste :is(#einreichunterlagen,#submission-package)>p {display:none}
+  .pruefliste :is(#quarto-header,#quarto-sidebar,#quarto-margin-sidebar,.page-navigation,.nav-footer,.quarto-title-breadcrumbs,.anchorjs-link,.quarto-title-meta) {display:none!important}
+  .pruefliste main.content {font-size:10pt}
+  .pruefliste main h1.title {font-size:20pt}
+  .pruefliste main :is(h2,h3) {break-after:avoid;font-size:13pt;margin:.8rem 0 .3rem}
+  .pruefliste main ul.task-list>li {padding-block:.23rem}
+  .pruefliste main a {color:inherit!important;text-decoration:none}
+}

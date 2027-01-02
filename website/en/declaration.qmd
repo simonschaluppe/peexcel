@@ -1,65 +1,153 @@
 ---
-title: "Preparing verification in the tool"
+title: "Verification in PEXL"
+description: "Check the primary energy balance, the GHG budget and deviations reported on AUDIT for the selected variant."
+body-classes: fachseite nachweis
+toc-depth: 2
 ---
 
+::: {.intro}
+Load the [project variant](variants.qmd#load-variant), check its active inputs and recalculate. The **🏆Deklaration** sheet shows how far the project value lies from the target for the selected [quality level](projekte-nachweisen.qmd#stufen).
+:::
 
-**Declaration values are mandatory requirements for a declaration, not technical model limits.** PEXL can calculate different assumptions. Document whether a variant is exploratory or prepared for klimaaktiv verification.
+## Worked example [Vienna · 5 storeys]{.fallname} {#zielvergleich .praxisbeispiel}
+
+**Why does the variant with lower grid imports miss the PEQ target?**
+
+70 kWp east–west · Heat pump · Private motorised transport off · [Load HW and F](examples.qmd#varianten)
+
+:::: {.panel-tabset}
+### HW · No preheating
+
+![HW narrowly meets the target.](../illustrations/declaration/saldo-HW-en.svg){.lightbox fig-alt="HW is 0.055 kWh PE per m² NFA per year above target and F is 1.277 below. HW is highlighted."}
+
+[**63.93 MWh** Grid imports]{.messwert .netz} [**87.89** PE demand]{.messwert} [**87.94** PE supply]{.messwert} [**+0.055** Difference]{.messwert}
+
+### F · Preheating
+
+![F misses the target.](../illustrations/declaration/saldo-F-en.svg){.lightbox fig-alt="F is 1.277 kWh PE per m² NFA per year below target and HW is 0.055 above. F is highlighted."}
+
+[**59.37 MWh** Grid imports]{.messwert .netz} [**89.22** PE demand]{.messwert} [**87.94** PE supply]{.messwert} [**−1.277** Difference]{.messwert}
+::::
+
+::: {.bildquelle}
+PEXL 1.14.2 · Annual grid imports for the whole building. Primary energy (PE) in kWh PE/(m² NFA·yr). Differences use unrounded values.
+:::
+
+With [PV preheating](flexibility.qmd#stromdeckung), F imports [4.56 MWh less electricity per year](results.qmd#jahresvergleich). The heat pump draws more electricity. Weighted PV generation and the density contribution stay the same. PE demand rises by **1.33 kWh PE/(m² NFA·yr)** while assessed supply remains constant. The balance falls below zero.
+
+::: {.declaration-note}
+**Declaration**
+
+HW meets the numerical PE criterion for building operation. For KN PEQ, the example lacks [mobility](mobility.qmd#miv-aktiv) and a [record of the retrofit measures](climate.qmd#sanierungsanteil).
+:::
+
+## Prepare the assessment {#preparing-verification}
+
+::: {.excel-operation}
+**Where in PEXL?** [klimaaktiv PEQ]{.excel-menu} → [Nachweis]{.excel-menu} → status for the desired level. In 1.14.2 all three indicators open the same [🏆Deklaration]{.excel-menu} sheet.
+:::
+
+1. Check the [district boundary and floor areas](model.qmd#bezugsflaechen) against the plans. Use net floor area (NFA) for energy and gross floor area (GFA) for the GHG balance.
+2. Select the declaration scope in the green field. Then check **MIV simulieren** (simulate private motorised transport) on [Mobilität](mobility.qmd#excel-mobilitaet). The presets for PEQ+M and KN PEQ both enable this switch.
+3. Review the [declaration values](#what-may-vary-and-what-applies-to-verification), recalculate the [variant](variants.qmd#batch) and check which variant is active before reading the result.
+
+<details>
+<summary>What does “THG-Budget eingehalten” mean for HW?</summary>
+
+![HW on the declaration sheet, PEXL 1.14.2.](../illustrations/declaration/hw-status.png){.lightbox .manual-figure fig-alt="HW with the selector on Auswählen and green messages for both PE and GHG."}
+
+In HW the selector reads *Auswählen* (select). Both messages are green. Check the [active mobility switch](mobility.qmd#miv-aktiv). It is set to *Nein* (no), so the GHG result cannot establish compliance with KN PEQ.
+
+</details>
 
 {{< include _includes/preset-help-declaration.qmd >}}
 
-## What may vary, and what applies to verification?
+## Check the quality level {#excel-nachweise}
 
-| Topic | Free modelling | klimaaktiv declaration |
-|---|---|---|
-| PV LCA | Can be modelled | Not included in the klimaaktiv assessment method |
-| Hourly conversion factors | Custom assumptions possible | Use prescribed declaration values |
-| User electricity | Alternative assumptions possible | Use prescribed declaration values |
-| Internal heat gains | Alternative assumptions possible | Use prescribed declaration values |
+:::: {.panel-tabset .stufentabs}
+### PEQ
 
-These examples illustrate the principle. Specific values and fields are documented in the **tool version in use** and its supporting material.
+[]{#peq}**Building operation and user loads**
 
-## Preparing verification
+- **Inputs.** Set *MIV simulieren* to **Nein**. Check [energy supply](hvac.qmd) and [PV layout](pv.qmd#dachbelegung) against the project variant.
+- **Result.** Check that the [PE difference](simulation-variables.html?version=1_14_2#out-PEI_balance) is greater than zero. Document demand, generation and context factors.
+- **Evidence.** Attach the floor area schedule and energy concept to the calculation.
 
-1. **Version and objective:** Document tool version, quality level and project boundary.
-2. **Evidence for inputs:** Record sources for areas, energy certificate, weather, PV, mobility and component data.
-3. **Declaration values:** Identify differing model assumptions and apply verification requirements.
-4. **Calculate and check:** Review results and AUDIT; address errors and notices.
-5. **Assessment boundary:** Distinguish physical flows, virtual context contributions and assessed emissions.
-6. **Save documentation:** Keep variant, export, calculation state and verification documents together.
+[PEQ checklist](checklist.qmd#peq) · [Assessing energy flows (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#sec-energie-bewertung)
 
+### PEQ+M
 
-[Manual](../downloads/handbuch.pdf) · [Training, slides 34–35](../downloads/schulung.pdf) · [Contact](about.qmd)
+[]{#peqm}**Building operation and attributed private motorised travel**
 
-## Verification sheets {#excel-nachweise}
+- **Inputs.** Set *MIV simulieren* to **Ja**. Check [location and travel demand](mobility.qmd#standort), fleet and EV share.
+- **Result.** The [PE balance including mobility](simulation-variables.html?version=1_14_2#out-declaration_achieved_pedm) must be positive. Check the mobility contribution against attributed trips. [On-site charging](mobility-analysis.qmd#ladebilanz) covers only part of this demand.
+- **Evidence.** Document the mobility assumptions and measures included.
 
-**Where in PEXL?** [PEQ]{.excel-menu .darkred} (positive energy district), [PEQ+M]{.excel-menu .orange} (PED with mobility) and [KN PEQ]{.excel-menu .teal} (climate-neutral PED).
+[PEQ+M checklist](checklist.qmd#peqm) · [Attributing trips (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#mobilität-zugeordnete-fahrten-sind-nicht-gleich-lokale-ladevorgänge)
 
-::: {.excel-path}
-**Ribbon:** klimaaktiv PEQ → Nachweise → PEQ im Betrieb / PEQ mit Mobilität / Klimaneutrales PEQ
+### KN PEQ
+
+[]{#knpeq}**PEQ with mobility and life-cycle assessment**
+
+- **Inputs.** Use the variant with mobility enabled. Check [retrofit shares, component quantities and building services](climate.qmd#excel-thg) on *THG*.
+- **Result.** Verify PEQ+M first. Compare [cumulative emissions](climate-analysis.qmd#budgetvergleich) with the budget in kg CO₂eq/m² GFA. The sheet reports **emissions minus budget**. A negative balance indicates unused budget.
+- **Evidence.** Include quantity take-offs, assignments and records for construction, operation and mobility.
+
+[KN PEQ checklist](checklist.qmd#knpeq) · [Deriving the GHG budget (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html)
+::::
+
+### Read the project value and target {#projektwert}
+
+::: {.blattbild .pe-bild}
+![HW on the declaration sheet.](../illustrations/declaration/hw-pe.png){.lightbox fig-alt="Import and export balance for HW. Project value −41.2, target −41.3, difference 0.05 kWh PE per m² NFA per year."}
+
+[1]{.marke} [2]{.marke} [3]{.marke}
 :::
 
-The sheets summarise project value, target or budget, and difference for each boundary. PEQ covers operation; PEQ+M adds motorised private transport; KN PEQ additionally covers life-cycle GHG assessment. Outputs support verification documentation but do not replace professional review.
+1. **Project value** · Primary energy exports minus imports. HW gives −41.242 kWh PE/(m² NFA·yr).
+2. **Target** · In HW, building density sets the target at −41.296 kWh PE/(m² NFA·yr).
+3. **Difference** · PEXL subtracts the target from the project value. The sheet displays **+0.05**. Read this difference directly. Subtracting the rounded entries would give +0.1.
 
-## Quality assurance {#qualitaetssicherung}
+::: {.callout-warning title="Caution"}
+At exact equality, the messages and status indicators in **1.14.2** differ. The sheet accepts a zero PE difference and, when assessing the budget, a zero GHG balance. The [PEQ status formula](simulation-variables.html?version=1_14_2#out-declaration_achieved_ped) requires a positive difference. The [KN PEQ status](simulation-variables.html?version=1_14_2#out-declaration_achieved_cnped) requires PEQ+M and less than 320 kg CO₂eq/m² GFA. Retain unrounded values in borderline cases and resolve the assessment before submission.
+:::
 
-For verification, align entered areas and use shares with project documents. Also check calculated net floor areas, volumes and floor-area ratio. Document the sources so model and submitted project version can be traced.
+::: {.callout-note collapse=true title="Research / Expert"}
+**What can we infer from the mobility example?** In the [six-storey retrofit](examples.qmd#sechs), using local PV surplus reduces the PE difference from +37.01 to +36.47 kWh PE/(m² NFA·yr). [Cumulative emissions](climate-analysis.qmd#lebenszyklus) rise from 143.52 to 144.19 kg CO₂eq/m² GFA. Both variants include private motorised travel. The values come from **1.13.1_dev**. Recalculate a submission using the version approved for that project.
+:::
 
-**Where in PEXL?** [AUDIT]{.excel-menu .red} (quality assurance).
+## Project and declaration values {#what-may-vary-and-what-applies-to-verification}
 
-AUDIT supports **automated plausibility checks**, showing deviations from predefined declaration values for the current variant. A deviation need not be a modelling error; review it for verification and justify it in the audit report. Justification alone does not replace professional acceptance of a deviation.
+**Project values** describe the design or installation, such as PV capacity or floor areas by use. **Declaration values** specify assessment assumptions. Check user electricity, internal heat gains and conversion factors against the applicable requirements. Keep alternative research assumptions in a separate variant.
+
+A [ka discrepancy during import](migration.qmd#importprotokoll) refers to how two tool versions classify a variable. After loading, verify the active value on the relevant sheet. AUDIT compares input values with reference values.
+
+## Review deviations {#qualitaetssicherung}
 
 ::: {.excel-operation}
-**Where in PEXL?** Save project/variant name, tool version and calculation state. Check data sources and boundaries; address AUDIT notices individually. Apply mandatory requirements or clarify deviations professionally. File results and export with verification documentation.
+**Where in PEXL?** [klimaaktiv PEQ]{.excel-menu} → [Nachweis]{.excel-menu} → [Deklarationsabweichungen]{.excel-action} → [AUDIT]{.excel-menu}
 :::
 
-Source: [Training, slides 4 and 35](../downloads/schulung.pdf#page=35) (German).
+::: {.blattbild .audit-bild}
+![Sample AUDIT report.](../illustrations/declaration/audit-werte.png){.lightbox fig-alt="AUDIT in 1.14.2. Residential hot water demand with STAGE 7.00, reference 12.78 kWh per m² NFA per year and a difference of minus 45 percent."}
 
-## Connecting system boundaries and balances {#bilanzschema}
+[1]{.marke} [2]{.marke} [3]{.marke}
+:::
 
-The three levels extend the contributions assessed: **PEQ in operation** covers building operation and use, **PEQ+M** adds motorised private transport, and **KN PEQ** also includes embodied emissions. See [methodology and research](research.qmd#nationales-bilanzmodell) for the national allocation model.
+1. **Find the entry.** The first row shows residential domestic hot water demand. Use [var_name](simulation-variables.html?version=1_14_2#in-DHW_demand_residential_kWhm2) to locate the input.
+2. **Check the values.** The report shows 7.00 under *Aktueller Wert (STAGE)* and 12.78 under *Declaration Value*. This is a separate 1.14.2 report, independent of the Vienna example.
+3. **Resolve the deviation.** The difference is approximately −45%. Check the input against the active model and the reference against the applicable requirements. Record any correction or review decision and recalculate after changes.
 
-[![Boundaries of the three assessment levels, local energy sources and context factors. German source labels.](../illustrations/declaration/standard_systemgrenzen.svg){.full-figure}](../illustrations/declaration/standard_systemgrenzen.svg)
+### Save the assessment {#nachweisstand-prüfen}
 
-[![Balance diagram: energy imports, exports, context credits and primary-energy or GHG assessment. German source labels.](../illustrations/balances/bilanzschema.svg){.full-figure}](../illustrations/balances/bilanzschema.svg)
+Save the [variant and workbook](variants.qmd#save-variant) together with the export, results and evidence. An explanation in the report alone does not establish acceptance of a deviation.
 
-**Reading guide:** burgundy denotes building operation and grid supply, orange mobility, green eligible flexible renewable-surplus supply, and turquoise climate-neutral assessment. The zero factor applies to the eligible surplus supply, not to all grid electricity. The illustrated 320 kg CO₂eq/m² gross floor area is the training material's cumulative reference budget for 2025–2075; the reduction pathway to 2050 is a separate concept. See [periods and budget](climate.qmd).
+## System boundaries and balances {#bilanzschema}
+
+[![Boundaries for operation, mobility and the life cycle. German labels.](../illustrations/declaration/standard_systemgrenzen.svg){.full-figure}](../illustrations/declaration/standard_systemgrenzen.svg)
+
+The [balance diagram](../illustrations/balances/bilanzschema.svg) separates physical energy flows from context contributions. Its zero factor applies only to qualifying surplus imports. Check the hourly simulation resolution separately from the [time weighting in the reference method (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#stündliche-energiesimulation-monatliche-bewertungsfaktoren).
+
+[Manual](../downloads/handbuch.pdf) · [Training slides](../downloads/schulung.pdf#page=35) · [Continue to the checklist →](checklist.qmd)
+
+{{< include ../_nachweis.html >}}

@@ -1,0 +1,15 @@
+<!-- Direkte Links auf eine Qualitätsstufe öffnen den zugehörigen Quarto-Reiter. -->
+<script>
+(() => {
+  function showLevel() {
+    const pane = document.getElementById(location.hash.slice(1))?.closest('.stufentabs .tab-pane');
+    if (!pane) return;
+    const tab = document.getElementById(pane.getAttribute('aria-labelledby'));
+    if (!tab) return;
+    if (!pane.classList.contains('active')) tab.click();
+    document.getElementById('excel-nachweise').scrollIntoView();
+  }
+  window.addEventListener('load', showLevel);
+  window.addEventListener('hashchange', showLevel);
+})();
+</script>

@@ -1,68 +1,153 @@
 ---
-title: "Nachweis im Tool vorbereiten"
+title: "Nachweis in PEXL"
+description: "Die bewertete Primärenergiebilanz, das THG-Budget und Abweichungen im Blatt AUDIT für die gewählte Variante prüfen."
+body-classes: fachseite nachweis
+toc-depth: 2
 ---
 
+::: {.intro}
+Lade die [Projektvariante](variants.qmd#load-variant), prüfe die wirksamen Eingaben und berechne sie neu. Im Blatt **🏆Deklaration** siehst du, wie weit der Projektwert vom Zielwert der gewählten [Qualitätsstufe](projekte-nachweisen.qmd#stufen) entfernt ist.
+:::
 
-**Deklarationswerte sind verbindliche Vorgaben für die Deklaration, keine technischen Grenzen des Modells.** PEXL kann abweichende Annahmen rechnen. Zu dokumentieren ist, ob eine Variante explorativ modelliert oder für einen klimaaktiv-Nachweis vorbereitet wurde.
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#zielvergleich .praxisbeispiel}
+
+**Warum verfehlt die Variante mit weniger Netzbezug das PEQ-Ziel?**
+
+70 kWp Ost-West · Wärmepumpe · MIV aus · [HW und F laden](examples.qmd#varianten)
+
+:::: {.panel-tabset}
+### HW · ohne Vorheizen
+
+![HW erreicht das PE-Ziel knapp.](illustrations/declaration/saldo-HW-de.svg){.lightbox fig-alt="HW liegt 0,055 kWh PE je m² NGF und Jahr über dem Ziel, F liegt 1,277 darunter. HW ist hervorgehoben."}
+
+[**63,93 MWh** Netzbezug]{.messwert .netz} [**87,89** PE-Bedarf]{.messwert} [**87,94** PE-Deckung]{.messwert} [**+0,055** Differenz]{.messwert}
+
+### F · mit Vorheizen
+
+![F verfehlt das PE-Ziel.](illustrations/declaration/saldo-F-de.svg){.lightbox fig-alt="F liegt 1,277 kWh PE je m² NGF und Jahr unter dem Ziel, HW liegt 0,055 darüber. F ist hervorgehoben."}
+
+[**59,37 MWh** Netzbezug]{.messwert .netz} [**89,22** PE-Bedarf]{.messwert} [**87,94** PE-Deckung]{.messwert} [**−1,277** Differenz]{.messwert}
+::::
+
+::: {.bildquelle}
+PEXL 1.14.2 · Netzbezug pro Jahr für das ganze Gebäude. Primärenergie (PE) in kWh PE/(m² NGF·a). Differenz aus ungerundeten Werten.
+:::
+
+Mit [PV-Vorheizen](flexibility.qmd#stromdeckung) bezieht F jährlich [4,56 MWh weniger Netzstrom](results.qmd#jahresvergleich). Die Wärmepumpe nimmt mehr Strom auf. Die bewertete PV-Erzeugung und der Dichtebeitrag bleiben gleich. Bei gleicher PE-Deckung steigt der PE-Bedarf um **1,33 kWh PE/(m² NGF·a)**. Damit fällt der Saldo unter null.
+
+::: {.declaration-note}
+**Deklaration**
+
+HW erfüllt das rechnerische PE-Kriterium für den Gebäudebetrieb. Für KN PEQ fehlen im Beispiel die [Mobilität](mobility.qmd#miv-aktiv) und die [Erfassung der Sanierungsmaßnahmen](climate.qmd#sanierungsanteil).
+:::
+
+## Nachweis vorbereiten {#nachweis-vorbereiten}
+
+::: {.excel-operation}
+**Wo im PEXL?** [klimaaktiv PEQ]{.excel-menu} → [Nachweis]{.excel-menu} → Status der gewünschten Stufe. Die drei Statusanzeigen öffnen in 1.14.2 dasselbe Blatt [🏆Deklaration]{.excel-menu}.
+:::
+
+1. Gleiche die [Quartiersgrenze und Flächen](model.qmd#bezugsflaechen) mit der Planung ab. Prüfe für den Energiebezug die NGF und für die THG-Bilanz die BGF.
+2. Wähle den Deklarationsumfang im grünen Auswahlfeld. Kontrolliere anschließend im Blatt [Mobilität](mobility.qmd#excel-mobilitaet) den Schalter **MIV simulieren**. Für PEQ+M und KN PEQ setzt das Preset denselben Schalter.
+3. Prüfe die [Deklarationswerte](#was-darf-variieren-was-gilt-für-den-nachweis), berechne die [Variante](variants.qmd#batch) und kontrolliere die aktive Variante vor dem Ablesen.
+
+<details>
+<summary>Was bedeutet „THG-Budget eingehalten“ bei HW?</summary>
+
+![HW im Blatt Deklaration, PEXL 1.14.2.](illustrations/declaration/hw-status.png){.lightbox .manual-figure fig-alt="HW mit Auswahlfeld Auswählen und zwei grünen Meldungen für PE und THG."}
+
+Bei HW steht die Auswahl auf *Auswählen*. Beide Meldungen sind grün. Prüfe dennoch den [aktiven MIV-Schalter](mobility.qmd#miv-aktiv). Er steht auf *Nein*. Der THG-Vergleich dieser Variante liefert deshalb keine Bestätigung für KN PEQ.
+
+</details>
 
 {{< include assets/preset-help-declaration.qmd >}}
 
-## Was darf variieren, was gilt für den Nachweis?
+## Qualitätsstufe prüfen {#excel-nachweise}
 
-| Thema | Freie Modellierung | klimaaktiv-Deklaration |
-|---|---|---|
-| PV-LCA | Im Tool modellierbar | In der ka-Bewertungsmethode nicht berücksichtigt |
-| Stündliche Konversionsfaktoren | Eigene Annahmen modellierbar | Vorgeschriebene Deklarationswerte verwenden |
-| Nutzerstrom | Abweichende Annahmen modellierbar | Vorgeschriebene Deklarationswerte verwenden |
-| Innere Wärmegewinne | Abweichende Annahmen modellierbar | Vorgeschriebene Deklarationswerte verwenden |
+:::: {.panel-tabset .stufentabs}
+### PEQ
 
-Diese Beispiele erläutern das allgemeine Prinzip. Konkrete Werte und Eingabefelder sind im **verwendeten Toolstand** und seinen Unterlagen dokumentiert.
+[]{#peq}**Gebäudebetrieb und Nutzung**
 
-## Nachweis vorbereiten
+- **Eingabe.** Stelle *MIV simulieren* auf **Nein**. Gleiche die [Versorgung](hvac.qmd) und die [PV-Belegung](pv.qmd#dachbelegung) mit der Projektvariante ab.
+- **Ergebnis.** Prüfe, ob die [PE-Differenz](simulation-variables.html?version=1_14_2#out-PEI_balance) größer als null ist. Belege dazu Bedarf, Erzeugung und die angesetzten Kontextfaktoren.
+- **Unterlagen.** Ordne dem Rechenstand die Flächenaufstellung und das Energiekonzept zu.
 
-1. **Version und Ziel:** Toolstand, Qualitätsstufe und Projektgrenze dokumentieren.
-2. **Eingaben belegen:** Flächen, Energieausweis, Wetter, PV, Mobilität und Bauteildaten mit Quellen versehen.
-3. **Deklarationswerte:** Abweichende Modellannahmen erkennen und für den Nachweis Vorgaben verwenden.
-4. **Berechnen und kontrollieren:** Ergebnisse und AUDIT prüfen; Fehler und Hinweise bearbeiten.
-5. **Bewertungsgrenze:** Physische Flüsse, virtuelle Kontextbeiträge und bewertete Emissionen unterscheiden.
-6. **Unterlagen sichern:** Variante, Export, Rechenstand und Nachweisdokumentation zusammen ablegen.
+[Checkliste PEQ](checklist.qmd#peq) · [Bewertung der Energieflüsse](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#sec-energie-bewertung)
 
+### PEQ+M
 
-[Handbuch](downloads/handbuch.pdf) · [Schulung, Folien 34–35](downloads/schulung.pdf) · [Kontakt](about.qmd)
+[]{#peqm}**Gebäudebetrieb und zugeordneter MIV**
 
-## Nachweisblätter {#excel-nachweise}
+- **Eingabe.** Stelle *MIV simulieren* auf **Ja**. Prüfe [Standort und Fahrleistung](mobility.qmd#standort), Fahrzeugbestand und EV-Anteil.
+- **Ergebnis.** Die [PE-Bilanz einschließlich MIV](simulation-variables.html?version=1_14_2#out-declaration_achieved_pedm) muss positiv sein. Gleiche den Mobilitätsbeitrag mit den zugeordneten Fahrten ab. Die [Ladebilanz vor Ort](mobility-analysis.qmd#ladebilanz) erfasst nur einen Teil davon.
+- **Unterlagen.** Dokumentiere die Mobilitätsannahmen und die berücksichtigten Maßnahmen.
 
-**Excel-Orte:** Blatt [PEQ]{.excel-menu .darkred} ("Plus-Energie-Quartier"), Blatt [PEQ+M]{.excel-menu .orange} ("Plus-Energie-Quartier mit Mobilität") und Blatt [KN PEQ]{.excel-menu .teal} ("Klimaneutrales Plus-Energie-Quartier").
+[Checkliste PEQ+M](checklist.qmd#peqm) · [Zuordnung der Fahrten](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#mobilität-zugeordnete-fahrten-sind-nicht-gleich-lokale-ladevorgänge)
 
-::: {.excel-path}
-**Menüband:** klimaaktiv PEQ → Nachweise → PEQ im Betrieb / PEQ mit Mobilität / Klimaneutrales PEQ
+### KN PEQ
+
+[]{#knpeq}**PEQ mit Mobilität und Lebenszyklusbilanz**
+
+- **Eingabe.** Verwende die Variante mit MIV. Prüfe [Sanierungsanteile, Bauteilmengen und Haustechnik](climate.qmd#excel-thg) im Blatt *THG*.
+- **Ergebnis.** Prüfe zuerst PEQ+M. Vergleiche anschließend [kumulierte Emissionen](climate-analysis.qmd#budgetvergleich) und Budget in kg CO₂eq/m² BGF. Der THG-Saldo im Blatt ist **Emissionen minus Budget**. Ein negativer Saldo gibt die verbleibende Reserve mit negativem Vorzeichen an.
+- **Unterlagen.** Lege die Mengenermittlung, Zuordnungen und Belege für Errichtung, Betrieb und Mobilität bei.
+
+[Checkliste KN PEQ](checklist.qmd#knpeq) · [Herleitung des THG-Budgets](https://simonschaluppe.github.io/peq-higrube/Kapitel/03-zielwert-thg.html)
+::::
+
+### Projektwert und Zielwert ablesen {#projektwert}
+
+::: {.blattbild .pe-bild}
+![HW im Blatt Deklaration.](illustrations/declaration/hw-pe.png){.lightbox fig-alt="Import-Export-Bilanz HW. Projektwert −41,2, Zielwert −41,3, Differenz 0,05 kWh PE je m² NGF und Jahr."}
+
+[1]{.marke} [2]{.marke} [3]{.marke}
 :::
 
-Die Blätter fassen Projektwert, Zielwert beziehungsweise Budget und Differenz für die jeweilige Systemgrenze zusammen. PEQ betrachtet den Betrieb; PEQ+M ergänzt den motorisierten Individualverkehr; KN PEQ zusätzlich die Lebenszyklus-THG-Bewertung. Die Ausgabe dient der Nachweisdokumentation, ersetzt aber nicht deren fachliche Prüfung.
+1. **Projektwert** · Primärenergie-Export abzüglich Import. HW ergibt −41,242 kWh PE/(m² NGF·a).
+2. **Zielwert** · In HW bestimmt die bauliche Dichte den Zielwert von −41,296 kWh PE/(m² NGF·a).
+3. **Differenz** · PEXL zieht den Zielwert vom Projektwert ab. Im Blatt erscheinen gerundet **+0,05**. Lies die Differenz direkt ab. Aus den gerundeten Einzelwerten ergäbe sich +0,1.
 
-## Qualitätssicherung {#qualitaetssicherung}
+::: {.callout-warning title="Achtung"}
+Bei exakter Gleichheit unterscheiden sich in **1.14.2** Kurztext und Status. Das Blatt wertet eine PE-Differenz von null und bei aktivem Budgetvergleich einen THG-Saldo von null als eingehalten. Die [PEQ-Statusformel](simulation-variables.html?version=1_14_2#out-declaration_achieved_ped) verlangt eine positive Differenz. Der [KN-PEQ-Status](simulation-variables.html?version=1_14_2#out-declaration_achieved_cnped) verlangt PEQ+M und weniger als 320 kg CO₂eq/m² BGF. Sichere bei einem Grenzfall die ungerundeten Werte und kläre die Bewertung vor der Einreichung.
+:::
 
-Gleiche für den Nachweis die eingegebenen Flächen und Nutzungsanteile mit den Projektunterlagen ab. Kontrolliere auch die daraus berechneten Nettogrundflächen, Volumina und die Geschoßflächenzahl. Dokumentiere die verwendeten Grundlagen, damit sich Modell und eingereichter Projektstand nachvollziehbar zuordnen lassen.
+::: {.callout-note collapse=true title="Forschung / Experte"}
+**Wie weit trägt der Vergleich mit Mobilität?** Im [Sechsgeschosser](examples.qmd#sechs) sinkt die PE-Differenz von +37,01 auf +36,47 kWh PE/(m² NGF·a), wenn die Regelung lokale PV-Überschüsse nutzt. Die [kumulierten Emissionen](climate-analysis.qmd#lebenszyklus) steigen von 143,52 auf 144,19 kg CO₂eq/m² BGF. Beide Varianten enthalten MIV. Die Werte stammen aus **1.13.1_dev**. Berechne ein Einreichprojekt mit der dafür freigegebenen Version neu.
+:::
 
+## Projekt- und Deklarationswerte {#was-darf-variieren-was-gilt-für-den-nachweis}
 
-**Excel-Ort:** Blatt [AUDIT]{.excel-menu .red} ("Qualitätssicherung").
+**Projektwerte** beschreiben die konkrete Ausführung, etwa die installierte PV-Leistung oder Flächen je Nutzung. **Deklarationswerte** legen Annahmen für die Bewertung fest. Prüfe etwa Nutzerstrom, innere Wärmegewinne und Bewertungsfaktoren anhand der für das Projekt geltenden Vorgaben. Halte abweichende Forschungsannahmen in einer eigenen Variante fest.
 
-AUDIT unterstützt die **automatisierte Plausibilitätskontrolle**. Es zeigt für die aktuell eingegebene Variante Abweichungen von vordefinierten Deklarationswerten. Eine Abweichung muss kein Modellfehler sein; sie ist für die Nachweisführung zu prüfen und im Auditbericht zu begründen. Eine Begründung allein ersetzt keine fachliche Anerkennung einer Abweichung.
+Eine [ka-Abweichung beim Import](migration.qmd#importprotokoll) betrifft die Einstufung einer Variablen in zwei Toolversionen. Prüfe nach dem Laden den aktiven Wert im Fachblatt. Das Blatt AUDIT vergleicht Eingabewerte mit Referenzwerten.
+
+## Abweichungen prüfen {#qualitaetssicherung}
 
 ::: {.excel-operation}
-
-### Nachweisstand prüfen
-Projekt-/Variantenname, Toolversion und Rechenstand sichern. Datenquellen und Bilanzgrenzen kontrollieren; AUDIT-Hinweise einzeln bearbeiten. Für den Nachweis die verbindlichen Vorgaben verwenden beziehungsweise Abweichungen fachlich klären. Ergebnisblätter und Export zusammen mit der Nachweisdokumentation ablegen.
+**Wo im PEXL?** [klimaaktiv PEQ]{.excel-menu} → [Nachweis]{.excel-menu} → [Deklarationsabweichungen]{.excel-action} → [AUDIT]{.excel-menu}
 :::
 
-Quelle: [Schulung, Folien 4 und 35](downloads/schulung.pdf#page=35).
+::: {.blattbild .audit-bild}
+![Beispielauszug aus AUDIT.](illustrations/declaration/audit-werte.png){.lightbox fig-alt="AUDIT in 1.14.2. WWWB Wohnen mit STAGE 7,00 und Referenz 12,78 kWh je m² NGF und Jahr. Differenz minus 45 Prozent."}
 
-## Systemgrenzen und Bilanz im Zusammenhang {#bilanzschema}
+[1]{.marke} [2]{.marke} [3]{.marke}
+:::
 
-Die drei Stufen erweitern die betrachteten Beiträge: **PEQ im Betrieb** umfasst Gebäudebetrieb und Nutzung, **PEQ+M** zusätzlich den motorisierten Individualverkehr und **KN PEQ** außerdem die grauen Emissionen. Die Herleitung aus dem nationalen Energiesystem erläutert [Methodik und Forschung](research.qmd#nationales-bilanzmodell).
+1. **Eintrag finden.** Die erste Zeile betrifft den Warmwasserwärmebedarf Wohnen. Über [var_name](simulation-variables.html?version=1_14_2#in-DHW_demand_residential_kWhm2) lässt sich die Eingabe zuordnen.
+2. **Werte prüfen.** Im abgebildeten Prüfbericht stehen 7,00 unter *Aktueller Wert (STAGE)* und 12,78 unter *Declaration Value*. Diese Werte gehören zum gezeigten Bericht aus 1.14.2, unabhängig vom Wiener Beispiel.
+3. **Abweichung klären.** Die Differenz beträgt rund −45 %. Gleiche die Eingabe mit dem aktiven Modell und die Referenz mit den geltenden Vorgaben ab. Dokumentiere Korrektur oder fachliche Klärung und berechne die Variante nach einer Änderung erneut.
 
-[![Systemgrenzen der drei Bewertungsstufen mit lokalen Energiequellen und Kontextfaktoren.](illustrations/declaration/standard_systemgrenzen.svg){.full-figure}](illustrations/declaration/standard_systemgrenzen.svg)
+### Nachweisstand sichern {#nachweisstand-prüfen}
 
-[![Bilanzschema: Energiebezug, Einspeisung, Kontextgutschriften und die PE- beziehungsweise THG-Bewertung.](illustrations/balances/bilanzschema.svg){.full-figure}](illustrations/balances/bilanzschema.svg)
+Speichere [Variante und Arbeitsmappe](variants.qmd#save-variant) gemeinsam mit dem Export, den Ergebnissen und den Belegen. Eine Begründung im Prüfbericht allein bestätigt noch keine Anerkennung der Abweichung.
 
-**Leseschlüssel:** Weinrot kennzeichnet Gebäudebetrieb und Netzbezug, Orange die Mobilität, Grün den qualifizierten flexiblen Bezug erneuerbarer Überschüsse und Türkis die klimaneutrale Bewertung. Der im Schema genannte Faktor Null gilt für den entsprechend bewerteten Überschussbezug, nicht pauschal für Netzstrom. Das THG-Budget von 320 kg CO₂eq/m² BGF ist der kumulierte Referenzwert der Schulungsdarstellung für 2025–2075; der Absenkpfad bis 2050 ist davon zu unterscheiden. Siehe [Zeiträume und Budget](climate.qmd).
+## Systemgrenzen und Bilanz {#bilanzschema}
+
+[![Systemgrenzen für Betrieb, Mobilität und Lebenszyklus.](illustrations/declaration/standard_systemgrenzen.svg){.full-figure}](illustrations/declaration/standard_systemgrenzen.svg)
+
+Das [Bilanzschema](illustrations/balances/bilanzschema.svg) trennt physische Energieflüsse von Kontextbeiträgen. Die Bewertung mit Faktor null im Schema gilt nur für den dafür qualifizierten Überschussbezug. Die stündliche Auflösung der Simulation ist getrennt von der [zeitlichen Gewichtung im Referenzverfahren](https://simonschaluppe.github.io/peq-higrube/Kapitel/04-bilanzregeln.html#stündliche-energiesimulation-monatliche-bewertungsfaktoren) zu prüfen.
+
+[Handbuch](downloads/handbuch.pdf) · [Schulung](downloads/schulung.pdf#page=35) · [Weiter zur Checkliste →](checklist.qmd)
+
+{{< include _nachweis.html >}}

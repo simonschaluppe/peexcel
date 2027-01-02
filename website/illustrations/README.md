@@ -305,3 +305,11 @@ Die Dateien `mobility/6g-{basis,pv}-{de,en}.svg` und `climate/6g-{basis,pv}-{de,
 ### Gebäudevergleich
 
 Die Originalplaketten v7-peq.webp, v7-peqm.webp und v7-knpeq.webp in branding/ stammen aus dem freigegebenen Gebäudevergleich. Die Gebäudeskizzen entstehen in gebaeude/gebaeude.js für die gewählte Modellgeometrie. Der dargestellte PV-Anteil dient zur Orientierung. Für die Bilanzen zählen die vorberechneten Werte. Die Diagrammfarben werden in farben.css gepflegt.
+
+### Deklaration und Prüfschritte
+
+Die drei Plaketten in `branding/` sind dieselben wie im Gebäudevergleich. Die Stufenfarben in `fachseiten.css` kommen aus `farben.css`. Die Kürzel `peq`, `peqm` und `knpeq` in den Quarto-Reitern beider Fassungen von `declaration.qmd` dienen als direkte Linkziele. `_nachweis.html` öffnet anhand der Sprungmarke den passenden Quarto-Reiter.
+
+- `declaration/saldo-{HW,F}-{de,en}.svg` zeigt die Differenz zwischen Projektwert und Zielwert im Export `beispiele/Wien-5G-1.14.2.xlsx`. Für beide Varianten `PEI_saldo_project − PEI_saldo_target` mit `PEI_balance` und hier zusätzlich mit `PEI_virtual_supply − PEI_demand` abgleichen. Nur die aktive Variante ist in der PEQ-Farbe hervorgehoben. Beide Grafiken haben dieselbe Nullachse und Teilung von −1,5 bis +0,5 kWh PE/(m² NGF·a). Beschriftungen auf drei Dezimalstellen runden. Beim Versionswechsel auch die Statusformeln in OUT und die Kurztexte im Deklarationsblatt am Grenzwert vergleichen.
+- `declaration/hw-pe.png` und `hw-status.png` stammen aus dem Blatt 🏆Deklaration der neu berechneten Variante HW in Stable 1.14.2. Die Auswahl steht beim Auslesen auf „Auswählen“. Der MIV ist ausgeschaltet. Für eine neue Ansicht dieselbe Variante mit unveränderten Parametern prüfen und die Druckbereiche für Import/Export und Status ohne Spalten- und Zeilenköpfe lokal als PDF ausgeben.
+- `declaration/audit-werte.png` zeigt den vorhandenen Prüfbericht der unveränderten Stable-Arbeitsmappe 1.14.2 mit den ersten drei Einträgen ab Label_de. Der Ausschnitt gehört zu einem separaten Stand. Die darin sichtbaren Referenzwerte sind keine allgemeine Vorgabenliste. Die Nummern für beide Blattansichten werden über die Klasse `blattbild` in Quarto gesetzt. Bei neuem Bildausschnitt die Positionen in `fachseiten.css` kontrollieren.

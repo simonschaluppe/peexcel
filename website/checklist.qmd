@@ -1,27 +1,65 @@
 ---
-title: "Checkliste vor der Einreichung"
+title: "Checkliste zur Einreichung"
+description: "Projektstand, Bilanzgrenzen und Unterlagen für Planung, Ausführung oder Monitoring in PEXL prüfen."
+body-classes: fachseite nachweis pruefliste
+toc-depth: 2
 ---
 
-Prüfe diese Punkte vor der Einreichung. Jeder erledigte Punkt sollte anhand der gespeicherten Arbeitsmappe und der Projektunterlagen nachvollziehbar sein.
+::: {.intro}
+Prüfe zuerst die gemeinsamen Punkte. Bearbeite dann **eine Qualitätsstufe** und **eine Projektphase**. Die Links führen zur jeweiligen Kontrolle in PEXL.
+:::
 
-## Projekt und Eingaben
+[Stufe und Phase bestimmen](projekte-nachweisen.qmd#stufen) · [Zur Abschlusskontrolle](#berechnung-und-kontrolle)
 
-- [ ] Projektgrenze, Nutzungen, Bezugsflächen und angestrebte Qualitätsstufe sind dokumentiert.
-- [ ] Quellen und Datenstände sind vermerkt; Annahmen und belegte Angaben sind unterscheidbar.
-- [ ] Wetter- und PV-Profile sind richtig zugeordnet; eigene Daten liegen in der Arbeitsmappe vor.
-- [ ] Bauteilmengen, Einheiten und Systemgrenzen sind auf Lücken und Doppelzählung geprüft.
+## Projekt und Eingaben {#projekt-und-eingaben}
 
-## Berechnung und Kontrolle
+- [ ] Projekt, Variante, [Toolversion](download.qmd), Methodenstand und Datum der Berechnung sind eindeutig zugeordnet.
+- [ ] Die [Quartiersgrenze](declaration.qmd#bilanzschema) stimmt mit dem Lageplan überein. Flächen je Nutzung, NGF, BGF, Volumen und Geschoßflächenzahl sind mit den [Projektunterlagen](model.qmd#bezugsflaechen) abgeglichen.
+- [ ] Für [Hülle](envelope.qmd), [Nutzungen](usage.qmd) und [Versorgung](hvac.qmd) sind Quellen und Annahmen getrennt gekennzeichnet.
+- [ ] Die [Wetter- und PV-Profile](variants.qmd#gemeinsame-daten) der eingereichten Variante sind zugeordnet. Eigene Profile liegen in der Arbeitsmappe vor.
 
-- [ ] Die eingereichte Variante ist nach der letzten Eingabeänderung neu berechnet.
-- [ ] Ergebnisblatt und Dashboard beziehen sich auf denselben Rechenstand.
-- [ ] Energiebilanzen und THG-Budgetvergleich sind geprüft.
-- [ ] Abweichungen von Deklarationswerten und AUDIT-Hinweise sind bearbeitet oder zur fachlichen Klärung dokumentiert.
+## Qualitätsstufe {#stufe}
 
-## Einreichunterlagen
+### PEQ · Gebäudebetrieb {#peq}
 
-- [ ] Projekt- und Variantenname, Toolversion und Deklarationsphase sind erkennbar.
-- [ ] Arbeitsmappe, Ergebnisse und erforderliche Belege sind zusammen gesichert.
-- [ ] Bei stufenweiser Umsetzung liegen Zeitplan, Zuständigkeiten und Voraussetzungen vor.
+- [ ] [MIV simulieren](mobility.qmd#miv-aktiv) ist ausgeschaltet. Bedarf, Erzeugung und Kontextfaktoren sind in der [Primärenergiebilanz](results.qmd#bewertung) geprüft.
+- [ ] Projektwert, Zielwert und Differenz sind für die [Betriebsbilanz](declaration.qmd#peq) dokumentiert.
 
-[Nachweis im Tool vorbereiten](declaration.qmd) · [Deklarationsablauf](projekte-nachweisen.qmd) · [Referenzunterlagen](download.qmd)
+### PEQ+M · Mit Mobilität {#peqm}
+
+- [ ] MIV ist eingeschaltet. Standort, Fahrleistung, Fahrzeugbestand und EV-Anteil sind im [Mobilitätsmodell](mobility.qmd#excel-mobilitaet) belegt.
+- [ ] Zugeordnete Fahrenergie, Ladung vor Ort und externe Ladung sind [getrennt ausgewiesen](mobility-analysis.qmd#ladebilanz). Die [PE-Bilanz mit MIV](declaration.qmd#peqm) ist dokumentiert.
+
+### KN PEQ · Klimaneutrales Quartier {#knpeq}
+
+- [ ] Die beiden Punkte zu [PEQ+M](#peqm) sind erfüllt. Die [Sanierungsanteile](climate.qmd#sanierungsanteil), Bauteilmengen und technischen Anlagen sind vollständig und ohne Doppelzählung erfasst.
+- [ ] [Kumulierte Emissionen, Budget und Saldo](declaration.qmd#knpeq) sind für denselben Zeitraum und dieselbe BGF dokumentiert. Die [Bilanzbeiträge](climate-analysis.qmd#beitraege) sind nachvollziehbar.
+
+## Projektphase {#phase}
+
+### Planung {#planung}
+
+- [ ] [Konzept und Varianten](comparison.qmd#vergleich-aufbauen) liegen vor. Planungsannahmen, noch offene Maßnahmen und Voraussetzungen für die Zielerreichung sind benannt.
+
+### Fertigstellung {#fertigstellung}
+
+- [ ] Ausführungsunterlagen belegen die realisierten Maßnahmen. Änderungen gegenüber der Planung sind in einer [eigenen Variante](variants.qmd#save-variant) nachgeführt und neu berechnet.
+
+### Betrieb und Monitoring {#betrieb}
+
+- [ ] Mindestens ein Messjahr, Zählerzuordnung und Betriebsbedingungen sind dokumentiert. [Messung und Modell](projekte-nachweisen.qmd#welche-deklarationsphase-passt-zum-projekt) verwenden vergleichbare Zeiträume und Systemgrenzen. Berechnete Beiträge sind gekennzeichnet.
+
+## Berechnung und Kontrolle {#berechnung-und-kontrolle}
+
+- [ ] Nach einem Import sind die [aktiven Werte](migration.qmd#importprotokoll) geprüft. Nach der letzten Änderung ist die [eingereichte Variante neu berechnet](variants.qmd#batch).
+- [ ] [Ergebnisblatt](results.qmd), [aktualisiertes Dashboard](excel-dashboard.qmd) und [Nachweis](declaration.qmd#excel-nachweise) beziehen sich auf dieselbe Variante.
+- [ ] [AUDIT](declaration.qmd#qualitaetssicherung) ist geprüft. Korrekturen und fachliche Entscheidungen zu Abweichungen sind nachvollziehbar festgehalten.
+
+## Einreichunterlagen {#einreichunterlagen}
+
+- [ ] Arbeitsmappe, Variantenexport, Ergebnisse und Quellen sind gemeinsam abgelegt. Version, Qualitätsstufe und Phase sind auf den Unterlagen erkennbar.
+- [ ] Bei [Umsetzung in Etappen](projekte-nachweisen.qmd#auf-dem-weg-umsetzung-in-etappen) liegen Maßnahmenplan, Zuständigkeiten und Zeitplan vor.
+
+Die Häkchen dienen der Kontrolle im Browser. Sichere den ausgefüllten Stand bei Bedarf über **Drucken → Als PDF speichern**.
+
+[Einreichung und Kontakt](projekte-nachweisen.qmd#einreichung-in-drei-schritten) · [Referenzunterlagen](download.qmd)

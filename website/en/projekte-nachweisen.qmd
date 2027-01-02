@@ -1,45 +1,96 @@
 ---
 title: "Declaration process"
+description: "Choose the quality level and project phase, gather evidence and prepare a submission with a competence partner."
+body-classes: fachseite nachweis
+toc-depth: 2
 ---
 
-The **quality level** describes the energy and GHG requirements achieved. The **declaration phase** identifies the evidence available: design, completed construction or monitored operation. State both when describing a project.
+::: {.intro}
+Which balance must the district meet? The **quality level** defines the assessment boundary. The **declaration phase** determines which project records support the calculation.
+:::
 
-## Which declaration phase applies?
+## Choose a quality level {#stufen}
 
-![Declaration phases and their evidence base.](../illustrations/declaration/deklarationen.svg){.full-figure}
+::::: {.stufenwahl}
+:::: {.stufe .betrieb}
+[![](../illustrations/branding/v7-peq.webp) **PEQ**](declaration.qmd#peq)
 
-| Phase | Evidence | What it establishes |
-|---|---|---|
-| Design | Documented concept and calculated variants | Conditions under which the intended quality level can be reached |
-| Completion | Verified as-built measures and updated calculation | Whether the completed project meets the requirements |
-| Operation / monitoring | At least one year of measurements and documented operating conditions | How predicted performance compares with actual operation |
+**Building operation**
 
-A design declaration does not commit the project to exactly that variant. At completion, update relevant changes to the envelope, supply systems, PV, storage and mobility measures. Monitoring interpretation accounts for weather, occupancy and system availability; unmeasured life-cycle and mobility contributions still require assessment.
+A positive primary energy balance for building services and user loads.
+::::
+:::: {.stufe .verkehr}
+[![](../illustrations/branding/v7-peqm.webp) **PEQ+M**](declaration.qmd#peqm)
 
-## Submission in three steps
+**With mobility**
 
-![Route from initial assessment to submission and quality assurance.](../illustrations/declaration/ihr_weg_zum_peq.svg){.full-figure}
+A positive primary energy balance including private motorised travel attributed to the district.
+::::
+:::: {.stufe .klimaneutral}
+[![](../illustrations/branding/v7-knpeq.webp) **KN PEQ**](declaration.qmd#knpeq)
 
-1. **Check feasibility:** Discuss minimum requirements, objectives and timetable with the Plus-Energy District contact point. The initial programme assessment is distinct from this website's [building-typology explorer](assessment-explained.qmd).
-2. **Prepare the project:** With a competence partner, define boundaries, variants, data sources and the scope of support. Prepare the calculation and supporting evidence.
-3. **Submit for review:** Submit results and documents to the expert panel. Address questions and document accepted changes before declaration.
+**Climate-neutral district**
 
-## Documents to prepare
+PEQ+M and compliance with the cumulative GHG budget for construction, operation and mobility.
+::::
+:::::
 
-Keep project boundaries, areas, the selected variant, tool version, input sources and calculation results together. Distinguish assumptions, project calculations, verified as-built data and measurements. Document dependencies on measures not yet secured.
+[Quality levels in the background report (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/02-standard.html#die-drei-qualitätsstufen) · [Check the result in PEXL](declaration.qmd#excel-nachweise)
 
-[Prepare verification in the tool](declaration.qmd) · [Final checklist](checklist.qmd)
+## Which phase applies? {#which-declaration-phase-applies}
 
-## “On the way”: staged implementation
+:::: {.panel-tabset .phasen}
+### Design
 
-For existing districts or phased development, the concept allows a credible path to the target within up to five years. Document the present state separately from the intended quality level. Required evidence may include reserved PV areas, prepared control infrastructure, connection or space reserves, and a schedule with responsibilities and prerequisites.
+**Under what conditions can the project reach its intended level?**
 
-Include emissions before implementation and the embodied impacts of later measures. Applicable deadlines and eligibility follow the current declaration requirements. [Life-cycle assessment](climate.qmd).
+Compare the design variants and identify the measures the result depends on. For rooftop PV, document the usable area, array layout and installed capacity assumed in the calculation.
 
-## Responsibilities and contact
+[Check design documents](checklist.qmd#planung)
 
-![Programme participants and their responsibilities.](../illustrations/declaration/programmteam.svg){.full-figure}
+### Completion
 
-The contact point provides initial guidance; competence partners support project assessment and evidence preparation. The programme team coordinates the process and the expert panel reviews submissions. Project owners and designers provide the data and implement the measures.
+**Does the completed project meet the requirements?**
 
-[Programme information and supporting documents](download.qmd) · [Contact](about.qmd)
+Compare the as-built project with the design. If fewer PV modules were installed, update the capacity and layout, recalculate the variant and attach the installation records.
+
+[Check as-built records](checklist.qmd#fertigstellung)
+
+### Operation
+
+**How do measured and predicted performance compare?**
+
+Compare at least one full year of readings with the model. Match grid imports, exports and PV generation to their meters. Account for weather, occupancy and downtime. Identify contributions that still rely on calculations.
+
+[Check monitoring data](checklist.qmd#betrieb)
+::::
+
+[Evidence by phase in the background report (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/07-anwendung.html#drei-deklarationsphasen)
+
+## Submission in three steps {#submission-in-three-steps}
+
+1. **Agree on the objective.** Discuss minimum requirements, timing and the initial assessment with the Positive Energy District contact point. Use the [building comparison](assessment-explained.qmd) to explore precomputed building types. Arrange the project-specific Quick Check with the contact point.
+2. **Prepare the assessment.** Agree on the district boundary and scope of work with your competence partner. [Check the selected variant in PEXL](declaration.qmd).
+3. **Submit for review.** Assemble the [verified project records](checklist.qmd) for the expert panel. Keep a record of queries and revisions alongside the relevant calculation.
+
+## Documents to prepare {#documents-to-prepare}
+
+Record the project boundary, floor areas by use, data sources and variant name together. Identify the tool version, method and inputs supporting each result. Distinguish documented measures from assumptions.
+
+[Check project data and inputs](checklist.qmd#project-and-inputs) · [Tool and documentation](download.qmd)
+
+## “On the way” {#on-the-way-staged-implementation}
+
+For staged implementation, save separate variants for the initial and target conditions. Record the timing, responsibilities and secured prerequisites for each measure. Account for emissions before implementation and [embodied emissions of later measures](climate.qmd#bilanzzeitraum).
+
+::: {.declaration-note}
+**Declaration**
+
+Current programme requirements govern eligibility and deadlines. The background report explains [staged implementation (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/07-anwendung.html#auf-dem-weg-zielerreichung-in-etappen).
+:::
+
+## Responsibilities and contact {#responsibilities-and-contact}
+
+Project owners and designers provide the data. Competence partners support the assessment. The programme team coordinates the process and the expert panel reviews the submission.
+
+[Contact](about.qmd) · [Roles in the process (German)](https://simonschaluppe.github.io/peq-higrube/Kapitel/07-anwendung.html#akteure-und-zuständigkeiten) · [Continue to verification in PEXL →](declaration.qmd)

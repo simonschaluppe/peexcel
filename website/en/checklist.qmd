@@ -1,27 +1,65 @@
 ---
-title: "Verification checklist"
+title: "Submission checklist"
+description: "Check project data, assessment boundaries and records for design, completion or monitored operation in PEXL."
+body-classes: fachseite nachweis pruefliste
+toc-depth: 2
 ---
 
-Use this checklist before submission. Each completed item should be traceable to the saved project and its supporting documents.
+::: {.intro}
+Start with the common checks. Then select **one quality level** and **one project phase**. Each link takes you to the relevant check in PEXL.
+:::
 
-## Project and inputs
+[Identify the level and phase](projekte-nachweisen.qmd#stufen) · [Go to final checks](#calculation-and-review)
 
-- [ ] Project boundary, uses, reference areas and intended quality level are documented.
-- [ ] Input sources and their dates are recorded; assumptions and verified data are distinguishable.
-- [ ] Weather and PV profiles are assigned correctly; custom data are available in the workbook.
-- [ ] Construction quantities, units and system boundaries have been checked for omissions and double counting.
+## Project and inputs {#project-and-inputs}
 
-## Calculation and review
+- [ ] The project, variant, [tool version](download.qmd), method version and calculation date identify the submission.
+- [ ] The [district boundary](declaration.qmd#bilanzschema) matches the site plan. Areas by use, net and gross floor areas, volumes and floor area ratio agree with the [project records](model.qmd#bezugsflaechen).
+- [ ] Sources and assumptions are distinguished for the [envelope](envelope.qmd), [uses](usage.qmd) and [energy supply](hvac.qmd).
+- [ ] The submitted variant uses the intended [weather and PV profiles](variants.qmd#shared-data). The workbook contains any custom profiles.
 
-- [ ] The submitted variant has been recalculated after the last input changes.
-- [ ] Results and dashboard views refer to the same calculation state.
-- [ ] Energy balances and GHG budget comparison have been reviewed.
-- [ ] Declaration-value deviations and AUDIT notices have been resolved or submitted for professional clarification.
+## Quality level {#stufe}
 
-## Submission package
+### PEQ · Building operation {#peq}
 
-- [ ] Project and variant names, tool version and declaration phase are identifiable.
-- [ ] The workbook, results and required evidence are saved together.
-- [ ] Any staged implementation has a documented timetable, responsibilities and prerequisites.
+- [ ] [MIV simulieren](mobility.qmd#miv-aktiv) is off. Demand, generation and context factors have been checked in the [primary energy balance](results.qmd#bewertung).
+- [ ] The project value, target and difference are documented for [building operation](declaration.qmd#peq).
 
-[Verification in the tool](declaration.qmd) · [Declaration process](projekte-nachweisen.qmd) · [Reference documents](download.qmd)
+### PEQ+M · With mobility {#peqm}
+
+- [ ] Private motorised transport is enabled. Location, travel demand, vehicle fleet and EV share are documented in the [mobility model](mobility.qmd#excel-mobilitaet).
+- [ ] Attributed travel energy, on-site charging and off-site charging are [reported separately](mobility-analysis.qmd#ladebilanz). The [primary energy balance including mobility](declaration.qmd#peqm) is documented.
+
+### KN PEQ · Climate-neutral district {#knpeq}
+
+- [ ] Both [PEQ+M](#peqm) checks are complete. [Retrofit shares](climate.qmd#sanierungsanteil), component quantities and building services are included without double counting.
+- [ ] [Cumulative emissions, budget and balance](declaration.qmd#knpeq) refer to the same period and gross floor area. [Individual contributions](climate-analysis.qmd#beitraege) can be traced.
+
+## Project phase {#phase}
+
+### Design {#planung}
+
+- [ ] The [design and variants](comparison.qmd#vergleich-aufbauen) are documented, including assumptions, pending measures and conditions for meeting the target.
+
+### Completion {#fertigstellung}
+
+- [ ] As-built records document the measures implemented. Changes from the design have been entered and recalculated in a [separate variant](variants.qmd#save-variant).
+
+### Operation and monitoring {#betrieb}
+
+- [ ] At least one year of measurements, meter assignments and operating conditions are documented. [Measurements and model](projekte-nachweisen.qmd#which-declaration-phase-applies) cover comparable periods and boundaries. Calculated contributions are identified.
+
+## Calculation and review {#calculation-and-review}
+
+- [ ] [Active inputs](migration.qmd#importprotokoll) have been checked after any import. The [submitted variant has been recalculated](variants.qmd#batch) after the last change.
+- [ ] [Results](results.qmd), the [refreshed dashboard](excel-dashboard.qmd) and [verification](declaration.qmd#excel-nachweise) refer to the same variant.
+- [ ] [AUDIT](declaration.qmd#qualitaetssicherung) has been checked. Corrections and decisions on deviations are documented.
+
+## Submission package {#submission-package}
+
+- [ ] The workbook, exported variant, results and sources are stored together. Records identify the version, quality level and phase.
+- [ ] [Staged implementation](projekte-nachweisen.qmd#on-the-way-staged-implementation) includes a schedule, responsibilities and a list of measures.
+
+The checkboxes are for use in your browser. To keep a completed copy, choose **Print → Save as PDF**.
+
+[Submission and contact](projekte-nachweisen.qmd#submission-in-three-steps) · [Reference documents](download.qmd)
