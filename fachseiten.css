@@ -345,3 +345,85 @@ html:lang(de) #quarto-sidebar .sidebar-link[href$="mobility-analysis.html"] .men
 @media (max-width:540px) {
   .python-lernen main .praxisbeispiel .tab-pane .kurzdaten {display:block;font-size:.88rem;margin:.5rem 0;color:var(--tinte)}
 }
+
+/* Python · Galerie, Ebenen im Projekt und Auswahl vollständiger SCEN-Zeilen. */
+:is(.py-galerie,.py-modell,.py-studie) main.content {container-type:inline-size}
+.py-galerie main .btn {margin:.15rem .25rem .15rem 0}
+.py-galerie main #beispiele h2 {margin-top:1.55rem}
+.py-raster,.py-berichte {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin-bottom:.8rem}
+.py-karte {border:1px solid var(--linie);border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
+.py-karte p {margin:0;padding:0 .85rem .55rem;font-size:.92rem;line-height:1.38}
+.py-karte p:first-child {padding:0 0 .18rem;font-size:1.09rem;line-height:1.18}
+.py-karte p:first-child a,.py-berichte a {display:block;text-decoration:none}
+.py-karte p:first-child a:hover,.py-berichte a:hover {text-decoration:underline}
+.py-karte p:first-child strong {display:block;padding:.68rem .85rem .24rem}
+.py-karte p:last-child {margin-top:auto;font-size:.82rem;padding-bottom:.72rem}
+.py-karte:focus-within,.py-karte:hover {border-color:var(--pexl-link)}
+.py-karte img {display:block;object-fit:contain;aspect-ratio:2.08;width:100%;padding:.46rem .6rem;background:#f5f8f8;border-bottom:1px solid var(--linie)}
+.py-berichte {grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+.py-berichte p {margin:0;border-bottom:3px solid var(--pv);text-align:center;padding:0 0 .5rem;font-size:.91rem}
+.py-berichte p:first-child {border-color:var(--report-qh)}
+.py-berichte p:nth-child(3) {border-color:var(--peq)}
+.py-berichte p:last-child {border-color:var(--thg)}
+.py-berichte img {width:100%;display:block;aspect-ratio:1.42;object-fit:contain;margin-bottom:.5rem}
+.py-modellbaum {display:grid;gap:.45rem;grid-template-columns:repeat(3,minmax(0,1fr));font-size:.92rem;margin:1.25rem 0 1.65rem}
+.py-modellbaum p {margin:0;border-left:4px solid var(--pv);background:#f0f6f3}
+.py-modellbaum p:nth-child(-n+2) {grid-column:1/-1}
+.py-modellbaum p:nth-child(2) {margin-left:1rem}
+.py-modellbaum p:nth-child(3) {margin-left:2rem}
+.py-modellbaum p:nth-child(4) {border-color:var(--peq)}
+.py-modellbaum p:nth-child(5) {border-color:var(--kn-peq)}
+.py-modellbaum p a {display:block;height:100%;text-decoration:none;padding:.55rem .72rem}
+.py-modellbaum p a:hover {text-decoration:underline}
+.py-modellbaum p strong:first-child {display:inline-block;min-width:5rem;font-size:1.02rem}
+.py-modellbaum p:nth-child(n+3) strong {display:block}
+.py-modellbaum p:nth-child(n+3) code {display:block;margin:.2rem 0 0;font-size:.83rem}
+.py-modell .py-zahl {color:var(--akzenttext);font-size:1.07rem;font-weight:600}
+.py-modell .py-zahl strong {font-size:1.7rem}
+.py-modell main .praxisbeispiel .tab-pane>p:last-child {display:block;text-align:left}
+.py-modell .tab-pane p {margin-bottom:.55rem}
+.py-modell table code {white-space:normal;overflow-wrap:anywhere}
+.py-studie #studienplan {margin:.7rem 0 .8rem}
+.py-studie #studienplan form {border:1px solid var(--linie);border-radius:6px;overflow:hidden}
+.py-schritte,.py-auswahl {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;background:#f1f6f4;padding:.8rem}
+.py-schritte button,.py-studie fieldset span {background:white;color:var(--tinte);border:1px solid #bdcdd0;border-radius:4px;padding:.34rem .65rem;font-size:.87rem;font-weight:550;cursor:pointer;line-height:1.4}
+.py-schritte button[aria-pressed=true] {background:var(--pexl-link);color:white;border-color:var(--pexl-link)}
+.py-studie fieldset {display:flex;flex-wrap:wrap;gap:.38rem;padding:.6rem .9rem .65rem;margin:0;border:0;border-top:1px solid var(--linie)}
+.py-studie fieldset legend {float:none;display:contents;font-size:.87rem;font-weight:700;color:var(--sekundaer)}
+.py-studie fieldset label {position:relative;cursor:pointer;display:flex;align-items:stretch}
+.py-studie fieldset input {position:absolute;width:1px;height:1px;opacity:0}
+.py-studie fieldset span {display:flex;align-items:center;gap:.36rem}
+.py-studie fieldset span::before {content:"";height:.8rem;width:.8rem;flex:none;border:1px solid #8da1aa;border-radius:2px}
+.py-studie fieldset :checked+span {background:#e5f5e7;color:#0c4c33;border-color:var(--pv)}
+.py-studie fieldset :checked+span::before {content:"✓";text-align:center;font-size:.75rem;line-height:.77rem;font-weight:750;color:white;background:var(--pexl-link);border-color:var(--pexl-link)}
+.py-studie fieldset :focus-visible+span,.py-schritte button:focus-visible {outline:3px solid var(--kn-peq);outline-offset:1px}
+.py-studie fieldset label:hover span,.py-schritte button:hover {border-color:var(--pexl-link)}
+.py-studie .py-auswahl {justify-content:space-between;border-top:1px solid var(--linie)}
+.py-auswahl output {font-size:1.2rem;font-weight:700;letter-spacing:-.02em;color:var(--pexl-link);font-variant-numeric:tabular-nums}
+@container(max-width:680px){
+  .py-raster,.py-berichte {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .py-modellbaum {grid-template-columns:1fr}
+  .py-modellbaum p:nth-child(n+3) {margin-left:1.6rem}
+}
+@container(max-width:420px){
+  .py-raster {grid-template-columns:1fr}
+  .py-karte img {height:7.8rem}
+  .py-karte p {font-size:.95rem}
+  .py-schritte,.py-auswahl,.py-studie fieldset {padding:.6rem}
+  .py-schritte button,.py-studie fieldset span {font-size:.84rem;padding:.39rem .48rem}
+  .py-modell .panel-tabset .nav-link {white-space:nowrap;padding:.45rem .3rem}
+  .py-auswahl output {font-size:1.02rem}
+}
+@media print {
+ .py-schritte,.py-studie fieldset label:not(:has(:checked)),.py-auswahl button {display:none}
+ .py-karte,.py-modellbaum,.py-studie form {break-inside:avoid}
+}
+
+.py-studie main li :not(pre)>code,.py-studie main li code {white-space:normal;overflow-wrap:anywhere}
+.py-studie main details summary {overflow-wrap:anywhere}
+.py-studie main .page-navigation a,.py-studie .page-navigation .nav-page-text {white-space:normal;overflow-wrap:anywhere}
+.py-galerie .py-karte:has(img[src$="schnitt.svg"]) p:first-child a {overflow:hidden}
+.py-galerie .py-karte img[src$="schnitt.svg"] {object-fit:cover;object-position:50% 37%;padding:.25rem 1.15rem}
+@container(max-width:360px) {
+  .py-studie main h1.title {font-size:clamp(1.5rem,10cqi,1.9rem)}
+}

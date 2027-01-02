@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Jahresbilanzen vergleichen, Stundenexporte auswerten und Varianten in Excel berechnen.">
+<meta name="description" content="Projekte vergleichen, Parameterstudien entwerfen und Ergebnisse für Studium und Forschung auswerten.">
 
 <title>PEXL mit Python – PEXL</title>
 <style>
@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./tutorial_wien.html" rel="next">
+<link href="./python.html#setup" rel="next">
 <link href="./illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -84,9 +84,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-1af0856486747bfcff0efdf602c982d8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -134,7 +131,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed fachseite python-lernen quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite python-lernen py-galerie quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -222,7 +219,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./python.html">Übersicht und Einrichtung</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./python.html">Galerie</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -236,27 +233,55 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-terminal" role="img">
+  <a href="./python.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-grid" role="img">
 </i> 
- <span class="menu-text">Übersicht und Einrichtung</span></a>
+ <span class="menu-text">Galerie</span></a>
   </div>
 </li>
         <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python.html#setup" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
+</i> 
+ <span class="menu-text">Erste Schritte</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python-datenmodell.html" class="sidebar-item-text sidebar-link"><i class="bi bi-diagram-3" role="img">
+</i> 
+ <span class="menu-text">Datenmodell</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python-parameterstudien.html" class="sidebar-item-text sidebar-link"><i class="bi bi-sliders" role="img">
+</i> 
+ <span class="menu-text">Parameterstudien</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python.html#tutorials" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
+</i> 
+ <span class="menu-text">Auswertungen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Notebooks</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_wien.html" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
 </i> 
  <span class="menu-text">Erste Auswertung</span></a>
   </div>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Daten</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_excel.html" class="sidebar-item-text sidebar-link">
@@ -275,34 +300,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">baubook importieren</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Automatisieren</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_batch.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Batchsimulation</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Auswerten</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_bewertung.html" class="sidebar-item-text sidebar-link">
@@ -327,17 +330,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Energieflüsse</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Visualisieren</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./tutorial_gebaeudeschnitt.html" class="sidebar-item-text sidebar-link">
@@ -350,17 +342,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Grafiken exportieren</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Anwendungsbeispiele</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./demo_usecase_web.html" class="sidebar-item-text sidebar-link">
@@ -385,9 +366,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#beispiele" id="toc-beispiele" class="nav-link active" data-scroll-target="#beispiele">Praxisbeispiele</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Python einrichten</a></li>
-  <li><a href="#tutorials" id="toc-tutorials" class="nav-link" data-scroll-target="#tutorials">Alle Tutorials</a></li>
+  <li><a href="#beispiele" id="toc-beispiele" class="nav-link active" data-scroll-target="#beispiele">Galerie</a></li>
+  <li><a href="#berichte" id="toc-berichte" class="nav-link" data-scroll-target="#berichte">Standardberichte</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Erste Schritte</a></li>
+  <li><a href="#tutorials" id="toc-tutorials" class="nav-link" data-scroll-target="#tutorials">Auswertungen und Notebooks</a></li>
   </ul>
 </nav>
     </div>
@@ -401,7 +383,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    Jahresbilanzen vergleichen, Stundenexporte auswerten und Varianten in Excel berechnen.
+    Projekte vergleichen, Parameterstudien entwerfen und Ergebnisse für Studium und Forschung auswerten.
   </div>
 </div>
 
@@ -419,66 +401,78 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <div class="intro">
-<p>Werte gespeicherte PEXL-Ergebnisse direkt in Python aus. Wenn du Eingaben änderst, kannst du die Varianten über Python in Excel neu berechnen lassen.</p>
+<p>Prüfe die Eingaben ganzer Variantenserien, steuere die Berechnung in Excel und erstelle aus den Ergebnissen eigene Diagramme. Gespeicherte Exporte kannst du direkt in Python auswerten.</p>
 </div>
-<section id="beispiele" class="level2 praxisbeispiel">
-<h2 class="praxisbeispiel anchored" data-anchor-id="beispiele">Praxisbeispiele</h2>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Varianten</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Stundenwerte</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Automatisierung</a></li></ul>
-<div class="tab-content">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p><strong>Wie verändert PV-Vorheizen die Primärenergiebilanz?</strong></p>
-<p>Wien · 5 Geschosse · 70 kWp Ost-West · PEXL 1.14.2</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="illustrations/python/wien-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Netzbezug und Differenz zum PE-Ziel vor und nach dem Vorheizen."><img src="illustrations/python/wien-de.svg" class="img-fluid figure-img" alt="Mit Vorheizen sinkt der Netzbezug um 4,56 MWh pro Jahr. Die PE-Differenz fällt unter null."></a></p>
-<figcaption>Netzbezug und Differenz zum PE-Ziel vor und nach dem Vorheizen.</figcaption>
-</figure>
+<p><a href="#setup" class="btn btn-success">Python einrichten</a> <a href="./python-datenmodell.html" class="btn btn-outline-success">Datenmodell erkunden</a> <a href="./python-parameterstudien.html" class="btn btn-outline-success">Studie planen</a></p>
+<section id="beispiele" class="level2">
+<h2 class="anchored" data-anchor-id="beispiele">Galerie</h2>
+<div class="py-raster">
+<div class="py-karte">
+<p><a href="./python-datenmodell.html#vergleich"><img src="illustrations/python/galerie/vergleich.svg" class="nolightbox img-fluid" alt="1, 8 und 2 abweichende IN-Felder in drei Wiener Vergleichen"> <strong>Varianten prüfen</strong></a></p>
+<p>Welche Eingaben ändern sich zwischen HW und F?</p>
+<p><a href="./python-datenmodell.html#vergleichscode">Code</a> · <a href="downloads/tutorial_excel.ipynb" download="">Notebook</a></p>
 </div>
-<p><span class="kurzdaten">Netzbezug −4,56 MWh/a · PE-Ziel mit Vorheizen um 1,277 kWh PE/(m² NGF·a) verfehlt.</span></p>
-<p><a href="./tutorial_wien.html" class="btn btn-success">Erste Auswertung öffnen →</a> Jahreswerte · ohne Excel</p>
+<div class="py-karte">
+<p><a href="./python-parameterstudien.html"><img src="illustrations/python/galerie/plan.svg" class="nolightbox img-fluid" alt="Je 30 Vergleichspaare für drei Baualtersklassen"> <strong>Serien planen</strong></a></p>
+<p>Vom Testpaar zu 180 Varianten für fünf Geschosse.</p>
+<p><a href="./python-parameterstudien.html#auswahlcode">Code</a> · <a href="downloads/tutorial_batch.ipynb" download="">Notebook</a></p>
 </div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p><strong>Wie oft erreichen Bezug und Einspeisung mindestens 100 kW?</strong></p>
-<p>Aspern F7 · 8.760 Stunden · PEXL 1.13.1_dev</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="illustrations/python/f7-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Dauerlinien für Bezug und Einspeisung."><img src="illustrations/python/f7-de.svg" class="img-fluid figure-img" alt="959 Stunden Netzbezug und 87 Stunden PV-Einspeisung ab 100 kW."></a></p>
-<figcaption>Dauerlinien für Bezug und Einspeisung.</figcaption>
-</figure>
+<div class="py-karte">
+<p><a href="illustrations/python/galerie/schnitt.svg"><img src="illustrations/python/galerie/schnitt.svg" class="nolightbox img-fluid" alt="Querschnitt des Wiener Fünfgeschossers HW"> <strong>Gebäudeschnitt</strong></a></p>
+<p>Wie bildet PEXL die Geometrie des Wiener Wohnhauses ab?</p>
+<p><a href="./tutorial_gebaeudeschnitt.html#szenario-und-darstellungsannahmen">Code</a> · <a href="downloads/tutorial_gebaeudeschnitt.ipynb" download="">Notebook</a></p>
 </div>
-<p><span class="kurzdaten">Ab 100 kW · 959 h Bezug und 87 h Einspeisung.</span></p>
-<p><a href="./tutorial_netzlast.html" class="btn btn-success">Netzlast auswerten →</a> Stundenexport · ohne Excel</p>
+<div class="py-karte">
+<p><a href="./tutorial_sankey.html#heizung-und-kühlung-untersuchen"><img src="illustrations/python/galerie/sankey.svg" class="nolightbox img-fluid" alt="Heizsysteme und Verteilung im Entwicklungsbeispiel"> <strong>Sankey-Diagramm</strong></a></p>
+<p>Welche Pfade versorgen die Raumheizung?</p>
+<p><a href="./tutorial_sankey.html#heizung-und-kühlung-untersuchen">Code</a> · <a href="downloads/tutorial_sankey.ipynb" download="">Notebook</a></p>
 </div>
-<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<p><strong>Wie berechne ich mehrere Varianten in einem Durchlauf?</strong></p>
-<p>Wien · Drei Dachbelegungen als Beispiel für eine Variantenserie</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="illustrations/python/pv-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Jahresertrag der drei Dachvarianten."><img src="illustrations/python/pv-de.svg" class="img-fluid figure-img" alt="HW liefert 71,08 MWh, S 61,69 MWh und OW50 50,77 MWh pro Jahr."></a></p>
-<figcaption>Jahresertrag der drei Dachvarianten.</figcaption>
-</figure>
+<div class="py-karte">
+<p><a href="./tutorial_netzlast.html#zeitliche-lage-prüfen"><img src="illustrations/python/galerie/carpet.svg" class="nolightbox img-fluid" alt="Netzbezug nach Tagesstunde über das Jahr, Vorschau in Wochenmitteln"> <strong>Carpet Plot</strong></a></p>
+<p>Zu welchen Tageszeiten bezieht Aspern F7 Netzstrom?</p>
+<p><a href="./tutorial_netzlast.html#zeitliche-lage-prüfen">Code</a> · <a href="downloads/tutorial_netzlast.ipynb" download="">Notebook</a></p>
 </div>
-<p><span class="kurzdaten">HW 71,08 · S 61,69 · OW50 50,77 MWh/a</span></p>
-<p>Die Grafik zeigt die gespeicherten <a href="./examples.html#varianten">Wiener Varianten</a>. Das Batch-Tutorial verwendet die Szenarien deiner eigenen PEXL-Arbeitsmappe.</p>
-<p><a href="./tutorial_batch.html" class="btn btn-success">Batchsimulation vorbereiten →</a> Windows · Excel mit VBA</p>
+<div class="py-karte">
+<p><a href="./tutorial_netzlast.html#dauerlinien-vergleichen"><img src="illustrations/python/galerie/dauer.svg" class="nolightbox img-fluid" alt="Absteigend sortierte Stundenwerte für Netzbezug und PV-Einspeisung in Aspern F7"> <strong>Dauerlinien</strong></a></p>
+<p>Wie viele Stunden erreicht der Bezug mindestens 100 kW?</p>
+<p><a href="./tutorial_netzlast.html#dauerlinien-vergleichen">Code</a> · <a href="downloads/tutorial_netzlast.ipynb" download="">Notebook</a></p>
 </div>
 </div>
+<div class="bildquelle">
+<p>Die Galerie zeigt das <a href="./examples.html#varianten">Wiener Wohnhaus</a> aus PEXL 1.14.2, den Versuchsplan GWB_5G sowie das Heizsystem des Entwicklungsbeispiels und die Stundenwerte aus <a href="./examples.html#aspern-f7">Aspern F7</a> aus 1.13.1_dev.</p>
 </div>
+</section>
+<section id="berichte" class="level2">
+<h2 class="anchored" data-anchor-id="berichte">Standardberichte</h2>
+<p>Öffne eine Bilanz und blende einzelne Beiträge in der Legende ein oder aus. Alle vier Berichte vergleichen dieselben drei Varianten am <a href="./examples.html#sechs">Sechsgeschosser</a> aus PEXL 1.13.1_dev.</p>
+<div class="py-berichte">
+<p><a href="assets/results/heat_balance.html"><img src="assets/results/heat_balance.svg" class="nolightbox img-fluid" alt="Wärme"> <strong>Wärme</strong></a></p>
+<p><a href="assets/results/final_energy_balance.html"><img src="assets/results/final_energy_balance.svg" class="nolightbox img-fluid" alt="Endenergie"> <strong>Endenergie</strong></a></p>
+<p><a href="assets/results/primary_energy_balance.html"><img src="assets/results/primary_energy_balance.svg" class="nolightbox img-fluid" alt="Primärenergie"> <strong>Primärenergie</strong></a></p>
+<p><a href="assets/results/gwp_ee.html"><img src="assets/results/gwp_ee.svg" class="nolightbox img-fluid" alt="THG"> <strong>THG</strong></a></p>
+</div>
+<p><a href="./tutorial_bewertung.html#vorhandene-reports-verwenden">Berichtsfunktionen und Code</a> · <a href="./tutorial_grafikexport.html">Grafik mit Quellenangabe exportieren</a></p>
 </section>
 <section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">Python einrichten</h2>
-<p>Du kannst die gespeicherten Ergebnisse direkt im Browser prüfen. Für eigene Berechnungen brauchst du Python ab 3.10 und einen Notebook-Editor.</p>
+<h2 class="anchored" data-anchor-id="setup">Erste Schritte</h2>
 <ol type="1">
-<li><p>Lade das <a href="https://github.com/simonschaluppe/peexcel">PEXL-Repository</a> mit den Beispieldaten herunter oder klone es. Öffne ein Terminal im Ordner <code>peexcel</code>.</p></li>
-<li><p>Installiere die Pakete in deiner Python-Umgebung.</p>
+<li><p>Lade das <a href="https://github.com/simonschaluppe/peexcel/archive/refs/heads/master.zip">Repository als ZIP</a> herunter, entpacke es und öffne ein Terminal im Ordner mit <code>pyproject.toml</code>.</p></li>
+<li><p>Installiere mit Python ab 3.10 die Pakete in deiner Arbeitsumgebung.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">".[publication]"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p>Öffne das Notebook im Ordner <code>website</code>. Wähle dieselbe Python-Umgebung als Kernel und führe die Zellen der Reihe nach aus. Wenn du ein Notebook einzeln herunterlädst, speichere es ebenfalls in <code>website</code>.</p></li>
+<li><p>Starte Python im selben Verzeichnis. Diese Prüfung sollte <strong>7</strong> ergeben.</p></li>
 </ol>
-<p>Für die Batchsimulation installiere unter Windows zusätzlich <code>python -m pip install -e ".[batch]"</code>. Verwende eine Arbeitskopie der Excel-Datei.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pexl <span class="im">import</span> Project</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>projekt <span class="op">=</span> Project.from_excel(<span class="st">"website/beispiele/Wien-5G-1.14.2.xlsx"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(projekt.scenarios))</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Öffne heruntergeladene Notebooks im Ordner <code>website</code>. Wähle im Notebook-Editor dieselbe Umgebung als Kernel. Für <a href="./python-parameterstudien.html#excel">Batchsimulationen</a> brauchst du zusätzlich Windows und Excel mit VBA.</p>
 </section>
 <section id="tutorials" class="level2">
-<h2 class="anchored" data-anchor-id="tutorials">Alle Tutorials</h2>
+<h2 class="anchored" data-anchor-id="tutorials">Auswertungen und Notebooks</h2>
+<details>
+<summary>
+Alle Anleitungen nach Aufgabe
+</summary>
 <section id="einstieg" class="level3">
 <h3 class="anchored" data-anchor-id="einstieg">Einstieg</h3>
 <ul>
@@ -522,10 +516,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="./dashboard.html">Lokaler Szenarioexplorer</a> · Eigene Projektexporte interaktiv untersuchen.</li>
 </ul>
 <p>Für einen Gebäudevergleich ohne lokale Installation öffne <a href="./assessment-explained.html">Mein Gebäude</a>.</p>
+</section></details>
 
 
 </section>
-</section>
+
 
 </main> <!-- /main -->
 <script>
@@ -1005,8 +1000,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./tutorial_wien.html" class="pagination-link" aria-label="Erste Auswertung">
-        <span class="nav-page-text">Erste Auswertung</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./python.html#setup" class="pagination-link" aria-label="Erste Schritte">
+        <span class="nav-page-text">Erste Schritte</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1045,38 +1040,6 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

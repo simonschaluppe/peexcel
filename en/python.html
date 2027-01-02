@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Compare annual balances, analyse hourly data and run Excel simulations in batches.">
+<meta name="description" content="Compare projects, design parameter studies and analyse results for teaching and research.">
 
 <title>PEXL with Python – PEXL</title>
 <style>
@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./../tutorial_wien.html" rel="next">
+<link href="./python.html#setup" rel="next">
 <link href="./../illustrations/branding/logo.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -84,9 +84,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-131065a0be151823b8d84a0a9865a901.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -122,7 +119,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed fachseite python-lernen quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite python-lernen py-galerie quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -210,7 +207,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./python.html">Overview and setup</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./python.html">Gallery</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -224,27 +221,55 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./python.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-terminal" role="img">
+  <a href="./python.html" class="sidebar-item-text sidebar-link active"><i class="bi bi-grid" role="img">
 </i> 
- <span class="menu-text">Overview and setup</span></a>
+ <span class="menu-text">Gallery</span></a>
   </div>
 </li>
         <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python.html#setup" class="sidebar-item-text sidebar-link"><i class="bi bi-terminal" role="img">
+</i> 
+ <span class="menu-text">First steps</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python-datenmodell.html" class="sidebar-item-text sidebar-link"><i class="bi bi-diagram-3" role="img">
+</i> 
+ <span class="menu-text">Data model</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python-parameterstudien.html" class="sidebar-item-text sidebar-link"><i class="bi bi-sliders" role="img">
+</i> 
+ <span class="menu-text">Parameter studies</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./python.html#tutorials" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
+</i> 
+ <span class="menu-text">Analysis</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Notebooks</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./../tutorial_wien.html" class="sidebar-item-text sidebar-link"><i class="bi bi-bar-chart-line" role="img">
 </i> 
  <span class="menu-text">First analysis (DE)</span></a>
   </div>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Data</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./../tutorial_excel.html" class="sidebar-item-text sidebar-link">
@@ -263,34 +288,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Import baubook data (DE)</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Automation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./../tutorial_batch.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Batch simulation (DE)</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Analysis</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./../tutorial_bewertung.html" class="sidebar-item-text sidebar-link">
@@ -315,17 +318,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Energy flows (DE)</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text">Visualisation</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./../tutorial_gebaeudeschnitt.html" class="sidebar-item-text sidebar-link">
@@ -338,17 +330,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Export charts (DE)</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Applications</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./../demo_usecase_web.html" class="sidebar-item-text sidebar-link">
@@ -373,9 +354,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#beispiele" id="toc-beispiele" class="nav-link active" data-scroll-target="#beispiele">Worked examples</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Set up Python</a></li>
-  <li><a href="#tutorials" id="toc-tutorials" class="nav-link" data-scroll-target="#tutorials">All tutorials</a></li>
+  <li><a href="#beispiele" id="toc-beispiele" class="nav-link active" data-scroll-target="#beispiele">Gallery</a></li>
+  <li><a href="#berichte" id="toc-berichte" class="nav-link" data-scroll-target="#berichte">Standard reports</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">First steps</a></li>
+  <li><a href="#tutorials" id="toc-tutorials" class="nav-link" data-scroll-target="#tutorials">Analysis and notebooks</a></li>
   </ul>
 </nav>
     </div>
@@ -395,7 +377,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 <div>
   <div class="description">
-    Compare annual balances, analyse hourly data and run Excel simulations in batches.
+    Compare projects, design parameter studies and analyse results for teaching and research.
   </div>
 </div>
 
@@ -413,66 +395,79 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 
 
 <div class="intro">
-<p>Use Python to analyse saved PEXL results. When you change inputs, you can run Excel from Python to recalculate the variants.</p>
+<p>Compare inputs across variants, run calculations in Excel and create your own charts. Python can analyse saved exports directly.</p>
 </div>
-<section id="beispiele" class="level2 praxisbeispiel">
-<h2 class="praxisbeispiel anchored" data-anchor-id="beispiele">Worked examples</h2>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Variants</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Hourly data</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Automation</a></li></ul>
-<div class="tab-content">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p><strong>How does PV preheating affect the primary energy balance?</strong></p>
-<p>Vienna · 5 storeys · 70 kWp east–west · PEXL 1.14.2</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/python/wien-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Grid imports and difference from the PE target."><img src="../illustrations/python/wien-en.svg" class="img-fluid figure-img" alt="Preheating cuts annual grid imports by 4.56 MWh. The difference from the PE target falls below zero."></a></p>
-<figcaption>Grid imports and difference from the PE target.</figcaption>
-</figure>
+<p><a href="#setup" class="btn btn-success">Set up Python</a> <a href="./python-datenmodell.html" class="btn btn-outline-success">Explore the data model</a> <a href="./python-parameterstudien.html" class="btn btn-outline-success">Plan a study</a></p>
+<section id="beispiele" class="level2">
+<h2 class="anchored" data-anchor-id="beispiele">Gallery</h2>
+<p>Examples and notebook downloads marked (DE) are in German.</p>
+<div class="py-raster">
+<div class="py-karte">
+<p><a href="./python-datenmodell.html#vergleich"><img src="../illustrations/python/galerie/vergleich.svg" class="nolightbox img-fluid" alt="One, eight and two different input fields in three comparisons in Vienna"> <strong>Compare variants</strong></a></p>
+<p>Which inputs differ between HW and F?</p>
+<p><a href="./python-datenmodell.html#vergleichscode">Code</a> · <a href="../downloads/tutorial_excel.ipynb" download="">Notebook (DE)</a></p>
 </div>
-<p><span class="kurzdaten">Grid imports fall by 4.56 MWh/yr. The preheating variant misses the target by 1.277 kWh PE/(m² NFA·yr).</span></p>
-<p><a href="../tutorial_wien.html" class="btn btn-success">First analysis (DE) →</a> Annual data · no Excel required</p>
+<div class="py-karte">
+<p><a href="./python-parameterstudien.html"><img src="../illustrations/python/galerie/plan.svg" class="nolightbox img-fluid" alt="Thirty pairs for each of three construction periods"> <strong>Plan a study</strong></a></p>
+<p>Scale a test pair to 180 cases for a five-storey building.</p>
+<p><a href="./python-parameterstudien.html#auswahlcode">Code</a> · <a href="../downloads/tutorial_batch.ipynb" download="">Notebook (DE)</a></p>
 </div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<p><strong>How often do imports and exports reach 100 kW?</strong></p>
-<p>Aspern F7 · 8,760 hours · PEXL 1.13.1_dev</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/python/f7-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Duration curves of grid imports and PV exports."><img src="../illustrations/python/f7-en.svg" class="img-fluid figure-img" alt="Grid imports reach at least 100 kW for 959 hours and PV exports for 87 hours."></a></p>
-<figcaption>Duration curves of grid imports and PV exports.</figcaption>
-</figure>
+<div class="py-karte">
+<p><a href="../illustrations/python/galerie/schnitt.svg"><img src="../illustrations/python/galerie/schnitt.svg" class="nolightbox img-fluid" alt="Section of the five-storey Vienna building HW"> <strong>Building section</strong></a></p>
+<p>How does PEXL represent the Vienna building?</p>
+<p><a href="../tutorial_gebaeudeschnitt.html#szenario-und-darstellungsannahmen">Code</a> · <a href="../downloads/tutorial_gebaeudeschnitt.ipynb" download="">Notebook (DE)</a></p>
 </div>
-<p><span class="kurzdaten">At least 100 kW · 959 h of imports and 87 h of exports.</span></p>
-<p><a href="../tutorial_netzlast.html" class="btn btn-success">Analyse grid exchange (DE) →</a> Hourly export · no Excel required</p>
+<div class="py-karte">
+<p><a href="../tutorial_sankey.html#heizung-und-kühlung-untersuchen"><img src="../illustrations/python/galerie/sankey.svg" class="nolightbox img-fluid" alt="Heating systems and distribution in the development example"> <strong>Sankey diagram</strong></a></p>
+<p>Which energy flows supply space heating?</p>
+<p><a href="../tutorial_sankey.html#heizung-und-kühlung-untersuchen">Code</a> · <a href="../downloads/tutorial_sankey.ipynb" download="">Notebook (DE)</a></p>
 </div>
-<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<p><strong>How can I calculate several variants in one run?</strong></p>
-<p>Vienna · Three PV layouts as an example of a simulation series</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../illustrations/python/pv-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Annual yield of the three PV layouts."><img src="../illustrations/python/pv-en.svg" class="img-fluid figure-img" alt="Annual PV yields of 71.08 MWh for HW, 61.69 MWh for S and 50.77 MWh for OW50."></a></p>
-<figcaption>Annual yield of the three PV layouts.</figcaption>
-</figure>
+<div class="py-karte">
+<p><a href="../tutorial_netzlast.html#zeitliche-lage-prüfen"><img src="../illustrations/python/galerie/carpet.svg" class="nolightbox img-fluid" alt="Grid imports by hour of day over the year, preview with weekly means"> <strong>Carpet Plot</strong></a></p>
+<p>When does Aspern F7 draw power from the grid?</p>
+<p><a href="../tutorial_netzlast.html#zeitliche-lage-prüfen">Code</a> · <a href="../downloads/tutorial_netzlast.ipynb" download="">Notebook (DE)</a></p>
 </div>
-<p><span class="kurzdaten">HW 71.08 · S 61.69 · OW50 50.77 MWh/yr</span></p>
-<p>The chart shows <a href="./examples.html#varianten">saved variants for Vienna</a>. The batch tutorial uses the scenarios in your own PEXL workbook.</p>
-<p><a href="../tutorial_batch.html" class="btn btn-success">Set up a batch run (DE) →</a> Windows · Excel with VBA</p>
+<div class="py-karte">
+<p><a href="../tutorial_netzlast.html#dauerlinien-vergleichen"><img src="../illustrations/python/galerie/dauer.svg" class="nolightbox img-fluid" alt="Sorted hourly grid imports and PV exports in Aspern F7"> <strong>Duration curves</strong></a></p>
+<p>How many hours reach at least 100 kW of grid imports?</p>
+<p><a href="../tutorial_netzlast.html#dauerlinien-vergleichen">Code</a> · <a href="../downloads/tutorial_netzlast.ipynb" download="">Notebook (DE)</a></p>
 </div>
 </div>
+<div class="bildquelle">
+<p>The gallery uses the <a href="./examples.html#varianten">Vienna building</a> from PEXL 1.14.2, the GWB_5G study design, and the development example and <a href="./examples.html#aspern-f7">Aspern F7</a> from 1.13.1_dev.</p>
 </div>
+</section>
+<section id="berichte" class="level2">
+<h2 class="anchored" data-anchor-id="berichte">Standard reports</h2>
+<p>Open a chart and use its legend to toggle individual contributions. All four reports compare the same three variants of the <a href="./examples.html#sechs">six-storey building</a> from PEXL 1.13.1_dev. Charts are in German.</p>
+<div class="py-berichte">
+<p><a href="../assets/results/heat_balance.html"><img src="../assets/results/heat_balance.svg" class="nolightbox img-fluid" alt="Heat"> <strong>Heat</strong></a></p>
+<p><a href="../assets/results/final_energy_balance.html"><img src="../assets/results/final_energy_balance.svg" class="nolightbox img-fluid" alt="Final energy"> <strong>Final energy</strong></a></p>
+<p><a href="../assets/results/primary_energy_balance.html"><img src="../assets/results/primary_energy_balance.svg" class="nolightbox img-fluid" alt="Primary energy"> <strong>Primary energy</strong></a></p>
+<p><a href="../assets/results/gwp_ee.html"><img src="../assets/results/gwp_ee.svg" class="nolightbox img-fluid" alt="GHG"> <strong>GHG</strong></a></p>
+</div>
+<p><a href="../tutorial_bewertung.html#vorhandene-reports-verwenden">Report functions and code (DE)</a> · <a href="../tutorial_grafikexport.html">Export charts with provenance (DE)</a></p>
 </section>
 <section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">Set up Python</h2>
-<p>View the saved results directly in your browser. To run the notebooks, use Python 3.10 or later and a notebook editor. The tutorials and their downloads are in German (DE).</p>
+<h2 class="anchored" data-anchor-id="setup">First steps</h2>
 <ol type="1">
-<li><p>Clone or download the <a href="https://github.com/simonschaluppe/peexcel">PEXL repository</a> with the example data. Open a terminal in the <code>peexcel</code> folder.</p></li>
-<li><p>Install the packages in your Python environment.</p>
+<li><p>Download the <a href="https://github.com/simonschaluppe/peexcel/archive/refs/heads/master.zip">repository ZIP</a>, extract it and open a terminal in the folder containing <code>pyproject.toml</code>.</p></li>
+<li><p>Use Python 3.10 or later to install the packages in your environment.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> <span class="st">".[publication]"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p>Open the notebook in <code>website</code>. Select the same Python environment as your kernel and run the cells in order. Save any individual notebook downloads in <code>website</code> as well.</p></li>
+<li><p>Start Python in that folder. This check should return <strong>7</strong>.</p></li>
 </ol>
-<p>For batch simulations on Windows, also run <code>python -m pip install -e ".[batch]"</code>. Use a working copy of the workbook.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pexl <span class="im">import</span> Project</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>projekt <span class="op">=</span> Project.from_excel(<span class="st">"website/beispiele/Wien-5G-1.14.2.xlsx"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(projekt.scenarios))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open downloaded notebooks in <code>website</code> and select the same environment as your kernel. <a href="./python-parameterstudien.html#excel">Batch simulations</a> also require Windows and Excel with VBA.</p>
 </section>
 <section id="tutorials" class="level2">
-<h2 class="anchored" data-anchor-id="tutorials">All tutorials</h2>
+<h2 class="anchored" data-anchor-id="tutorials">Analysis and notebooks</h2>
+<details>
+<summary>
+All guides by task
+</summary>
 <section id="getting-started" class="level3">
 <h3 class="anchored" data-anchor-id="getting-started">Getting started</h3>
 <ul>
@@ -487,8 +482,8 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <li><a href="../tutorial_baubook.html">Import baubook data (DE)</a> · Retrieve products and reference values using your API credentials.</li>
 </ul>
 </section>
-<section id="automation-1" class="level3">
-<h3 class="anchored" data-anchor-id="automation-1">Automation</h3>
+<section id="automation" class="level3">
+<h3 class="anchored" data-anchor-id="automation">Automation</h3>
 <ul>
 <li><a href="../tutorial_batch.html">Batch simulation (DE)</a> · Run and monitor a series of Excel calculations.</li>
 </ul>
@@ -516,10 +511,11 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 <li><a href="./dashboard.html">Local scenario explorer</a> · Explore your own project exports interactively.</li>
 </ul>
 <p>To compare buildings in the browser, open <a href="./assessment-explained.html">My building</a>.</p>
+</section></details>
 
 
 </section>
-</section>
+
 
 </main> <!-- /main -->
 <script>
@@ -992,8 +988,8 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./../tutorial_wien.html" class="pagination-link" aria-label="First analysis (DE)">
-        <span class="nav-page-text">First analysis (DE)</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./python.html#setup" class="pagination-link" aria-label="First steps">
+        <span class="nav-page-text">First steps</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1032,38 +1028,6 @@ document.querySelectorAll('iframe[data-fit]').forEach(frame=>{
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 
