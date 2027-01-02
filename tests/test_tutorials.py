@@ -10,7 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from stage_web_demo import DEMO, stage_downloads, tutorial_sources
+from stage_web_demo import DEMO, SUPPLEMENTS, TUTORIAL_ALIASES, stage_downloads, tutorial_sources
 from render_english_site import CONTRIBUTOR_GUIDES, INTERNAL_DOWNLOADS, _write_tutorial_redirects
 
 SOURCES = list(tutorial_sources())
@@ -77,7 +77,8 @@ def test_navigation_and_overview_cover_each_tutorial_once():
     for lang in ("", "en"):
         overview = (web / lang / "python.qmd").read_text(encoding="utf-8")
         assert "<iframe" not in overview
-        directory = overview.split("{#tutorials}")[1]
+        analysis = (web / lang / "python-auswertungen.qmd").read_text(encoding="utf-8")
+        directory = analysis.split("{#tutorials}")[1]
         links = re.findall(r"\[([^\]]+)\]\((?:\.\./)?((?:tutorial_\w+|demo_usecase_web)\.(?:html|ipynb))\)", directory)
         assert [href for _, href in links] == [
             f"{p.stem}.html" if lang else p.name for p in SOURCES
@@ -92,7 +93,21 @@ def test_quarto_staging_keeps_public_notebooks_and_redirects(tmp_path):
     stage_downloads(tmp_path)
     _write_tutorial_redirects(tmp_path)
     copies = tmp_path / "downloads"
-    assert {p.name for p in copies.iterdir()} == {p.name for p in SOURCES}
+    legacy = set(TUTORIAL_ALIASES) | set(SUPPLEMENTS)
+    assert {p.stem for p in copies.iterdir()} == {p.stem for p in SOURCES} | legacy
+    for name in legacy:
+        original = ROOT / "notebooks" / f"{name}.ipynb"
+        if name in TUTORIAL_ALIASES:
+            pointer = nbformat.read(original, 4)
+            assert all(c.cell_type == "markdown" for c in pointer.cells)
+            original = ROOT / "website" / f"{TUTORIAL_ALIASES[name]}.ipynb"
+            assert original.name in pointer.cells[0].source
+        before = nbformat.read(original, 4)
+        after = nbformat.read(copies / f"{name}.ipynb", 4)
+        nbformat.validate(after)
+        assert [c.source for c in after.cells] == [c.source for c in before.cells]
+        code = [c for c in after.cells if c.cell_type == "code"]
+        assert code and all(not c.outputs and c.execution_count is None for c in code)
     for path, before in originals.items():
         assert before == path.read_bytes() == (copies / path.name).read_bytes()
     for legacy, name in CONTRIBUTOR_GUIDES.items():
@@ -179,12 +194,15 @@ def test_python_gallery_pages_and_study_controls():
         config = yaml.safe_load((folder / "_quarto.yml").read_text(encoding="utf-8"))
         sidebar = next(s for s in config["website"]["sidebar"] if s["id"] == "python")
         links = [item["href"] for item in sidebar["contents"] if "href" in item]
-        assert links == ["python.qmd", "python.html#setup", "python-datenmodell.qmd",
-                         "python-parameterstudien.qmd", "python.html#tutorials"]
+        assert links == ["python.qmd", "python-einstieg.qmd", "python-datenmodell.qmd",
+                         "python-parameterstudien.qmd", "python-auswertungen.qmd"]
         overview = (folder / "python.qmd").read_text(encoding="utf-8")
         for anchor in ("setup", "tutorials", "beispiele"):
-            assert f"{{#{anchor}}}" in overview
-        for slug, include in (("datenmodell", "_python-vergleich.qmd"),
+            assert f"{{#{anchor}" in overview
+        for slug, include in (("einstieg", "_python-start.qmd"),
+                              ("auswertungen", "_python-berichte.qmd"),
+                              ("auswertungen", "_python-eigene.qmd"),
+                              ("datenmodell", "_python-vergleich.qmd"),
                               ("parameterstudien", "_python-auswahl.qmd")):
             page = (folder / f"python-{slug}.qmd").read_text(encoding="utf-8")
             assert include in page and (web / include).is_file()
@@ -230,3 +248,31 @@ def test_vienna_gallery_counts_exported_fields_not_parameters():
     assert differences("HW", "F") == {"FLEX_PV_is_used"}
     assert len(differences("HW", "S")) == 8
     assert differences("OW50", "S") == {"PV_simplified_name", "PV_id"}
+
+
+def test_first_steps_and_analysis_use_the_published_example(monkeypatch):
+    monkeypatch.chdir(ROOT / "notebooks")
+    namespace = {}
+    web = ROOT / "website"
+    guide = nbformat.read(ROOT / "notebooks/howto_excel.ipynb", 4)
+    examples = {cell.id: cell.source for cell in guide.cells}
+    for topic in ("start", "eigene", "berichte"):
+        snippet = (web / f"_python-{topic}.qmd").read_text(encoding="utf-8")
+        code = snippet.split("```python")[1].split("```")[0].strip()
+        if topic == "berichte":
+            for key in ("heat_balance", "final_energy_balance", "primary_energy_balance", "gwp_ee"):
+                for lang in ("", "en"):
+                    page = (web / lang / "python-auswertungen.qmd").read_text(encoding="utf-8")
+                    assert f"assets/results/{key}.html" in page and f"`{key}`" in page
+                exec(code.replace('"heat_balance"', repr(key)).replace(".show()", ""), namespace)
+                assert namespace["bericht"]["chart_name"] == key
+                assert len(namespace["bericht"]["frame"]) == 7
+        else:
+            assert examples[topic] == code
+            exec(code, namespace)
+    active = namespace["aktiv"]
+    assert len(active) == 7
+    assert active.index[active["FLEX_PV_is_used"] == 1].tolist() == ["Wien 5G | F"]
+    pair = namespace["paar"]
+    assert pair["PV_total"].iloc[0] == pytest.approx(pair["PV_total"].iloc[1], abs=1e-10)
+    assert pair["PEI_balance"].iloc[0] > 0 > pair["PEI_balance"].iloc[1]

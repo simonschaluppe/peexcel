@@ -2,11 +2,24 @@
 from pathlib import Path
 from shutil import copyfile
 
+import nbformat
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "website"
 DEMO = ROOT / "notebooks/demo_usecase_web.ipynb"
+
+
+# Previous download names. An alias always follows its public, executable
+# tutorial. Distinct supplements keep their own source in notebooks/.
+TUTORIAL_ALIASES = {
+    "howto_assess": "tutorial_bewertung",
+    "howto_analyze_electricity_balance": "tutorial_stromprofile",
+    "howto_analyze_gridload": "tutorial_netzlast",
+    "howto_create_project_from_different_timeseries_files": "tutorial_zeitreihen",
+    "howto_excel_updated": "tutorial_excel",
+}
+SUPPLEMENTS = ("howto_excel", "howto_publication", "howto_batch_simulate")
 
 
 def tutorial_sources():
@@ -30,10 +43,25 @@ def tutorial_sources():
 def stage_downloads(output):
     downloads = Path(output) / "downloads"
     downloads.mkdir(parents=True, exist_ok=True)
-    for source in tutorial_sources():
+    sources = {p.stem: p for p in tutorial_sources()}
+    for source in sources.values():
         target = downloads / source.name
         if not target.exists() or target.read_bytes() != source.read_bytes():
             copyfile(source, target)
+
+    # Compatibility downloads historically shipped without saved outputs.
+    legacy = {name: sources[key] for name, key in TUTORIAL_ALIASES.items()}
+    for name in SUPPLEMENTS:
+        legacy[name] = ROOT / "notebooks" / f"{name}.ipynb"
+    for name, source in legacy.items():
+        notebook = nbformat.read(source, as_version=4)
+        for cell in notebook.cells:
+            if cell.cell_type == "code":
+                cell.outputs, cell.execution_count = [], None
+        target = downloads / f"{name}.ipynb"
+        content = (nbformat.writes(notebook) + "\n").encode("utf-8")
+        if not target.exists() or target.read_bytes() != content:
+            target.write_bytes(content)
 
 
 def main():

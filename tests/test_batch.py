@@ -417,8 +417,9 @@ def test_adapter_restores_external_formulas_and_does_not_save_or_close_user_book
     assert not book.ForceFullCalculation
 
 
-@pytest.mark.parametrize('notebook', ['notebooks/howto_batch_simulate.ipynb', 'website/tutorial_batch.ipynb'])
-def test_notebooks_execute_public_batch_api_with_fake_excel(setup, notebook):
+@pytest.mark.parametrize('external', [False, True], ids=['workbook', 'external-list'])
+def test_tutorial_executes_public_batch_api_with_fake_excel(setup, external):
+    notebook = 'website/tutorial_batch.ipynb'
     from pathlib import Path
     import nbformat
     source = Path(__file__).resolve().parents[1] / notebook
@@ -429,9 +430,14 @@ def test_notebooks_execute_public_batch_api_with_fake_excel(setup, notebook):
             exec(compile(cell.source, notebook, 'exec'), namespace)
             if 'RUN_EXCEL = False' in cell.source:
                 namespace.update(RUN_EXCEL=True, workbook=setup['workbook'],
-                                 output_dir=setup['output_dir'], scenario_source=FakeExcel.rows.copy())
+                                 output_dir=setup['output_dir'],
+                                 scenario_source=FakeExcel.rows.copy() if external else None)
     assert namespace['result'].completed == ['Demo | A', 'Demo | B']
-    assert namespace['summary']['QH'].tolist() == [10, 11]
+    # The fixture returns 10 + the SCEN row index. External lists reuse row 0.
+    rows = [0, 0] if external else [0, 1]
+    assert FakeExcel.calls == [(row, True) for row in rows]
+    assert namespace['summary']['scenario'].tolist() == ['Demo | A', 'Demo | B']
+    assert namespace['summary']['QH'].tolist() == [10 + row for row in rows]
 
 
 def test_general_adapter_connects_without_accessing_scenario_tables(monkeypatch, tmp_path):
@@ -962,10 +968,10 @@ def test_notebook_typology_inspection_pilot_and_resume(setup, monkeypatch):
     rows['Base Scenario'] = 'Default'
     monkeypatch.setattr(FakeExcel, 'rows', rows)
     namespace = {'display': lambda value: None}
-    for cell in nbformat.read('notebooks/howto_batch_simulate.ipynb', 4).cells:
+    for cell in nbformat.read('website/tutorial_batch.ipynb', 4).cells:
         if cell.cell_type != 'code':
             continue
-        exec(compile(cell.source, 'howto_batch_simulate.ipynb', 'exec'), namespace)
+        exec(compile(cell.source, 'tutorial_batch.ipynb', 'exec'), namespace)
         if 'RUN_EXCEL = False' in cell.source:
             namespace.update(RUN_EXCEL=True, RUN_INSPECTION=True, RUN_RESUME=True,
                              workbook=setup['workbook'], output_dir=setup['output_dir'])

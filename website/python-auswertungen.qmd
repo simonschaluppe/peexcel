@@ -1,0 +1,108 @@
+---
+title: "Auswertungen mit Python"
+description: "Bilanzberichte, Lastverläufe und eigene Auswertungen nach Datenquelle auswählen."
+body-classes: fachseite python-lernen
+code-fold: false
+---
+
+::: {.intro}
+Was liegt aus der Simulation vor? Mit **IN und OUT** vergleichst du Varianten und Jahresbilanzen. **SIM** ergänzt die Stundenwerte für Lastprofile und Dauerlinien.
+:::
+
+## Standardberichte {#berichte}
+
+Öffne eine Bilanz und blende einzelne Beiträge in der Legende ein oder aus. Alle vier Berichte vergleichen dieselben drei Varianten am [Sechsgeschosser](examples.qmd#sechs) aus PEXL 1.13.1_dev.
+
+::: {.py-berichte}
+[![Wärme](assets/results/heat_balance.svg){.nolightbox} **Wärme**](assets/results/heat_balance.html)
+`heat_balance`
+
+[![Endenergie](assets/results/final_energy_balance.svg){.nolightbox} **Endenergie**](assets/results/final_energy_balance.html)
+`final_energy_balance`
+
+[![Primärenergie](assets/results/primary_energy_balance.svg){.nolightbox} **Primärenergie**](assets/results/primary_energy_balance.html)
+`primary_energy_balance`
+
+[![THG](assets/results/gwp_ee.svg){.nolightbox} **THG**](assets/results/gwp_ee.html)
+`gwp_ee`
+:::
+
+<details>
+<summary>Bericht für alle sieben Wiener Varianten erzeugen</summary>
+
+Führe zuerst die [erste Notebook-Zelle](python-einstieg.qmd#probe) aus. Setze für `name` einen der vier Berichtsnamen unter den Grafiken ein.
+
+{{< include _python-berichte.qmd >}}
+
+Der Wiener Export stammt aus 1.14.2. `materialize` verwendet das installierte Berichtsschema. Prüfe bei Versionshinweisen `projekt.warnings` und die [Felder des Exports](python-datenmodell.qmd#katalog), bevor du die Ergebnisse weiterverwendest.
+
+</details>
+
+[Primärenergie und THG im Notebook](tutorial_bewertung.ipynb#vorhandene-reports-verwenden) · [Grafik exportieren](tutorial_grafikexport.ipynb)
+
+## Welche Darstellung passt? {#export}
+
+::: {.panel-tabset}
+
+### Lastprofile
+
+**Aspern F7 · SIM · 1.13.1_dev**\
+In 959 von 8.760 Stunden erreicht der konventionelle Bezug `E_grid` im Stundenmittel mindestens 100 kW. Die Dauerlinie zeigt die Häufigkeit, der Carpet Plot die zeitliche Lage. Bei externen Signalen prüfe die [zusätzlichen Bezugskanäle](flexibility.qmd#regelungsvergleich).
+
+[Dauerlinien](tutorial_netzlast.ipynb#dauerlinien-vergleichen) · [Carpet Plot](tutorial_netzlast.ipynb#zeitliche-lage-prüfen) · [PV-Nutzung im Tagesverlauf](tutorial_stromprofile.ipynb#saisonale-mittlere-tagesprofile)
+
+### Energieflüsse
+
+**Entwicklungsbeispiel · Jahreswerte · 1.13.1_dev**\
+Über welche Erzeuger und Verteilpfade wird die Raumheizung versorgt? Wähle im [Sankey-Notebook](tutorial_sankey.ipynb#heizung-und-kühlung-untersuchen) das System und prüfe die verfügbaren Teilflüsse.
+
+### Gebäudeschnitt
+
+**Wiener Fünfgeschosser · IN · 1.14.2**\
+Prüfe Geschosszahl, Flächen und Bauteile im [schematischen Schnitt](illustrations/python/galerie/schnitt.svg). Am Entwicklungsbeispiel zeigt das [Notebook](tutorial_gebaeudeschnitt.ipynb#szenario-und-darstellungsannahmen), welche Darstellungsannahmen die Geometrie ergänzen.
+
+:::
+
+## Eigene Ergebnistabelle {#eigene}
+
+Verwende `projekt` aus [Erste Schritte](python-einstieg.qmd#probe). Beschränke die Ausgabe auf **HW** und **F** und wähle zwei [OUT-Felder](python-datenmodell.qmd#katalog).
+
+{{< include _python-eigene.qmd >}}
+
+Beide Varianten liefern gerundet denselben PV-Ertrag. Der PE-Saldo wechselt das Vorzeichen. [Welche Eingabe unterscheidet sich?](python-datenmodell.qmd#vergleich)
+
+[Alle 21 Variantenpaare vergleichen](downloads/howto_excel.ipynb){.btn .btn-outline-success download=""}
+
+## Notebooks {#tutorials}
+
+<details>
+<summary>Alle Anleitungen nach Aufgabe</summary>
+
+### Einstieg
+- [Erste Auswertung](tutorial_wien.ipynb) · Netzbezug und PE-Saldo am Wiener Fünfgeschosser vergleichen.
+
+### Daten
+- [Excel-Projekte bearbeiten](tutorial_excel.ipynb) · Eingaben ändern und Projektdateien schreiben.
+- [Zeitreihen verbinden](tutorial_zeitreihen.ipynb) · Stundenexporte mehrerer Varianten zusammenführen.
+- [baubook importieren](tutorial_baubook.ipynb) · Produkte und Referenzwerte mit eigenem API-Zugang abrufen.
+
+### Automatisieren
+- [Batchsimulation](tutorial_batch.ipynb) · Excel-Berechnungen starten und überwachen.
+
+### Auswerten
+- [Primärenergie und THG](tutorial_bewertung.ipynb) · Varianten des Klimsta-Projekts vergleichen.
+- [Stromprofile](tutorial_stromprofile.ipynb) · Direkte und flexible PV-Nutzung in Aspern F7 aufschlüsseln.
+- [Netzbezug und Einspeisung](tutorial_netzlast.ipynb) · Spitzenstunden und Dauerlinien für Aspern F7 ermitteln.
+- [Energieflüsse](tutorial_sankey.ipynb) · Heizung, Kühlung und Warmwasser als Sankey-Diagramm darstellen.
+
+### Visualisieren
+- [Gebäudeschnitte](tutorial_gebaeudeschnitt.ipynb) · Geometrie und Bauteile kontrollieren.
+- [Grafiken exportieren](tutorial_grafikexport.ipynb) · HTML-Berichte oder Bilddateien erzeugen.
+
+### Anwendungsbeispiele
+- [Gebäude und Quartiere](demo_usecase_web.ipynb) · Von Gebäudetypen und Maßnahmen zur Quartiersbilanz mit dem V4-Datensatz.
+- [Lokaler Szenarioexplorer](dashboard.qmd) · Eigene Projektexporte interaktiv untersuchen.
+
+Für einen Gebäudevergleich ohne lokale Installation öffne [Mein Gebäude](assessment-explained.qmd).
+
+</details>

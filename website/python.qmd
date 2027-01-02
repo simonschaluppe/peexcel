@@ -9,7 +9,7 @@ code-fold: false
 Prüfe die Eingaben ganzer Variantenserien, steuere die Berechnung in Excel und erstelle aus den Ergebnissen eigene Diagramme. Gespeicherte Exporte kannst du direkt in Python auswerten.
 :::
 
-[Python einrichten](#setup){.btn .btn-success} [Datenmodell erkunden](python-datenmodell.qmd){.btn .btn-outline-success} [Studie planen](python-parameterstudien.qmd){.btn .btn-outline-success}
+[Python einrichten](python-einstieg.qmd){#setup .btn .btn-success} [Datenmodell erkunden](python-datenmodell.qmd){.btn .btn-outline-success} [Studie planen](python-parameterstudien.qmd){.btn .btn-outline-success} [Auswertungen](python-auswertungen.qmd){.btn .btn-outline-success}
 
 ## Galerie {#beispiele}
 
@@ -68,72 +68,6 @@ Wie viele Stunden erreicht der Bezug mindestens 100 kW?
 Die Galerie zeigt das [Wiener Wohnhaus](examples.qmd#varianten) aus PEXL 1.14.2, den Versuchsplan GWB_5G sowie das Heizsystem des Entwicklungsbeispiels und die Stundenwerte aus [Aspern F7](examples.qmd#aspern-f7) aus 1.13.1_dev.
 :::
 
-## Standardberichte {#berichte}
+## Auswertungen {#berichte}
 
-Öffne eine Bilanz und blende einzelne Beiträge in der Legende ein oder aus. Alle vier Berichte vergleichen dieselben drei Varianten am [Sechsgeschosser](examples.qmd#sechs) aus PEXL 1.13.1_dev.
-
-::: {.py-berichte}
-[![Wärme](assets/results/heat_balance.svg){.nolightbox} **Wärme**](assets/results/heat_balance.html)
-
-[![Endenergie](assets/results/final_energy_balance.svg){.nolightbox} **Endenergie**](assets/results/final_energy_balance.html)
-
-[![Primärenergie](assets/results/primary_energy_balance.svg){.nolightbox} **Primärenergie**](assets/results/primary_energy_balance.html)
-
-[![THG](assets/results/gwp_ee.svg){.nolightbox} **THG**](assets/results/gwp_ee.html)
-:::
-
-[Berichtsfunktionen und Code](tutorial_bewertung.ipynb#vorhandene-reports-verwenden) · [Grafik mit Quellenangabe exportieren](tutorial_grafikexport.ipynb)
-
-## Erste Schritte {#setup}
-
-1. Lade das [Repository als ZIP](https://github.com/simonschaluppe/peexcel/archive/refs/heads/master.zip) herunter, entpacke es und öffne ein Terminal im Ordner mit `pyproject.toml`.
-2. Installiere mit Python ab 3.10 die Pakete in deiner Arbeitsumgebung.
-
-    ```bash
-    python -m pip install -e ".[publication]"
-    ```
-
-3. Starte Python im selben Verzeichnis. Diese Prüfung sollte **7** ergeben.
-
-```python
-from pexl import Project
-
-projekt = Project.from_excel("website/beispiele/Wien-5G-1.14.2.xlsx")
-print(len(projekt.scenarios))
-```
-
-Öffne heruntergeladene Notebooks im Ordner `website`. Wähle im Notebook-Editor dieselbe Umgebung als Kernel. Für [Batchsimulationen](python-parameterstudien.qmd#excel) brauchst du zusätzlich Windows und Excel mit VBA.
-
-## Auswertungen und Notebooks {#tutorials}
-
-<details>
-<summary>Alle Anleitungen nach Aufgabe</summary>
-
-### Einstieg
-- [Erste Auswertung](tutorial_wien.ipynb) · Netzbezug und PE-Saldo am Wiener Fünfgeschosser vergleichen.
-
-### Daten
-- [Excel-Projekte bearbeiten](tutorial_excel.ipynb) · Eingaben ändern und Projektdateien schreiben.
-- [Zeitreihen verbinden](tutorial_zeitreihen.ipynb) · Stundenexporte mehrerer Varianten zusammenführen.
-- [baubook importieren](tutorial_baubook.ipynb) · Produkte und Referenzwerte mit eigenem API-Zugang abrufen.
-
-### Automatisieren
-- [Batchsimulation](tutorial_batch.ipynb) · Excel-Berechnungen starten und überwachen.
-
-### Auswerten
-- [Primärenergie und THG](tutorial_bewertung.ipynb) · Varianten des Klimsta-Projekts vergleichen.
-- [Stromprofile](tutorial_stromprofile.ipynb) · Direkte und flexible PV-Nutzung in Aspern F7 aufschlüsseln.
-- [Netzbezug und Einspeisung](tutorial_netzlast.ipynb) · Spitzenstunden und Dauerlinien für Aspern F7 ermitteln.
-- [Energieflüsse](tutorial_sankey.ipynb) · Heizung, Kühlung und Warmwasser als Sankey-Diagramm darstellen.
-
-### Visualisieren
-- [Gebäudeschnitte](tutorial_gebaeudeschnitt.ipynb) · Geometrie und Bauteile kontrollieren.
-- [Grafiken exportieren](tutorial_grafikexport.ipynb) · HTML-Berichte oder Bilddateien erzeugen.
-
-### Anwendungsbeispiele
-- [Gebäude und Quartiere](demo_usecase_web.ipynb) · Von Gebäudetypen und Maßnahmen zur Quartiersbilanz mit dem V4-Datensatz.
-- [Lokaler Szenarioexplorer](dashboard.qmd) · Eigene Projektexporte interaktiv untersuchen.
-
-Für einen Gebäudevergleich ohne lokale Installation öffne [Mein Gebäude](assessment-explained.qmd).
-
-</details>
+[Wärme, Endenergie, Primärenergie und THG](python-auswertungen.qmd#berichte) · [Stundenwerte und Geometrie](python-auswertungen.qmd#export) · [Alle Notebooks nach Aufgabe](python-auswertungen.qmd#tutorials){#tutorials}

@@ -1,0 +1,65 @@
+---
+title: "Erste Schritte mit Python"
+description: "Python einrichten und sieben Varianten des Wiener Fünfgeschossers prüfen."
+body-classes: fachseite python-lernen
+code-fold: false
+---
+
+::: {.intro}
+In welcher Variante des Wiener Fünfgeschossers ist PV-Flexibilität aktiv? Mit dem mitgelieferten Export kannst du die Eingaben aller sieben Varianten ohne Excel prüfen.
+:::
+
+## Umgebung einrichten {#umgebung}
+
+Installiere Python ab 3.10. Entpacke das [PEXL-Repository](https://github.com/simonschaluppe/peexcel/archive/refs/heads/master.zip) und öffne das Terminal im Ordner mit `pyproject.toml`. Die ersten beiden Befehle brauchst du nur einmal.
+
+::: {.panel-tabset}
+
+### Windows
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[analysis,publication]" jupyterlab
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[analysis,publication]" jupyterlab
+.venv/bin/python -m jupyterlab
+```
+
+:::
+
+Öffne in JupyterLab **File → New → Notebook** und wähle **Python 3 (ipykernel)**. In VS Code wählst du über **Kernel auswählen** die Umgebung `.venv` aus dem Projektordner.
+
+## Sieben Varianten prüfen {#probe}
+
+Kopiere den Code in die erste Zelle und drücke **Umschalt + Eingabe**.
+
+{{< include _python-start.qmd >}}
+
+::: {.callout-tip title="Erwartete Ausgabe"}
+`7` und `['Wien 5G | F']`. Nur **F** hat im Export aus PEXL 1.14.2 das Feld [FLEX_PV_is_used](simulation-variables.html?version=1_14_2#in-FLEX_PV_is_used) aktiviert.
+:::
+
+<details>
+<summary>Modul oder Datei fehlt?</summary>
+
+Prüfe mit `import sys` und `print(sys.executable)`, ob der Kernel aus `.venv` läuft. Bei `StopIteration` öffne das Notebook im entpackten Repository. Bei `FileNotFoundError` prüfe, ob die [Beispieldatei](beispiele/Wien-5G-1.14.2.xlsx) unter `website/beispiele/` liegt.
+
+</details>
+
+[HW und F vergleichen](python-datenmodell.qmd#vergleich) · [Eigene Ergebnistabelle erstellen](python-auswertungen.qmd#eigene)
+
+## Excel-Batches einrichten {#excel}
+
+Für neue Berechnungen brauchst du Windows, die Desktopversion von Excel und eine vertrauenswürdige PEXL-Arbeitsmappe mit VBA. Ergänze die laufende Umgebung in einem zweiten Terminal im Projektordner.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[batch]"
+```
+
+Starte den Kernel neu. Öffne `website/tutorial_batch.ipynb` und lass `RUN_EXCEL = False`, bis du das [Testpaar der Parameterstudie](python-parameterstudien.qmd#excel) geprüft hast.

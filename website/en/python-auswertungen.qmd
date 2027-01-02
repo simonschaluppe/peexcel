@@ -1,0 +1,108 @@
+---
+title: "Analysis with Python"
+description: "Choose reports, load profiles and custom analyses by data source."
+body-classes: fachseite python-lernen
+code-fold: false
+---
+
+::: {.intro}
+Which data did you export? Use **IN and OUT** to compare variants and annual balances. Add **SIM** for hourly profiles and duration curves.
+:::
+
+## Standard reports {#berichte}
+
+Open a chart and use its legend to toggle individual contributions. All four reports compare the same three variants of the [six-storey building](examples.qmd#sechs) from PEXL 1.13.1_dev. Charts are in German.
+
+::: {.py-berichte}
+[![Heat](../assets/results/heat_balance.svg){.nolightbox} **Heat**](../assets/results/heat_balance.html)
+`heat_balance`
+
+[![Final energy](../assets/results/final_energy_balance.svg){.nolightbox} **Final energy**](../assets/results/final_energy_balance.html)
+`final_energy_balance`
+
+[![Primary energy](../assets/results/primary_energy_balance.svg){.nolightbox} **Primary energy**](../assets/results/primary_energy_balance.html)
+`primary_energy_balance`
+
+[![GHG](../assets/results/gwp_ee.svg){.nolightbox} **GHG**](../assets/results/gwp_ee.html)
+`gwp_ee`
+:::
+
+<details>
+<summary>Generate a report for all seven Vienna variants</summary>
+
+Run the [first notebook cell](python-einstieg.qmd#probe), then set `name` to any report name shown below the charts.
+
+{{< include ../_python-berichte.qmd >}}
+
+The Vienna file comes from 1.14.2. `materialize` uses the installed report schema. If versions differ, check `projekt.warnings` and the [export fields](python-datenmodell.qmd#katalog) before using the results.
+
+</details>
+
+[Primary energy and GHG notebook (DE)](../tutorial_bewertung.html#vorhandene-reports-verwenden) · [Export charts (DE)](../tutorial_grafikexport.html)
+
+## Choose a visualisation {#export}
+
+::: {.panel-tabset}
+
+### Load profiles
+
+**Aspern F7 · SIM · 1.13.1_dev**\
+Hourly mean conventional grid imports (`E_grid`) reach at least 100 kW in 959 of 8,760 hours. A duration curve shows frequency, a carpet plot shows timing. With external signals, check for [additional grid flows](flexibility.qmd#regelungsvergleich).
+
+[Duration curves (DE)](../tutorial_netzlast.html#dauerlinien-vergleichen) · [Carpet plot (DE)](../tutorial_netzlast.html#zeitliche-lage-prüfen) · [Daily PV use (DE)](../tutorial_stromprofile.html#saisonale-mittlere-tagesprofile)
+
+### Energy flows
+
+**Development example · Annual results · 1.13.1_dev**\
+Which generators and distribution paths supply space heating? Select a system in the [Sankey notebook (DE)](../tutorial_sankey.html#heizung-und-kühlung-untersuchen) and check the available flows.
+
+### Building section
+
+**Vienna building · IN · 1.14.2**\
+Check the storeys, areas and components in the [schematic section](../illustrations/python/galerie/schnitt.svg). Using the development example, the [notebook (DE)](../tutorial_gebaeudeschnitt.html#szenario-und-darstellungsannahmen) explains which assumptions complete the geometry.
+
+:::
+
+## Custom results table {#eigene}
+
+Use `projekt` from [First steps](python-einstieg.qmd#probe). Filter the output to **HW** and **F** and select two [OUT fields](python-datenmodell.qmd#katalog).
+
+{{< include ../_python-eigene.qmd >}}
+
+Both variants have the same PV yield to three decimal places. The primary energy balance changes sign. [Which input differs?](python-datenmodell.qmd#vergleich)
+
+[Compare all 21 pairs (DE)](../downloads/howto_excel.ipynb){.btn .btn-outline-success download=""}
+
+## Notebooks {#tutorials}
+
+<details>
+<summary>All guides by task</summary>
+
+### Getting started
+- [First analysis (DE)](../tutorial_wien.html) · Compare grid imports and PE balances for the Vienna building.
+
+### Data
+- [Edit Excel projects (DE)](../tutorial_excel.html) · Change inputs and write project files.
+- [Combine time series (DE)](../tutorial_zeitreihen.html) · Merge hourly exports from several variants.
+- [Import baubook data (DE)](../tutorial_baubook.html) · Retrieve products and reference values using your API credentials.
+
+### Automation
+- [Batch simulation (DE)](../tutorial_batch.html) · Run and monitor a series of Excel calculations.
+
+### Analysis
+- [Primary energy and GHG (DE)](../tutorial_bewertung.html) · Compare variants in the Klimsta project.
+- [Electricity profiles (DE)](../tutorial_stromprofile.html) · Identify direct and flexible PV use in Aspern F7.
+- [Grid exchange (DE)](../tutorial_netzlast.html) · Evaluate peak hours and duration curves for Aspern F7.
+- [Energy flows (DE)](../tutorial_sankey.html) · Draw Sankey diagrams for heating, cooling and hot water.
+
+### Visualisation
+- [Building sections (DE)](../tutorial_gebaeudeschnitt.html) · Check geometry and components.
+- [Export charts (DE)](../tutorial_grafikexport.html) · Generate HTML reports or images.
+
+### Applications
+- [Buildings and districts (DE)](../demo_usecase_web.html) · Use the V4 dataset to aggregate building measures into district balances.
+- [Local scenario explorer](dashboard.qmd) · Explore your own project exports interactively.
+
+To compare buildings in the browser, open [My building](assessment-explained.qmd).
+
+</details>

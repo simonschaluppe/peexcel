@@ -9,7 +9,7 @@ code-fold: false
 Compare inputs across variants, run calculations in Excel and create your own charts. Python can analyse saved exports directly.
 :::
 
-[Set up Python](#setup){.btn .btn-success} [Explore the data model](python-datenmodell.qmd){.btn .btn-outline-success} [Plan a study](python-parameterstudien.qmd){.btn .btn-outline-success}
+[Set up Python](python-einstieg.qmd){#setup .btn .btn-success} [Explore the data model](python-datenmodell.qmd){.btn .btn-outline-success} [Plan a study](python-parameterstudien.qmd){.btn .btn-outline-success} [Analysis](python-auswertungen.qmd){.btn .btn-outline-success}
 
 ## Gallery {#beispiele}
 
@@ -70,72 +70,6 @@ How many hours reach at least 100 kW of grid imports?
 The gallery uses the [Vienna building](examples.qmd#varianten) from PEXL 1.14.2, the GWB_5G study design, and the development example and [Aspern F7](examples.qmd#aspern-f7) from 1.13.1_dev.
 :::
 
-## Standard reports {#berichte}
+## Analysis {#berichte}
 
-Open a chart and use its legend to toggle individual contributions. All four reports compare the same three variants of the [six-storey building](examples.qmd#sechs) from PEXL 1.13.1_dev. Charts are in German.
-
-::: {.py-berichte}
-[![Heat](../assets/results/heat_balance.svg){.nolightbox} **Heat**](../assets/results/heat_balance.html)
-
-[![Final energy](../assets/results/final_energy_balance.svg){.nolightbox} **Final energy**](../assets/results/final_energy_balance.html)
-
-[![Primary energy](../assets/results/primary_energy_balance.svg){.nolightbox} **Primary energy**](../assets/results/primary_energy_balance.html)
-
-[![GHG](../assets/results/gwp_ee.svg){.nolightbox} **GHG**](../assets/results/gwp_ee.html)
-:::
-
-[Report functions and code (DE)](../tutorial_bewertung.html#vorhandene-reports-verwenden) · [Export charts with provenance (DE)](../tutorial_grafikexport.html)
-
-## First steps {#setup}
-
-1. Download the [repository ZIP](https://github.com/simonschaluppe/peexcel/archive/refs/heads/master.zip), extract it and open a terminal in the folder containing `pyproject.toml`.
-2. Use Python 3.10 or later to install the packages in your environment.
-
-    ```bash
-    python -m pip install -e ".[publication]"
-    ```
-
-3. Start Python in that folder. This check should return **7**.
-
-```python
-from pexl import Project
-
-projekt = Project.from_excel("website/beispiele/Wien-5G-1.14.2.xlsx")
-print(len(projekt.scenarios))
-```
-
-Open downloaded notebooks in `website` and select the same environment as your kernel. [Batch simulations](python-parameterstudien.qmd#excel) also require Windows and Excel with VBA.
-
-## Analysis and notebooks {#tutorials}
-
-<details>
-<summary>All guides by task</summary>
-
-### Getting started
-- [First analysis (DE)](../tutorial_wien.html) · Compare grid imports and PE balances for the Vienna building.
-
-### Data
-- [Edit Excel projects (DE)](../tutorial_excel.html) · Change inputs and write project files.
-- [Combine time series (DE)](../tutorial_zeitreihen.html) · Merge hourly exports from several variants.
-- [Import baubook data (DE)](../tutorial_baubook.html) · Retrieve products and reference values using your API credentials.
-
-### Automation
-- [Batch simulation (DE)](../tutorial_batch.html) · Run and monitor a series of Excel calculations.
-
-### Analysis
-- [Primary energy and GHG (DE)](../tutorial_bewertung.html) · Compare variants in the Klimsta project.
-- [Electricity profiles (DE)](../tutorial_stromprofile.html) · Identify direct and flexible PV use in Aspern F7.
-- [Grid exchange (DE)](../tutorial_netzlast.html) · Evaluate peak hours and duration curves for Aspern F7.
-- [Energy flows (DE)](../tutorial_sankey.html) · Draw Sankey diagrams for heating, cooling and hot water.
-
-### Visualisation
-- [Building sections (DE)](../tutorial_gebaeudeschnitt.html) · Check geometry and components.
-- [Export charts (DE)](../tutorial_grafikexport.html) · Generate HTML reports or images.
-
-### Applications
-- [Buildings and districts (DE)](../demo_usecase_web.html) · Use the V4 dataset to aggregate building measures into district balances.
-- [Local scenario explorer](dashboard.qmd) · Explore your own project exports interactively.
-
-To compare buildings in the browser, open [My building](assessment-explained.qmd).
-
-</details>
+[Heat, final energy, primary energy and GHG](python-auswertungen.qmd#berichte) · [Hourly data and geometry](python-auswertungen.qmd#export) · [All notebooks by task](python-auswertungen.qmd#tutorials){#tutorials}

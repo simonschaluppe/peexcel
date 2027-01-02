@@ -362,6 +362,10 @@ html:lang(de) #quarto-sidebar .sidebar-link[href$="mobility-analysis.html"] .men
 .py-karte img {display:block;object-fit:contain;aspect-ratio:2.08;width:100%;padding:.46rem .6rem;background:#f5f8f8;border-bottom:1px solid var(--linie)}
 .py-berichte {grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
 .py-berichte p {margin:0;border-bottom:3px solid var(--pv);text-align:center;padding:0 0 .5rem;font-size:.91rem}
+@media (max-width: 760px) {
+  .python-lernen main pre.sourceCode code,.python-lernen main pre.sourceCode code > span {white-space:pre-wrap;overflow-wrap:anywhere}
+}
+.py-berichte code {display:block;font-size:.78rem;overflow-wrap:anywhere;white-space:normal}
 .py-berichte p:first-child {border-color:var(--report-qh)}
 .py-berichte p:nth-child(3) {border-color:var(--peq)}
 .py-berichte p:last-child {border-color:var(--thg)}

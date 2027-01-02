@@ -1,0 +1,8 @@
+```python
+from pexl import reporting
+from pexl.plot import reports
+
+name = "heat_balance"
+bericht = reporting.materialize(projekt.view, name)
+reports.render(bericht).show()
+```

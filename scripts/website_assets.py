@@ -22,9 +22,7 @@ DOCUMENTS = {
     "Leitfaden PEQ Definition und Operationalisierung_StandJuni2023.pdf": "hintergrund.pdf",
     "klimaaktiv PEQ-Tool Dokumentation.pdf": "tool-dokumentation.pdf",
 }
-NOTEBOOKS = ("howto_excel", "howto_publication", "howto_section_teaching_preview",
-             "howto_analyze_electricity_balance", "howto_visualize_project")
-
+NOTEBOOKS = ("howto_section_teaching_preview", "howto_visualize_project")
 
 
 def prepare_assessment(output):
@@ -94,13 +92,6 @@ def build(output=None):
             encoding="utf-8",
         )
     stage_downloads(output)
-    # Legacy download URLs remain valid for already shared links.
-    for name in ("howto_assess", "howto_batch_simulate"):
-        notebook = nbformat.read(ROOT / "notebooks" / f"{name}.ipynb", as_version=4)
-        for cell in notebook.cells:
-            if cell.cell_type == "code":
-                cell.outputs, cell.execution_count = [], None
-        nbformat.write(notebook, output / "downloads" / f"{name}.ipynb")
     from assessment_explained import build as build_explorer, publish_notebook, SECTOR
     build_explorer(output / "assets/assessment-explained/index.html", source=SECTOR)
     publish_notebook(output)

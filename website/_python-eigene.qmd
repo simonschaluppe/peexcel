@@ -1,0 +1,5 @@
+```python
+ergebnis = projekt.out.select("PV_total", "PEI_balance").to_frame()
+paar = ergebnis.loc[["Wien 5G | HW", "Wien 5G | F"]]
+print(paar.round(3))
+```

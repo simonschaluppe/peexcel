@@ -1,0 +1,65 @@
+---
+title: "First steps with Python"
+description: "Set up Python and check seven variants of the Vienna building."
+body-classes: fachseite python-lernen
+code-fold: false
+---
+
+::: {.intro}
+Which variant of the five-storey Vienna building has PV flexibility enabled? Check all seven variants in the supplied export without running Excel.
+:::
+
+## Set up the environment {#umgebung}
+
+Install Python 3.10 or later. Extract the [PEXL repository](https://github.com/simonschaluppe/peexcel/archive/refs/heads/master.zip) and open a terminal in the folder containing `pyproject.toml`. Run the first two commands once.
+
+::: {.panel-tabset}
+
+### Windows
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[analysis,publication]" jupyterlab
+.\.venv\Scripts\python.exe -m jupyterlab
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e ".[analysis,publication]" jupyterlab
+.venv/bin/python -m jupyterlab
+```
+
+:::
+
+In JupyterLab, choose **File → New → Notebook** and select **Python 3 (ipykernel)**. In VS Code, use **Select Kernel** to choose the project’s `.venv` environment.
+
+## Check seven variants {#probe}
+
+Paste the code into the first cell and press **Shift + Enter**.
+
+{{< include ../_python-start.qmd >}}
+
+::: {.callout-tip title="Expected output"}
+`7` and `['Wien 5G | F']`. Only **F** has [FLEX_PV_is_used](simulation-variables.html?version=1_14_2#in-FLEX_PV_is_used) enabled in this PEXL 1.14.2 export.
+:::
+
+<details>
+<summary>Missing module or file?</summary>
+
+Run `import sys` and `print(sys.executable)` to check that the kernel uses `.venv`. For `StopIteration`, open the notebook inside the extracted repository. For `FileNotFoundError`, check that the [sample file](../beispiele/Wien-5G-1.14.2.xlsx) is in `website/beispiele/`.
+
+</details>
+
+[Compare HW and F](python-datenmodell.qmd#vergleich) · [Create a results table](python-auswertungen.qmd#eigene)
+
+## Set up Excel batches {#excel}
+
+New simulations require Windows, desktop Excel and a trusted PEXL workbook with VBA. Open a second terminal in the project folder to add the batch dependencies.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[batch]"
+```
+
+Restart the kernel. Open `website/tutorial_batch.ipynb` (DE) and keep `RUN_EXCEL = False` until you have checked the [study’s test pair](python-parameterstudien.qmd#excel).

@@ -32,7 +32,7 @@ Both scenarios use the 1960–79 construction period, an air-to-water heat pump 
 
 ## Calculate in Excel {#excel}
 
-1. Set up [Python](python.qmd#setup) on Windows and run `python -m pip install -e ".[batch]"`. Use a working copy of the [development workbook](https://github.com/simonschaluppe/peexcel/tree/master/excel/development) with Excel and VBA.
+1. Set up [Excel automation](python-einstieg.qmd#excel). Use a working copy of the [development workbook](https://github.com/simonschaluppe/peexcel/tree/master/excel/development).
 2. Download the [batch notebook (DE)](../downloads/tutorial_batch.ipynb){download=""} into `website`. Save `GWB_5G-SCEN.csv` alongside it. Set `workbook` to your working copy and `scenario_source` to `ROOT / "website/GWB_5G-SCEN.csv"`.
 3. In the typology cell, change `TYPOLOGY_PREFIX` to `"GWB_5G|"` and `PILOT_SIZE` to `None`. Your CSV already defines the selection.
 4. Set `RUN_INSPECTION = True` and keep `RUN_EXCEL = False`. Run the setup and inspection cells. Check `Default`, the presets and the selected scenario names. An external list defines the selection even when `Simulieren?` is `False`.
@@ -42,6 +42,6 @@ Both scenarios use the 1960–79 construction period, an air-to-water heat pump 
 
 Compare the two flexibility settings for each system and roof layout. IN and OUT cover annual results. To analyse peaks, set `export_timeseries=True` before simulation and check that all relevant [grid flows](flexibility.qmd#regelungsvergleich) are included.
 
-[Batch notebook (DE)](../tutorial_batch.html) · [Combine hourly exports (DE)](../tutorial_zeitreihen.html) · [Gallery](python.qmd#beispiele)
+[Batch notebook (DE)](../tutorial_batch.html) · [Combine hourly exports (DE)](../tutorial_zeitreihen.html) · [Choose an analysis →](python-auswertungen.qmd)
 
 <script src="../python-studie.js" defer></script>

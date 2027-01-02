@@ -1,0 +1,11 @@
+```python
+from pathlib import Path
+from pexl import Project
+
+root = next(p for p in (Path.cwd(), *Path.cwd().parents)
+            if (p / "src/pexl").is_dir())
+projekt = Project.from_excel(root / "website/beispiele/Wien-5G-1.14.2.xlsx")
+aktiv = projekt.inn.select("FLEX_PV_is_used").to_frame()
+print(len(aktiv))
+print(aktiv.index[aktiv["FLEX_PV_is_used"] == 1].tolist())
+```

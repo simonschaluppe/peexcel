@@ -2,7 +2,7 @@
 
 ## Batch-API (24.10.2026)
 
-Das Batch-How-to und die Quarto-Reinschrift verwenden jetzt `pexl.batch.run_batch`.
+Das Batch-Tutorial und das Beispiel für externe SCEN-Listen verwenden `pexl.batch.run_batch`.
 Python liest IN/STAGE und OUT/Live nach jedem einzelnen VBA-Aufruf und sichert
 die Daten mit dem bestehenden Project-Excel-Writer. SCEN oder externe CSV-/Excel-
 Listen werden unterstützt, einschließlich Resume und optionaler SIM-CSV-Ausgabe.
@@ -31,8 +31,8 @@ vollständige Neuaufbau der Lehrmaterialien ist ein eigener Arbeitsschritt.
    und Excel-Automatisierung bleiben bei den entsprechenden Anleitungen deaktiviert.
 2. `execute.enabled: false` und `format.html.code-fold: false` im Notebook setzen.
    Nur die Vorbereitung einklappen. Tutorial in beiden Python-Navigationen und
-   jeweils unter `#tutorials` in der [deutschen](../../website/python.qmd) und
-   [englischen](../../website/en/python.qmd) Übersicht einordnen. Deutsche
+   jeweils unter `#tutorials` in der [deutschen](../../website/python-auswertungen.qmd) und
+   [englischen](../../website/en/python-auswertungen.qmd) Übersicht einordnen. Deutsche
    Tutorials in der englischen Fassung mit (DE) kennzeichnen. Von der Fachseite
    zum konkreten Datensatz und aus der Auswertung dorthin zurück verlinken.
 3. Mit `python -m pytest -q tests/test_tutorials.py` prüfen. Für einen freigegebenen
@@ -47,7 +47,26 @@ vollständige Neuaufbau der Lehrmaterialien ist ein eigener Arbeitsschritt.
 Anleitungen für Mitwirkende finden sich unter [Schema prüfen](../../website/tutorial_schema.ipynb)
 und [Tutorials und Website pflegen](../../website/tutorial_website.ipynb).
 Beide sind vom öffentlichen Renderumfang, den Downloads und der Suche ausgenommen.
-Die ursprünglichen Arbeitsnotebooks unter `notebooks/howto_*` bleiben erhalten.
+### Eine ausführbare Quelle pro Aufgabe
+
+Die öffentlichen `website/tutorial_*.ipynb` sind zugleich die ausführbaren
+How-tos. `TUTORIAL_ALIASES` in [stage_web_demo.py](../../scripts/stage_web_demo.py)
+ordnet frühere Dateinamen den geprüften Quellen zu. Im Repository führt jeweils
+eine Markdown-Zelle zur Anleitung. Der Download unter dem alten Namen enthält
+den vollständigen Code der Anleitung ohne Ausgaben. Die regulären Downloads
+enthalten die geprüften Ergebnisse. Bei Inhaltsänderungen nur die ausführbare
+Quelle bearbeiten.
+
+`SUPPLEMENTS` nennt eigenständige Vertiefungen. `howto_excel` vergleicht alle
+21 Wiener Variantenpaare, `howto_batch_simulate` prüft die vollständige externe
+SCEN-Liste und `howto_publication` prüft die Exportversion vor dem Publizieren.
+Die kurzen Beispiele in `website/_python-*.qmd` werden in beiden Sprachen
+eingebunden. `tests/test_tutorials.py` führt sie am Wiener Export aus und prüft
+die gemeinsamen Beispiele gegen die entsprechenden Notebook-Zellen.
+
+Die vier historischen Grafiken zum Sechsgeschosser stammen aus 1.13.1_dev.
+Bei abweichendem Schema verhindert die Versionsprüfung die erneute Ausgabe.
+Der Wiener Export 1.14.2 dient der Prüfung der aktuellen Python-Schnittstelle.
 
 ## Bestandsaufnahme und minimaler Implementierungsplan
 
@@ -106,8 +125,8 @@ gehört zum Veröffentlichungsschritt von Quarto. Die bisherigen synthetischen
 Grafiken unter `assets/` werden weiterhin mit `publication_example.py` erzeugt,
 damit ihre veröffentlichten URLs erhalten bleiben.
 
-Das ausführbare `notebooks/howto_publication.ipynb` umfasst Projekt, Jupyter-Anzeige,
-alle Exportformate, Methodenbeispiele und den lokalen Quarto-Build. Für PDF-Dokumente
+`notebooks/howto_publication.ipynb` prüft konfigurierte Beispiele und
+`website/tutorial_grafikexport.ipynb` zeigt den Export einzelner Grafiken. Für PDF-Dokumente
 die SVG- oder PNG-Datei einbinden, beispielsweise `![Bilanz](assets/gwp_ee_detail.png)`.
 Statische Dateien enthalten sämtliche Serien, Farben, Vorzeichen, Legenden und
 Annotationen. Hover und das Ausblenden von Serien bleiben HTML-Funktionen.

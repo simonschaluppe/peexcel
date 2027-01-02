@@ -32,7 +32,7 @@ Im Testpaar bleiben Baualter 1960–79, Luft-Wasser-Wärmepumpe und 70 % PV-Dach
 
 ## In Excel berechnen {#excel}
 
-1. Richte [Python](python.qmd#setup) unter Windows ein. Installiere zusätzlich `python -m pip install -e ".[batch]"`. Verwende eine Arbeitskopie der [Entwicklungsmappe](https://github.com/simonschaluppe/peexcel/tree/master/excel/development) mit Excel und VBA.
+1. Richte die [Excel-Automatisierung](python-einstieg.qmd#excel) ein. Verwende eine Arbeitskopie der [Entwicklungsmappe](https://github.com/simonschaluppe/peexcel/tree/master/excel/development).
 2. Lade das [Batch-Notebook](downloads/tutorial_batch.ipynb){download=""} in `website`. Lege die Auswahl `GWB_5G-SCEN.csv` daneben. Setze `workbook` auf die Arbeitskopie und `scenario_source` auf `ROOT / "website/GWB_5G-SCEN.csv"`.
 3. Setze in der Zelle zur Typologieauswahl `TYPOLOGY_PREFIX = "GWB_5G|"` und `PILOT_SIZE = None`. Die CSV enthält bereits deine Auswahl.
 4. Setze `RUN_INSPECTION = True` und lasse `RUN_EXCEL = False`. Führe die Zellen bis zur Prüfung aus. Kontrolliere die Basis `Default`, die Presets und die ausgewählten Namen. Die übergebene Liste bestimmt den Umfang, auch wenn `Simulieren?` auf `False` steht.
@@ -42,6 +42,6 @@ Im Testpaar bleiben Baualter 1960–79, Luft-Wasser-Wärmepumpe und 70 % PV-Dach
 
 Vergleiche je System und Dachbelegung die zwei Flexibilitätseinstellungen. Für Jahressummen reichen IN und OUT. Für Leistungsspitzen aktiviere vor dem Rechenlauf `export_timeseries=True` und prüfe, ob alle relevanten [Bezugsflüsse](flexibility.qmd#regelungsvergleich) exportiert wurden.
 
-[Batch-Notebook lesen](tutorial_batch.ipynb) · [Stundenexporte verbinden](tutorial_zeitreihen.ipynb) · [Zur Galerie](python.qmd#beispiele)
+[Batch-Notebook lesen](tutorial_batch.ipynb) · [Stundenexporte verbinden](tutorial_zeitreihen.ipynb) · [Auswertung wählen →](python-auswertungen.qmd)
 
 <script src="python-studie.js" defer></script>

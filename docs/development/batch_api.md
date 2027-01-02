@@ -187,8 +187,9 @@ Simulationsrechners; RDP dient zur Bedienung. Hängende VBA-Aufrufe benötigen
 manuelle Prüfung. Ein harter Zeitabbruch für synchrone Aufrufe würde eine
 separate Prozessüberwachung erfordern.
 
-`notebooks/howto_batch_simulate.ipynb` ist das ausführbare How-to; das bestehende
-`website/tutorial_batch.ipynb` bleibt synchron. Tests verwenden die echten
+`website/tutorial_batch.ipynb` führt durch Inspektion, Pilotlauf und Resume.
+`notebooks/howto_batch_simulate.ipynb` ergänzt das Beispiel für die vollständige
+externe SCEN-Liste mit 5.400 Typologien. Tests verwenden die echten
 Project-Exporte und simulierte COM-Grenzen. Abnahme umfasst Notebook-/Skriptpfad,
 Logging, fehlgeschlagene Exporte/Checkpoints, Unterbrechung, CSV-Roundtrip,
 nichtzusammenhängendes Resume, Ownership, Reconnection und VBA-Fehlerklassifikation.
