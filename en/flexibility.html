@@ -243,6 +243,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#setting-up-a-comparison" id="toc-setting-up-a-comparison" class="nav-link" data-scroll-target="#setting-up-a-comparison">Configure preheating</a></li>
   <li><a href="#jahresvergleich" id="toc-jahresvergleich" class="nav-link" data-scroll-target="#jahresvergleich">Annual balance</a></li>
   <li><a href="#stundenwerte" id="toc-stundenwerte" class="nav-link" data-scroll-target="#stundenwerte">Check hourly values <span id="what-to-check-in-hourly-profiles"></span></a></li>
+  <li><a href="#regelungsvergleich" id="toc-regelungsvergleich" class="nav-link" data-scroll-target="#regelungsvergleich">Compare three controls</a></li>
   <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">Assess an external signal</a></li>
   </ul>
 </nav>
@@ -422,7 +423,7 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 PV_to_Eh_flex_1el = FLEX_PV_is_used
                     * MIN(PV_surplus, Eh_el1_flex_potential)
 Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
-<p><a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex">Total grid import</a> includes signal-controlled grid electricity, which is zero in this case. <a href="simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential">Electrical flexibility potential</a> limits how much surplus the heat pump can use.</p>
+<p><a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex">Grid import for HW and F</a> includes signal-controlled grid electricity, which is zero in this case. <a href="simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential">Electrical flexibility potential</a> limits how much surplus the heat pump can use.</p>
 </div>
 </div>
 </div>
@@ -432,7 +433,80 @@ Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
 <p><strong>Excel</strong> · Select 22 March in the <a href="./excel-dashboard.html#electricity-supply">dashboard</a>. From 11:00 to noon the building uses <strong>8.3 kWh</strong> directly. The heat pump uses the remaining <strong>27.5 kWh</strong> for preheating. At noon the room temperature is 22.9 °C. Then check the <a href="./results.html#endenergiebilanz">annual results</a>.</p>
 <p><strong>Python</strong> · In the <a href="../tutorial_stromprofile.html">hourly export</a>, <code>PV_total_direct_use</code>, <code>PV_total_flex_use</code> and <code>PV_to_Egrid</code> show how PV generation is allocated. To obtain kWh per hour for the building, multiply the values in Wh/m² by 2,479.5 m² of net floor area and divide by 1,000.</p>
 <div class="bildquelle">
-<p>PEXL 1.14.2 · Weather profile “Wien 2020” · 8,760 consecutive hours. We use 22 March, the same day as in the <a href="./pv.html#dachbelegung">PV comparison</a>, to show how the heat pump uses midday surplus and when the zone reaches the temperature limit.</p>
+<p>PEXL 1.14.2 · Weather profile “Wien 2020” · 8,760 consecutive hours. We use 22 March, the same day as in the <a href="./pv.html#dachbelegung">PV comparison</a>, to show how the heat pump uses midday surplus and when the zone reaches the temperature limit. <a href="./excel-dashboard.html#tagesvergleich">Check the annual peak on 4 January</a></p>
+</div>
+</section>
+<section id="regelungsvergleich" class="level2">
+<h2 class="anchored" data-anchor-id="regelungsvergleich">Compare three controls</h2>
+<p><strong>Which control minimises grid imports for the whole district?</strong> Vehicles and PV are active in all three variants of the <a href="./examples.html#sechs">six-storey building</a>. Check the stored switches for local PV surplus and the external signal. Although the preset in <code>Bsp_San_6G_flex</code> reads “PV + Signal”, only the signal is active.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">kWh/(m² NFA·year)</th>
+<th style="text-align: right;">Reference</th>
+<th style="text-align: right;">PV only</th>
+<th style="text-align: right;">Signal only</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Conventional imports</td>
+<td style="text-align: right;">25.39</td>
+<td style="text-align: right;">20.35</td>
+<td style="text-align: right;">15.68</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Signal · direct use</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">2.93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Signal · flexible use</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">11.44</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>District grid imports</strong></td>
+<td style="text-align: right;"><strong>25.39</strong></td>
+<td style="text-align: right;"><strong>20.35</strong></td>
+<td style="text-align: right;"><strong>30.05</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Local PV use</td>
+<td style="text-align: right;">16.46</td>
+<td style="text-align: right;">24.33</td>
+<td style="text-align: right;">14.63</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>District electricity demand</strong></td>
+<td style="text-align: right;"><strong>41.85</strong></td>
+<td style="text-align: right;"><strong>44.68</strong></td>
+<td style="text-align: right;"><strong>44.68</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="bildquelle">
+<p>PEXL 1.13.1_dev · 1,175.8 m² NFA · <a href="../assets/results/input_differences.csv">Control switches</a> · <a href="../assets/results/final_energy_balance.csv">Annual results</a></p>
+</div>
+<p>The signal variant has the lowest conventional imports. Once signal-controlled flows are included, <strong>PV only</strong> has the lowest grid imports. The next examples trace the effects on <a href="./mobility-analysis.html#ladeprofil">EV charging</a> and the <a href="./climate-analysis.html#lebenszyklus">GHG balance</a>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For the local balance of this six-storey building, sum conventional imports (<code>Grid_to_min</code>), signal-controlled direct use (<code>VRGrid_to_min</code>) and signal-controlled flexible use (<code>VRGrid_to_flex</code>). Include charging on site and exclude off-site charging.</p>
+<p>In the signal variant, grid imports of <strong>30.05</strong> and local PV use of <strong>14.63</strong> cover the district’s electricity demand of <strong>44.68 kWh/(m² NFA·year)</strong>. <a href="./examples.html#endenergiebilanz">Check the energy balance</a></p>
+</div>
+</div>
 </div>
 </section>
 <section id="signal-response" class="level2">
@@ -451,7 +525,7 @@ Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
 </ol>
 <div id="research-example-using-hours-with-lower-emissions">
 <div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -460,7 +534,7 @@ Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="https://doi.org/10.3390/designs9060123">Schneider et al.&nbsp;(2025), section 3.3</a> compare emission factors, signals and storage in Quartier 4. The <strong>23H 48-10</strong> strategy enables additional consumption when the current emission factor is at least 10% below the mean of the next 48 hours. Practical control would require forecasts.</p>
 <div class="quarto-figure quarto-figure-center">

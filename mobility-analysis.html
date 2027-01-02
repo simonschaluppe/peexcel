@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Mobilitätsverhalten analysieren – PEXL</title>
+<title>Mobilität analysieren – PEXL</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -251,10 +251,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#winter-und-sommer-vergleichen" id="toc-winter-und-sommer-vergleichen" class="nav-link active" data-scroll-target="#winter-und-sommer-vergleichen">Winter und Sommer vergleichen</a></li>
-  <li><a href="#was-die-vier-nutzungen-zeigen" id="toc-was-die-vier-nutzungen-zeigen" class="nav-link" data-scroll-target="#was-die-vier-nutzungen-zeigen">Was die vier Nutzungen zeigen</a></li>
-  <li><a href="#forschungsbeispiel-bidirektionales-laden" id="toc-forschungsbeispiel-bidirektionales-laden" class="nav-link" data-scroll-target="#forschungsbeispiel-bidirektionales-laden">Forschungsbeispiel: bidirektionales Laden</a></li>
+  <li><a href="#ladeprofil" id="toc-ladeprofil" class="nav-link active" data-scroll-target="#ladeprofil">Praxisbeispiel <span class="fallname">Sanierung · 6 Geschosse</span></a></li>
+  <li><a href="#ladebilanz" id="toc-ladebilanz" class="nav-link" data-scroll-target="#ladebilanz">Ladestrom zuordnen</a></li>
   <li><a href="#eine-eigene-mobilitätsvariante-auswerten" id="toc-eine-eigene-mobilitätsvariante-auswerten" class="nav-link" data-scroll-target="#eine-eigene-mobilitätsvariante-auswerten">Eine eigene Mobilitätsvariante auswerten</a></li>
+  <li><a href="#winter-und-sommer-vergleichen" id="toc-winter-und-sommer-vergleichen" class="nav-link" data-scroll-target="#winter-und-sommer-vergleichen">Winter und Sommer vergleichen</a></li>
   </ul>
 </nav>
     </div>
@@ -263,7 +263,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Mobilitätsverhalten analysieren</h1>
+<h1 class="title">Mobilität analysieren</h1>
 </div>
 
 
@@ -280,67 +280,146 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Standzeiten bestimmen, wann Elektrofahrzeuge Energie aufnehmen und abgeben können.</strong> PEXL verknüpft stündliche Anwesenheit und Fahrbedarf mit PV, Ladeinfrastruktur und dem übrigen Quartiersbedarf. Der Vergleich von Nutzungen und Jahreszeiten zeigt, wo flexible Ladung wirksam wird.</p>
-<p><a href="./mobility.html">Mobilitätsmodell und Eingaben</a> · <a href="./excel-dashboard.html">Excel-Dashboard</a> · <a href="./flexibility.html">Flexibilität</a></p>
-<section id="winter-und-sommer-vergleichen" class="level2">
-<h2 class="anchored" data-anchor-id="winter-und-sommer-vergleichen">Winter und Sommer vergleichen</h2>
+<div class="intro">
+<p>Im <a href="./mobility.html#miv-aktiv">Wiener Fünfgeschosser</a> ist der MIV ausgeschaltet. Für den Ladevergleich wechseln wir zum <a href="./examples.html#sechs">Sechsgeschosser</a>. Dort sind in beiden Varianten Fahrzeuge und PV-Anlage aktiv.</p>
+</div>
+<section id="ladeprofil" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="ladeprofil">Praxisbeispiel <span class="fallname">Sanierung · 6 Geschosse</span></h2>
+<p><strong>Warum laden die Fahrzeuge vor Ort mehr und beziehen trotzdem weniger Netzstrom?</strong></p>
+<p>Mittlere Ladeleistung je Tagesstunde · 365 Tage · 1.175,8 m² NGF</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Referenz</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">PV-Flexibilität</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/mobility/mobility-results.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Stündliche Mobilitätsenergiebilanz und EV-Ladezustände für Wohnen, Büro, Schule und Supermarkt, von oben nach unten. Winter links, Sommer rechts. Originalabbildung 7 aus Schneider und Baptista (2025); englische Beschriftung."><img src="illustrations/mobility/mobility-results.png" class="manual-figure img-fluid figure-img" alt="Stündliche Mobilitätsenergiebilanz und EV-Ladezustände für Wohnen, Büro, Schule und Supermarkt, von oben nach unten. Winter links, Sommer rechts. Originalabbildung 7 aus Schneider und Baptista (2025); englische Beschriftung."></a></p>
-<figcaption>Stündliche Mobilitätsenergiebilanz und EV-Ladezustände für Wohnen, Büro, Schule und Supermarkt, von oben nach unten. Winter links, Sommer rechts. Originalabbildung 7 aus Schneider und Baptista (2025); englische Beschriftung.</figcaption>
+<p><a href="illustrations/mobility/6g-basis-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Mittlerer Tagesverlauf der Ladung im Quartier ohne flexible PV-Nutzung."><img src="illustrations/mobility/6g-basis-de.svg" class="img-fluid figure-img" alt="Ohne flexible PV-Nutzung ist die mittlere Ladeleistung zwischen 18 und 19 Uhr mit 2,38 W/m² NGF am höchsten."></a></p>
+<figcaption>Mittlerer Tagesverlauf der Ladung im Quartier ohne flexible PV-Nutzung.</figcaption>
 </figure>
 </div>
-<p>Die Forschungsabbildung zeigt eine Winterwoche vom 28. Jänner bis 3. Februar und ein Sommerfenster im Juli. Die linke Achse zeigt flächenbezogene Energieflüsse als mittlere Stundenleistung, die rechte den Ladezustand <strong>SoC</strong> in Prozent. Die Sommerdiagramme stehen <strong>rechts</strong>.</p>
+<p><span class="messwert"><strong>6,37 kWh/m²</strong> vor Ort</span> <span class="messwert netz"><strong>4,62 kWh/m²</strong> davon Netzstrom</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/mobility/6g-pv-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Mittlerer Tagesverlauf der Ladung im Quartier bei flexibler PV-Nutzung."><img src="illustrations/mobility/6g-pv-de.svg" class="img-fluid figure-img" alt="Mit flexibler PV-Nutzung liegt der höchste Stundenmittelwert des Tagesprofils bei 2,27 W/m² NGF zwischen 7 und 8 Uhr. Die Netzladung am Abend sinkt."></a></p>
+<figcaption>Mittlerer Tagesverlauf der Ladung im Quartier bei flexibler PV-Nutzung.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>8,90 kWh/m²</strong> vor Ort</span> <span class="messwert netz"><strong>2,00 kWh/m²</strong> davon Netzstrom</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.13.1_dev · Modelljahr 2018 · Unter dem Diagramm stehen Jahresenergien je m² NGF. <a href="assets/results/input_differences.csv">Eingaben vergleichen</a> · <a href="./examples.html#endenergiebilanz">Endenergiebilanz</a></p>
+</div>
+<p>Zwischen 19 und 20 Uhr sinkt die mittlere Ladeleistung aus dem Netz von 2,31 auf 0,84 W/m² NGF. Über das Jahr laden die Fahrzeuge im Quartier <strong>2,53 kWh/m² mehr</strong>. Um denselben Betrag geht die externe Ladung zurück.</p>
+</section>
+<section id="ladebilanz" class="level2">
+<h2 class="anchored" data-anchor-id="ladebilanz">Ladestrom zuordnen</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Darstellung</th>
-<th>So lässt sich das Diagramm lesen</th>
+<th style="text-align: left;">Jahreswerte in kWh/(m² NGF·a)</th>
+<th style="text-align: right;">Referenz</th>
+<th style="text-align: right;">PV-Flexibilität</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Grün</td>
-<td>Ladung aus lokalen erneuerbaren Quellen</td>
+<td style="text-align: left;">PV für Mindestladung</td>
+<td style="text-align: right;">1,75</td>
+<td style="text-align: right;">0,31</td>
 </tr>
 <tr class="even">
-<td>Gelbgrün</td>
-<td>Ladung aus regionalen, zeitweise verfügbaren erneuerbaren Überschüssen</td>
+<td style="text-align: left;">PV für flexible Ladung</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">6,60</td>
 </tr>
 <tr class="odd">
-<td>Dunkelviolett</td>
-<td>Weitere Ladung aus dem Netz</td>
+<td style="text-align: left;">Netzstrom für Fahrzeuge</td>
+<td style="text-align: right;">4,62</td>
+<td style="text-align: right;">2,00</td>
 </tr>
 <tr class="even">
-<td>Rosa schraffiert</td>
-<td>Externe Ladung außerhalb des Quartiers</td>
+<td style="text-align: left;"><strong>Ladung im Quartier</strong></td>
+<td style="text-align: right;"><strong>6,37</strong></td>
+<td style="text-align: right;"><strong>8,90</strong></td>
 </tr>
 <tr class="odd">
-<td>Schmale negative Balken</td>
-<td>Energieverbrauch für Fahrten</td>
+<td style="text-align: left;">Ladung außerhalb</td>
+<td style="text-align: right;">4,02</td>
+<td style="text-align: right;">1,49</td>
 </tr>
 <tr class="even">
-<td>Rote beziehungsweise pinke Entladebeiträge</td>
-<td>Versorgung von HKLS beziehungsweise Nutzerstrom durch Fahrzeuge</td>
-</tr>
-<tr class="odd">
-<td>SoC-Linien</td>
-<td>Durchschnittliche Ladestände: vor Ort, außerhalb und über die jeweilige Fahrzeuggruppe</td>
+<td style="text-align: left;"><strong>Gesamte Ladung</strong></td>
+<td style="text-align: right;"><strong>10,40</strong></td>
+<td style="text-align: right;"><strong>10,40</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Die Fahrenergie und externe Ladung erklären die Mobilitätsbilanz, gehören aber nicht vollständig zur lokalen Stromversorgung. Deshalb lokale Ladeenergie und gesamten zugerechneten Mobilitätsbedarf getrennt auswerten.</p>
+<p>Die <a href="./results.html#endenergiebilanz">Endenergiebilanz im Ergebnisblatt</a> enthält die Ladung im Quartier. Für die gesamte Fahrzeugladung kommt die externe Ladung hinzu. Die Summen beruhen auf ungerundeten Werten. Die PV-Freigabe betrifft auch die Haustechnik. Wie sich dadurch der Netzbezug des <strong>gesamten Quartiers</strong> ändert, zeigt der <a href="./flexibility.html#regelungsvergleich">Vergleich der Regelungen</a>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Die Exporte <code>Bsp_San_6G</code> und <code>Bsp_San_6G_pv</code> enthalten je 8.760 Stundenwerte. Addiere im <a href="./tutorial_stromprofile.html">Stundenexport</a> je Stunde <code>Eev_min</code> und <code>PV_to_Eev_flex</code>. Bei diesen zwei Varianten ist das externe Signal aus. Der Netzanteil entspricht <code>Grid_to_Eev_min</code>. Der Rest der Mindestladung stammt hier aus PV.</p>
+<p>Bilde für jede Tagesstunde den Mittelwert über 365 Tage. Das Maximum dieses mittleren Profils unterscheidet sich von der höchsten einzelnen Ladeleistung des Jahres. Die Jahressumme der Stundenenergien in Wh/m² geteilt durch 1.000 ergibt <a href="simulation-variables.html?version=1_13_1_dev#out-EUIev_el"><code>EUIev_el</code></a>. Für die <a href="simulation-variables.html?version=1_13_1_dev#out-EUIev_el_total">gesamte Ladung</a> addiert PEXL <code>Eev_ext_charge</code>.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="was-die-vier-nutzungen-zeigen" class="level2">
-<h2 class="anchored" data-anchor-id="was-die-vier-nutzungen-zeigen">Was die vier Nutzungen zeigen</h2>
-<p><strong>Wohnen:</strong> Viele Fahrzeuge sind abends und nachts verfügbar. Im Sommer können PV-beladene Fahrzeuge später Nutzerstrom und Anlagen versorgen, sofern bidirektionale Nutzung freigegeben ist und der Mindestladestand eingehalten wird.</p>
-<p><strong>Büro:</strong> Anwesenheit tagsüber bietet Überschneidungen mit PV-Erzeugung. Der Effekt hängt von Arbeitstagen, Standzeiten und der verfügbaren Ladeleistung ab.</p>
-<p><strong>Schule:</strong> Das Modell berücksichtigt eine andere Gleichzeitigkeit als bei Büro und Wohnen. Flächenbelegung und statistisch verursachte Fahrten dürfen nicht unmittelbar mit einer dauerhaft anwesenden Fahrzeugzahl gleichgesetzt werden.</p>
-<p><strong>Supermarkt:</strong> Kurze Aufenthalte und häufige Fahrzeugwechsel können die insgesamt übertragbare Ladeenergie gegenüber Nutzungen mit langen Standzeiten erhöhen. Aufenthalte von ein bis zwei Stunden eignen sich häufig, um viele Fahrzeuge weitgehend aufzuladen, sofern genügend erneuerbare Energie und Ladeleistung verfügbar sind. So können die Fahrzeuge PV-Strom aus dem Quartier mitnehmen.</p>
+<section id="eine-eigene-mobilitätsvariante-auswerten" class="level2">
+<h2 class="anchored" data-anchor-id="eine-eigene-mobilitätsvariante-auswerten">Eine eigene Mobilitätsvariante auswerten</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Öffne <span class="excel-menu">🚗 Mobilität</span> und prüfe <span class="excel-field">MIV simulieren</span>, EV-Anteil, Ladepunkte und Stationsleistung. Im <a href="./excel-dashboard.html#e-fahrzeuge-und-batterie">Dashboard</a> gehören <em>Strom-Bedarf und Nutzung</em>, <em>Strom-Deckung</em> und <em>EV-SoC</em> zusammen.</p>
+</div>
+<ol type="1">
+<li>Speichere eine <a href="./mobility.html#excel-mobilitaet">Referenz mit aktivem MIV</a> und positiver Ladeleistung. Belasse die bidirektionale Nutzung für den Ladevergleich ausgeschaltet.</li>
+<li>Aktiviere in der Kopie ausschließlich <span class="excel-field">Lokale PV Überschüsse verwenden</span>. Halte das externe Signal in beiden Varianten aus. Prüfe Fahrzeugbestand, <a href="./mobility.html#verschiebepotenzial">Ladegrenzen</a> und PV-Profil.</li>
+<li>Berechne beide Varianten und aktualisiere das Dashboard nach dem Laden. Vergleiche vormittags die flexible Ladung und abends die Mindestladung und den Ladezustand. Prüfe anschließend die Jahreswerte für Ladung im Quartier und externe Ladung.</li>
+</ol>
+</section>
+<section id="winter-und-sommer-vergleichen" class="level2">
+<h2 class="anchored" data-anchor-id="winter-und-sommer-vergleichen">Winter und Sommer vergleichen</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/mobility/mobility-results.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Wohnen, Büro, Schule und Supermarkt von oben nach unten. Winter links, Sommer rechts. Schneider und Baptista (2025), Abb. 7."><img src="illustrations/mobility/mobility-results.png" class="manual-figure img-fluid figure-img" alt="Je Nutzung sind die Lade- und Fahrenergieflüsse und der Ladezustand für ein Winter- und ein Sommerfenster aufgetragen."></a></p>
+<figcaption>Wohnen, Büro, Schule und Supermarkt von oben nach unten. Winter links, Sommer rechts. Schneider und Baptista (2025), Abb. 7.</figcaption>
+</figure>
+</div>
+<p>Die <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Studie von Schneider und Baptista</a> zeigt eigene Nutzungsfälle. Vergleiche je Zeile die Winterwoche vom 28. Jänner bis 3. Februar mit dem Juli-Ausschnitt rechts. Links liest du die flächenbezogene Leistung ab, rechts den mittleren Ladezustand (SoC).</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Legende der Forschungsabbildung">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Legende der Forschungsabbildung
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Grün steht für lokale Erneuerbare, Gelbgrün für regionale Überschüsse, Dunkelviolett für weitere Netzladung. Rosa Schraffur zeigt externe Ladung. Schmale negative Balken kennzeichnen Fahrten, rote und pinke Entladebeiträge die Versorgung von Haustechnik und Nutzerstrom. Die Linien unterscheiden Fahrzeuge vor Ort, außerhalb und die gesamte Gruppe.</p>
+</div>
+</div>
+</div>
+<section id="was-die-vier-nutzungen-zeigen" class="level3">
+<h3 class="anchored" data-anchor-id="was-die-vier-nutzungen-zeigen">Was die vier Nutzungen zeigen</h3>
+<p>Beim <strong>Wohnen</strong> fällt ein großer Teil der Standzeit in den Abend und die Nacht. Beim <strong>Büro</strong> überlagern sich Anwesenheit und PV-Ertrag an Arbeitstagen. Vergleiche für die <strong>Schule</strong> die angesetzte Gleichzeitigkeit und beim <strong>Supermarkt</strong> die Zahl der Fahrzeugwechsel je Ladepunkt. <a href="./mobility.html#anwesenheit">Anwesenheitsprofile im Modell</a></p>
+</section>
+<section id="forschungsbeispiel-bidirektionales-laden" class="level3">
+<h3 class="anchored" data-anchor-id="forschungsbeispiel-bidirektionales-laden">Bidirektionales Laden</h3>
+<p>Im Wohnfall der <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Studie, S. 5</a> sinkt bei Entladung bis zu einem mittleren Mindest-SoC von 60 % der Netzbezug für <strong>Heizung und Nutzerstrom</strong> von 29,3 auf 21,3 kWh/(m² NGF·a). Die äquivalenten Vollzyklen steigen von 189 auf 229. Rückgespeister Strom kann auch andere Nutzungen im Quartier versorgen.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Achtung">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -351,37 +430,13 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Für die Deklaration wird im Tool nicht zwischen Netzeinspeisung und dem Export über Fahrzeugbatterien unterschieden: Beide werden gleich angerechnet. Beim Laden der Fahrzeuge fallen zusätzlich Ladeverluste an.</p>
+<p>PEXL bildet Fahrzeuggruppen ab. Aus dem mittleren SoC lässt sich der Ladestand eines einzelnen Fahrzeugs bei Abfahrt nicht bestimmen. In PEXL 1.14.2 lässt sich die bidirektionale Entladung für die Wohngruppe freigeben. <a href="./mobility.html#verschiebepotenzial">Einstellungen und Modellgrenzen</a></p>
 </div>
 </div>
-<p>Die getrennten Anwesenheitsprofile und ihre Datengrundlagen erläutert das <a href="./mobility.html#anwesenheit">Mobilitätsmodell</a>.</p>
-</section>
-<section id="forschungsbeispiel-bidirektionales-laden" class="level2">
-<h2 class="anchored" data-anchor-id="forschungsbeispiel-bidirektionales-laden">Forschungsbeispiel: bidirektionales Laden</h2>
-<p>Im Wohnbeispiel von <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Schneider und Baptista (2025)</a> reduziert bidirektionales Laden bis zu einem mittleren Mindest-SoC von <strong>60 %</strong> den jährlichen Netzbedarf für <strong>Heizung und Nutzerstrom</strong> von <strong>29,3 auf 21,3 kWh/m² NGF</strong>, also um rund <strong>28 %</strong>. Gleichzeitig steigen die äquivalenten Vollzyklen von <strong>189 auf 229</strong>, rund <strong>20 %</strong>.</p>
-<p>Das Beispiel zeigt einen Zielkonflikt zwischen vermiedenem Netzbezug und zusätzlicher Batterienutzung.</p>
-<p>Die Rückspeisung der Wohnfahrzeuge wird im Quartier verteilt und kann dadurch auch den Bedarf anderer Nutzungen decken. Quelle: <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Schneider und Baptista (2025), Ergebnisteil, S. 5</a>.</p>
-</section>
-<section id="eine-eigene-mobilitätsvariante-auswerten" class="level2">
-<h2 class="anchored" data-anchor-id="eine-eigene-mobilitätsvariante-auswerten">Eine eigene Mobilitätsvariante auswerten</h2>
-<p>Verwende den <a href="./comparison.html">Arbeitsablauf für Variantenvergleiche</a>. Variiere EV-Anteil, Ladeleistung oder bidirektionale Nutzung bei sonst gleichen Annahmen. Vergleiche lokale und externe Ladung, Fahrenergie, Vollzyklen und Netzbezug; ordne Ladezustände und Flüsse anhand derselben Winter- und Sommerzeiträume ein.</p>
-<p>Ein zusätzlicher Vergleich von Mobilitätsmaßnahmen kann die Fahrleistung verändern. Dann ist neben den Ladeflüssen auch die verursacherbezogene Mobilitätsbilanz relevant.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="Achtung – Aussagekraft und Grenzen">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>Achtung – Aussagekraft und Grenzen
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Das Modell bildet Fahrzeuggruppen mit durchschnittlichen Ladezuständen ab. Es eignet sich für Konzeptvergleiche und die Untersuchung des Nutzungsmixes. Ein durchschnittlich ausreichender SoC garantiert nicht, dass jedes einzelne Fahrzeug zu seiner Abfahrt ausreichend geladen ist. Individuelle Ladeplanung und kurzzeitige Leistungsspitzen benötigen detailliertere Daten und Modelle.</p>
-</div>
-</div>
-<p><a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Publikation: Annual Hourly E-Mobility Modelling and Assessment</a> · <a href="./results.html#kennzahlen">Kennzahlen</a> · <a href="./variants.html">Varianten verwalten</a></p>
+<p><a href="./climate-analysis.html#lebenszyklus">Wie wirkt sich die veränderte Ladung auf die THG-Bilanz aus?</a> →</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

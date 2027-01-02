@@ -98,7 +98,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed climate-document quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite climate-document quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -250,7 +250,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#budgetvergleich" id="toc-budgetvergleich" class="nav-link active" data-scroll-target="#budgetvergleich">Budgetvergleich</a></li>
+  <li><a href="#lebenszyklus" id="toc-lebenszyklus" class="nav-link active" data-scroll-target="#lebenszyklus">Praxisbeispiel <span class="fallname">Sanierung · 6 Geschosse</span></a></li>
+  <li><a href="#beitraege" id="toc-beitraege" class="nav-link" data-scroll-target="#beitraege">Beiträge nachvollziehen</a></li>
+  <li><a href="#budgetvergleich" id="toc-budgetvergleich" class="nav-link" data-scroll-target="#budgetvergleich">Budgetvergleich</a></li>
   <li><a href="#kumulierte-bilanz" id="toc-kumulierte-bilanz" class="nav-link" data-scroll-target="#kumulierte-bilanz">Kumulierte THG-Bilanz</a></li>
   <li><a href="#variantenvergleich" id="toc-variantenvergleich" class="nav-link" data-scroll-target="#variantenvergleich">Variantenvergleich im Blatt 🔍var</a></li>
   <li><a href="#ergebnisse-konsistent-vergleichen" id="toc-ergebnisse-konsistent-vergleichen" class="nav-link" data-scroll-target="#ergebnisse-konsistent-vergleichen">Ergebnisse konsistent vergleichen</a></li>
@@ -279,35 +281,134 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Drei Ansichten beantworten unterschiedliche Fragen: <strong>Wie weit liegt das Ergebnis vom Budget entfernt? Wann entstehen die Emissionen? Welche Beiträge unterscheiden die Varianten?</strong> Die Ergebnisse beziehen sich auf die Bruttogrundfläche (BGF).</p>
+<div class="intro">
+<p>Im <a href="./examples.html#sechs">Sechsgeschosser</a> sinkt der jährliche Netzbezug mit flexibler PV-Nutzung um 5,04 kWh/m² NGF. In der Ökobilanz zählt zusätzlich, wie sich die Einspeisung und die <a href="./mobility-analysis.html#ladeprofil">Ladung der Fahrzeuge</a> verändern.</p>
+</div>
+<section id="lebenszyklus" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="lebenszyklus">Praxisbeispiel <span class="fallname">Sanierung · 6 Geschosse</span></h2>
+<p><strong>Warum steigen die THG-Emissionen, obwohl der Netzbezug sinkt?</strong></p>
+<p>50 Jahre · 1.469,75 m² BGF · gleiche Baukonstruktion und Fahrzeugherstellung</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Referenz</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">PV-Flexibilität</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/climate/6g-basis-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="THG-Beiträge der Referenz."><img src="illustrations/climate/6g-basis-de.svg" class="img-fluid figure-img" alt="Gebäudebetrieb 12,12 und Mobilitätsbetrieb 62,13 kg CO₂eq/m² BGF. Einschließlich Herstellung beträgt die Bilanz 143,52."></a></p>
+<figcaption>THG-Beiträge der Referenz.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>74,25</strong> Betrieb</span> <span class="messwert"><strong>143,52</strong> Lebenszyklus</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/climate/6g-pv-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="THG-Beiträge bei flexibler PV-Nutzung."><img src="illustrations/climate/6g-pv-de.svg" class="img-fluid figure-img" alt="Die Einspeisegutschrift sinkt im Betrag von 39,12 auf 23,96. Der Saldo steigt auf 144,19 kg CO₂eq/m² BGF."></a></p>
+<figcaption>THG-Beiträge bei flexibler PV-Nutzung.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>74,92</strong> Betrieb</span> <span class="messwert"><strong>144,19</strong> Lebenszyklus</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.13.1_dev · Alle Beiträge in kg CO₂eq/m² BGF. Jeder Balken beginnt beim vorherigen Saldo. Die Einspeisegutschrift wirkt nach links. <a href="assets/results/gwp_ee.csv">Ergebniswerte</a> · <a href="./flexibility.html#regelungsvergleich">Aktive Regelungen</a></p>
+</div>
+<p>Mit flexibler PV-Nutzung fällt die Gutschrift für eingespeisten Strom kleiner aus. Dadurch steigt der Saldo des Gebäudebetriebs um <strong>8,96</strong>. Die Emissionen aus dem Mobilitätsbetrieb sinken um <strong>8,29</strong>. Über den Lebenszyklus verbleiben <strong>+0,66 kg CO₂eq/m² BGF</strong> aus den ungerundeten Werten.</p>
+</section>
+<section id="beitraege" class="level2">
+<h2 class="anchored" data-anchor-id="beitraege">Beiträge nachvollziehen</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">kg CO₂eq/m² BGF</th>
+<th style="text-align: right;">Referenz</th>
+<th style="text-align: right;">PV-Flexibilität</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Herstellung gesamt</td>
+<td style="text-align: right;">69,27</td>
+<td style="text-align: right;">69,27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gebäude · Netzstrom</td>
+<td style="text-align: right;">51,25</td>
+<td style="text-align: right;">45,04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gebäude · Einspeisegutschrift</td>
+<td style="text-align: right;">−39,12</td>
+<td style="text-align: right;">−23,96</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Gebäudebetrieb saldiert</strong></td>
+<td style="text-align: right;"><strong>12,12</strong></td>
+<td style="text-align: right;"><strong>21,08</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mobilitätsbetrieb saldiert</td>
+<td style="text-align: right;">62,13</td>
+<td style="text-align: right;">53,84</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Lebenszyklus</strong></td>
+<td style="text-align: right;"><strong>143,52</strong></td>
+<td style="text-align: right;"><strong>144,19</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Die Herstellung umfasst hier 53,05 für die Baukonstruktion und 16,22 für Fahrzeuge. Der Export weist für die technische Gebäudeausstattung (TGA) null aus. Prüfe für ein eigenes Projekt die <a href="./climate.html#tga">erfassten Anlagen und Mengen</a>. Beim Wiener Fünfgeschosser fehlen für diesen Vergleich die <a href="./climate.html#sanierungsanteil">Sanierungsmaßnahmen</a>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Die beiden Exporte unterscheiden sich im Betrieb. Der Netzstrombeitrag des Gebäudes sinkt um 6,21. Die Gutschrift wird um 15,17 weniger negativ. Bei der Mobilität verändert sich nur der elektrische Betriebsbeitrag. Fossile Mobilität und Mobilitätsexport bleiben gleich.</p>
+<p>Die Gleichung im <a href="simulation-variables.html?version=1_13_1_dev#out-GWP_lc_total">OUT-Katalog des Beispiels</a> enthält die saldierten Beiträge. Die Gutschriften sind in den beiden Betriebswerten bereits berücksichtigt.</p>
+<pre class="text"><code>GWP_lc_total = GWP_ee_total_construction + GWP_ee_total_TES
+             + GWP_ee_lc_mob + GWP_oe_lc_building + GWP_oe_lc_mob</code></pre>
+<p><a href="simulation-variables.html?version=1_13_1_dev#out-GWP_oe_lc_building">Gebäudebetrieb</a> · <a href="simulation-variables.html?version=1_13_1_dev#out-GWP_oe_lc_mob">Mobilitätsbetrieb</a> · <a href="assets/results/tables.html">Ergebnistabellen</a></p>
+</div>
+</div>
+</div>
+</section>
 <section id="budgetvergleich" class="level2">
 <h2 class="anchored" data-anchor-id="budgetvergleich">Budgetvergleich</h2>
 <div class="excel-operation">
-<p><strong>Wo im PEXL?</strong> Öffne das Ergebnisblatt und gehe zum THG-Abschnitt.</p>
+<p><strong>Wo im PEXL?</strong> Öffne im Blatt <span class="excel-menu">📊 Erg</span> den THG-Abschnitt. Prüfe den numerischen Saldo, die BGF und das angesetzte Budget. Die folgenden Excel-Abbildungen stammen aus anderen Projekten.</p>
 </div>
 <section id="budget-überschritten" class="level3">
 <h3 class="anchored" data-anchor-id="budget-überschritten">Budget überschritten</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="illustrations/climate/thg-budget.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>THG-Beiträge und Budget: 1 Emissionen, 2 Überschreitung, 3 Budget</figcaption>
+<p><a href="illustrations/climate/thg-budget.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Emissionsbeiträge, Überschreitung und Budget im Excel-Ergebnisblatt."><img src="illustrations/climate/thg-budget.svg" class="full-figure img-fluid figure-img" alt="422,6 kg CO₂eq/m² BGF liegen 102,6 über dem Budget von 320."></a></p>
+<figcaption>Emissionsbeiträge, Überschreitung und Budget im Excel-Ergebnisblatt.</figcaption>
 </figure>
 </div>
-<ol type="1">
-<li><strong>Emissionsbeiträge:</strong> Errichtung von Gebäude, TGA und Fahrzeugen sowie Gebäude- und Mobilitätsbetrieb ergeben rund <strong>422,6 kg CO₂eq/m² BGF</strong>. Die gerundeten Einzelwerte summieren sich zu 422,5.</li>
-<li><strong>Budgetüberschreitung:</strong> Die roten <strong>102,6</strong> sind die Differenz zum Budget, kein zusätzlicher Emissionsbeitrag.</li>
-<li><strong>Budget:</strong> Die schraffierte Säule kennzeichnet <strong>320 kg CO₂eq/m² BGF</strong>. Eine Unterschreitung zeigt verbleibenden Spielraum; sie allein bestätigt noch keine vollständige Deklaration.</li>
-</ol>
+<p>Die Beiträge <strong>(1)</strong> ergeben rund 422,6 kg CO₂eq/m² BGF. Die roten <strong>102,6 (2)</strong> bezeichnen die Überschreitung des schraffierten Budgets von <strong>320 (3)</strong>. Für den Abstand zählt der ungerundete Saldo.</p>
 </section>
 <section id="budget-unterschritten" class="level3">
 <h3 class="anchored" data-anchor-id="budget-unterschritten">Budget unterschritten</h3>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="illustrations/balances/emissionsbilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>Weiteres Beispiel: Zusammensetzung der THG-Bilanz</figcaption>
+<p><a href="illustrations/balances/emissionsbilanz_erklaert.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Ein zweites Projekt mit verbleibendem THG-Budget."><img src="illustrations/balances/emissionsbilanz_erklaert.svg" class="full-figure img-fluid figure-img" alt="Bei 228,6 kg CO₂eq/m² BGF verbleiben 91,4 bis zum Budget von 320."></a></p>
+<figcaption>Ein zweites Projekt mit verbleibendem THG-Budget.</figcaption>
 </figure>
 </div>
-<p>In diesem eigenständigen Beispiel betragen die Emissionen rund <strong>228,6 kg CO₂eq/m² BGF</strong>. Die grünen <strong>91,4</strong> zeigen den verbleibenden Abstand zum Budget von 320. Beide Grafiken folgen demselben Leseprinzip, zeigen aber unterschiedliche Projektwerte.</p>
+<p>Im zweiten Projekt betragen die Emissionen 228,6 kg CO₂eq/m² BGF. Die grünen <strong>91,4</strong> zeigen den verbleibenden Abstand zum Budget.</p>
+<div class="declaration-note">
+<p><strong>Deklaration</strong></p>
+<p>Für den <a href="./declaration.html">Projektnachweis</a> sind neben dem Budget die <a href="./climate.html#systemgrenzen">Bilanzgrenzen</a>, die erfassten Maßnahmen und die weiteren Deklarationskriterien zu prüfen.</p>
+</div>
 </section>
 </section>
 <section id="kumulierte-bilanz" class="level2">
@@ -317,7 +418,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="illustrations/climate/thg-cumulative.svg" class="full-figure img-fluid figure-img"></p>
+<p><a href="illustrations/climate/thg-cumulative.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Kumulierter Emissionsverlauf: Errichtungsbeiträge, laufende Beiträge und Gutschriften sowie Vergleich mit dem THG-Budget. Bereitgestellte Ergebnisansicht bis 2050."><img src="illustrations/climate/thg-cumulative.svg" class="full-figure img-fluid figure-img" alt="Kumulierter Emissionsverlauf: Errichtungsbeiträge, laufende Beiträge und Gutschriften sowie Vergleich mit dem THG-Budget. Bereitgestellte Ergebnisansicht bis 2050."></a></p>
 <figcaption>Kumulierter Emissionsverlauf: Errichtungsbeiträge, laufende Beiträge und Gutschriften sowie Vergleich mit dem THG-Budget. Bereitgestellte Ergebnisansicht bis 2050.</figcaption>
 </figure>
 </div>
@@ -334,16 +435,13 @@ ul.task-list li input[type="checkbox"] {
 <p><a href="./comparison.html#vergleich-aufbauen">Wähle die berechneten Varianten aus</a>. Im Blatt <span class="excel-menu">🔍var</span> findest du die THG-Auswertungen im selben Arbeitsblatt wie den Primärenergievergleich. Scrolle im Arbeitsblatt nach rechts bis zu den THG-Diagrammen. Prüfe, ob die Gruppenbeschriftungen im Diagramm den gerade ausgewählten Varianten entsprechen.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="illustrations/climate/thg-vergleich-blattreiter.png" class="manual-figure img-fluid figure-img" alt="Excel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“."></p>
+<p><a href="illustrations/climate/thg-vergleich-blattreiter.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Excel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“."><img src="illustrations/climate/thg-vergleich-blattreiter.png" class="manual-figure img-fluid figure-img" alt="Excel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“."></a></p>
 <figcaption>Excel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“.</figcaption>
 </figure>
 </div>
-<ol type="1">
-<li><strong>🔍var</strong> ist der Reiter für den Variantenvergleich.</li>
-</ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="illustrations/climate/thg-comparison.svg" class="full-figure img-fluid figure-img"></p>
+<p><a href="illustrations/climate/thg-comparison.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Stufenweiser THG-Vergleich dreier Beispiele"><img src="illustrations/climate/thg-comparison.svg" class="full-figure img-fluid figure-img" alt="Stufenweiser THG-Vergleich dreier Beispiele"></a></p>
 <figcaption>Stufenweiser THG-Vergleich dreier Beispiele</figcaption>
 </figure>
 </div>

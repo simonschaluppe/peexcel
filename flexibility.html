@@ -255,6 +255,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#einen-vergleich-aufbauen" id="toc-einen-vergleich-aufbauen" class="nav-link" data-scroll-target="#einen-vergleich-aufbauen">Vorheizen einstellen</a></li>
   <li><a href="#jahresvergleich" id="toc-jahresvergleich" class="nav-link" data-scroll-target="#jahresvergleich">Jahresbilanz</a></li>
   <li><a href="#stundenwerte" id="toc-stundenwerte" class="nav-link" data-scroll-target="#stundenwerte">Stundenwerte prüfen <span id="was-im-stundenverlauf-zu-prüfen-ist"></span></a></li>
+  <li><a href="#regelungsvergleich" id="toc-regelungsvergleich" class="nav-link" data-scroll-target="#regelungsvergleich">Drei Regelungen vergleichen</a></li>
   <li><a href="#signal-response" id="toc-signal-response" class="nav-link" data-scroll-target="#signal-response">Externes Signal auswerten</a></li>
   </ul>
 </nav>
@@ -428,7 +429,7 @@ ul.task-list li input[type="checkbox"] {
 PV_to_Eh_flex_1el = FLEX_PV_is_used
                     * MIN(PV_surplus, Eh_el1_flex_potential)
 Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
-<p>Der <a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex">gesamte Netzbezug</a> umfasst auch den signalgeführten Netzbezug. Dieser ist hier null. Das <a href="simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential">elektrische Potenzial</a> begrenzt die Aufnahme bei verfügbarem PV-Überschuss.</p>
+<p>Der <a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex">Netzbezug in HW und F</a> umfasst auch den signalgeführten Netzbezug. Dieser ist hier null. Das <a href="simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential">elektrische Potenzial</a> begrenzt die Aufnahme bei verfügbarem PV-Überschuss.</p>
 </div>
 </div>
 </div>
@@ -438,7 +439,80 @@ Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
 <p><strong>Excel</strong> · Stelle im <a href="./excel-dashboard.html#strom-deckung">Dashboard</a> den 22. März ein. Von 11 bis 12 Uhr nutzt das Gebäude <strong>8,3 kWh</strong> direkt. Die übrigen <strong>27,5 kWh</strong> gehen vollständig ins Vorheizen. Am Stundenende beträgt die Raumtemperatur 22,9 °C. Prüfe anschließend die <a href="./results.html#endenergiebilanz">Jahresbilanz im Ergebnisblatt</a>.</p>
 <p><strong>Python</strong> · Im <a href="./tutorial_stromprofile.html">Stundenexport</a> zeigen <code>PV_total_direct_use</code>, <code>PV_total_flex_use</code> und <code>PV_to_Egrid</code> die Aufteilung des PV-Ertrags. Für kWh je Stunde im gesamten Gebäude multiplizierst du die Werte in Wh/m² mit 2.479,5 m² NGF und dividierst durch 1.000.</p>
 <div class="bildquelle">
-<p>PEXL 1.14.2 · Wetterprofil „Wien 2020“ · 8.760 aufeinanderfolgende Stunden. Der 22. März zeigt an demselben Tag wie der <a href="./pv.html#dachbelegung">PV-Vergleich</a>, wie die Wärmepumpe den Mittagsüberschuss nutzt und wann sie die Temperaturgrenze erreicht.</p>
+<p>PEXL 1.14.2 · Wetterprofil „Wien 2020“ · 8.760 aufeinanderfolgende Stunden. Der 22. März zeigt an demselben Tag wie der <a href="./pv.html#dachbelegung">PV-Vergleich</a>, wie die Wärmepumpe den Mittagsüberschuss nutzt und wann sie die Temperaturgrenze erreicht. <a href="./excel-dashboard.html#tagesvergleich">Jahresspitze am 4. Jänner prüfen</a></p>
+</div>
+</section>
+<section id="regelungsvergleich" class="level2">
+<h2 class="anchored" data-anchor-id="regelungsvergleich">Drei Regelungen vergleichen</h2>
+<p><strong>Welche Regelung senkt den Netzbezug des gesamten Quartiers?</strong> Im <a href="./examples.html#sechs">Sechsgeschosser</a> sind Fahrzeuge und PV-Anlage in allen drei Varianten aktiv. Vergleiche die gespeicherten Schalter für lokale PV-Überschüsse und externes Signal. Beim Export <code>Bsp_San_6G_flex</code> ist trotz der Vorauswahl „PV + Signal“ nur das Signal aktiv.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">kWh/(m² NGF·a)</th>
+<th style="text-align: right;">Referenz</th>
+<th style="text-align: right;">Nur PV</th>
+<th style="text-align: right;">Nur Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Konventioneller Netzbezug</td>
+<td style="text-align: right;">25,39</td>
+<td style="text-align: right;">20,35</td>
+<td style="text-align: right;">15,68</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Signal · Direktnutzung</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">2,93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Signal · flexible Nutzung</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">11,44</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Netzbezug im Quartier</strong></td>
+<td style="text-align: right;"><strong>25,39</strong></td>
+<td style="text-align: right;"><strong>20,35</strong></td>
+<td style="text-align: right;"><strong>30,05</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lokale PV-Nutzung</td>
+<td style="text-align: right;">16,46</td>
+<td style="text-align: right;">24,33</td>
+<td style="text-align: right;">14,63</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Strombedarf im Quartier</strong></td>
+<td style="text-align: right;"><strong>41,85</strong></td>
+<td style="text-align: right;"><strong>44,68</strong></td>
+<td style="text-align: right;"><strong>44,68</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="bildquelle">
+<p>PEXL 1.13.1_dev · 1.175,8 m² NGF · <a href="assets/results/input_differences.csv">Aktivierungsschalter</a> · <a href="assets/results/final_energy_balance.csv">Jahreswerte</a></p>
+</div>
+<p>Mit Signal ist der konventionelle Bezug am niedrigsten. Zählst du die signalgesteuerten Stromflüsse hinzu, liegt <strong>Nur PV</strong> beim Netzbezug vorn. Wie sich die lokale Nutzung auf <a href="./mobility-analysis.html#ladeprofil">EV-Ladung</a> und <a href="./climate-analysis.html#lebenszyklus">THG-Bilanz</a> auswirkt, zeigen die beiden Folgebeispiele.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Für die lokale Bilanz des Sechsgeschossers addiere den konventionellen Netzbezug (<code>Grid_to_min</code>), die signalgesteuerte Direktnutzung (<code>VRGrid_to_min</code>) und die signalgesteuerte flexible Nutzung (<code>VRGrid_to_flex</code>). Die Summe enthält die Ladung vor Ort. Externe Ladung liegt außerhalb der Bilanz.</p>
+<p>In der Signalvariante decken <strong>30,05</strong> aus dem Netz und <strong>14,63</strong> aus lokaler PV-Erzeugung den Strombedarf des Quartiers von <strong>44,68 kWh/(m² NGF·a)</strong>. <a href="./examples.html#endenergiebilanz">Endenergiebilanz prüfen</a></p>
+</div>
+</div>
 </div>
 </section>
 <section id="signal-response" class="level2">
@@ -457,7 +531,7 @@ Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
 </ol>
 <div id="forschungsbeispiel-emissionsärmere-stunden-nutzen">
 <div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -466,7 +540,7 @@ Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><a href="https://doi.org/10.3390/designs9060123">Schneider et al.&nbsp;(2025), Abschnitt 3.3</a> untersuchen im Quartier 4 verschiedene Emissionsfaktoren, Signale und Speicher. Die Strategie <strong>23H 48-10</strong> gibt zusätzliche Nutzung frei, wenn der aktuelle Emissionsfaktor mindestens 10 % unter dem Mittel der kommenden 48 Stunden liegt. Eine praktische Umsetzung braucht entsprechende Prognosen.</p>
 <div class="quarto-figure quarto-figure-center">

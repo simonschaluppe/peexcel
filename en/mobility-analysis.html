@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -239,10 +239,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#comparing-winter-and-summer" id="toc-comparing-winter-and-summer" class="nav-link active" data-scroll-target="#comparing-winter-and-summer">Comparing winter and summer</a></li>
-  <li><a href="#what-the-four-uses-show" id="toc-what-the-four-uses-show" class="nav-link" data-scroll-target="#what-the-four-uses-show">What the four uses show</a></li>
-  <li><a href="#research-example-bidirectional-charging" id="toc-research-example-bidirectional-charging" class="nav-link" data-scroll-target="#research-example-bidirectional-charging">Research example: bidirectional charging</a></li>
-  <li><a href="#evaluating-your-own-mobility-variant" id="toc-evaluating-your-own-mobility-variant" class="nav-link" data-scroll-target="#evaluating-your-own-mobility-variant">Evaluating your own mobility variant</a></li>
+  <li><a href="#ladeprofil" id="toc-ladeprofil" class="nav-link active" data-scroll-target="#ladeprofil">Worked example <span class="fallname">Retrofit · 6 storeys</span></a></li>
+  <li><a href="#ladebilanz" id="toc-ladebilanz" class="nav-link" data-scroll-target="#ladebilanz">Allocate charging energy</a></li>
+  <li><a href="#evaluating-your-own-mobility-variant" id="toc-evaluating-your-own-mobility-variant" class="nav-link" data-scroll-target="#evaluating-your-own-mobility-variant">Evaluate your own mobility variant</a></li>
+  <li><a href="#comparing-winter-and-summer" id="toc-comparing-winter-and-summer" class="nav-link" data-scroll-target="#comparing-winter-and-summer">Comparing winter and summer</a></li>
   </ul>
 </nav>
     </div>
@@ -274,67 +274,146 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p><strong>Parking periods determine when EVs can absorb and supply energy.</strong> PEXL connects hourly presence and travel demand with PV, charging infrastructure and other district demand. Comparing uses and seasons shows where flexible charging is effective.</p>
-<p><a href="./mobility.html">Mobility model and inputs</a> · <a href="./excel-dashboard.html">Excel dashboard</a> · <a href="./flexibility.html">Flexibility</a></p>
-<section id="comparing-winter-and-summer" class="level2">
-<h2 class="anchored" data-anchor-id="comparing-winter-and-summer">Comparing winter and summer</h2>
+<div class="intro">
+<p>Private motorised transport is disabled in the <a href="./mobility.html#miv-aktiv">five-storey Vienna building</a>. For the charging comparison we use the <a href="./examples.html#sechs">six-storey building</a>. Vehicles and PV are active in both variants.</p>
+</div>
+<section id="ladeprofil" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="ladeprofil">Worked example <span class="fallname">Retrofit · 6 storeys</span></h2>
+<p><strong>Why do EVs charge more on site while drawing less grid electricity?</strong></p>
+<p>Mean charging power by hour of day · 365 days · 1,175.8 m² NFA</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Reference</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">PV flexibility</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/mobility/mobility-results.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Hourly mobility energy balances and EV states of charge for housing, offices, school and supermarket, from top to bottom. Winter left, summer right. Original figure 7 from Schneider and Baptista (2025)."><img src="../illustrations/mobility/mobility-results.png" class="manual-figure img-fluid figure-img" alt="Hourly mobility energy balances and EV states of charge for housing, offices, school and supermarket, from top to bottom. Winter left, summer right. Original figure 7 from Schneider and Baptista (2025)."></a></p>
-<figcaption>Hourly mobility energy balances and EV states of charge for housing, offices, school and supermarket, from top to bottom. Winter left, summer right. Original figure 7 from Schneider and Baptista (2025).</figcaption>
+<p><a href="../illustrations/mobility/6g-basis-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Mean daily charging profile without flexible PV use."><img src="../illustrations/mobility/6g-basis-en.svg" class="img-fluid figure-img" alt="Without flexible PV use, mean charging power is highest between 18:00 and 19:00 at 2.38 W/m² NFA."></a></p>
+<figcaption>Mean daily charging profile without flexible PV use.</figcaption>
 </figure>
 </div>
-<p>The figure shows a winter week from 28 January to 3 February and a summer window in July. The left axis shows area-specific energy flows as mean hourly power; the right shows <strong>SoC</strong> in percent. Summer charts are on the <strong>right</strong>.</p>
+<p><span class="messwert"><strong>6.37 kWh/m²</strong> On site</span> <span class="messwert netz"><strong>4.62 kWh/m²</strong> Of which grid</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/mobility/6g-pv-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Mean daily charging profile with flexible PV use."><img src="../illustrations/mobility/6g-pv-en.svg" class="img-fluid figure-img" alt="With flexible PV use, charging in the mean profile peaks at 2.27 W/m² NFA between 07:00 and 08:00. Grid charging falls in the evening."></a></p>
+<figcaption>Mean daily charging profile with flexible PV use.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>8.90 kWh/m²</strong> On site</span> <span class="messwert netz"><strong>2.00 kWh/m²</strong> Of which grid</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.13.1_dev · Model year 2018 · The figures below the chart are annual energy per m² NFA. <a href="../assets/results/input_differences.csv">Compare inputs</a> · <a href="./examples.html#endenergiebilanz">Final energy balance</a></p>
+</div>
+<p>Between 19:00 and 20:00 mean grid charging power falls from 2.31 to 0.84 W/m² NFA. Over the year, vehicles charge <strong>2.53 kWh/m² more</strong> on site. Off-site charging falls by the same amount.</p>
+</section>
+<section id="ladebilanz" class="level2">
+<h2 class="anchored" data-anchor-id="ladebilanz">Allocate charging energy</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Display</th>
-<th>How to read it</th>
+<th style="text-align: left;">Annual values in kWh/(m² NFA·year)</th>
+<th style="text-align: right;">Reference</th>
+<th style="text-align: right;">PV flexibility</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Green</td>
-<td>Charging from local renewable sources</td>
+<td style="text-align: left;">PV for minimum charging</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">0.31</td>
 </tr>
 <tr class="even">
-<td>Yellow-green</td>
-<td>Charging from regional, intermittently available renewable surpluses</td>
+<td style="text-align: left;">PV for flexible charging</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">6.60</td>
 </tr>
 <tr class="odd">
-<td>Dark purple</td>
-<td>Other grid charging</td>
+<td style="text-align: left;">Grid electricity for EVs</td>
+<td style="text-align: right;">4.62</td>
+<td style="text-align: right;">2.00</td>
 </tr>
 <tr class="even">
-<td>Pink hatching</td>
-<td>External charging outside the district</td>
+<td style="text-align: left;"><strong>On-site charging</strong></td>
+<td style="text-align: right;"><strong>6.37</strong></td>
+<td style="text-align: right;"><strong>8.90</strong></td>
 </tr>
 <tr class="odd">
-<td>Narrow negative bars</td>
-<td>Energy consumed for journeys</td>
+<td style="text-align: left;">Off-site charging</td>
+<td style="text-align: right;">4.02</td>
+<td style="text-align: right;">1.49</td>
 </tr>
 <tr class="even">
-<td>Red/pink discharge contributions</td>
-<td>Vehicle supply to building services or user electricity</td>
-</tr>
-<tr class="odd">
-<td>SoC lines</td>
-<td>Average charge levels: on site, off site and across the vehicle group</td>
+<td style="text-align: left;"><strong>Total charging</strong></td>
+<td style="text-align: right;"><strong>10.40</strong></td>
+<td style="text-align: right;"><strong>10.40</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Driving energy and external charging explain the mobility balance but do not belong entirely to local electricity supply. Evaluate local charging energy separately from total attributed mobility demand.</p>
+<p>The <a href="./results.html#endenergiebilanz">final energy balance on the results sheet</a> includes on-site charging. Total vehicle charging also includes off-site charging. Totals use unrounded values. PV control also affects building services. The <a href="./flexibility.html#regelungsvergleich">control comparison</a> shows the change in imports for the <strong>whole district</strong>.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The <code>Bsp_San_6G</code> and <code>Bsp_San_6G_pv</code> exports each contain 8,760 hourly records. In the <a href="../tutorial_stromprofile.html">hourly export</a>, add <code>Eev_min</code> and <code>PV_to_Eev_flex</code> for each hour. The external signal is off in both variants. Grid charging equals <code>Grid_to_Eev_min</code>. PV supplies the remainder of minimum charging here.</p>
+<p>Average each hour of the day over 365 days. The maximum in this mean profile differs from the highest single hourly value in the year. Sum hourly energy in Wh/m² and divide by 1,000 to obtain <a href="simulation-variables.html?version=1_13_1_dev#out-EUIev_el"><code>EUIev_el</code></a>. PEXL adds <code>Eev_ext_charge</code> to calculate <a href="simulation-variables.html?version=1_13_1_dev#out-EUIev_el_total">total charging</a>.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="what-the-four-uses-show" class="level2">
-<h2 class="anchored" data-anchor-id="what-the-four-uses-show">What the four uses show</h2>
-<p><strong>Housing:</strong> Many vehicles are available in the evening and at night. In summer, PV-charged vehicles can later supply user electricity and systems, provided bidirectional use is enabled and minimum SoC is respected.</p>
-<p><strong>Offices:</strong> Daytime presence can coincide with PV generation. The effect depends on working days, parking periods and available charging power.</p>
-<p><strong>School:</strong> The model uses different simultaneity from offices and housing. Floor-area occupancy and statistically generated journeys must not be equated directly with a permanently present vehicle count.</p>
-<p><strong>Supermarket:</strong> Short stays and frequent vehicle turnover can increase total transferred charging energy compared with uses involving long parking periods. Stays of one to two hours often allow many vehicles to be charged substantially, provided sufficient renewable energy and charging power are available. Vehicles can thus carry PV electricity out of the district.</p>
+<section id="evaluating-your-own-mobility-variant" class="level2">
+<h2 class="anchored" data-anchor-id="evaluating-your-own-mobility-variant">Evaluate your own mobility variant</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> Open <span class="excel-menu">🚗 Mobilität</span> and check <span class="excel-field">MIV simulieren</span>, the EV share, charging points and rated power. In the <a href="./excel-dashboard.html#evs-and-battery">dashboard</a> compare <em>Strom-Bedarf und Nutzung</em> (demand and use), <em>Strom-Deckung</em> (supply) and <em>EV-SoC</em>.</p>
+</div>
+<ol type="1">
+<li>Save a <a href="./mobility.html#excel-mobilitaet">reference with transport enabled</a> and positive charging power. Leave bidirectional operation off for this comparison.</li>
+<li>In a copy, enable only <span class="excel-field">Lokale PV Überschüsse verwenden</span> (use local PV surplus). Leave the external signal off in both variants. Check the fleet, <a href="./mobility.html#verschiebepotenzial">charging thresholds</a> and PV profile.</li>
+<li>Run both variants and refresh the dashboard after loading each one. Compare flexible charging in the morning, then minimum charging and state of charge in the evening. Check the annual on-site and off-site charging totals.</li>
+</ol>
+</section>
+<section id="comparing-winter-and-summer" class="level2">
+<h2 class="anchored" data-anchor-id="comparing-winter-and-summer">Comparing winter and summer</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/mobility/mobility-results.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Housing, office, school and supermarket from top to bottom. Winter on the left, summer on the right. Schneider and Baptista (2025), Fig. 7."><img src="../illustrations/mobility/mobility-results.png" class="manual-figure img-fluid figure-img" alt="Charging, travel and state of charge are shown for each use in winter and summer."></a></p>
+<figcaption>Housing, office, school and supermarket from top to bottom. Winter on the left, summer on the right. Schneider and Baptista (2025), Fig. 7.</figcaption>
+</figure>
+</div>
+<p>The <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">study by Schneider and Baptista</a> considers separate use cases. In each row, compare the winter week from 28 January to 3 February with the July period on the right. Read power per unit area on the left axis and mean state of charge (SoC) on the right.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Key to the research figure">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Key to the research figure
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Green denotes local renewables, yellow-green regional surpluses and dark purple other grid charging. Pink hatching shows off-site charging. Narrow negative bars indicate travel. Red and pink discharge contributions supply building services and user loads. Lines distinguish vehicles on site, off site and the group as a whole.</p>
+</div>
+</div>
+</div>
+<section id="what-the-four-uses-show" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-four-uses-show">What the four uses show</h3>
+<p>In <strong>housing</strong>, many vehicles are parked in the evening and overnight. At <strong>offices</strong>, parking coincides with PV production on workdays. For the <strong>school</strong>, check the assumed simultaneity. For the <strong>supermarket</strong>, check vehicle turnover per charging point. <a href="./mobility.html#anwesenheit">Presence profiles in the model</a></p>
+</section>
+<section id="research-example-bidirectional-charging" class="level3">
+<h3 class="anchored" data-anchor-id="research-example-bidirectional-charging">Bidirectional charging</h3>
+<p>In the residential case in the <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">study, p.&nbsp;5</a>, discharging down to an average minimum SoC of 60% reduces grid imports for <strong>heating and user electricity</strong> from 29.3 to 21.3 kWh/(m² NFA·year). Equivalent full cycles rise from 189 to 229. Discharged electricity can also supply other uses in the district.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Caution">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -345,37 +424,13 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>For declaration purposes, the tool gives the same credit to electricity exported to the grid and energy exported in vehicle batteries. Vehicle charging additionally incurs charging losses.</p>
+<p>PEXL represents groups of vehicles. Average SoC cannot establish the charge of an individual vehicle at departure. PEXL 1.14.2 allows bidirectional discharging for the residential group. <a href="./mobility.html#verschiebepotenzial">Settings and model limits</a></p>
 </div>
 </div>
-<p>See the <a href="./mobility.html#anwesenheit">mobility model</a> for the separate presence profiles and their data basis.</p>
-</section>
-<section id="research-example-bidirectional-charging" class="level2">
-<h2 class="anchored" data-anchor-id="research-example-bidirectional-charging">Research example: bidirectional charging</h2>
-<p>In the residential example by <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Schneider and Baptista (2025)</a>, bidirectional charging down to an average minimum SoC of <strong>60%</strong> reduces annual grid demand for <strong>heating and user electricity</strong> from <strong>29.3 to 21.3 kWh/m² net floor area</strong>, about <strong>28%</strong>. Equivalent full cycles increase from <strong>189 to 229</strong>, about <strong>20%</strong>.</p>
-<p>This illustrates a trade-off between avoided imports and increased battery use.</p>
-<p>Energy discharged by residential vehicles is distributed within the district and can also meet demand from other uses. Source: <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Schneider and Baptista (2025), results, p.&nbsp;5</a>.</p>
-</section>
-<section id="evaluating-your-own-mobility-variant" class="level2">
-<h2 class="anchored" data-anchor-id="evaluating-your-own-mobility-variant">Evaluating your own mobility variant</h2>
-<p>Use the <a href="./comparison.html">variant-comparison workflow</a>. Vary EV share, charging power or bidirectional use while keeping the other assumptions fixed. Compare local and external charging, driving energy, full cycles and grid demand; use the same winter and summer periods to interpret states of charge and flows.</p>
-<p>A further comparison of mobility measures may change distance travelled. In that case, the causation-based mobility balance matters alongside charging flows.</p>
-<div class="callout callout-style-default callout-warning callout-titled" title="Caution – scope and limitations">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Caution – scope and limitations
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The model represents vehicle groups with average states of charge. It supports concept comparisons and investigations of the use mix. An adequate average SoC does not guarantee that every vehicle is sufficiently charged at departure. Individual charging schedules and short-term power peaks require more detailed data and models.</p>
-</div>
-</div>
-<p><a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136">Publication: Annual Hourly E-Mobility Modelling and Assessment</a> · <a href="./results.html#kennzahlen">Indicators</a> · <a href="./variants.html">Managing variants</a></p>
+<p><a href="./climate-analysis.html#lebenszyklus">How does the change in charging affect the GHG balance?</a> →</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

@@ -1300,9 +1300,9 @@
   {
     "objectID": "mobility-analysis.html",
     "href": "mobility-analysis.html",
-    "title": "Mobilitätsverhalten analysieren",
+    "title": "Mobilität analysieren",
     "section": "",
-    "text": "Standzeiten bestimmen, wann Elektrofahrzeuge Energie aufnehmen und abgeben können. PEXL verknüpft stündliche Anwesenheit und Fahrbedarf mit PV, Ladeinfrastruktur und dem übrigen Quartiersbedarf. Der Vergleich von Nutzungen und Jahreszeiten zeigt, wo flexible Ladung wirksam wird.\nMobilitätsmodell und Eingaben · Excel-Dashboard · Flexibilität",
+    "text": "Im Wiener Fünfgeschosser ist der MIV ausgeschaltet. Für den Ladevergleich wechseln wir zum Sechsgeschosser. Dort sind in beiden Varianten Fahrzeuge und PV-Anlage aktiv.",
     "crumbs": [
       "Analysieren",
       "Mobilitätsverhalten"
@@ -1311,9 +1311,9 @@
   {
     "objectID": "mobility-analysis.html#winter-und-sommer-vergleichen",
     "href": "mobility-analysis.html#winter-und-sommer-vergleichen",
-    "title": "Mobilitätsverhalten analysieren",
+    "title": "Mobilität analysieren",
     "section": "Winter und Sommer vergleichen",
-    "text": "Winter und Sommer vergleichen\n\n\n\nStündliche Mobilitätsenergiebilanz und EV-Ladezustände für Wohnen, Büro, Schule und Supermarkt, von oben nach unten. Winter links, Sommer rechts. Originalabbildung 7 aus Schneider und Baptista (2025); englische Beschriftung.\n\n\nDie Forschungsabbildung zeigt eine Winterwoche vom 28. Jänner bis 3. Februar und ein Sommerfenster im Juli. Die linke Achse zeigt flächenbezogene Energieflüsse als mittlere Stundenleistung, die rechte den Ladezustand SoC in Prozent. Die Sommerdiagramme stehen rechts.\n\n\n\n\n\n\n\nDarstellung\nSo lässt sich das Diagramm lesen\n\n\n\n\nGrün\nLadung aus lokalen erneuerbaren Quellen\n\n\nGelbgrün\nLadung aus regionalen, zeitweise verfügbaren erneuerbaren Überschüssen\n\n\nDunkelviolett\nWeitere Ladung aus dem Netz\n\n\nRosa schraffiert\nExterne Ladung außerhalb des Quartiers\n\n\nSchmale negative Balken\nEnergieverbrauch für Fahrten\n\n\nRote beziehungsweise pinke Entladebeiträge\nVersorgung von HKLS beziehungsweise Nutzerstrom durch Fahrzeuge\n\n\nSoC-Linien\nDurchschnittliche Ladestände: vor Ort, außerhalb und über die jeweilige Fahrzeuggruppe\n\n\n\nDie Fahrenergie und externe Ladung erklären die Mobilitätsbilanz, gehören aber nicht vollständig zur lokalen Stromversorgung. Deshalb lokale Ladeenergie und gesamten zugerechneten Mobilitätsbedarf getrennt auswerten.",
+    "text": "Winter und Sommer vergleichen\n\n\n\nWohnen, Büro, Schule und Supermarkt von oben nach unten. Winter links, Sommer rechts. Schneider und Baptista (2025), Abb. 7.\n\n\nDie Studie von Schneider und Baptista zeigt eigene Nutzungsfälle. Vergleiche je Zeile die Winterwoche vom 28. Jänner bis 3. Februar mit dem Juli-Ausschnitt rechts. Links liest du die flächenbezogene Leistung ab, rechts den mittleren Ladezustand (SoC).\n\n\n\n\n\n\nHinweisLegende der Forschungsabbildung\n\n\n\n\n\nGrün steht für lokale Erneuerbare, Gelbgrün für regionale Überschüsse, Dunkelviolett für weitere Netzladung. Rosa Schraffur zeigt externe Ladung. Schmale negative Balken kennzeichnen Fahrten, rote und pinke Entladebeiträge die Versorgung von Haustechnik und Nutzerstrom. Die Linien unterscheiden Fahrzeuge vor Ort, außerhalb und die gesamte Gruppe.\n\n\n\n\nWas die vier Nutzungen zeigen\nBeim Wohnen fällt ein großer Teil der Standzeit in den Abend und die Nacht. Beim Büro überlagern sich Anwesenheit und PV-Ertrag an Arbeitstagen. Vergleiche für die Schule die angesetzte Gleichzeitigkeit und beim Supermarkt die Zahl der Fahrzeugwechsel je Ladepunkt. Anwesenheitsprofile im Modell\n\n\nBidirektionales Laden\nIm Wohnfall der Studie, S. 5 sinkt bei Entladung bis zu einem mittleren Mindest-SoC von 60 % der Netzbezug für Heizung und Nutzerstrom von 29,3 auf 21,3 kWh/(m² NGF·a). Die äquivalenten Vollzyklen steigen von 189 auf 229. Rückgespeister Strom kann auch andere Nutzungen im Quartier versorgen.\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nPEXL bildet Fahrzeuggruppen ab. Aus dem mittleren SoC lässt sich der Ladestand eines einzelnen Fahrzeugs bei Abfahrt nicht bestimmen. In PEXL 1.14.2 lässt sich die bidirektionale Entladung für die Wohngruppe freigeben. Einstellungen und Modellgrenzen\n\n\nWie wirkt sich die veränderte Ladung auf die THG-Bilanz aus? →",
     "crumbs": [
       "Analysieren",
       "Mobilitätsverhalten"
@@ -1344,9 +1344,9 @@
   {
     "objectID": "mobility-analysis.html#eine-eigene-mobilitätsvariante-auswerten",
     "href": "mobility-analysis.html#eine-eigene-mobilitätsvariante-auswerten",
-    "title": "Mobilitätsverhalten analysieren",
+    "title": "Mobilität analysieren",
     "section": "Eine eigene Mobilitätsvariante auswerten",
-    "text": "Eine eigene Mobilitätsvariante auswerten\nVerwende den Arbeitsablauf für Variantenvergleiche. Variiere EV-Anteil, Ladeleistung oder bidirektionale Nutzung bei sonst gleichen Annahmen. Vergleiche lokale und externe Ladung, Fahrenergie, Vollzyklen und Netzbezug; ordne Ladezustände und Flüsse anhand derselben Winter- und Sommerzeiträume ein.\nEin zusätzlicher Vergleich von Mobilitätsmaßnahmen kann die Fahrleistung verändern. Dann ist neben den Ladeflüssen auch die verursacherbezogene Mobilitätsbilanz relevant.\n\n\n\n\n\n\nWarnungAchtung – Aussagekraft und Grenzen\n\n\n\nDas Modell bildet Fahrzeuggruppen mit durchschnittlichen Ladezuständen ab. Es eignet sich für Konzeptvergleiche und die Untersuchung des Nutzungsmixes. Ein durchschnittlich ausreichender SoC garantiert nicht, dass jedes einzelne Fahrzeug zu seiner Abfahrt ausreichend geladen ist. Individuelle Ladeplanung und kurzzeitige Leistungsspitzen benötigen detailliertere Daten und Modelle.\n\n\nPublikation: Annual Hourly E-Mobility Modelling and Assessment · Kennzahlen · Varianten verwalten",
+    "text": "Eine eigene Mobilitätsvariante auswerten\n\nWo im PEXL? Öffne 🚗 Mobilität und prüfe MIV simulieren, EV-Anteil, Ladepunkte und Stationsleistung. Im Dashboard gehören Strom-Bedarf und Nutzung, Strom-Deckung und EV-SoC zusammen.\n\n\nSpeichere eine Referenz mit aktivem MIV und positiver Ladeleistung. Belasse die bidirektionale Nutzung für den Ladevergleich ausgeschaltet.\nAktiviere in der Kopie ausschließlich Lokale PV Überschüsse verwenden. Halte das externe Signal in beiden Varianten aus. Prüfe Fahrzeugbestand, Ladegrenzen und PV-Profil.\nBerechne beide Varianten und aktualisiere das Dashboard nach dem Laden. Vergleiche vormittags die flexible Ladung und abends die Mindestladung und den Ladezustand. Prüfe anschließend die Jahreswerte für Ladung im Quartier und externe Ladung.",
     "crumbs": [
       "Analysieren",
       "Mobilitätsverhalten"
@@ -1727,7 +1727,7 @@
     "href": "climate-analysis.html",
     "title": "Ökobilanz analysieren",
     "section": "",
-    "text": "Drei Ansichten beantworten unterschiedliche Fragen: Wie weit liegt das Ergebnis vom Budget entfernt? Wann entstehen die Emissionen? Welche Beiträge unterscheiden die Varianten? Die Ergebnisse beziehen sich auf die Bruttogrundfläche (BGF).",
+    "text": "Im Sechsgeschosser sinkt der jährliche Netzbezug mit flexibler PV-Nutzung um 5,04 kWh/m² NGF. In der Ökobilanz zählt zusätzlich, wie sich die Einspeisung und die Ladung der Fahrzeuge verändern.",
     "crumbs": [
       "Analysieren",
       "Ökobilanz"
@@ -1738,7 +1738,7 @@
     "href": "climate-analysis.html#budgetvergleich",
     "title": "Ökobilanz analysieren",
     "section": "Budgetvergleich",
-    "text": "Budgetvergleich\n\nWo im PEXL? Öffne das Ergebnisblatt und gehe zum THG-Abschnitt.\n\n\nBudget überschritten\n\n\n\nTHG-Beiträge und Budget: 1 Emissionen, 2 Überschreitung, 3 Budget\n\n\n\nEmissionsbeiträge: Errichtung von Gebäude, TGA und Fahrzeugen sowie Gebäude- und Mobilitätsbetrieb ergeben rund 422,6 kg CO₂eq/m² BGF. Die gerundeten Einzelwerte summieren sich zu 422,5.\nBudgetüberschreitung: Die roten 102,6 sind die Differenz zum Budget, kein zusätzlicher Emissionsbeitrag.\nBudget: Die schraffierte Säule kennzeichnet 320 kg CO₂eq/m² BGF. Eine Unterschreitung zeigt verbleibenden Spielraum; sie allein bestätigt noch keine vollständige Deklaration.\n\n\n\nBudget unterschritten\n\n\n\nWeiteres Beispiel: Zusammensetzung der THG-Bilanz\n\n\nIn diesem eigenständigen Beispiel betragen die Emissionen rund 228,6 kg CO₂eq/m² BGF. Die grünen 91,4 zeigen den verbleibenden Abstand zum Budget von 320. Beide Grafiken folgen demselben Leseprinzip, zeigen aber unterschiedliche Projektwerte.",
+    "text": "Budgetvergleich\n\nWo im PEXL? Öffne im Blatt 📊 Erg den THG-Abschnitt. Prüfe den numerischen Saldo, die BGF und das angesetzte Budget. Die folgenden Excel-Abbildungen stammen aus anderen Projekten.\n\n\nBudget überschritten\n\n\n\nEmissionsbeiträge, Überschreitung und Budget im Excel-Ergebnisblatt.\n\n\nDie Beiträge (1) ergeben rund 422,6 kg CO₂eq/m² BGF. Die roten 102,6 (2) bezeichnen die Überschreitung des schraffierten Budgets von 320 (3). Für den Abstand zählt der ungerundete Saldo.\n\n\nBudget unterschritten\n\n\n\nEin zweites Projekt mit verbleibendem THG-Budget.\n\n\nIm zweiten Projekt betragen die Emissionen 228,6 kg CO₂eq/m² BGF. Die grünen 91,4 zeigen den verbleibenden Abstand zum Budget.\n\nDeklaration\nFür den Projektnachweis sind neben dem Budget die Bilanzgrenzen, die erfassten Maßnahmen und die weiteren Deklarationskriterien zu prüfen.",
     "crumbs": [
       "Analysieren",
       "Ökobilanz"
@@ -1760,7 +1760,7 @@
     "href": "climate-analysis.html#variantenvergleich",
     "title": "Ökobilanz analysieren",
     "section": "Variantenvergleich im Blatt 🔍var",
-    "text": "Variantenvergleich im Blatt 🔍var\nWähle die berechneten Varianten aus. Im Blatt 🔍var findest du die THG-Auswertungen im selben Arbeitsblatt wie den Primärenergievergleich. Scrolle im Arbeitsblatt nach rechts bis zu den THG-Diagrammen. Prüfe, ob die Gruppenbeschriftungen im Diagramm den gerade ausgewählten Varianten entsprechen.\n\n\n\nExcel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“.\n\n\n\n🔍var ist der Reiter für den Variantenvergleich.\n\n\n\n\nStufenweiser THG-Vergleich dreier Beispiele\n\n\n\nBudgetreferenz: Die hellblaue Fläche kennzeichnet das Budget von 320 kg CO₂eq/m² BGF.\nEE — graue Emissionen: Errichtung von Gebäude, Haustechnik und berücksichtigte Fahrzeugherstellung bilden den Ausgangswert.\nEE Offsets — biogene Speicherung: Die angerechnete biogene Speicherung reduziert den Errichtungsbeitrag. Die türkise Markierung zeigt den verbleibenden Errichtungssaldo.\nOE — betriebliche Emissionen: Gebäudebetrieb sowie fossile und elektrische Alltagsmobilität ergänzen die Bilanz.\nOE Offsets — Exportgutschriften: PV-Export und exportierte E-Car-Fahrleistung reduzieren den Saldo. Die gelbgrüne Markierung bezeichnet die Lebenszyklusbilanz.\n\nDie nummerierten Schritte sind an der mittleren Variante markiert; dieselbe Leserichtung gilt für alle Gruppen. Säulen setzen auf dem vorherigen Zwischensaldo auf: Ihre absolute Oberkante entspricht deshalb nicht dem jeweiligen Einzelbeitrag. Die Endwerte betragen 202,1, 192,4 und 320,3 kg CO₂eq/m² BGF. Das dritte Beispiel liegt geringfügig über dem dargestellten Budget; für eine genaue Prüfung sind die numerischen Ergebnisse maßgeblich.\nEin geringer Errichtungsbeitrag führt nicht automatisch zum niedrigsten Lebenszyklusergebnis. Die Beispiele zeigen unterschiedliche Gebäude und Maßnahmenkombinationen; einzelne Maßnahmeneffekte lassen sich daraus nicht isolieren. Türkise Errichtungs- und gelbgrüne Lebenszyklusmarkierungen sind Zwischensalden, keine zusätzlich zu summierenden Beiträge.\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nWenn ein Balken am oberen Diagrammrand abgeschnitten wirkt, prüfe in Excel unter Achse formatieren das Maximum der vertikalen Achse. Stelle den Bereich so ein, dass alle Werte sichtbar sind, und gleiche auffällige Ergebnisse mit den Werten im Arbeitsblatt ab.",
+    "text": "Variantenvergleich im Blatt 🔍var\nWähle die berechneten Varianten aus. Im Blatt 🔍var findest du die THG-Auswertungen im selben Arbeitsblatt wie den Primärenergievergleich. Scrolle im Arbeitsblatt nach rechts bis zu den THG-Diagrammen. Prüfe, ob die Gruppenbeschriftungen im Diagramm den gerade ausgewählten Varianten entsprechen.\n\n\n\nExcel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“.\n\n\n\n\n\nStufenweiser THG-Vergleich dreier Beispiele\n\n\n\nBudgetreferenz: Die hellblaue Fläche kennzeichnet das Budget von 320 kg CO₂eq/m² BGF.\nEE — graue Emissionen: Errichtung von Gebäude, Haustechnik und berücksichtigte Fahrzeugherstellung bilden den Ausgangswert.\nEE Offsets — biogene Speicherung: Die angerechnete biogene Speicherung reduziert den Errichtungsbeitrag. Die türkise Markierung zeigt den verbleibenden Errichtungssaldo.\nOE — betriebliche Emissionen: Gebäudebetrieb sowie fossile und elektrische Alltagsmobilität ergänzen die Bilanz.\nOE Offsets — Exportgutschriften: PV-Export und exportierte E-Car-Fahrleistung reduzieren den Saldo. Die gelbgrüne Markierung bezeichnet die Lebenszyklusbilanz.\n\nDie nummerierten Schritte sind an der mittleren Variante markiert; dieselbe Leserichtung gilt für alle Gruppen. Säulen setzen auf dem vorherigen Zwischensaldo auf: Ihre absolute Oberkante entspricht deshalb nicht dem jeweiligen Einzelbeitrag. Die Endwerte betragen 202,1, 192,4 und 320,3 kg CO₂eq/m² BGF. Das dritte Beispiel liegt geringfügig über dem dargestellten Budget; für eine genaue Prüfung sind die numerischen Ergebnisse maßgeblich.\nEin geringer Errichtungsbeitrag führt nicht automatisch zum niedrigsten Lebenszyklusergebnis. Die Beispiele zeigen unterschiedliche Gebäude und Maßnahmenkombinationen; einzelne Maßnahmeneffekte lassen sich daraus nicht isolieren. Türkise Errichtungs- und gelbgrüne Lebenszyklusmarkierungen sind Zwischensalden, keine zusätzlich zu summierenden Beiträge.\n\n\n\n\n\n\nWarnungAchtung\n\n\n\nWenn ein Balken am oberen Diagrammrand abgeschnitten wirkt, prüfe in Excel unter Achse formatieren das Maximum der vertikalen Achse. Stelle den Bereich so ein, dass alle Werte sichtbar sind, und gleiche auffällige Ergebnisse mit den Werten im Arbeitsblatt ab.",
     "crumbs": [
       "Analysieren",
       "Ökobilanz"
@@ -3527,7 +3527,7 @@
     "href": "flexibility.html#jahresvergleich",
     "title": "Flexibilität",
     "section": "Jahresbilanz",
-    "text": "Jahresbilanz\n\n\n\nJahressumme\nOhne Vorheizen\nMit Vorheizen\n\n\n\n\nPV-Ertrag\n71,08 MWh\n71,08 MWh\n\n\nPV direkt genutzt\n28,27 MWh\n27,26 MWh\n\n\nPV flexibel genutzt\n0,00 MWh\n7,37 MWh\n\n\nEinspeisung\n42,82 MWh\n36,45 MWh\n\n\nStrombedarf\n92,20 MWh\n94,00 MWh\n\n\nNetzbezug\n63,93 MWh\n59,37 MWh\n\n\n\nMit Vorheizen sinkt der Netzbezug um 4,56 MWh im Jahr. Die Wärmepumpe nutzt 7,37 MWh PV-Strom flexibel. Gleichzeitig sinkt die Direktnutzung um 1,01 MWh. Insgesamt nutzt das Gebäude 6,37 MWh mehr PV-Strom bei einem um 1,81 MWh höheren Strombedarf. Alle Differenzen beruhen auf ungerundeten Jahreswerten.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nDie Wärmepumpe arbeitet in dieser Modellrechnung mit konstantem COP 3. Der Heizwärmebedarf steigt von 39,39 auf 41,35 kWh/(m² NGF·a). Die Warmwasserbereitung bleibt bei Erdgas. Für den untersuchten Fall deckt die flexible PV-Nutzung ausschließlich das Vorheizen.\nPV_surplus = PV_yield - PV_total_direct_use\nPV_to_Eh_flex_1el = FLEX_PV_is_used\n                    * MIN(PV_surplus, Eh_el1_flex_potential)\nGrid_total_flexandnotflex = VRGrid_to_building + Grid_to_min\nDer gesamte Netzbezug umfasst auch den signalgeführten Netzbezug. Dieser ist hier null. Das elektrische Potenzial begrenzt die Aufnahme bei verfügbarem PV-Überschuss.",
+    "text": "Jahresbilanz\n\n\n\nJahressumme\nOhne Vorheizen\nMit Vorheizen\n\n\n\n\nPV-Ertrag\n71,08 MWh\n71,08 MWh\n\n\nPV direkt genutzt\n28,27 MWh\n27,26 MWh\n\n\nPV flexibel genutzt\n0,00 MWh\n7,37 MWh\n\n\nEinspeisung\n42,82 MWh\n36,45 MWh\n\n\nStrombedarf\n92,20 MWh\n94,00 MWh\n\n\nNetzbezug\n63,93 MWh\n59,37 MWh\n\n\n\nMit Vorheizen sinkt der Netzbezug um 4,56 MWh im Jahr. Die Wärmepumpe nutzt 7,37 MWh PV-Strom flexibel. Gleichzeitig sinkt die Direktnutzung um 1,01 MWh. Insgesamt nutzt das Gebäude 6,37 MWh mehr PV-Strom bei einem um 1,81 MWh höheren Strombedarf. Alle Differenzen beruhen auf ungerundeten Jahreswerten.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nDie Wärmepumpe arbeitet in dieser Modellrechnung mit konstantem COP 3. Der Heizwärmebedarf steigt von 39,39 auf 41,35 kWh/(m² NGF·a). Die Warmwasserbereitung bleibt bei Erdgas. Für den untersuchten Fall deckt die flexible PV-Nutzung ausschließlich das Vorheizen.\nPV_surplus = PV_yield - PV_total_direct_use\nPV_to_Eh_flex_1el = FLEX_PV_is_used\n                    * MIN(PV_surplus, Eh_el1_flex_potential)\nGrid_total_flexandnotflex = VRGrid_to_building + Grid_to_min\nDer Netzbezug in HW und F umfasst auch den signalgeführten Netzbezug. Dieser ist hier null. Das elektrische Potenzial begrenzt die Aufnahme bei verfügbarem PV-Überschuss.",
     "crumbs": [
       "Analysieren",
       "Flexibilität"
@@ -3538,7 +3538,7 @@
     "href": "flexibility.html#stundenwerte",
     "title": "Flexibilität",
     "section": "Stundenwerte prüfen ",
-    "text": "Stundenwerte prüfen \nExcel · Stelle im Dashboard den 22. März ein. Von 11 bis 12 Uhr nutzt das Gebäude 8,3 kWh direkt. Die übrigen 27,5 kWh gehen vollständig ins Vorheizen. Am Stundenende beträgt die Raumtemperatur 22,9 °C. Prüfe anschließend die Jahresbilanz im Ergebnisblatt.\nPython · Im Stundenexport zeigen PV_total_direct_use, PV_total_flex_use und PV_to_Egrid die Aufteilung des PV-Ertrags. Für kWh je Stunde im gesamten Gebäude multiplizierst du die Werte in Wh/m² mit 2.479,5 m² NGF und dividierst durch 1.000.\n\nPEXL 1.14.2 · Wetterprofil „Wien 2020“ · 8.760 aufeinanderfolgende Stunden. Der 22. März zeigt an demselben Tag wie der PV-Vergleich, wie die Wärmepumpe den Mittagsüberschuss nutzt und wann sie die Temperaturgrenze erreicht.",
+    "text": "Stundenwerte prüfen \nExcel · Stelle im Dashboard den 22. März ein. Von 11 bis 12 Uhr nutzt das Gebäude 8,3 kWh direkt. Die übrigen 27,5 kWh gehen vollständig ins Vorheizen. Am Stundenende beträgt die Raumtemperatur 22,9 °C. Prüfe anschließend die Jahresbilanz im Ergebnisblatt.\nPython · Im Stundenexport zeigen PV_total_direct_use, PV_total_flex_use und PV_to_Egrid die Aufteilung des PV-Ertrags. Für kWh je Stunde im gesamten Gebäude multiplizierst du die Werte in Wh/m² mit 2.479,5 m² NGF und dividierst durch 1.000.\n\nPEXL 1.14.2 · Wetterprofil „Wien 2020“ · 8.760 aufeinanderfolgende Stunden. Der 22. März zeigt an demselben Tag wie der PV-Vergleich, wie die Wärmepumpe den Mittagsüberschuss nutzt und wann sie die Temperaturgrenze erreicht. Jahresspitze am 4. Jänner prüfen",
     "crumbs": [
       "Analysieren",
       "Flexibilität"
@@ -3750,6 +3750,61 @@
     "crumbs": [
       "Analysieren",
       "Variantenvergleich"
+    ]
+  },
+  {
+    "objectID": "flexibility.html#regelungsvergleich",
+    "href": "flexibility.html#regelungsvergleich",
+    "title": "Flexibilität",
+    "section": "Drei Regelungen vergleichen",
+    "text": "Drei Regelungen vergleichen\nWelche Regelung senkt den Netzbezug des gesamten Quartiers? Im Sechsgeschosser sind Fahrzeuge und PV-Anlage in allen drei Varianten aktiv. Vergleiche die gespeicherten Schalter für lokale PV-Überschüsse und externes Signal. Beim Export Bsp_San_6G_flex ist trotz der Vorauswahl „PV + Signal“ nur das Signal aktiv.\n\n\n\nkWh/(m² NGF·a)\nReferenz\nNur PV\nNur Signal\n\n\n\n\nKonventioneller Netzbezug\n25,39\n20,35\n15,68\n\n\nSignal · Direktnutzung\n0,00\n0,00\n2,93\n\n\nSignal · flexible Nutzung\n0,00\n0,00\n11,44\n\n\nNetzbezug im Quartier\n25,39\n20,35\n30,05\n\n\nLokale PV-Nutzung\n16,46\n24,33\n14,63\n\n\nStrombedarf im Quartier\n41,85\n44,68\n44,68\n\n\n\n\nPEXL 1.13.1_dev · 1.175,8 m² NGF · Aktivierungsschalter · Jahreswerte\n\nMit Signal ist der konventionelle Bezug am niedrigsten. Zählst du die signalgesteuerten Stromflüsse hinzu, liegt Nur PV beim Netzbezug vorn. Wie sich die lokale Nutzung auf EV-Ladung und THG-Bilanz auswirkt, zeigen die beiden Folgebeispiele.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nFür die lokale Bilanz des Sechsgeschossers addiere den konventionellen Netzbezug (Grid_to_min), die signalgesteuerte Direktnutzung (VRGrid_to_min) und die signalgesteuerte flexible Nutzung (VRGrid_to_flex). Die Summe enthält die Ladung vor Ort. Externe Ladung liegt außerhalb der Bilanz.\nIn der Signalvariante decken 30,05 aus dem Netz und 14,63 aus lokaler PV-Erzeugung den Strombedarf des Quartiers von 44,68 kWh/(m² NGF·a). Endenergiebilanz prüfen",
+    "crumbs": [
+      "Analysieren",
+      "Flexibilität"
+    ]
+  },
+  {
+    "objectID": "mobility-analysis.html#ladeprofil",
+    "href": "mobility-analysis.html#ladeprofil",
+    "title": "Mobilität analysieren",
+    "section": "Praxisbeispiel Sanierung · 6 Geschosse",
+    "text": "Praxisbeispiel Sanierung · 6 Geschosse\nWarum laden die Fahrzeuge vor Ort mehr und beziehen trotzdem weniger Netzstrom?\nMittlere Ladeleistung je Tagesstunde · 365 Tage · 1.175,8 m² NGF\n\nReferenzPV-Flexibilität\n\n\n\n\n\nMittlerer Tagesverlauf der Ladung im Quartier ohne flexible PV-Nutzung.\n\n\n6,37 kWh/m² vor Ort 4,62 kWh/m² davon Netzstrom\n\n\n\n\n\nMittlerer Tagesverlauf der Ladung im Quartier bei flexibler PV-Nutzung.\n\n\n8,90 kWh/m² vor Ort 2,00 kWh/m² davon Netzstrom\n\n\n\n\nPEXL 1.13.1_dev · Modelljahr 2018 · Unter dem Diagramm stehen Jahresenergien je m² NGF. Eingaben vergleichen · Endenergiebilanz\n\nZwischen 19 und 20 Uhr sinkt die mittlere Ladeleistung aus dem Netz von 2,31 auf 0,84 W/m² NGF. Über das Jahr laden die Fahrzeuge im Quartier 2,53 kWh/m² mehr. Um denselben Betrag geht die externe Ladung zurück.",
+    "crumbs": [
+      "Analysieren",
+      "Mobilitätsverhalten"
+    ]
+  },
+  {
+    "objectID": "mobility-analysis.html#ladebilanz",
+    "href": "mobility-analysis.html#ladebilanz",
+    "title": "Mobilität analysieren",
+    "section": "Ladestrom zuordnen",
+    "text": "Ladestrom zuordnen\n\n\n\nJahreswerte in kWh/(m² NGF·a)\nReferenz\nPV-Flexibilität\n\n\n\n\nPV für Mindestladung\n1,75\n0,31\n\n\nPV für flexible Ladung\n0,00\n6,60\n\n\nNetzstrom für Fahrzeuge\n4,62\n2,00\n\n\nLadung im Quartier\n6,37\n8,90\n\n\nLadung außerhalb\n4,02\n1,49\n\n\nGesamte Ladung\n10,40\n10,40\n\n\n\nDie Endenergiebilanz im Ergebnisblatt enthält die Ladung im Quartier. Für die gesamte Fahrzeugladung kommt die externe Ladung hinzu. Die Summen beruhen auf ungerundeten Werten. Die PV-Freigabe betrifft auch die Haustechnik. Wie sich dadurch der Netzbezug des gesamten Quartiers ändert, zeigt der Vergleich der Regelungen.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nDie Exporte Bsp_San_6G und Bsp_San_6G_pv enthalten je 8.760 Stundenwerte. Addiere im Stundenexport je Stunde Eev_min und PV_to_Eev_flex. Bei diesen zwei Varianten ist das externe Signal aus. Der Netzanteil entspricht Grid_to_Eev_min. Der Rest der Mindestladung stammt hier aus PV.\nBilde für jede Tagesstunde den Mittelwert über 365 Tage. Das Maximum dieses mittleren Profils unterscheidet sich von der höchsten einzelnen Ladeleistung des Jahres. Die Jahressumme der Stundenenergien in Wh/m² geteilt durch 1.000 ergibt EUIev_el. Für die gesamte Ladung addiert PEXL Eev_ext_charge.",
+    "crumbs": [
+      "Analysieren",
+      "Mobilitätsverhalten"
+    ]
+  },
+  {
+    "objectID": "climate-analysis.html#lebenszyklus",
+    "href": "climate-analysis.html#lebenszyklus",
+    "title": "Ökobilanz analysieren",
+    "section": "Praxisbeispiel Sanierung · 6 Geschosse",
+    "text": "Praxisbeispiel Sanierung · 6 Geschosse\nWarum steigen die THG-Emissionen, obwohl der Netzbezug sinkt?\n50 Jahre · 1.469,75 m² BGF · gleiche Baukonstruktion und Fahrzeugherstellung\n\nReferenzPV-Flexibilität\n\n\n\n\n\nTHG-Beiträge der Referenz.\n\n\n74,25 Betrieb 143,52 Lebenszyklus\n\n\n\n\n\nTHG-Beiträge bei flexibler PV-Nutzung.\n\n\n74,92 Betrieb 144,19 Lebenszyklus\n\n\n\n\nPEXL 1.13.1_dev · Alle Beiträge in kg CO₂eq/m² BGF. Jeder Balken beginnt beim vorherigen Saldo. Die Einspeisegutschrift wirkt nach links. Ergebniswerte · Aktive Regelungen\n\nMit flexibler PV-Nutzung fällt die Gutschrift für eingespeisten Strom kleiner aus. Dadurch steigt der Saldo des Gebäudebetriebs um 8,96. Die Emissionen aus dem Mobilitätsbetrieb sinken um 8,29. Über den Lebenszyklus verbleiben +0,66 kg CO₂eq/m² BGF aus den ungerundeten Werten.",
+    "crumbs": [
+      "Analysieren",
+      "Ökobilanz"
+    ]
+  },
+  {
+    "objectID": "climate-analysis.html#beitraege",
+    "href": "climate-analysis.html#beitraege",
+    "title": "Ökobilanz analysieren",
+    "section": "Beiträge nachvollziehen",
+    "text": "Beiträge nachvollziehen\n\n\n\nkg CO₂eq/m² BGF\nReferenz\nPV-Flexibilität\n\n\n\n\nHerstellung gesamt\n69,27\n69,27\n\n\nGebäude · Netzstrom\n51,25\n45,04\n\n\nGebäude · Einspeisegutschrift\n−39,12\n−23,96\n\n\nGebäudebetrieb saldiert\n12,12\n21,08\n\n\nMobilitätsbetrieb saldiert\n62,13\n53,84\n\n\nLebenszyklus\n143,52\n144,19\n\n\n\nDie Herstellung umfasst hier 53,05 für die Baukonstruktion und 16,22 für Fahrzeuge. Der Export weist für die technische Gebäudeausstattung (TGA) null aus. Prüfe für ein eigenes Projekt die erfassten Anlagen und Mengen. Beim Wiener Fünfgeschosser fehlen für diesen Vergleich die Sanierungsmaßnahmen.\n\n\n\n\n\n\nHinweisForschung / Experte\n\n\n\n\n\nDie beiden Exporte unterscheiden sich im Betrieb. Der Netzstrombeitrag des Gebäudes sinkt um 6,21. Die Gutschrift wird um 15,17 weniger negativ. Bei der Mobilität verändert sich nur der elektrische Betriebsbeitrag. Fossile Mobilität und Mobilitätsexport bleiben gleich.\nDie Gleichung im OUT-Katalog des Beispiels enthält die saldierten Beiträge. Die Gutschriften sind in den beiden Betriebswerten bereits berücksichtigt.\nGWP_lc_total = GWP_ee_total_construction + GWP_ee_total_TES\n             + GWP_ee_lc_mob + GWP_oe_lc_building + GWP_oe_lc_mob\nGebäudebetrieb · Mobilitätsbetrieb · Ergebnistabellen",
+    "crumbs": [
+      "Analysieren",
+      "Ökobilanz"
     ]
   }
 ]
