@@ -1,29 +1,90 @@
 ---
 title: "Ökobilanz analysieren"
-body-classes: climate-document
+body-classes: fachseite climate-document
+toc-depth: 2
 ---
 
-Drei Ansichten beantworten unterschiedliche Fragen: **Wie weit liegt das Ergebnis vom Budget entfernt? Wann entstehen die Emissionen? Welche Beiträge unterscheiden die Varianten?** Die Ergebnisse beziehen sich auf die Bruttogrundfläche (BGF).
+::: {.intro}
+Im [Sechsgeschosser](examples.qmd#sechs) sinkt der jährliche Netzbezug mit flexibler PV-Nutzung um 5,04 kWh/m² NGF. In der Ökobilanz zählt zusätzlich, wie sich die Einspeisung und die [Ladung der Fahrzeuge](mobility-analysis.qmd#ladeprofil) verändern.
+:::
+
+## Praxisbeispiel [Sanierung · 6 Geschosse]{.fallname} {#lebenszyklus .praxisbeispiel}
+
+**Warum steigen die THG-Emissionen, obwohl der Netzbezug sinkt?**
+
+50 Jahre · 1.469,75 m² BGF · gleiche Baukonstruktion und Fahrzeugherstellung
+
+:::: {.panel-tabset}
+
+### Referenz
+
+![THG-Beiträge der Referenz.](illustrations/climate/6g-basis-de.svg){.lightbox fig-alt="Gebäudebetrieb 12,12 und Mobilitätsbetrieb 62,13 kg CO₂eq/m² BGF. Einschließlich Herstellung beträgt die Bilanz 143,52."}
+
+[**74,25** Betrieb]{.messwert} [**143,52** Lebenszyklus]{.messwert}
+
+### PV-Flexibilität
+
+![THG-Beiträge bei flexibler PV-Nutzung.](illustrations/climate/6g-pv-de.svg){.lightbox fig-alt="Die Einspeisegutschrift sinkt im Betrag von 39,12 auf 23,96. Der Saldo steigt auf 144,19 kg CO₂eq/m² BGF."}
+
+[**74,92** Betrieb]{.messwert} [**144,19** Lebenszyklus]{.messwert}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.13.1_dev · Alle Beiträge in kg CO₂eq/m² BGF. Jeder Balken beginnt beim vorherigen Saldo. Die Einspeisegutschrift wirkt nach links. [Ergebniswerte](assets/results/gwp_ee.csv) · [Aktive Regelungen](flexibility.qmd#regelungsvergleich)
+:::
+
+Mit flexibler PV-Nutzung fällt die Gutschrift für eingespeisten Strom kleiner aus. Dadurch steigt der Saldo des Gebäudebetriebs um **8,96**. Die Emissionen aus dem Mobilitätsbetrieb sinken um **8,29**. Über den Lebenszyklus verbleiben **+0,66 kg CO₂eq/m² BGF** aus den ungerundeten Werten.
+
+## Beiträge nachvollziehen {#beitraege}
+
+| kg CO₂eq/m² BGF | Referenz | PV-Flexibilität |
+|:--|--:|--:|
+| Herstellung gesamt | 69,27 | 69,27 |
+| Gebäude · Netzstrom | 51,25 | 45,04 |
+| Gebäude · Einspeisegutschrift | −39,12 | −23,96 |
+| **Gebäudebetrieb saldiert** | **12,12** | **21,08** |
+| Mobilitätsbetrieb saldiert | 62,13 | 53,84 |
+| **Lebenszyklus** | **143,52** | **144,19** |
+
+Die Herstellung umfasst hier 53,05 für die Baukonstruktion und 16,22 für Fahrzeuge. Der Export weist für die technische Gebäudeausstattung (TGA) null aus. Prüfe für ein eigenes Projekt die [erfassten Anlagen und Mengen](climate.qmd#tga). Beim Wiener Fünfgeschosser fehlen für diesen Vergleich die [Sanierungsmaßnahmen](climate.qmd#sanierungsanteil).
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Die beiden Exporte unterscheiden sich im Betrieb. Der Netzstrombeitrag des Gebäudes sinkt um 6,21. Die Gutschrift wird um 15,17 weniger negativ. Bei der Mobilität verändert sich nur der elektrische Betriebsbeitrag. Fossile Mobilität und Mobilitätsexport bleiben gleich.
+
+Die Gleichung im [OUT-Katalog des Beispiels](simulation-variables.html?version=1_13_1_dev#out-GWP_lc_total) enthält die saldierten Beiträge. Die Gutschriften sind in den beiden Betriebswerten bereits berücksichtigt.
+
+```text
+GWP_lc_total = GWP_ee_total_construction + GWP_ee_total_TES
+             + GWP_ee_lc_mob + GWP_oe_lc_building + GWP_oe_lc_mob
+```
+
+[Gebäudebetrieb](simulation-variables.html?version=1_13_1_dev#out-GWP_oe_lc_building) · [Mobilitätsbetrieb](simulation-variables.html?version=1_13_1_dev#out-GWP_oe_lc_mob) · [Ergebnistabellen](assets/results/tables.html)
+:::
 
 ## Budgetvergleich {#budgetvergleich}
 
 ::: {.excel-operation}
-**Wo im PEXL?** Öffne das Ergebnisblatt und gehe zum THG-Abschnitt.
+**Wo im PEXL?** Öffne im Blatt [📊 Erg]{.excel-menu} den THG-Abschnitt. Prüfe den numerischen Saldo, die BGF und das angesetzte Budget. Die folgenden Excel-Abbildungen stammen aus anderen Projekten.
 :::
 
 ### Budget überschritten
 
-[![THG-Beiträge und Budget: 1 Emissionen, 2 Überschreitung, 3 Budget](illustrations/climate/thg-budget.svg){.full-figure}](illustrations/climate/thg-budget.svg)
+![Emissionsbeiträge, Überschreitung und Budget im Excel-Ergebnisblatt.](illustrations/climate/thg-budget.svg){.lightbox .full-figure fig-alt="422,6 kg CO₂eq/m² BGF liegen 102,6 über dem Budget von 320."}
 
-1. **Emissionsbeiträge:** Errichtung von Gebäude, TGA und Fahrzeugen sowie Gebäude- und Mobilitätsbetrieb ergeben rund **422,6 kg CO₂eq/m² BGF**. Die gerundeten Einzelwerte summieren sich zu 422,5.
-2. **Budgetüberschreitung:** Die roten **102,6** sind die Differenz zum Budget, kein zusätzlicher Emissionsbeitrag.
-3. **Budget:** Die schraffierte Säule kennzeichnet **320 kg CO₂eq/m² BGF**. Eine Unterschreitung zeigt verbleibenden Spielraum; sie allein bestätigt noch keine vollständige Deklaration.
+Die Beiträge **(1)** ergeben rund 422,6 kg CO₂eq/m² BGF. Die roten **102,6 (2)** bezeichnen die Überschreitung des schraffierten Budgets von **320 (3)**. Für den Abstand zählt der ungerundete Saldo.
 
 ### Budget unterschritten
 
-[![Weiteres Beispiel: Zusammensetzung der THG-Bilanz](illustrations/balances/emissionsbilanz_erklaert.svg){.full-figure}](illustrations/balances/emissionsbilanz_erklaert.svg)
+![Ein zweites Projekt mit verbleibendem THG-Budget.](illustrations/balances/emissionsbilanz_erklaert.svg){.lightbox .full-figure fig-alt="Bei 228,6 kg CO₂eq/m² BGF verbleiben 91,4 bis zum Budget von 320."}
 
-In diesem eigenständigen Beispiel betragen die Emissionen rund **228,6 kg CO₂eq/m² BGF**. Die grünen **91,4** zeigen den verbleibenden Abstand zum Budget von 320. Beide Grafiken folgen demselben Leseprinzip, zeigen aber unterschiedliche Projektwerte.
+Im zweiten Projekt betragen die Emissionen 228,6 kg CO₂eq/m² BGF. Die grünen **91,4** zeigen den verbleibenden Abstand zum Budget.
+
+::: {.declaration-note}
+**Deklaration**
+
+Für den [Projektnachweis](declaration.qmd) sind neben dem Budget die [Bilanzgrenzen](climate.qmd#systemgrenzen), die erfassten Maßnahmen und die weiteren Deklarationskriterien zu prüfen.
+:::
 
 ## Kumulierte THG-Bilanz {#kumulierte-bilanz}
 
@@ -31,7 +92,7 @@ In diesem eigenständigen Beispiel betragen die Emissionen rund **228,6 kg CO₂
 **Wo im PEXL?** Scrolle im Excel-Dashboard nach unten bis zum Diagramm der kumulierten THG-Bilanz.
 :::
 
-[![Kumulierter Emissionsverlauf: Errichtungsbeiträge, laufende Beiträge und Gutschriften sowie Vergleich mit dem THG-Budget. Bereitgestellte Ergebnisansicht bis 2050.](illustrations/climate/thg-cumulative.svg){.full-figure}](illustrations/climate/thg-cumulative.svg)
+![Kumulierter Emissionsverlauf: Errichtungsbeiträge, laufende Beiträge und Gutschriften sowie Vergleich mit dem THG-Budget. Bereitgestellte Ergebnisansicht bis 2050.](illustrations/climate/thg-cumulative.svg){.lightbox .full-figure}
 
 1. **Errichtung:** Die anfänglichen Beiträge aus Gebäude, technischer Gebäudeausstattung (TGA) und berücksichtigter Fahrzeugherstellung bilden den Ausgangswert.
 2. **Laufende Beiträge und Gutschriften:** Betrieb und Mobilität verändern die Bilanz über die Jahre. Negative Beiträge, etwa aus Netzeinspeisung, reduzieren den Saldo.
@@ -44,11 +105,10 @@ Die THG-Bilanz wird in **kg CO₂eq/m² BGF** ausgewiesen. Die jährliche Primä
 
 [Wähle die berechneten Varianten aus](comparison.qmd#vergleich-aufbauen). Im Blatt [🔍var]{.excel-menu} findest du die THG-Auswertungen im selben Arbeitsblatt wie den Primärenergievergleich. Scrolle im Arbeitsblatt nach rechts bis zu den THG-Diagrammen. Prüfe, ob die Gruppenbeschriftungen im Diagramm den gerade ausgewählten Varianten entsprechen.
 
-[![Excel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“.](illustrations/climate/thg-vergleich-blattreiter.png){.manual-figure fig-alt="Excel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“."}](illustrations/climate/thg-vergleich-blattreiter.png)
+![Excel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“.](illustrations/climate/thg-vergleich-blattreiter.png){.lightbox .manual-figure fig-alt="Excel-Blattreiter mit eingerahmtem Vergleichsblatt „🔍var“."}
 
-1. **🔍var** ist der Reiter für den Variantenvergleich.
 
-[![Stufenweiser THG-Vergleich dreier Beispiele](illustrations/climate/thg-comparison.svg){.full-figure}](illustrations/climate/thg-comparison.svg)
+![Stufenweiser THG-Vergleich dreier Beispiele](illustrations/climate/thg-comparison.svg){.lightbox .full-figure}
 
 1. **Budgetreferenz:** Die hellblaue Fläche kennzeichnet das Budget von 320 kg CO₂eq/m² BGF.
 2. **EE — graue Emissionen:** Errichtung von Gebäude, Haustechnik und berücksichtigte Fahrzeugherstellung bilden den Ausgangswert.

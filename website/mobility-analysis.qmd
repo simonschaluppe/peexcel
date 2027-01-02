@@ -1,61 +1,90 @@
 ---
-title: "Mobilitätsverhalten analysieren"
+title: "Mobilität analysieren"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-**Standzeiten bestimmen, wann Elektrofahrzeuge Energie aufnehmen und abgeben können.** PEXL verknüpft stündliche Anwesenheit und Fahrbedarf mit PV, Ladeinfrastruktur und dem übrigen Quartiersbedarf. Der Vergleich von Nutzungen und Jahreszeiten zeigt, wo flexible Ladung wirksam wird.
+::: {.intro}
+Im [Wiener Fünfgeschosser](mobility.qmd#miv-aktiv) ist der MIV ausgeschaltet. Für den Ladevergleich wechseln wir zum [Sechsgeschosser](examples.qmd#sechs). Dort sind in beiden Varianten Fahrzeuge und PV-Anlage aktiv.
+:::
 
-[Mobilitätsmodell und Eingaben](mobility.qmd) · [Excel-Dashboard](excel-dashboard.qmd) · [Flexibilität](flexibility.qmd)
+## Praxisbeispiel [Sanierung · 6 Geschosse]{.fallname} {#ladeprofil .praxisbeispiel}
+
+**Warum laden die Fahrzeuge vor Ort mehr und beziehen trotzdem weniger Netzstrom?**
+
+Mittlere Ladeleistung je Tagesstunde · 365 Tage · 1.175,8 m² NGF
+
+:::: {.panel-tabset}
+
+### Referenz
+
+![Mittlerer Tagesverlauf der Ladung im Quartier ohne flexible PV-Nutzung.](illustrations/mobility/6g-basis-de.svg){.lightbox fig-alt="Ohne flexible PV-Nutzung ist die mittlere Ladeleistung zwischen 18 und 19 Uhr mit 2,38 W/m² NGF am höchsten."}
+
+[**6,37 kWh/m²** vor Ort]{.messwert} [**4,62 kWh/m²** davon Netzstrom]{.messwert .netz}
+
+### PV-Flexibilität
+
+![Mittlerer Tagesverlauf der Ladung im Quartier bei flexibler PV-Nutzung.](illustrations/mobility/6g-pv-de.svg){.lightbox fig-alt="Mit flexibler PV-Nutzung liegt der höchste Stundenmittelwert des Tagesprofils bei 2,27 W/m² NGF zwischen 7 und 8 Uhr. Die Netzladung am Abend sinkt."}
+
+[**8,90 kWh/m²** vor Ort]{.messwert} [**2,00 kWh/m²** davon Netzstrom]{.messwert .netz}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.13.1_dev · Modelljahr 2018 · Unter dem Diagramm stehen Jahresenergien je m² NGF. [Eingaben vergleichen](assets/results/input_differences.csv) · [Endenergiebilanz](examples.qmd#endenergiebilanz)
+:::
+
+Zwischen 19 und 20 Uhr sinkt die mittlere Ladeleistung aus dem Netz von 2,31 auf 0,84 W/m² NGF. Über das Jahr laden die Fahrzeuge im Quartier **2,53 kWh/m² mehr**. Um denselben Betrag geht die externe Ladung zurück.
+
+## Ladestrom zuordnen {#ladebilanz}
+
+| Jahreswerte in kWh/(m² NGF·a) | Referenz | PV-Flexibilität |
+|:--|--:|--:|
+| PV für Mindestladung | 1,75 | 0,31 |
+| PV für flexible Ladung | 0,00 | 6,60 |
+| Netzstrom für Fahrzeuge | 4,62 | 2,00 |
+| **Ladung im Quartier** | **6,37** | **8,90** |
+| Ladung außerhalb | 4,02 | 1,49 |
+| **Gesamte Ladung** | **10,40** | **10,40** |
+
+Die [Endenergiebilanz im Ergebnisblatt](results.qmd#endenergiebilanz) enthält die Ladung im Quartier. Für die gesamte Fahrzeugladung kommt die externe Ladung hinzu. Die Summen beruhen auf ungerundeten Werten. Die PV-Freigabe betrifft auch die Haustechnik. Wie sich dadurch der Netzbezug des **gesamten Quartiers** ändert, zeigt der [Vergleich der Regelungen](flexibility.qmd#regelungsvergleich).
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Die Exporte `Bsp_San_6G` und `Bsp_San_6G_pv` enthalten je 8.760 Stundenwerte. Addiere im [Stundenexport](tutorial_stromprofile.ipynb) je Stunde `Eev_min` und `PV_to_Eev_flex`. Bei diesen zwei Varianten ist das externe Signal aus. Der Netzanteil entspricht `Grid_to_Eev_min`. Der Rest der Mindestladung stammt hier aus PV.
+
+Bilde für jede Tagesstunde den Mittelwert über 365 Tage. Das Maximum dieses mittleren Profils unterscheidet sich von der höchsten einzelnen Ladeleistung des Jahres. Die Jahressumme der Stundenenergien in Wh/m² geteilt durch 1.000 ergibt [`EUIev_el`](simulation-variables.html?version=1_13_1_dev#out-EUIev_el). Für die [gesamte Ladung](simulation-variables.html?version=1_13_1_dev#out-EUIev_el_total) addiert PEXL `Eev_ext_charge`.
+:::
+
+## Eine eigene Mobilitätsvariante auswerten {#eine-eigene-mobilitätsvariante-auswerten}
+
+::: {.excel-operation}
+**Wo im PEXL?** Öffne [🚗 Mobilität]{.excel-menu} und prüfe [MIV simulieren]{.excel-field}, EV-Anteil, Ladepunkte und Stationsleistung. Im [Dashboard](excel-dashboard.qmd#e-fahrzeuge-und-batterie) gehören *Strom-Bedarf und Nutzung*, *Strom-Deckung* und *EV-SoC* zusammen.
+:::
+
+1. Speichere eine [Referenz mit aktivem MIV](mobility.qmd#excel-mobilitaet) und positiver Ladeleistung. Belasse die bidirektionale Nutzung für den Ladevergleich ausgeschaltet.
+2. Aktiviere in der Kopie ausschließlich [Lokale PV Überschüsse verwenden]{.excel-field}. Halte das externe Signal in beiden Varianten aus. Prüfe Fahrzeugbestand, [Ladegrenzen](mobility.qmd#verschiebepotenzial) und PV-Profil.
+3. Berechne beide Varianten und aktualisiere das Dashboard nach dem Laden. Vergleiche vormittags die flexible Ladung und abends die Mindestladung und den Ladezustand. Prüfe anschließend die Jahreswerte für Ladung im Quartier und externe Ladung.
 
 ## Winter und Sommer vergleichen
 
-![Stündliche Mobilitätsenergiebilanz und EV-Ladezustände für Wohnen, Büro, Schule und Supermarkt, von oben nach unten. Winter links, Sommer rechts. Originalabbildung 7 aus Schneider und Baptista (2025); englische Beschriftung.](illustrations/mobility/mobility-results.png){.manual-figure}
+![Wohnen, Büro, Schule und Supermarkt von oben nach unten. Winter links, Sommer rechts. Schneider und Baptista (2025), Abb. 7.](illustrations/mobility/mobility-results.png){.lightbox .manual-figure fig-alt="Je Nutzung sind die Lade- und Fahrenergieflüsse und der Ladezustand für ein Winter- und ein Sommerfenster aufgetragen."}
 
-Die Forschungsabbildung zeigt eine Winterwoche vom 28. Jänner bis 3. Februar und ein Sommerfenster im Juli. Die linke Achse zeigt flächenbezogene Energieflüsse als mittlere Stundenleistung, die rechte den Ladezustand **SoC** in Prozent. Die Sommerdiagramme stehen **rechts**.
+Die [Studie von Schneider und Baptista](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) zeigt eigene Nutzungsfälle. Vergleiche je Zeile die Winterwoche vom 28. Jänner bis 3. Februar mit dem Juli-Ausschnitt rechts. Links liest du die flächenbezogene Leistung ab, rechts den mittleren Ladezustand (SoC).
 
-| Darstellung | So lässt sich das Diagramm lesen |
-|---|---|
-| Grün | Ladung aus lokalen erneuerbaren Quellen |
-| Gelbgrün | Ladung aus regionalen, zeitweise verfügbaren erneuerbaren Überschüssen |
-| Dunkelviolett | Weitere Ladung aus dem Netz |
-| Rosa schraffiert | Externe Ladung außerhalb des Quartiers |
-| Schmale negative Balken | Energieverbrauch für Fahrten |
-| Rote beziehungsweise pinke Entladebeiträge | Versorgung von HKLS beziehungsweise Nutzerstrom durch Fahrzeuge |
-| SoC-Linien | Durchschnittliche Ladestände: vor Ort, außerhalb und über die jeweilige Fahrzeuggruppe |
+::: {.callout-note collapse=true title="Legende der Forschungsabbildung"}
+Grün steht für lokale Erneuerbare, Gelbgrün für regionale Überschüsse, Dunkelviolett für weitere Netzladung. Rosa Schraffur zeigt externe Ladung. Schmale negative Balken kennzeichnen Fahrten, rote und pinke Entladebeiträge die Versorgung von Haustechnik und Nutzerstrom. Die Linien unterscheiden Fahrzeuge vor Ort, außerhalb und die gesamte Gruppe.
+:::
 
-Die Fahrenergie und externe Ladung erklären die Mobilitätsbilanz, gehören aber nicht vollständig zur lokalen Stromversorgung. Deshalb lokale Ladeenergie und gesamten zugerechneten Mobilitätsbedarf getrennt auswerten.
+### Was die vier Nutzungen zeigen
 
-## Was die vier Nutzungen zeigen
+Beim **Wohnen** fällt ein großer Teil der Standzeit in den Abend und die Nacht. Beim **Büro** überlagern sich Anwesenheit und PV-Ertrag an Arbeitstagen. Vergleiche für die **Schule** die angesetzte Gleichzeitigkeit und beim **Supermarkt** die Zahl der Fahrzeugwechsel je Ladepunkt. [Anwesenheitsprofile im Modell](mobility.qmd#anwesenheit)
 
-**Wohnen:** Viele Fahrzeuge sind abends und nachts verfügbar. Im Sommer können PV-beladene Fahrzeuge später Nutzerstrom und Anlagen versorgen, sofern bidirektionale Nutzung freigegeben ist und der Mindestladestand eingehalten wird.
+### Bidirektionales Laden {#forschungsbeispiel-bidirektionales-laden}
 
-**Büro:** Anwesenheit tagsüber bietet Überschneidungen mit PV-Erzeugung. Der Effekt hängt von Arbeitstagen, Standzeiten und der verfügbaren Ladeleistung ab.
-
-**Schule:** Das Modell berücksichtigt eine andere Gleichzeitigkeit als bei Büro und Wohnen. Flächenbelegung und statistisch verursachte Fahrten dürfen nicht unmittelbar mit einer dauerhaft anwesenden Fahrzeugzahl gleichgesetzt werden.
-
-**Supermarkt:** Kurze Aufenthalte und häufige Fahrzeugwechsel können die insgesamt übertragbare Ladeenergie gegenüber Nutzungen mit langen Standzeiten erhöhen. Aufenthalte von ein bis zwei Stunden eignen sich häufig, um viele Fahrzeuge weitgehend aufzuladen, sofern genügend erneuerbare Energie und Ladeleistung verfügbar sind. So können die Fahrzeuge PV-Strom aus dem Quartier mitnehmen.
+Im Wohnfall der [Studie, S. 5](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) sinkt bei Entladung bis zu einem mittleren Mindest-SoC von 60 % der Netzbezug für **Heizung und Nutzerstrom** von 29,3 auf 21,3 kWh/(m² NGF·a). Die äquivalenten Vollzyklen steigen von 189 auf 229. Rückgespeister Strom kann auch andere Nutzungen im Quartier versorgen.
 
 ::: {.callout-warning title="Achtung"}
-Für die Deklaration wird im Tool nicht zwischen Netzeinspeisung und dem Export über Fahrzeugbatterien unterschieden: Beide werden gleich angerechnet. Beim Laden der Fahrzeuge fallen zusätzlich Ladeverluste an.
+PEXL bildet Fahrzeuggruppen ab. Aus dem mittleren SoC lässt sich der Ladestand eines einzelnen Fahrzeugs bei Abfahrt nicht bestimmen. In PEXL 1.14.2 lässt sich die bidirektionale Entladung für die Wohngruppe freigeben. [Einstellungen und Modellgrenzen](mobility.qmd#verschiebepotenzial)
 :::
 
-Die getrennten Anwesenheitsprofile und ihre Datengrundlagen erläutert das [Mobilitätsmodell](mobility.qmd#anwesenheit).
-
-## Forschungsbeispiel: bidirektionales Laden
-
-Im Wohnbeispiel von [Schneider und Baptista (2025)](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) reduziert bidirektionales Laden bis zu einem mittleren Mindest-SoC von **60 %** den jährlichen Netzbedarf für **Heizung und Nutzerstrom** von **29,3 auf 21,3 kWh/m² NGF**, also um rund **28 %**. Gleichzeitig steigen die äquivalenten Vollzyklen von **189 auf 229**, rund **20 %**.
-
-Das Beispiel zeigt einen Zielkonflikt zwischen vermiedenem Netzbezug und zusätzlicher Batterienutzung.
-
-Die Rückspeisung der Wohnfahrzeuge wird im Quartier verteilt und kann dadurch auch den Bedarf anderer Nutzungen decken. Quelle: [Schneider und Baptista (2025), Ergebnisteil, S. 5](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
-
-## Eine eigene Mobilitätsvariante auswerten
-
-Verwende den [Arbeitsablauf für Variantenvergleiche](comparison.qmd). Variiere EV-Anteil, Ladeleistung oder bidirektionale Nutzung bei sonst gleichen Annahmen. Vergleiche lokale und externe Ladung, Fahrenergie, Vollzyklen und Netzbezug; ordne Ladezustände und Flüsse anhand derselben Winter- und Sommerzeiträume ein.
-
-Ein zusätzlicher Vergleich von Mobilitätsmaßnahmen kann die Fahrleistung verändern. Dann ist neben den Ladeflüssen auch die verursacherbezogene Mobilitätsbilanz relevant.
-
-::: {.callout-warning title="Achtung – Aussagekraft und Grenzen"}
-Das Modell bildet Fahrzeuggruppen mit durchschnittlichen Ladezuständen ab. Es eignet sich für Konzeptvergleiche und die Untersuchung des Nutzungsmixes. Ein durchschnittlich ausreichender SoC garantiert nicht, dass jedes einzelne Fahrzeug zu seiner Abfahrt ausreichend geladen ist. Individuelle Ladeplanung und kurzzeitige Leistungsspitzen benötigen detailliertere Daten und Modelle.
-:::
-
-[Publikation: Annual Hourly E-Mobility Modelling and Assessment](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) · [Kennzahlen](results.qmd#kennzahlen) · [Varianten verwalten](variants.qmd)
+[Wie wirkt sich die veränderte Ladung auf die THG-Bilanz aus?](climate-analysis.qmd#lebenszyklus) →

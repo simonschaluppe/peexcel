@@ -294,6 +294,14 @@ Die Diagramme in `wohnhaus/` verwenden die Varianten aus `beispiele/Wien-5G-1.14
 - `bezug-{0322,0104}` zeigt am 22. März und 4. Jänner jeweils HW und F auf der Skala 0–30 kW. Je Stunde `Grid_to_building_min` und `VRGrid_to_building` in Wh/m² NGF addieren. Der Faktor 2,4795 ergibt die Stundenenergie in kWh und damit den Zahlenwert des Stundenmittels in kW.
 - `vergleich-{jahr,spitze}` vergleicht B mit W und H mit HW. Für jede Variante die Summe der 8.760 Stundenenergien mit `Grid_total_flexandnotflex` abgleichen und das höchste Stundenmittel samt Zeitintervall bestimmen.
 
+### Ladeprofile und THG-Bilanz im Sechsgeschosser
+
+Die Dateien `mobility/6g-{basis,pv}-{de,en}.svg` und `climate/6g-{basis,pv}-{de,en}.svg` verwenden die Exporte `data/exports/examples/Bsp_San_6G.xlsx` und `Bsp_San_6G_pv.xlsx` aus PEXL 1.13.1_dev. Bei beiden ist der MIV aktiv, das externe Signal aus. Der dritte Export `Bsp_San_6G_flex.xlsx` liefert die Signalvariante für die Tabelle in `flexibility.qmd`. Für die Zuordnung zählen die beiden Schalter im Blatt IN.
+
+- Ladeprofile aus SIM2 nach `hour_of_the_day` über jeweils 365 Werte mitteln. Für diese beiden Fälle sind die drei Beiträge `Grid_to_Eev_min`, `Eev_min − Grid_to_Eev_min` und `PV_to_Eev_flex`. Dieselbe Skala von 0 bis 2,5 W/m² NGF verwenden. Die Jahressummen mit den jeweiligen OUT-Werten und die gesamte lokale Ladung mit `EUIev_el` abgleichen.
+- THG-Beiträge aus OUT in kg CO₂eq/m² BGF über 50 Jahre kumulieren. Von Baukonstruktion und Fahrzeugherstellung über Gebäudenetzbezug und negative Einspeisegutschrift zum saldierten Mobilitätsbetrieb gehen. TGA und signalgesteuerter Gebäudebezug sind in diesen beiden Exporten null. Den Endwert mit `GWP_lc_total` und der Ergebnistabelle `gwp_ee.csv` prüfen.
+- Die Diagramme übernehmen die Farben aus `farben.css`. Werte in beiden Sprachfassungen erst nach der Aggregation runden. Beim Austausch der Exporte die Bilanzgrenzen und die bisher mit null belegten Beiträge erneut prüfen.
+
 ### Gebäudevergleich
 
 Die Originalplaketten v7-peq.webp, v7-peqm.webp und v7-knpeq.webp in branding/ stammen aus dem freigegebenen Gebäudevergleich. Die Gebäudeskizzen entstehen in gebaeude/gebaeude.js für die gewählte Modellgeometrie. Der dargestellte PV-Anteil dient zur Orientierung. Für die Bilanzen zählen die vorberechneten Werte. Die Diagrammfarben werden in farben.css gepflegt.

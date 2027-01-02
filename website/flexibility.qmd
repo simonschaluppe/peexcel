@@ -103,7 +103,7 @@ PV_to_Eh_flex_1el = FLEX_PV_is_used
 Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min
 ```
 
-Der [gesamte Netzbezug](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) umfasst auch den signalgeführten Netzbezug. Dieser ist hier null. Das [elektrische Potenzial](simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential) begrenzt die Aufnahme bei verfügbarem PV-Überschuss.
+Der [Netzbezug in HW und F](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) umfasst auch den signalgeführten Netzbezug. Dieser ist hier null. Das [elektrische Potenzial](simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential) begrenzt die Aufnahme bei verfügbarem PV-Überschuss.
 :::
 
 ## Stundenwerte prüfen []{#was-im-stundenverlauf-zu-prüfen-ist} {#stundenwerte}
@@ -113,7 +113,32 @@ Der [gesamte Netzbezug](simulation-variables.html?version=1_14_2#out-Grid_total_
 **Python** · Im [Stundenexport](tutorial_stromprofile.ipynb) zeigen `PV_total_direct_use`, `PV_total_flex_use` und `PV_to_Egrid` die Aufteilung des PV-Ertrags. Für kWh je Stunde im gesamten Gebäude multiplizierst du die Werte in Wh/m² mit 2.479,5 m² NGF und dividierst durch 1.000.
 
 ::: {.bildquelle}
-PEXL 1.14.2 · Wetterprofil „Wien 2020“ · 8.760 aufeinanderfolgende Stunden. Der 22. März zeigt an demselben Tag wie der [PV-Vergleich](pv.qmd#dachbelegung), wie die Wärmepumpe den Mittagsüberschuss nutzt und wann sie die Temperaturgrenze erreicht.
+PEXL 1.14.2 · Wetterprofil „Wien 2020“ · 8.760 aufeinanderfolgende Stunden. Der 22. März zeigt an demselben Tag wie der [PV-Vergleich](pv.qmd#dachbelegung), wie die Wärmepumpe den Mittagsüberschuss nutzt und wann sie die Temperaturgrenze erreicht. [Jahresspitze am 4. Jänner prüfen](excel-dashboard.qmd#tagesvergleich)
+:::
+
+## Drei Regelungen vergleichen {#regelungsvergleich}
+
+**Welche Regelung senkt den Netzbezug des gesamten Quartiers?** Im [Sechsgeschosser](examples.qmd#sechs) sind Fahrzeuge und PV-Anlage in allen drei Varianten aktiv. Vergleiche die gespeicherten Schalter für lokale PV-Überschüsse und externes Signal. Beim Export `Bsp_San_6G_flex` ist trotz der Vorauswahl „PV + Signal“ nur das Signal aktiv.
+
+| kWh/(m² NGF·a) | Referenz | Nur PV | Nur Signal |
+|:--|--:|--:|--:|
+| Konventioneller Netzbezug | 25,39 | 20,35 | 15,68 |
+| Signal · Direktnutzung | 0,00 | 0,00 | 2,93 |
+| Signal · flexible Nutzung | 0,00 | 0,00 | 11,44 |
+| **Netzbezug im Quartier** | **25,39** | **20,35** | **30,05** |
+| Lokale PV-Nutzung | 16,46 | 24,33 | 14,63 |
+| **Strombedarf im Quartier** | **41,85** | **44,68** | **44,68** |
+
+::: {.bildquelle}
+PEXL 1.13.1_dev · 1.175,8 m² NGF · [Aktivierungsschalter](assets/results/input_differences.csv) · [Jahreswerte](assets/results/final_energy_balance.csv)
+:::
+
+Mit Signal ist der konventionelle Bezug am niedrigsten. Zählst du die signalgesteuerten Stromflüsse hinzu, liegt **Nur PV** beim Netzbezug vorn. Wie sich die lokale Nutzung auf [EV-Ladung](mobility-analysis.qmd#ladeprofil) und [THG-Bilanz](climate-analysis.qmd#lebenszyklus) auswirkt, zeigen die beiden Folgebeispiele.
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Für die lokale Bilanz des Sechsgeschossers addiere den konventionellen Netzbezug (`Grid_to_min`), die signalgesteuerte Direktnutzung (`VRGrid_to_min`) und die signalgesteuerte flexible Nutzung (`VRGrid_to_flex`). Die Summe enthält die Ladung vor Ort. Externe Ladung liegt außerhalb der Bilanz.
+
+In der Signalvariante decken **30,05** aus dem Netz und **14,63** aus lokaler PV-Erzeugung den Strombedarf des Quartiers von **44,68 kWh/(m² NGF·a)**. [Endenergiebilanz prüfen](examples.qmd#endenergiebilanz)
 :::
 
 ## Externes Signal auswerten {#signal-response}

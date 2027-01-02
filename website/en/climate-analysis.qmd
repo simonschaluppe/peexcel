@@ -1,29 +1,90 @@
 ---
-title: "Analysing life-cycle assessment"
-body-classes: climate-document
+title: "Analysing life-cycle emissions"
+body-classes: fachseite climate-document
+toc-depth: 2
 ---
 
-Three views answer complementary questions: **How far is the result from the budget? When do emissions accumulate? Which contributions distinguish variants?** Results are expressed per gross floor area (GFA).
+::: {.intro}
+Flexible PV use reduces annual grid imports by 5.04 kWh/m² NFA in the [six-storey building](examples.qmd#sechs). The life-cycle assessment also accounts for changes in exports and [vehicle charging](mobility-analysis.qmd#ladeprofil).
+:::
+
+## Worked example [Retrofit · 6 storeys]{.fallname} {#lebenszyklus .praxisbeispiel}
+
+**Why do life-cycle emissions rise as grid imports fall?**
+
+50 years · 1,469.75 m² GFA · Same construction and vehicle production
+
+:::: {.panel-tabset}
+
+### Reference
+
+![GHG contributions in the reference case.](../illustrations/climate/6g-basis-en.svg){.lightbox fig-alt="Building operation contributes 12.12 and mobility operation 62.13 kg CO₂eq/m² GFA. Including production, the balance is 143.52."}
+
+[**74.25** Operation]{.messwert} [**143.52** Life cycle]{.messwert}
+
+### PV flexibility
+
+![GHG contributions with flexible PV use.](../illustrations/climate/6g-pv-en.svg){.lightbox fig-alt="The absolute export credit falls from 39.12 to 23.96. Life-cycle emissions rise to 144.19 kg CO₂eq/m² GFA."}
+
+[**74.92** Operation]{.messwert} [**144.19** Life cycle]{.messwert}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.13.1_dev · All contributions in kg CO₂eq/m² GFA. Each bar starts at the preceding subtotal. The export credit runs to the left. [Results](../assets/results/gwp_ee.csv) · [Active control settings](flexibility.qmd#regelungsvergleich)
+:::
+
+Flexible PV use reduces the credit for electricity exported to the grid. Net emissions from building operation rise by **8.96**. Emissions from mobility operation fall by **8.29**. The resulting life-cycle change is **+0.66 kg CO₂eq/m² GFA**, calculated from unrounded values.
+
+## Trace the contributions {#beitraege}
+
+| kg CO₂eq/m² GFA | Reference | PV flexibility |
+|:--|--:|--:|
+| Total embodied emissions | 69.27 | 69.27 |
+| Building · grid electricity | 51.25 | 45.04 |
+| Building · export credit | −39.12 | −23.96 |
+| **Net building operation** | **12.12** | **21.08** |
+| Net mobility operation | 62.13 | 53.84 |
+| **Life cycle** | **143.52** | **144.19** |
+
+Embodied emissions include 53.05 for construction and 16.22 for vehicle production. The export reports zero for building services. For your own project, check the [systems and quantities included](climate.qmd#tga). The five-storey Vienna example lacks the [retrofit measures](climate.qmd#sanierungsanteil) needed for this comparison.
+
+::: {.callout-note collapse=true title="Research / Expert"}
+The two exports differ in operation. The building's grid electricity contribution falls by 6.21. The export credit becomes less negative by 15.17. In mobility, only the electric operating contribution changes. Fossil mobility and mobility export remain constant.
+
+The equation in the [OUT catalogue for this example](simulation-variables.html?version=1_13_1_dev#out-GWP_lc_total) uses net contributions. The two operational terms already include the credits.
+
+```text
+GWP_lc_total = GWP_ee_total_construction + GWP_ee_total_TES
+             + GWP_ee_lc_mob + GWP_oe_lc_building + GWP_oe_lc_mob
+```
+
+[Building operation](simulation-variables.html?version=1_13_1_dev#out-GWP_oe_lc_building) · [Mobility operation](simulation-variables.html?version=1_13_1_dev#out-GWP_oe_lc_mob) · [Results tables](../assets/results/tables.html)
+:::
 
 ## Budget comparison {#budgetvergleich}
 
 ::: {.excel-operation}
-**Where in PEXL?** Open the results sheet and go to the GHG section.
+**Where in PEXL?** Open the GHG section on [📊 Erg]{.excel-menu}. Check the numerical balance, gross floor area and budget. The following Excel figures show different projects.
 :::
 
 ### Budget exceeded
 
-[![GHG contributions and budget: 1 emissions, 2 excess, 3 budget](../illustrations/climate/thg-budget.svg){.full-figure}](../illustrations/climate/thg-budget.svg)
+![Emissions, excess and budget on the Excel results sheet.](../illustrations/climate/thg-budget.svg){.lightbox .full-figure fig-alt="422.6 kg CO₂eq/m² GFA exceeds the budget of 320 by 102.6."}
 
-1. **Emission contributions:** Building construction, building systems, vehicle manufacturing, building operation and mobility add up to approximately **422.6 kg CO₂eq/m² GFA**. Displayed rounded components sum to 422.5.
-2. **Budget excess:** The red **102.6** is the difference from the budget, not an additional emission contribution.
-3. **Budget:** The hatched column marks **320 kg CO₂eq/m² GFA**. A value below the budget indicates remaining headroom; it does not by itself establish a complete declaration.
+Contributions **(1)** total approximately 422.6 kg CO₂eq/m² GFA. The red **102.6 (2)** is the excess over the hatched budget of **320 (3)**. Use the unrounded balance to calculate the difference.
 
-### Budget undershot
+### Below budget {#budget-undershot}
 
-[![Additional example: composition of the GHG balance](../illustrations/balances/emissionsbilanz_erklaert.svg){.full-figure}](../illustrations/balances/emissionsbilanz_erklaert.svg)
+![A second project with headroom in its GHG budget.](../illustrations/balances/emissionsbilanz_erklaert.svg){.lightbox .full-figure fig-alt="At 228.6 kg CO₂eq/m² GFA, the remaining budget is 91.4 out of 320."}
 
-In this separate example, emissions are about **228.6 kg CO₂eq/m² GFA**. The green **91.4** marks the remaining headroom to the budget of 320. Both figures use the same reading principle but different project values.
+In the second project, emissions total 228.6 kg CO₂eq/m² GFA. The green **91.4** shows the remaining budget.
+
+::: {.declaration-note}
+**Declaration**
+
+For the [project declaration](declaration.qmd), also check the [assessment boundaries](climate.qmd#systemgrenzen), the recorded measures and the other declaration criteria.
+:::
 
 ## Cumulative GHG balance {#kumulierte-bilanz}
 
@@ -31,7 +92,7 @@ In this separate example, emissions are about **228.6 kg CO₂eq/m² GFA**. The 
 **Where in PEXL?** Scroll down in the Excel dashboard to the cumulative GHG chart.
 :::
 
-[![Cumulative emissions: initial embodied contributions, ongoing contributions and credits, and comparison with the GHG budget. Supplied result view through 2050.](../illustrations/climate/thg-cumulative.svg){.full-figure}](../illustrations/climate/thg-cumulative.svg)
+![Cumulative emissions: initial embodied contributions, ongoing contributions and credits, and comparison with the GHG budget. Supplied result view through 2050.](../illustrations/climate/thg-cumulative.svg){.lightbox .full-figure}
 
 1. **Construction:** Initial contributions from buildings, technical building systems and included vehicle manufacturing establish the starting value.
 2. **Ongoing contributions and credits:** Operation and mobility change the balance over time. Negative contributions, such as grid feed-in credits, reduce the total.
@@ -44,11 +105,10 @@ GHG results are expressed in **kg CO₂eq/m² GFA**. Annual primary energy uses 
 
 [Select the calculated variants](comparison.qmd#vergleich-aufbauen). On the [🔍var]{.excel-menu} sheet, scroll to the right past the primary-energy comparison until you reach the GHG charts. Check that the group labels match your selected variants.
 
-[![The 🔍var sheet tab.](../illustrations/climate/thg-vergleich-blattreiter.png){.manual-figure fig-alt="Excel sheet tabs with the variant comparison tab outlined."}](../illustrations/climate/thg-vergleich-blattreiter.png)
+![The 🔍var sheet tab.](../illustrations/climate/thg-vergleich-blattreiter.png){.lightbox .manual-figure fig-alt="Excel sheet tabs with the variant comparison tab outlined."}
 
-1. **🔍var** is the sheet tab for the variant comparison.
 
-[![Stepped GHG comparison of three examples](../illustrations/climate/thg-comparison.svg){.full-figure}](../illustrations/climate/thg-comparison.svg)
+![Stepped GHG comparison of three examples](../illustrations/climate/thg-comparison.svg){.lightbox .full-figure}
 
 1. **Budget reference:** The light blue area marks the budget of 320 kg CO₂eq/m² GFA.
 2. **EE — embodied emissions:** Construction contributions from the building, building systems and included vehicle manufacturing form the starting balance.

@@ -1,61 +1,90 @@
 ---
 title: "Analysing mobility behaviour"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-**Parking periods determine when EVs can absorb and supply energy.** PEXL connects hourly presence and travel demand with PV, charging infrastructure and other district demand. Comparing uses and seasons shows where flexible charging is effective.
+::: {.intro}
+Private motorised transport is disabled in the [five-storey Vienna building](mobility.qmd#miv-aktiv). For the charging comparison we use the [six-storey building](examples.qmd#sechs). Vehicles and PV are active in both variants.
+:::
 
-[Mobility model and inputs](mobility.qmd) · [Excel dashboard](excel-dashboard.qmd) · [Flexibility](flexibility.qmd)
+## Worked example [Retrofit · 6 storeys]{.fallname} {#ladeprofil .praxisbeispiel}
+
+**Why do EVs charge more on site while drawing less grid electricity?**
+
+Mean charging power by hour of day · 365 days · 1,175.8 m² NFA
+
+:::: {.panel-tabset}
+
+### Reference
+
+![Mean daily charging profile without flexible PV use.](../illustrations/mobility/6g-basis-en.svg){.lightbox fig-alt="Without flexible PV use, mean charging power is highest between 18:00 and 19:00 at 2.38 W/m² NFA."}
+
+[**6.37 kWh/m²** On site]{.messwert} [**4.62 kWh/m²** Of which grid]{.messwert .netz}
+
+### PV flexibility
+
+![Mean daily charging profile with flexible PV use.](../illustrations/mobility/6g-pv-en.svg){.lightbox fig-alt="With flexible PV use, charging in the mean profile peaks at 2.27 W/m² NFA between 07:00 and 08:00. Grid charging falls in the evening."}
+
+[**8.90 kWh/m²** On site]{.messwert} [**2.00 kWh/m²** Of which grid]{.messwert .netz}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.13.1_dev · Model year 2018 · The figures below the chart are annual energy per m² NFA. [Compare inputs](../assets/results/input_differences.csv) · [Final energy balance](examples.qmd#endenergiebilanz)
+:::
+
+Between 19:00 and 20:00 mean grid charging power falls from 2.31 to 0.84 W/m² NFA. Over the year, vehicles charge **2.53 kWh/m² more** on site. Off-site charging falls by the same amount.
+
+## Allocate charging energy {#ladebilanz}
+
+| Annual values in kWh/(m² NFA·year) | Reference | PV flexibility |
+|:--|--:|--:|
+| PV for minimum charging | 1.75 | 0.31 |
+| PV for flexible charging | 0.00 | 6.60 |
+| Grid electricity for EVs | 4.62 | 2.00 |
+| **On-site charging** | **6.37** | **8.90** |
+| Off-site charging | 4.02 | 1.49 |
+| **Total charging** | **10.40** | **10.40** |
+
+The [final energy balance on the results sheet](results.qmd#endenergiebilanz) includes on-site charging. Total vehicle charging also includes off-site charging. Totals use unrounded values. PV control also affects building services. The [control comparison](flexibility.qmd#regelungsvergleich) shows the change in imports for the **whole district**.
+
+::: {.callout-note collapse=true title="Research / Expert"}
+The `Bsp_San_6G` and `Bsp_San_6G_pv` exports each contain 8,760 hourly records. In the [hourly export](../tutorial_stromprofile.html), add `Eev_min` and `PV_to_Eev_flex` for each hour. The external signal is off in both variants. Grid charging equals `Grid_to_Eev_min`. PV supplies the remainder of minimum charging here.
+
+Average each hour of the day over 365 days. The maximum in this mean profile differs from the highest single hourly value in the year. Sum hourly energy in Wh/m² and divide by 1,000 to obtain [`EUIev_el`](simulation-variables.html?version=1_13_1_dev#out-EUIev_el). PEXL adds `Eev_ext_charge` to calculate [total charging](simulation-variables.html?version=1_13_1_dev#out-EUIev_el_total).
+:::
+
+## Evaluate your own mobility variant {#evaluating-your-own-mobility-variant}
+
+::: {.excel-operation}
+**Where in PEXL?** Open [🚗 Mobilität]{.excel-menu} and check [MIV simulieren]{.excel-field}, the EV share, charging points and rated power. In the [dashboard](excel-dashboard.qmd#evs-and-battery) compare *Strom-Bedarf und Nutzung* (demand and use), *Strom-Deckung* (supply) and *EV-SoC*.
+:::
+
+1. Save a [reference with transport enabled](mobility.qmd#excel-mobilitaet) and positive charging power. Leave bidirectional operation off for this comparison.
+2. In a copy, enable only [Lokale PV Überschüsse verwenden]{.excel-field} (use local PV surplus). Leave the external signal off in both variants. Check the fleet, [charging thresholds](mobility.qmd#verschiebepotenzial) and PV profile.
+3. Run both variants and refresh the dashboard after loading each one. Compare flexible charging in the morning, then minimum charging and state of charge in the evening. Check the annual on-site and off-site charging totals.
 
 ## Comparing winter and summer
 
-![Hourly mobility energy balances and EV states of charge for housing, offices, school and supermarket, from top to bottom. Winter left, summer right. Original figure 7 from Schneider and Baptista (2025).](../illustrations/mobility/mobility-results.png){.manual-figure}
+![Housing, office, school and supermarket from top to bottom. Winter on the left, summer on the right. Schneider and Baptista (2025), Fig. 7.](../illustrations/mobility/mobility-results.png){.lightbox .manual-figure fig-alt="Charging, travel and state of charge are shown for each use in winter and summer."}
 
-The figure shows a winter week from 28 January to 3 February and a summer window in July. The left axis shows area-specific energy flows as mean hourly power; the right shows **SoC** in percent. Summer charts are on the **right**.
+The [study by Schneider and Baptista](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) considers separate use cases. In each row, compare the winter week from 28 January to 3 February with the July period on the right. Read power per unit area on the left axis and mean state of charge (SoC) on the right.
 
-| Display | How to read it |
-|---|---|
-| Green | Charging from local renewable sources |
-| Yellow-green | Charging from regional, intermittently available renewable surpluses |
-| Dark purple | Other grid charging |
-| Pink hatching | External charging outside the district |
-| Narrow negative bars | Energy consumed for journeys |
-| Red/pink discharge contributions | Vehicle supply to building services or user electricity |
-| SoC lines | Average charge levels: on site, off site and across the vehicle group |
+::: {.callout-note collapse=true title="Key to the research figure"}
+Green denotes local renewables, yellow-green regional surpluses and dark purple other grid charging. Pink hatching shows off-site charging. Narrow negative bars indicate travel. Red and pink discharge contributions supply building services and user loads. Lines distinguish vehicles on site, off site and the group as a whole.
+:::
 
-Driving energy and external charging explain the mobility balance but do not belong entirely to local electricity supply. Evaluate local charging energy separately from total attributed mobility demand.
+### What the four uses show
 
-## What the four uses show
+In **housing**, many vehicles are parked in the evening and overnight. At **offices**, parking coincides with PV production on workdays. For the **school**, check the assumed simultaneity. For the **supermarket**, check vehicle turnover per charging point. [Presence profiles in the model](mobility.qmd#anwesenheit)
 
-**Housing:** Many vehicles are available in the evening and at night. In summer, PV-charged vehicles can later supply user electricity and systems, provided bidirectional use is enabled and minimum SoC is respected.
+### Bidirectional charging {#research-example-bidirectional-charging}
 
-**Offices:** Daytime presence can coincide with PV generation. The effect depends on working days, parking periods and available charging power.
-
-**School:** The model uses different simultaneity from offices and housing. Floor-area occupancy and statistically generated journeys must not be equated directly with a permanently present vehicle count.
-
-**Supermarket:** Short stays and frequent vehicle turnover can increase total transferred charging energy compared with uses involving long parking periods. Stays of one to two hours often allow many vehicles to be charged substantially, provided sufficient renewable energy and charging power are available. Vehicles can thus carry PV electricity out of the district.
+In the residential case in the [study, p. 5](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136), discharging down to an average minimum SoC of 60% reduces grid imports for **heating and user electricity** from 29.3 to 21.3 kWh/(m² NFA·year). Equivalent full cycles rise from 189 to 229. Discharged electricity can also supply other uses in the district.
 
 ::: {.callout-warning title="Caution"}
-For declaration purposes, the tool gives the same credit to electricity exported to the grid and energy exported in vehicle batteries. Vehicle charging additionally incurs charging losses.
+PEXL represents groups of vehicles. Average SoC cannot establish the charge of an individual vehicle at departure. PEXL 1.14.2 allows bidirectional discharging for the residential group. [Settings and model limits](mobility.qmd#verschiebepotenzial)
 :::
 
-See the [mobility model](mobility.qmd#anwesenheit) for the separate presence profiles and their data basis.
-
-## Research example: bidirectional charging
-
-In the residential example by [Schneider and Baptista (2025)](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136), bidirectional charging down to an average minimum SoC of **60%** reduces annual grid demand for **heating and user electricity** from **29.3 to 21.3 kWh/m² net floor area**, about **28%**. Equivalent full cycles increase from **189 to 229**, about **20%**.
-
-This illustrates a trade-off between avoided imports and increased battery use.
-
-Energy discharged by residential vehicles is distributed within the district and can also meet demand from other uses. Source: [Schneider and Baptista (2025), results, p. 5](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136).
-
-## Evaluating your own mobility variant
-
-Use the [variant-comparison workflow](comparison.qmd). Vary EV share, charging power or bidirectional use while keeping the other assumptions fixed. Compare local and external charging, driving energy, full cycles and grid demand; use the same winter and summer periods to interpret states of charge and flows.
-
-A further comparison of mobility measures may change distance travelled. In that case, the causation-based mobility balance matters alongside charging flows.
-
-::: {.callout-warning title="Caution – scope and limitations"}
-The model represents vehicle groups with average states of charge. It supports concept comparisons and investigations of the use mix. An adequate average SoC does not guarantee that every vehicle is sufficiently charged at departure. Individual charging schedules and short-term power peaks require more detailed data and models.
-:::
-
-[Publication: Annual Hourly E-Mobility Modelling and Assessment](https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169136) · [Indicators](results.qmd#kennzahlen) · [Managing variants](variants.qmd)
+[How does the change in charging affect the GHG balance?](climate-analysis.qmd#lebenszyklus) →

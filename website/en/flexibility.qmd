@@ -103,7 +103,7 @@ PV_to_Eh_flex_1el = FLEX_PV_is_used
 Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min
 ```
 
-[Total grid import](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) includes signal-controlled grid electricity, which is zero in this case. [Electrical flexibility potential](simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential) limits how much surplus the heat pump can use.
+[Grid import for HW and F](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) includes signal-controlled grid electricity, which is zero in this case. [Electrical flexibility potential](simulation-variables.html?version=1_14_2#sim-Eh_el1_flex_potential) limits how much surplus the heat pump can use.
 :::
 
 ## Check hourly values []{#what-to-check-in-hourly-profiles} {#stundenwerte}
@@ -114,6 +114,32 @@ Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min
 
 ::: {.bildquelle}
 PEXL 1.14.2 · Weather profile “Wien 2020” · 8,760 consecutive hours. We use 22 March, the same day as in the [PV comparison](pv.qmd#dachbelegung), to show how the heat pump uses midday surplus and when the zone reaches the temperature limit.
+[Check the annual peak on 4 January](excel-dashboard.qmd#tagesvergleich)
+:::
+
+## Compare three controls {#regelungsvergleich}
+
+**Which control minimises grid imports for the whole district?** Vehicles and PV are active in all three variants of the [six-storey building](examples.qmd#sechs). Check the stored switches for local PV surplus and the external signal. Although the preset in `Bsp_San_6G_flex` reads “PV + Signal”, only the signal is active.
+
+| kWh/(m² NFA·year) | Reference | PV only | Signal only |
+|:--|--:|--:|--:|
+| Conventional imports | 25.39 | 20.35 | 15.68 |
+| Signal · direct use | 0.00 | 0.00 | 2.93 |
+| Signal · flexible use | 0.00 | 0.00 | 11.44 |
+| **District grid imports** | **25.39** | **20.35** | **30.05** |
+| Local PV use | 16.46 | 24.33 | 14.63 |
+| **District electricity demand** | **41.85** | **44.68** | **44.68** |
+
+::: {.bildquelle}
+PEXL 1.13.1_dev · 1,175.8 m² NFA · [Control switches](../assets/results/input_differences.csv) · [Annual results](../assets/results/final_energy_balance.csv)
+:::
+
+The signal variant has the lowest conventional imports. Once signal-controlled flows are included, **PV only** has the lowest grid imports. The next examples trace the effects on [EV charging](mobility-analysis.qmd#ladeprofil) and the [GHG balance](climate-analysis.qmd#lebenszyklus).
+
+::: {.callout-note collapse=true title="Research / Expert"}
+For the local balance of this six-storey building, sum conventional imports (`Grid_to_min`), signal-controlled direct use (`VRGrid_to_min`) and signal-controlled flexible use (`VRGrid_to_flex`). Include charging on site and exclude off-site charging.
+
+In the signal variant, grid imports of **30.05** and local PV use of **14.63** cover the district's electricity demand of **44.68 kWh/(m² NFA·year)**. [Check the energy balance](examples.qmd#endenergiebilanz)
 :::
 
 ## Assess an external signal {#signal-response}
