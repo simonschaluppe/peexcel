@@ -86,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -238,16 +238,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#choosing-the-right-view" id="toc-choosing-the-right-view" class="nav-link active" data-scroll-target="#choosing-the-right-view">Choosing the right view</a></li>
+  <li><a href="#jahresvergleich" id="toc-jahresvergleich" class="nav-link active" data-scroll-target="#jahresvergleich">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
   <li><a href="#reading-annual-balances" id="toc-reading-annual-balances" class="nav-link" data-scroll-target="#reading-annual-balances">Reading annual balances</a></li>
-  <li><a href="#project-indicators" id="toc-project-indicators" class="nav-link" data-scroll-target="#project-indicators">Project indicators</a></li>
+  <li><a href="#endenergiebilanz" id="toc-endenergiebilanz" class="nav-link" data-scroll-target="#endenergiebilanz">Final energy balance</a></li>
+  <li><a href="#kennzahlen" id="toc-kennzahlen" class="nav-link" data-scroll-target="#kennzahlen">Check the indicators</a></li>
   <li><a href="#waermebilanz" id="toc-waermebilanz" class="nav-link" data-scroll-target="#waermebilanz">Heat balance</a></li>
-  <li><a href="#endenergiebilanz" id="toc-endenergiebilanz" class="nav-link" data-scroll-target="#endenergiebilanz">Final-energy balance</a></li>
-  <li><a href="#flexibility-and-battery" id="toc-flexibility-and-battery" class="nav-link" data-scroll-target="#flexibility-and-battery">Flexibility and battery</a></li>
-  <li><a href="#primary-energy-balance" id="toc-primary-energy-balance" class="nav-link" data-scroll-target="#primary-energy-balance">Primary-energy balance</a></li>
-  <li><a href="#ghg-balance" id="toc-ghg-balance" class="nav-link" data-scroll-target="#ghg-balance">GHG balance</a></li>
-  <li><a href="#kennzahlen" id="toc-kennzahlen" class="nav-link" data-scroll-target="#kennzahlen">Available indicators</a></li>
-  <li><a href="#konzeptplanung" id="toc-konzeptplanung" class="nav-link" data-scroll-target="#konzeptplanung">Model scope</a></li>
+  <li><a href="#bewertung" id="toc-bewertung" class="nav-link" data-scroll-target="#bewertung">Primary energy and greenhouse gases</a></li>
   </ul>
 </nav>
     </div>
@@ -279,168 +275,196 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
+<div id="choosing-the-right-view" class="intro">
+<p>The results sheet shows the <a href="#reading-annual-balances">annual balance</a> for the active variant. Use the <a href="./excel-dashboard.html">dashboard</a> to locate changes in grid imports over time. <a href="./comparison.html">Compare saved variants</a> to identify the measure responsible.</p>
+</div>
+<section id="jahresvergleich" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="jahresvergleich">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Why do grid imports fall as electricity demand rises?</strong></p>
+<p>HW and F use the same heat pump and PV array. Only F uses surplus PV electricity for <a href="./flexibility.html#setting-up-a-comparison">preheating</a>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Electricity supply</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">PV allocation</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/wohnhaus/bilanz-strom-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Annual electricity demand and supply."><img src="../illustrations/wohnhaus/bilanz-strom-en.svg" class="img-fluid figure-img" alt="From HW to F, electricity demand rises from 92.20 to 94.00 MWh. Grid imports fall from 63.93 to 59.37 MWh."></a></p>
+<figcaption>Annual electricity demand and supply.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>+1.81 MWh</strong> Electricity demand</span> <span class="messwert netz"><strong>−4.56 MWh</strong> Grid imports</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/wohnhaus/bilanz-pv-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Annual allocation of PV generation."><img src="../illustrations/wohnhaus/bilanz-pv-en.svg" class="img-fluid figure-img" alt="With 71.08 MWh of generation, direct PV use falls from 28.27 to 27.26 MWh. F uses 7.37 MWh flexibly. Exports fall from 42.82 to 36.45 MWh."></a></p>
+<figcaption>Annual allocation of PV generation.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>+6.37 MWh</strong> Local PV use</span> <span class="messwert"><strong>−6.37 MWh</strong> Grid exports</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · 70 kWp east–west · Whole-building annual totals. Differences use unrounded values. <a href="./examples.html#varianten">Load HW and F</a></p>
+</div>
+<p>In F, the heat pump uses 7.37 MWh of PV electricity for preheating. Direct PV use falls at the same time. Of the <strong>6.37 MWh increase in local PV use</strong>, 1.81 MWh covers additional demand. The remaining 4.56 MWh replaces grid electricity.</p>
+<p><a href="./excel-dashboard.html#tagesvergleich">Does peak demand on the grid also fall? Compare two days in the dashboard</a> →</p>
+</section>
+<section id="reading-annual-balances" class="level2">
+<h2 class="anchored" data-anchor-id="reading-annual-balances">Reading annual balances</h2>
 <div class="excel-operation">
-<p><strong>Where in PEXL?</strong> <span class="excel-menu red">📊 Erg</span> (<strong>Ergebnisse</strong>).</p>
+<p><strong>Where in PEXL?</strong> On the <em>klimaaktiv PEQ</em> ribbon, select <em>Ergebnisse</em> → <span class="excel-action">Ergebnisse</span>. The <span class="excel-menu">📊 Erg</span> sheet shows the current calculation.</p>
 </div>
-<p>The results sheet shows the current variant. Open the <a href="./excel-dashboard.html">dashboard</a> for individual hours.</p>
-<div class="excel-path">
-<p><strong>Ribbon:</strong> klimaaktiv PEQ → Ergebnisse → <span class="excel-action">Ergebnisse</span></p>
-</div>
-<section id="choosing-the-right-view" class="level2">
-<h2 class="anchored" data-anchor-id="choosing-the-right-view">Choosing the right view</h2>
+<section id="project-indicators" class="level3">
+<h3 class="anchored" data-anchor-id="project-indicators">Project indicators</h3>
+<ol type="1">
+<li><a href="./variants.html#load-variant">Load HW</a> and run the simulation. Under <em>Projektkennwerte</em>, check the name and <a href="./model.html#bezugsflaechen">floor areas</a> for the Vienna building. Net floor area (NFA) is 2,479.5 m².</li>
+<li>Read electricity demand, local PV use and grid imports in the final energy balance. Multiply specific annual values in kWh/(m² NFA·year) by 2,479.5 and divide by 1,000 for whole-building MWh/year.</li>
+<li>Repeat for F. On the <em>Energieflexibilität</em> sheet, check that <span class="excel-field">Lokale PV Überschüsse verwenden</span> (use local PV surplus) is active. The external signal stays off in both variants.</li>
+</ol>
+</section>
+</section>
+<section id="endenergiebilanz" class="level2">
+<h2 class="anchored" data-anchor-id="endenergiebilanz">Final energy balance</h2>
+<p>Start with electricity for space heating in the demand and supply matrix. In F, flexible PV use supplements direct supply. For total grid imports, read the sum across all electricity uses. Both variants use <a href="./hvac.html#warmwasser">natural gas</a> for domestic hot water.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Question</th>
-<th>View</th>
+<th style="text-align: left;">Electricity in MWh/year</th>
+<th style="text-align: right;">HW</th>
+<th style="text-align: right;">F</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>How much energy is required and supplied over the year?</td>
-<td>Annual balances on this page</td>
+<td style="text-align: left;">Direct PV use</td>
+<td style="text-align: right;">28.27</td>
+<td style="text-align: right;">27.26</td>
 </tr>
 <tr class="even">
-<td>When do demand, surplus and storage charging occur?</td>
-<td><a href="./excel-dashboard.html">Excel dashboard</a></td>
+<td style="text-align: left;">Flexible PV use</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">7.37</td>
 </tr>
 <tr class="odd">
-<td>What do temperature bands, signals and storage change?</td>
-<td><a href="./flexibility.html">Flexibility analysis</a></td>
+<td style="text-align: left;">Grid imports</td>
+<td style="text-align: right;">63.93</td>
+<td style="text-align: right;">59.37</td>
 </tr>
 <tr class="even">
-<td>How do parking periods and use affect charging?</td>
-<td><a href="./mobility-analysis.html">Mobility behaviour</a></td>
+<td style="text-align: left;"><strong>Electricity demand</strong></td>
+<td style="text-align: right;"><strong>92.20</strong></td>
+<td style="text-align: right;"><strong>94.00</strong></td>
 </tr>
 <tr class="odd">
-<td>Which combination of measures performs better?</td>
-<td><a href="./comparison.html">Variant comparison</a></td>
-</tr>
-<tr class="even">
-<td>How does the life-cycle balance compare with the GHG budget?</td>
-<td><a href="./climate-analysis.html">LCA analysis</a></td>
+<td style="text-align: left;">Grid exports</td>
+<td style="text-align: right;">42.82</td>
+<td style="text-align: right;">36.45</td>
 </tr>
 </tbody>
 </table>
+<p>Exports leave the building. Together with local PV use, they account for all PV generation. Both the battery and private motorised transport are disabled in HW and F.</p>
+<section id="flexibility-and-battery" class="level3">
+<h3 class="anchored" data-anchor-id="flexibility-and-battery">Flexibility and battery</h3>
+<p>With an external signal, total grid imports include flexible imports. For a battery, trace charging, discharging and losses separately. Compare <a href="./excel-dashboard.html#evs-and-battery">states of charge</a> with electricity flows to see when charging takes place. For charging at different locations, check the <a href="./mobility-analysis.html">mobility balance</a>.</p>
 </section>
-<section id="reading-annual-balances" class="level2">
-<h2 class="anchored" data-anchor-id="reading-annual-balances">Reading annual balances</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="../illustrations/balances/energiebilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>Explained example balances for PED and PED with mobility. German source labels.</figcaption>
-</figure>
+</section>
+<section id="kennzahlen" class="level2">
+<h2 class="anchored" data-anchor-id="kennzahlen">Check the indicators</h2>
+<section id="self-consumption-and-energy-autonomy" class="level3">
+<h3 class="anchored" data-anchor-id="self-consumption-and-energy-autonomy">Self-consumption and energy autonomy</h3>
+<p>PEXL divides local PV use by two different annual totals. In F these are 71.08 MWh of PV generation and 94.00 MWh of electricity demand.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Indicator in PEXL 1.14.2</th>
+<th style="text-align: right;">HW</th>
+<th style="text-align: right;">F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="simulation-variables.html?version=1_14_2#out-PV_own_consumption">PV self-consumption share</a></td>
+<td style="text-align: right;">39.77%</td>
+<td style="text-align: right;">48.72%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="simulation-variables.html?version=1_14_2#out-EUI_self_sufficiency">Energy autonomy</a></td>
+<td style="text-align: right;">30.66%</td>
+<td style="text-align: right;">36.84%</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p>The figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The <a href="./declaration.html#bilanzschema">balance diagram</a> relates energy flows to assessment.</p>
-<p><a href="./climate-analysis.html">Interpret GHG budgets, time series and the comparison on sheet ☁️🔍</a>.</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>These formulas correspond to the OUT fields in PEXL 1.14.2. Both the direct and the flexible self-consumption shares use <code>PV_total</code> as their denominator.</p>
+<pre class="text"><code>PV_own_consumption_direct = PV_total_direct / PV_total
+PV_own_consumption_flex   = PV_total_flex / PV_total
+PV_own_consumption = PV_own_consumption_direct + PV_own_consumption_flex
+EUI_self_sufficiency = (PV_total_direct + PV_total_flex) / EUI_el_total
+Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
+<p><a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex">Total grid imports in the catalogue</a> · <a href="./simulation-variables.html#out-catalog">All indicators and units</a></p>
+</div>
+</div>
+</div>
 </section>
-<section id="project-indicators" class="level2">
-<h2 class="anchored" data-anchor-id="project-indicators">Project indicators</h2>
-<p>Check project/variant name, areas, use mix, development density, and cooled and mechanically ventilated shares. Note whether each balance refers to net floor area (NGF) or gross floor area (BGF).</p>
+<section id="cost-scope" class="level3">
+<h3 class="anchored" data-anchor-id="cost-scope">Which costs does PEXL report?</h3>
+<p><code>cost_total</code> covers electricity costs. Check the import tariff, export remuneration and billing period. When estimating life-cycle costs for a <a href="./comparison.html#retrofit">retrofit package</a>, account separately for investment, other energy carriers, maintenance and replacement.</p>
+</section>
 </section>
 <section id="waermebilanz" class="level2">
 <h2 class="anchored" data-anchor-id="waermebilanz">Heat balance</h2>
 <p>Charts compare transmission and ventilation losses, night ventilation, solar and internal gains, and heating/cooling demand. Read the whole district, cooled and uncooled areas, and heating/cooling periods separately. Heating and cooling capacities are power quantities, not annual energy.</p>
 </section>
-<section id="endenergiebilanz" class="level2">
-<h2 class="anchored" data-anchor-id="endenergiebilanz">Final-energy balance</h2>
-<p>The demand–supply matrix assigns user electricity, building services, hot water, storage charging and mobility to supply sources. Row and column sums make energy use traceable. Read imports, local use, storage flows and feed-in within their boundaries; do not indiscriminately add them.</p>
+<section id="bewertung" class="level2">
+<h2 class="anchored" data-anchor-id="bewertung">Primary energy and greenhouse gases</h2>
+<section id="primary-energy-balance" class="level3">
+<h3 class="anchored" data-anchor-id="primary-energy-balance">Primary-energy balance</h3>
+<p>The <a href="./declaration.html#bilanzschema">accounting diagram</a> shows how PEXL evaluates energy flows. Compare demand and supply within the same boundary. Then check the contributions from density, retrofit and mobility. These context factors affect the assessed balance. Electricity generated on site stays the same.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Training example · PED and PED with mobility">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Training example · PED and PED with mobility
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/balances/energiebilanz_erklaert.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Two assessment boundaries on the results sheet. The figures come from a different training project."><img src="../illustrations/balances/energiebilanz_erklaert.svg" class="full-figure img-fluid figure-img" alt="Annotated primary energy balances with and without mobility. German labels."></a></p>
+<figcaption>Two assessment boundaries on the results sheet. The figures come from a different training project.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
 </section>
-<section id="flexibility-and-battery" class="level2">
-<h2 class="anchored" data-anchor-id="flexibility-and-battery">Flexibility and battery</h2>
-<p>Enabled periods, flexible use, battery charge/discharge, losses and cycles describe how available potential is used. Annual indicators complement the dashboard’s time-resolved analysis.</p>
+<section id="ghg-balance" class="level3">
+<h3 class="anchored" data-anchor-id="ghg-balance">GHG balance</h3>
+<p>To <a href="./climate-analysis.html#budgetvergleich">compare emissions with the GHG budget</a>, switch from the annual balance to cumulative emissions over the assessment period. Check the gross floor area (GFA) reference and <a href="./climate.html">embodied emissions</a>. HW and F differ in their control settings. Assessing an envelope retrofit also requires data on the building components involved.</p>
 </section>
-<section id="primary-energy-balance" class="level2">
-<h2 class="anchored" data-anchor-id="primary-energy-balance">Primary-energy balance</h2>
-<p>Demand and supply are assessed using conversion factors. Local renewables and flexible imports appear as substitution equivalents; context factors account for development density, refurbishment and mobility. The import/export presentation covers exchange across the district boundary. Read each presentation using its own signs and system boundary.</p>
-</section>
-<section id="ghg-balance" class="level2">
-<h2 class="anchored" data-anchor-id="ghg-balance">GHG balance</h2>
-<p>Construction and operational contributions, including mobility, are shown cumulatively. Emissions, credits, budget and balance are separate quantities. Check assessment period and gross-floor-area reference. <a href="./climate.html">LCA inputs</a> and <a href="./declaration.html">verification</a> are documented separately.</p>
-<p><a href="./comparison.html">Variant comparison</a> · <a href="./excel-dashboard.html">Excel dashboard</a> · <a href="./examples.html">Real website examples</a></p>
-<p>Source: <a href="../downloads/schulung.pdf#page=25">Training, slides 21–25</a>; interface structure follows manual pp.&nbsp;74–82 (German).</p>
-</section>
-<section id="kennzahlen" class="level2">
-<h2 class="anchored" data-anchor-id="kennzahlen">Available indicators</h2>
-<p><a href="./simulation-variables.html#kennzahlenkatalog">Browse all OUT variables</a>: units, labels and assignments from the active schema, including costs, flexibility and storage.</p>
-<p>Annual results complement hourly charts. Keep indicator, reference area and balance boundary consistent when comparing.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Area</th>
-<th>Indicators</th>
-<th>Interpretation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Buildings</td>
-<td>Heating/cooling demand, heat gains and losses</td>
-<td>Distinguish annual energy from power and temperature</td>
-</tr>
-<tr class="even">
-<td>Electricity</td>
-<td>Demand, grid import, PV use and feed-in</td>
-<td>Read local supply separately from external mobility charging</td>
-</tr>
-<tr class="odd">
-<td>PV self-consumption</td>
-<td>Direct, flexible and total shares</td>
-<td>Share of PV generation assigned to the respective local uses</td>
-</tr>
-<tr class="even">
-<td>Energy autonomy</td>
-<td>Local direct and flexible PV use relative to electricity demand</td>
-<td>A PV-related indicator, not supply security or islanding capability</td>
-</tr>
-<tr class="odd">
-<td>Grid feed-in</td>
-<td>Peak PV export in kW and its timestamp</td>
-<td>Maximum on an hourly basis; no statement about shorter peaks or grid voltages</td>
-</tr>
-<tr class="even">
-<td>Stationary battery</td>
-<td>Annual charge/discharge, losses, round-trip efficiency, equivalent full cycles</td>
-<td>Assess use and losses together; full cycles alone do not determine service life</td>
-</tr>
-<tr class="odd">
-<td>Flexibility</td>
-<td>Annual and summer/winter enabled-time shares, flexible grid and PV use</td>
-<td>Enablement is an opportunity; actual use depends on demand and storage state</td>
-</tr>
-<tr class="even">
-<td>Mobility</td>
-<td>Distance travelled, electric/fossil destination-traffic demand, EV charging and full cycles</td>
-<td>Generated traffic and physical charging have different boundaries</td>
-</tr>
-<tr class="odd">
-<td>Assessment</td>
-<td>Primary energy, operational/embodied GHG contributions, total balance and distance to budget</td>
-<td>Assessed quantities complement physical flows</td>
-</tr>
-</tbody>
-</table>
-<section id="self-consumption-and-energy-autonomy" class="level3">
-<h3 class="anchored" data-anchor-id="self-consumption-and-energy-autonomy">Self-consumption and energy autonomy</h3>
-<p>The <strong>PV self-consumption share</strong> divides direct plus flexible local PV use by PV generation. <strong>Energy autonomy</strong> uses the same numerator but total electricity demand as denominator. Higher PV yield can affect these two shares differently.</p>
-<p>When comparing tools, align definitions, including mobility and storage charging. The same term, such as “self-sufficiency”, does not guarantee the same boundary.</p>
-</section>
-<section id="cost-scope" class="level3">
-<h3 class="anchored" data-anchor-id="cost-scope">Which costs does PEXL report?</h3>
-<p>The OUT catalogue lists <code>cost_total</code> under <strong>electricity costs</strong>. Check the import tariff, feed-in remuneration and billing period. Before adding fields, verify whether grid imports already include flexible imports and how the export credit is signed.</p>
-<p>For the life cycle cost of a <a href="./comparison.html#retrofit">retrofit package</a>, include investment, other energy carriers, maintenance and replacement in an external calculation. Use the same price base and study period across variants.</p>
-</section>
-</section>
-<section id="konzeptplanung" class="level2">
-<h2 class="anchored" data-anchor-id="konzeptplanung">Model scope</h2>
-<p><a href="./model.html#konzeptplanung">Capabilities, resolution and additional investigations</a>.</p>
+<section id="konzeptplanung" class="level3">
+<h3 class="anchored" data-anchor-id="konzeptplanung">Model scope</h3>
+<p><a href="./model.html#konzeptplanung">Time resolution and limits of concept design</a> · <a href="./excel-dashboard.html">Open the dashboard</a> · <a href="./comparison.html">Compare saved variants</a></p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

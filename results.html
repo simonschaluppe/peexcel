@@ -98,7 +98,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -250,16 +250,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#die-passende-auswertung-wählen" id="toc-die-passende-auswertung-wählen" class="nav-link active" data-scroll-target="#die-passende-auswertung-wählen">Die passende Auswertung wählen</a></li>
+  <li><a href="#jahresvergleich" id="toc-jahresvergleich" class="nav-link active" data-scroll-target="#jahresvergleich">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
   <li><a href="#jahresbilanzen-lesen" id="toc-jahresbilanzen-lesen" class="nav-link" data-scroll-target="#jahresbilanzen-lesen">Jahresbilanzen lesen</a></li>
-  <li><a href="#projektkennwerte" id="toc-projektkennwerte" class="nav-link" data-scroll-target="#projektkennwerte">Projektkennwerte</a></li>
-  <li><a href="#waermebilanz" id="toc-waermebilanz" class="nav-link" data-scroll-target="#waermebilanz">Wärmebilanz</a></li>
   <li><a href="#endenergiebilanz" id="toc-endenergiebilanz" class="nav-link" data-scroll-target="#endenergiebilanz">Endenergiebilanz</a></li>
-  <li><a href="#flexibilität-und-batterie" id="toc-flexibilität-und-batterie" class="nav-link" data-scroll-target="#flexibilität-und-batterie">Flexibilität und Batterie</a></li>
-  <li><a href="#primärenergiebilanz" id="toc-primärenergiebilanz" class="nav-link" data-scroll-target="#primärenergiebilanz">Primärenergiebilanz</a></li>
-  <li><a href="#thg-bilanz" id="toc-thg-bilanz" class="nav-link" data-scroll-target="#thg-bilanz">THG-Bilanz</a></li>
-  <li><a href="#kennzahlen" id="toc-kennzahlen" class="nav-link" data-scroll-target="#kennzahlen">Vorhandene Kennzahlen</a></li>
-  <li><a href="#konzeptplanung" id="toc-konzeptplanung" class="nav-link" data-scroll-target="#konzeptplanung">Modellumfang</a></li>
+  <li><a href="#kennzahlen" id="toc-kennzahlen" class="nav-link" data-scroll-target="#kennzahlen">Kennzahlen nachvollziehen</a></li>
+  <li><a href="#waermebilanz" id="toc-waermebilanz" class="nav-link" data-scroll-target="#waermebilanz">Wärmebilanz</a></li>
+  <li><a href="#bewertung" id="toc-bewertung" class="nav-link" data-scroll-target="#bewertung">Primärenergie und Treibhausgase</a></li>
   </ul>
 </nav>
     </div>
@@ -285,165 +281,196 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Excel-Ort:</strong> Blatt <span class="excel-menu red">📊 Erg</span> (“Ergebnisse”).</p>
-<p>Das Ergebnisblatt zeigt die aktuelle Variante. Für einzelne Stunden öffne das <a href="./excel-dashboard.html">Dashboard</a>.</p>
-<div class="excel-path">
-<p><strong>Menüband:</strong> klimaaktiv PEQ → Ergebnisse → <span class="excel-action">Ergebnisse</span></p>
+<div id="die-passende-auswertung-wählen" class="intro">
+<p>Das Ergebnisblatt zeigt die <a href="#jahresbilanzen-lesen">Jahresbilanz</a> der aktiven Variante. Wann sich der Netzbezug ändert, siehst du im <a href="./excel-dashboard.html">Dashboard</a>. Welche Maßnahme dafür ausschlaggebend ist, prüfst du im <a href="./comparison.html">Variantenvergleich</a>.</p>
 </div>
-<section id="die-passende-auswertung-wählen" class="level2">
-<h2 class="anchored" data-anchor-id="die-passende-auswertung-wählen">Die passende Auswertung wählen</h2>
+<section id="jahresvergleich" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="jahresvergleich">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Warum sinkt der Netzbezug, obwohl der Strombedarf steigt?</strong></p>
+<p>HW und F nutzen dieselbe Wärmepumpe und dieselbe PV-Anlage. Nur F verwendet PV-Überschüsse zum <a href="./flexibility.html#einen-vergleich-aufbauen">Vorheizen</a>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Strombedarf decken</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">PV-Ertrag nutzen</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/wohnhaus/bilanz-strom-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Strombedarf und Deckung im Jahr."><img src="illustrations/wohnhaus/bilanz-strom-de.svg" class="img-fluid figure-img" alt="Von HW zu F steigt der Strombedarf von 92,20 auf 94,00 MWh. Der Netzbezug sinkt von 63,93 auf 59,37 MWh."></a></p>
+<figcaption>Strombedarf und Deckung im Jahr.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>+1,81 MWh</strong> Strombedarf</span> <span class="messwert netz"><strong>−4,56 MWh</strong> Netzbezug</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/wohnhaus/bilanz-pv-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Aufteilung des PV-Ertrags im Jahr."><img src="illustrations/wohnhaus/bilanz-pv-de.svg" class="img-fluid figure-img" alt="Bei 71,08 MWh PV-Ertrag sinkt die direkte Nutzung von 28,27 auf 27,26 MWh. F nutzt 7,37 MWh flexibel. Die Einspeisung sinkt von 42,82 auf 36,45 MWh."></a></p>
+<figcaption>Aufteilung des PV-Ertrags im Jahr.</figcaption>
+</figure>
+</div>
+<p><span class="messwert"><strong>+6,37 MWh</strong> lokale PV-Nutzung</span> <span class="messwert"><strong>−6,37 MWh</strong> Einspeisung</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · 70 kWp Ost-West · Jahreswerte für das gesamte Gebäude. Differenzen aus ungerundeten Werten. <a href="./examples.html#varianten">HW und F laden</a></p>
+</div>
+<p>In F nutzt die Wärmepumpe 7,37 MWh PV-Strom flexibel. Gleichzeitig geht die direkte PV-Nutzung zurück. Von den <strong>6,37 MWh zusätzlicher lokaler PV-Nutzung</strong> decken 1,81 MWh den Mehrbedarf. Die übrigen 4,56 MWh ersetzen Netzstrom.</p>
+<p><a href="./excel-dashboard.html#tagesvergleich">Sinkt auch die Bezugsspitze? Zwei Tage im Dashboard vergleichen</a> →</p>
+</section>
+<section id="jahresbilanzen-lesen" class="level2">
+<h2 class="anchored" data-anchor-id="jahresbilanzen-lesen">Jahresbilanzen lesen</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Wähle im Menüband <em>klimaaktiv PEQ</em> → <em>Ergebnisse</em> → <span class="excel-action">Ergebnisse</span>. Das Blatt <span class="excel-menu">📊 Erg</span> zeigt den aktuellen Rechenstand.</p>
+</div>
+<section id="projektkennwerte" class="level3">
+<h3 class="anchored" data-anchor-id="projektkennwerte">Projektkennwerte</h3>
+<ol type="1">
+<li><a href="./variants.html#load-variant">Lade HW</a> und berechne die Variante. Prüfe unter <em>Projektkennwerte</em> den Namen und die <a href="./model.html#bezugsflaechen">Bezugsflächen</a> des Wiener Wohnhauses. Die Nettogrundfläche (NGF) beträgt 2.479,5 m².</li>
+<li>Lies in der Endenergiebilanz den Strombedarf, die lokale PV-Nutzung und den Netzbezug ab. Multipliziere spezifische Jahreswerte in kWh/(m² NGF·a) mit 2.479,5 und dividiere durch 1.000, um MWh/a für das Gebäude zu erhalten.</li>
+<li>Wiederhole die Auswertung für F. Prüfe im Blatt <em>Energieflexibilität</em>, ob <span class="excel-field">Lokale PV Überschüsse verwenden</span> aktiv ist. Das externe Signal bleibt in beiden Varianten ausgeschaltet.</li>
+</ol>
+</section>
+</section>
+<section id="endenergiebilanz" class="level2">
+<h2 class="anchored" data-anchor-id="endenergiebilanz">Endenergiebilanz</h2>
+<p>Lies die Bedarf-Deckungs-Matrix zuerst für die elektrische Raumheizung. In F kommt zur direkten Deckung die flexible PV-Nutzung hinzu. Wechsle für den gesamten Netzbezug zur Summe über alle elektrischen Verbraucher. Die Warmwasserbereitung läuft in beiden Varianten mit <a href="./hvac.html#warmwasser">Erdgas</a>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Fragestellung</th>
-<th>Ansicht</th>
+<th style="text-align: left;">Strombilanz in MWh/a</th>
+<th style="text-align: right;">HW</th>
+<th style="text-align: right;">F</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Wie viel Energie wird über das Jahr benötigt und gedeckt?</td>
-<td>Jahresbilanzen auf dieser Seite</td>
+<td style="text-align: left;">PV direkt genutzt</td>
+<td style="text-align: right;">28,27</td>
+<td style="text-align: right;">27,26</td>
 </tr>
 <tr class="even">
-<td>Wann entstehen Bedarf, Überschuss und Speicherladung?</td>
-<td><a href="./excel-dashboard.html">Excel-Dashboard</a></td>
+<td style="text-align: left;">PV flexibel genutzt</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">7,37</td>
 </tr>
 <tr class="odd">
-<td>Was bewirken Temperaturband, Signale und Speicher?</td>
-<td><a href="./flexibility.html">Flexibilität analysieren</a></td>
+<td style="text-align: left;">Netzbezug</td>
+<td style="text-align: right;">63,93</td>
+<td style="text-align: right;">59,37</td>
 </tr>
 <tr class="even">
-<td>Wie beeinflussen Standzeiten und Nutzung das Laden?</td>
-<td><a href="./mobility-analysis.html">Mobilitätsverhalten</a></td>
+<td style="text-align: left;"><strong>Strombedarf</strong></td>
+<td style="text-align: right;"><strong>92,20</strong></td>
+<td style="text-align: right;"><strong>94,00</strong></td>
 </tr>
 <tr class="odd">
-<td>Welche Maßnahmenkombination ist günstiger?</td>
-<td><a href="./comparison.html">Variantenvergleich</a></td>
-</tr>
-<tr class="even">
-<td>Wie liegt die Lebenszyklusbilanz zum THG-Budget?</td>
-<td><a href="./climate-analysis.html">Ökobilanz analysieren</a></td>
+<td style="text-align: left;">Einspeisung ins Netz</td>
+<td style="text-align: right;">42,82</td>
+<td style="text-align: right;">36,45</td>
 </tr>
 </tbody>
 </table>
+<p>Die Einspeisung verlässt das Gebäude. Sie ergänzt die lokale Nutzung zum PV-Ertrag. Für HW und F sind Batterie und motorisierter Individualverkehr ausgeschaltet.</p>
+<section id="flexibilität-und-batterie" class="level3">
+<h3 class="anchored" data-anchor-id="flexibilität-und-batterie">Flexibilität und Batterie</h3>
+<p>Bei externem Signal zählt auch der flexible Netzbezug zum Gesamtbezug. Bei aktiver Batterie verfolge Ladung, Entladung und Verluste getrennt. Wann tatsächlich geladen wird, zeigen die <a href="./excel-dashboard.html#e-fahrzeuge-und-batterie">Speicherzustände</a> zusammen mit den Stromflüssen. Für das Laden an unterschiedlichen Standorten prüfe die <a href="./mobility-analysis.html">Mobilitätsbilanz</a>.</p>
 </section>
-<section id="jahresbilanzen-lesen" class="level2">
-<h2 class="anchored" data-anchor-id="jahresbilanzen-lesen">Jahresbilanzen lesen</h2>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="illustrations/balances/energiebilanz_erklaert.svg" class="full-figure img-fluid figure-img"></p>
-<figcaption>Erläuterte Beispielbilanz für PEQ und PEQ mit Mobilität.</figcaption>
-</figure>
+</section>
+<section id="kennzahlen" class="level2">
+<h2 class="anchored" data-anchor-id="kennzahlen">Kennzahlen nachvollziehen</h2>
+<section id="eigenverbrauch-und-energie-autonomie" class="level3">
+<h3 class="anchored" data-anchor-id="eigenverbrauch-und-energie-autonomie">Eigenverbrauch und Energie-Autonomie</h3>
+<p>PEXL bezieht die lokale PV-Nutzung auf zwei verschiedene Jahressummen. In F sind das 71,08 MWh PV-Ertrag und 94,00 MWh Strombedarf.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kennzahl in PEXL 1.14.2</th>
+<th style="text-align: right;">HW</th>
+<th style="text-align: right;">F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="simulation-variables.html?version=1_14_2#out-PV_own_consumption">PV-Eigenverbrauchsanteil</a></td>
+<td style="text-align: right;">39,77 %</td>
+<td style="text-align: right;">48,72 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="simulation-variables.html?version=1_14_2#out-EUI_self_sufficiency">Energie-Autonomie</a></td>
+<td style="text-align: right;">30,66 %</td>
+<td style="text-align: right;">36,84 %</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p>Die Zahlen sind ein Schulungsbeispiel, keine Zielwerte für dein Projekt. Lies zuerst die Bilanzgrenze und vergleiche dann Bedarf, Deckung und Saldo. Die Erweiterung um Mobilität verändert die einbezogenen Beiträge. Das <a href="./declaration.html#bilanzschema">Bilanzschema</a> ordnet Energieflüsse und Bewertung ein.</p>
-<p><a href="./climate-analysis.html">THG-Budget, Zeitverlauf und Vergleich im Blatt ☁️🔍 interpretieren</a>.</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Die Formeln stammen aus den OUT-Feldern von PEXL 1.14.2. Der direkte und der flexible Eigenverbrauchsanteil beziehen sich jeweils auf <code>PV_total</code>.</p>
+<pre class="text"><code>PV_own_consumption_direct = PV_total_direct / PV_total
+PV_own_consumption_flex   = PV_total_flex / PV_total
+PV_own_consumption = PV_own_consumption_direct + PV_own_consumption_flex
+EUI_self_sufficiency = (PV_total_direct + PV_total_flex) / EUI_el_total
+Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min</code></pre>
+<p><a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex">Gesamter Netzbezug im Katalog</a> · <a href="./simulation-variables.html#out-catalog">Alle Kennzahlen und Einheiten</a></p>
+</div>
+</div>
+</div>
 </section>
-<section id="projektkennwerte" class="level2">
-<h2 class="anchored" data-anchor-id="projektkennwerte">Projektkennwerte</h2>
-<p>Projekt-/Variantenbezeichnung, Flächen, Nutzungsmischung, bauliche Dichte sowie gekühlte und mechanisch belüftete Anteile prüfen. Die Bezugsgrößen NGF und BGF sind bei jeder Bilanz zu beachten.</p>
+<section id="cost-scope" class="level3">
+<h3 class="anchored" data-anchor-id="cost-scope">Welche Kosten enthält PEXL?</h3>
+<p><code>cost_total</code> gehört zu den Stromkosten. Prüfe Bezugstarif, Einspeisevergütung und Abrechnungszeitraum. Für die Lebenszykluskosten eines <a href="./comparison.html#retrofit">Sanierungspakets</a> ergänze Investitionen, weitere Energieträger, Wartung und Ersatz in einer eigenen Rechnung.</p>
+</section>
 </section>
 <section id="waermebilanz" class="level2">
 <h2 class="anchored" data-anchor-id="waermebilanz">Wärmebilanz</h2>
 <p>Die Diagramme stellen Transmissions- und Lüftungsverluste, Nachtlüftung, solare und interne Gewinne sowie Heizwärme- und Kühlbedarf gegenüber. Gesamtquartier, gekühlter und ungekühlter Bereich sowie Heiz-/Kühlperiode sind getrennt zu lesen. Heiz- und Kühlleistung sind Leistungsgrößen; sie sind nicht mit Jahresenergie gleichzusetzen.</p>
 </section>
-<section id="endenergiebilanz" class="level2">
-<h2 class="anchored" data-anchor-id="endenergiebilanz">Endenergiebilanz</h2>
-<p>Die Bedarf-Deckungs-Matrix ordnet Nutzerstrom, HKLS, Warmwasser, Speicherbeladung und Mobilität den Deckungsquellen zu. Reihen- und Spaltensummen machen den Energieeinsatz nachvollziehbar. Bezug, lokale Nutzung, Speicherflüsse und Einspeisung entsprechend ihrer Bilanzgrenze lesen, nicht unterschiedslos addieren.</p>
+<section id="bewertung" class="level2">
+<h2 class="anchored" data-anchor-id="bewertung">Primärenergie und Treibhausgase</h2>
+<section id="primärenergiebilanz" class="level3">
+<h3 class="anchored" data-anchor-id="primärenergiebilanz">Primärenergiebilanz</h3>
+<p>Im <a href="./declaration.html#bilanzschema">Bilanzschema</a> siehst du, wie PEXL die Energieflüsse bewertet. Vergleiche zunächst Bedarf und Deckung innerhalb derselben Bilanzgrenze. Lies anschließend die Beiträge aus baulicher Dichte, Sanierung und Mobilität ab. Diese Kontextfaktoren verändern den bewerteten Saldo. Die im Gebäude erzeugte Strommenge bleibt dabei gleich.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Schulungsbeispiel · PEQ und PEQ mit Mobilität">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Schulungsbeispiel · PEQ und PEQ mit Mobilität
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/balances/energiebilanz_erklaert.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Die beiden Bilanzgrenzen im Ergebnisblatt. Die Werte stammen aus der Schulung und beziehen sich auf ein anderes Projekt."><img src="illustrations/balances/energiebilanz_erklaert.svg" class="full-figure img-fluid figure-img" alt="Kommentierte Primärenergiebilanzen ohne und mit Mobilität."></a></p>
+<figcaption>Die beiden Bilanzgrenzen im Ergebnisblatt. Die Werte stammen aus der Schulung und beziehen sich auf ein anderes Projekt.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
 </section>
-<section id="flexibilität-und-batterie" class="level2">
-<h2 class="anchored" data-anchor-id="flexibilität-und-batterie">Flexibilität und Batterie</h2>
-<p>Freigabezeiten, flexible Nutzung, Batterieladung/-entladung, Verluste und Zyklen kennzeichnen die Nutzung vorhandener Potenziale. Die Jahreskennwerte ergänzen die zeitaufgelöste Analyse im Dashboard.</p>
+<section id="thg-bilanz" class="level3">
+<h3 class="anchored" data-anchor-id="thg-bilanz">THG-Bilanz</h3>
+<p>Für den <a href="./climate-analysis.html#budgetvergleich">Vergleich mit dem THG-Budget</a> wechsle von der Jahresbilanz zur kumulierten Bilanz über den Bewertungszeitraum. Prüfe den Bezug auf die Bruttogrundfläche (BGF) und die <a href="./climate.html">baulichen Beiträge</a>. Der Vergleich HW/F erfasst eine Änderung der Regelung. Für die Bewertung einer Hüllsanierung sind zusätzlich die eingesetzten Bauteile zu erfassen.</p>
 </section>
-<section id="primärenergiebilanz" class="level2">
-<h2 class="anchored" data-anchor-id="primärenergiebilanz">Primärenergiebilanz</h2>
-<p>Bedarf und Deckung werden mit Konversionsfaktoren bewertet. Lokale Erneuerbare und flexibler Bezug erscheinen als Substitutionsäquivalente; Kontextfaktoren berücksichtigen bauliche Dichte, Sanierung und Mobilität. Die Import-/Exportdarstellung betrachtet den Austausch über die Quartiersgrenze. Beide Darstellungen müssen mit ihrer jeweiligen Vorzeichen- und Systemgrenze gelesen werden.</p>
-</section>
-<section id="thg-bilanz" class="level2">
-<h2 class="anchored" data-anchor-id="thg-bilanz">THG-Bilanz</h2>
-<p>Bauliche und betriebliche Beiträge einschließlich Mobilität werden kumuliert dargestellt. Emissionen, Gutschriften, Budget und Saldo sind getrennte Größen. Bewertungszeitraum und BGF-Bezug prüfen; <a href="./climate.html">Ökobilanz-Eingaben</a> und <a href="./declaration.html">Nachweisführung</a> sind separat dokumentiert.</p>
-<p><a href="./comparison.html">Variantenvergleich</a> · <a href="./excel-dashboard.html">Excel-Dashboard</a> · <a href="./examples.html">Reale Website-Beispiele</a></p>
-</section>
-<section id="kennzahlen" class="level2">
-<h2 class="anchored" data-anchor-id="kennzahlen">Vorhandene Kennzahlen</h2>
-<p><a href="./simulation-variables.html#kennzahlenkatalog">Alle OUT-Variablen durchsuchen</a>: Einheiten, Labels und Zuordnungen aus dem aktiven Schema – einschließlich Kosten, Flexibilität und Speicher.</p>
-<p>Die Jahresauswertung ergänzt die stündlichen Diagramme. Kennzahl, Bezugsfläche und Bilanzgrenze müssen beim Vergleich gleich bleiben.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Bereich</th>
-<th>Kennzahlen</th>
-<th>Interpretation</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Gebäude</td>
-<td>Heizwärme- und Kühlbedarf, Wärmegewinne und -verluste</td>
-<td>Jahresenergie von Leistung und Temperatur unterscheiden</td>
-</tr>
-<tr class="even">
-<td>Strom</td>
-<td>Bedarf, Netzbezug, PV-Nutzung und Einspeisung</td>
-<td>Lokale Versorgung und externe Mobilitätsladung getrennt lesen</td>
-</tr>
-<tr class="odd">
-<td>PV-Eigenverbrauch</td>
-<td>Direkter, flexibler und gesamter Eigenverbrauchsanteil</td>
-<td>Anteil der PV-Erzeugung, der den entsprechenden lokalen Nutzungen zugeordnet wird</td>
-</tr>
-<tr class="even">
-<td>Energie-Autonomie</td>
-<td>Lokale direkte und flexible PV-Nutzung bezogen auf den elektrischen Bedarf</td>
-<td>PV-bezogene Kennzahl; nicht mit Versorgungssicherheit oder Inselbetriebsfähigkeit gleichsetzen</td>
-</tr>
-<tr class="odd">
-<td>Netzeinspeisung</td>
-<td>PV-Spitzeneinspeisung in kW und zugehöriger Zeitpunkt</td>
-<td>Maximum auf der stündlichen Zeitbasis; keine Aussage über kürzere Spitzen oder Netzspannungen</td>
-</tr>
-<tr class="even">
-<td>Stationäre Batterie</td>
-<td>Jährliche Beladung und Entladung, Lade-/Entladeverluste, Round-Trip-Effizienz, äquivalente Vollzyklen</td>
-<td>Nutzung und Verluste gemeinsam beurteilen; Vollzyklen allein bestimmen keine Lebensdauer</td>
-</tr>
-<tr class="odd">
-<td>Flexibilität</td>
-<td>Freigabeanteil im Jahr sowie Sommer/Winter, flexible Netz- und PV-Nutzung</td>
-<td>Freigabe ist eine Gelegenheit; die tatsächliche Nutzung hängt von Bedarf und Speicherzustand ab</td>
-</tr>
-<tr class="even">
-<td>Mobilität</td>
-<td>Fahrleistung, elektrischer und fossiler Zielverkehrsbedarf, EV-Ladung und EV-Vollzyklen</td>
-<td>Verursachter Verkehr und physische Ladung haben unterschiedliche Bilanzgrenzen</td>
-</tr>
-<tr class="odd">
-<td>Bewertung</td>
-<td>Primärenergie, betriebliche und graue THG-Beiträge, Gesamtbilanz und Budgetabstand</td>
-<td>Bewertete Größen ergänzen die physischen Energieflüsse</td>
-</tr>
-</tbody>
-</table>
-<section id="eigenverbrauch-und-energie-autonomie" class="level3">
-<h3 class="anchored" data-anchor-id="eigenverbrauch-und-energie-autonomie">Eigenverbrauch und Energie-Autonomie</h3>
-<p>Der <strong>PV-Eigenverbrauchsanteil</strong> setzt die Summe aus direkter und flexibler lokaler PV-Nutzung ins Verhältnis zur PV-Erzeugung. Die <strong>Energie-Autonomie</strong> verwendet dieselbe lokale PV-Nutzung im Zähler, aber den elektrischen Gesamtbedarf als Nenner. Ein größerer PV-Ertrag kann diese beiden Anteile unterschiedlich verändern.</p>
-<p>Bei Vergleichen mit anderen Tools die Definitionen einschließlich Mobilität und Speicherladung abgleichen. Ein identischer Begriff wie „Autarkie“ garantiert keine identische Bilanzgrenze.</p>
-</section>
-<section id="cost-scope" class="level3">
-<h3 class="anchored" data-anchor-id="cost-scope">Welche Kosten enthält PEXL?</h3>
-<p>Im OUT-Katalog gehört <code>cost_total</code> zu den <strong>Stromkosten</strong>. Prüfe Bezugstarif, Einspeisevergütung und Abrechnungszeitraum. Kläre vor dem Addieren einzelner Felder, ob der flexible Bezug bereits im Netzbezug enthalten ist und mit welchem Vorzeichen die Vergütung eingeht.</p>
-<p>Für die Lebenszykluskosten eines <a href="./comparison.html#retrofit">Sanierungspakets</a> ergänze in einer externen Rechnung Investitionen, weitere Energieträger, Wartung und Ersatz. Verwende für alle Varianten denselben Preisstand und Betrachtungszeitraum.</p>
-</section>
-</section>
-<section id="konzeptplanung" class="level2">
-<h2 class="anchored" data-anchor-id="konzeptplanung">Modellumfang</h2>
-<p><a href="./model.html#konzeptplanung">Möglichkeiten, zeitliche Auflösung und ergänzende Untersuchungen</a>.</p>
+<section id="konzeptplanung" class="level3">
+<h3 class="anchored" data-anchor-id="konzeptplanung">Modellumfang</h3>
+<p><a href="./model.html#konzeptplanung">Zeitliche Auflösung und Grenzen der Konzeptplanung</a> · <a href="./excel-dashboard.html">Zum Dashboard</a> · <a href="./comparison.html">Gespeicherte Varianten vergleichen</a></p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

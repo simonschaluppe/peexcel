@@ -50,7 +50,7 @@
     "href": "results.html",
     "title": "Results and indicators",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nThe results sheet shows the current variant. Open the dashboard for individual hours.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Analysis",
       "Results"
@@ -72,7 +72,7 @@
     "href": "results.html#reading-annual-balances",
     "title": "Results and indicators",
     "section": "Reading annual balances",
-    "text": "Reading annual balances\n\n\n\nExplained example balances for PED and PED with mobility. German source labels.\n\n\nThe figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The balance diagram relates energy flows to assessment.\nInterpret GHG budgets, time series and the comparison on sheet ☁️🔍.",
+    "text": "Reading annual balances\n\nWhere in PEXL? On the klimaaktiv PEQ ribbon, select Ergebnisse → Ergebnisse. The 📊 Erg sheet shows the current calculation.\n\n\nProject indicators\n\nLoad HW and run the simulation. Under Projektkennwerte, check the name and floor areas for the Vienna building. Net floor area (NFA) is 2,479.5 m².\nRead electricity demand, local PV use and grid imports in the final energy balance. Multiply specific annual values in kWh/(m² NFA·year) by 2,479.5 and divide by 1,000 for whole-building MWh/year.\nRepeat for F. On the Energieflexibilität sheet, check that Lokale PV Überschüsse verwenden (use local PV surplus) is active. The external signal stays off in both variants.",
     "crumbs": [
       "Analysis",
       "Results"
@@ -104,8 +104,8 @@
     "objectID": "results.html#endenergiebilanz",
     "href": "results.html#endenergiebilanz",
     "title": "Results and indicators",
-    "section": "Final-energy balance",
-    "text": "Final-energy balance\nThe demand–supply matrix assigns user electricity, building services, hot water, storage charging and mobility to supply sources. Row and column sums make energy use traceable. Read imports, local use, storage flows and feed-in within their boundaries; do not indiscriminately add them.",
+    "section": "Final energy balance",
+    "text": "Final energy balance\nStart with electricity for space heating in the demand and supply matrix. In F, flexible PV use supplements direct supply. For total grid imports, read the sum across all electricity uses. Both variants use natural gas for domestic hot water.\n\n\n\nElectricity in MWh/year\nHW\nF\n\n\n\n\nDirect PV use\n28.27\n27.26\n\n\nFlexible PV use\n0.00\n7.37\n\n\nGrid imports\n63.93\n59.37\n\n\nElectricity demand\n92.20\n94.00\n\n\nGrid exports\n42.82\n36.45\n\n\n\nExports leave the building. Together with local PV use, they account for all PV generation. Both the battery and private motorised transport are disabled in HW and F.\n\nFlexibility and battery\nWith an external signal, total grid imports include flexible imports. For a battery, trace charging, discharging and losses separately. Compare states of charge with electricity flows to see when charging takes place. For charging at different locations, check the mobility balance.",
     "crumbs": [
       "Analysis",
       "Results"
@@ -148,8 +148,8 @@
     "objectID": "results.html#kennzahlen",
     "href": "results.html#kennzahlen",
     "title": "Results and indicators",
-    "section": "Available indicators",
-    "text": "Available indicators\nBrowse all OUT variables: units, labels and assignments from the active schema, including costs, flexibility and storage.\nAnnual results complement hourly charts. Keep indicator, reference area and balance boundary consistent when comparing.\n\n\n\n\n\n\n\n\nArea\nIndicators\nInterpretation\n\n\n\n\nBuildings\nHeating/cooling demand, heat gains and losses\nDistinguish annual energy from power and temperature\n\n\nElectricity\nDemand, grid import, PV use and feed-in\nRead local supply separately from external mobility charging\n\n\nPV self-consumption\nDirect, flexible and total shares\nShare of PV generation assigned to the respective local uses\n\n\nEnergy autonomy\nLocal direct and flexible PV use relative to electricity demand\nA PV-related indicator, not supply security or islanding capability\n\n\nGrid feed-in\nPeak PV export in kW and its timestamp\nMaximum on an hourly basis; no statement about shorter peaks or grid voltages\n\n\nStationary battery\nAnnual charge/discharge, losses, round-trip efficiency, equivalent full cycles\nAssess use and losses together; full cycles alone do not determine service life\n\n\nFlexibility\nAnnual and summer/winter enabled-time shares, flexible grid and PV use\nEnablement is an opportunity; actual use depends on demand and storage state\n\n\nMobility\nDistance travelled, electric/fossil destination-traffic demand, EV charging and full cycles\nGenerated traffic and physical charging have different boundaries\n\n\nAssessment\nPrimary energy, operational/embodied GHG contributions, total balance and distance to budget\nAssessed quantities complement physical flows\n\n\n\n\nSelf-consumption and energy autonomy\nThe PV self-consumption share divides direct plus flexible local PV use by PV generation. Energy autonomy uses the same numerator but total electricity demand as denominator. Higher PV yield can affect these two shares differently.\nWhen comparing tools, align definitions, including mobility and storage charging. The same term, such as “self-sufficiency”, does not guarantee the same boundary.\n\n\nWhich costs does PEXL report?\nThe OUT catalogue lists cost_total under electricity costs. Check the import tariff, feed-in remuneration and billing period. Before adding fields, verify whether grid imports already include flexible imports and how the export credit is signed.\nFor the life cycle cost of a retrofit package, include investment, other energy carriers, maintenance and replacement in an external calculation. Use the same price base and study period across variants.",
+    "section": "Check the indicators",
+    "text": "Check the indicators\n\nSelf-consumption and energy autonomy\nPEXL divides local PV use by two different annual totals. In F these are 71.08 MWh of PV generation and 94.00 MWh of electricity demand.\n\n\n\nIndicator in PEXL 1.14.2\nHW\nF\n\n\n\n\nPV self-consumption share\n39.77%\n48.72%\n\n\nEnergy autonomy\n30.66%\n36.84%\n\n\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nThese formulas correspond to the OUT fields in PEXL 1.14.2. Both the direct and the flexible self-consumption shares use PV_total as their denominator.\nPV_own_consumption_direct = PV_total_direct / PV_total\nPV_own_consumption_flex   = PV_total_flex / PV_total\nPV_own_consumption = PV_own_consumption_direct + PV_own_consumption_flex\nEUI_self_sufficiency = (PV_total_direct + PV_total_flex) / EUI_el_total\nGrid_total_flexandnotflex = VRGrid_to_building + Grid_to_min\nTotal grid imports in the catalogue · All indicators and units\n\n\n\n\n\nWhich costs does PEXL report?\ncost_total covers electricity costs. Check the import tariff, export remuneration and billing period. When estimating life-cycle costs for a retrofit package, account separately for investment, other energy carriers, maintenance and replacement.",
     "crumbs": [
       "Analysis",
       "Results"
@@ -757,7 +757,7 @@
     "href": "comparison.html",
     "title": "Comparing variants",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nCompare results of saved configurations, investigating individual measures and packages on the same accounting basis.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Analysis",
       "Variant comparison"
@@ -767,8 +767,8 @@
     "objectID": "comparison.html#vergleich-aufbauen",
     "href": "comparison.html#vergleich-aufbauen",
     "title": "Comparing variants",
-    "section": "Setting up a comparison",
-    "text": "Setting up a comparison\nCalculate and save the required variants individually or by batch. Check that floor areas, assessment boundaries, weather data and assessment assumptions are comparable. Record deliberate differences.\n\nWhere in PEXL? Open the klimaaktiv PEQ tab and select Variantenverwaltung (Variant management) → Vergleichen (Compare).\n\n\n\n\n\n\n\nNoteTool version and migration\n\n\n\nThese steps describe PEQ-Nachweistool v1.14.2. Ribbon paths and workflow may differ in later versions.\nSee Migrating to a new tool version for instructions on transferring existing projects and variants to a newer workbook.\n\n\n\n\n\nThe Compare command in variant management.\n\n\n\nVergleichen opens the list of saved variants.\n\n\n\n\nTwo saved variants selected for comparison.\n\n\n\nSelect variants. Tick the checkbox for each variant to compare.\nCheck the selection. The counter shows how many variants you selected.\nConfirm. Click OK. Once the results have updated, check the variant names on the 🔍var sheet.\n\nRestrict chart ranges to the variants you intend to compare.\n\n\n\nPrimary-energy comparison of individual measures and combinations. This training figure does not show the website’s three Bsp refurbishment variants.",
+    "section": "Set up the comparison",
+    "text": "Set up the comparison\n\nWhere in PEXL? On the klimaaktiv PEQ ribbon, select Variantenverwaltung (variant management) → Vergleichen (compare).\n\n\n\n1. Check the calculation\n\n\n\nSimulieren and Vergleichen in the variant management menu.\n\n\nImport variants B, W, H and HW. If you have changed inputs or shared data, run Simulieren again for the affected variants. Then select Vergleichen.\n\n\n2. Select a pair\n\n\n\nTwo selected variants, the counter and OK.\n\n\nSelect B and W, check the count and confirm with OK. Check the names on the 🔍var sheet. Verify annual totals on the results sheet. Repeat for H and HW. The screenshot shows a sample selection.\n\n\nWhich inputs are active? Load the saved variant and check the following fields on the relevant sheets. After a version change, consult the import log.",
     "crumbs": [
       "Analysis",
       "Variant comparison"
@@ -779,7 +779,7 @@
     "href": "comparison.html#retrofit",
     "title": "Comparing variants",
     "section": "Compare retrofit packages",
-    "text": "Compare retrofit packages\nUse the existing building as the baseline. Keep weather, occupancy, reference areas, assessment boundaries and study period constant.\n\n\n\nVariant\nEnvelope\nHeat generator\n\n\n\n\nBaseline\nExisting\nExisting\n\n\nEnvelope\nUpgraded\nExisting\n\n\nHeating\nExisting\nHeat pump\n\n\nCombined\nUpgraded\nHeat pump sized for the new heating load\n\n\n\nCompare space heating demand, final energy use and cumulative emissions including the retrofit works. The improved envelope reduces the heat the pump must deliver. Simulate the combined package separately. Comparing it with “Envelope” isolates the added effect of changing the heating system after the envelope upgrade.\nCreate an envelope preset · Interpret costs",
+    "text": "Compare retrofit packages\n\n\n\nVariant\nWall U-value in W/(m²·K)\nSpace heating\n\n\n\n\nB\n1.31\nGas\n\n\nW\n1.31\nHeat pump\n\n\nH\n0.134\nGas\n\n\nHW\n0.134\nHeat pump\n\n\n\nUse the wall U-value to identify the envelope specification. The envelope package also changes the roof, floor, windows and airtightness. In W and HW an air-to-water heat pump with a constant COP of 3 supplies space heating. All four variants retain gas for domestic hot water.\n\nWhy do grid imports rise as final energy demand falls?\nCompare B and W on the results sheet. The heat pump replaces gas for space heating. Electricity demand increases by more than direct PV use.\n\n\n\nAnnual totals in MWh\nB\nW\n\n\n\n\nNatural gas demand\n515.49\n39.78\n\n\nElectricity demand\n64.52\n207.24\n\n\nGas and electricity combined\n580.01\n247.02\n\n\nof which grid electricity\n37.50\n173.34\n\n\n\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nCalculate the additional imports caused by the heating switch for each envelope. The difference between these effects measures their interaction.\n(W − B) − (HW − H) = 103.88 MWh/year\nFor annual grid imports, use Grid_total_flexandnotflex and the same net floor area. For peak imports, find the highest hourly mean separately for each variant. Here the two maxima occur on different days.\nRun a batch · Export annual and hourly results with Python",
     "crumbs": [
       "Analysis",
       "Variant comparison"
@@ -1189,7 +1189,7 @@
     "href": "excel-dashboard.html",
     "title": "Excel dashboard",
     "section": "",
-    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.\nThe dashboard shows hourly energy flows and storage states. A common time window lets you examine demand, supply and storage response together. The Python scenario explorer is a separate application.",
+    "text": "English guide. Some original screenshots, interactive tools, catalogues and notebooks retain their source language.",
     "crumbs": [
       "Analysis",
       "Dashboard"
@@ -1199,8 +1199,8 @@
     "objectID": "excel-dashboard.html#selecting-a-period-and-hourly-profiles",
     "href": "excel-dashboard.html#selecting-a-period-and-hourly-profiles",
     "title": "Excel dashboard",
-    "section": "Selecting a period and hourly profiles",
-    "text": "Selecting a period and hourly profiles\n\nWhere in PEXL?\n\nSelect a period under Datum auswählen; use the timeline for contiguous ranges.\nChoose a manageable window, such as one week. TAGE in the screenshot sets the date window; it is not itself evidence of hourly aggregation.\nCheck chart time axes: hourly profiles must show timestamps within days.\nAfter recalculation, use Aktualisieren (refresh) so pivot views adopt the new results.\n\n\n\n\n\nPeriod selection and refresh above the dynamic charts. Hourly timestamps in the January/February window accompany electricity demand, supply and storage states.",
+    "section": "Select a period",
+    "text": "Select a period\n\nWhere in PEXL? On the klimaaktiv PEQ ribbon, select Ergebnisse → Dashboard to open the 📈 sheet.\n\n\nIn Excel\n\nLoad HW, run the simulation and select Aktualisieren (refresh) to update the pivot charts with the new hourly values.\nUnder Datum auswählen (select date), set the timeline to TAGE (days). Select 22 March. Check the chart axes for individual hours.\nRead Strom-Bedarf und Nutzung (demand and use), Strom-Deckung (supply) and Raumtemperatur (room temperature) for the same hour. Repeat for F, then compare both variants on 4 January. Refresh the dashboard after each simulation.\n\n\n\n\nTimeline and refresh control in Excel. The training screenshot shows another period and power per unit of net floor area.\n\n\nFor an axis in W/m² NFA, multiply by net floor area and divide by 1,000. For the Vienna building, 11.52 W/m² across 2,479.5 m² is approximately 28.56 kW.",
     "crumbs": [
       "Analysis",
       "Dashboard"
@@ -2310,6 +2310,83 @@
     "text": "Work on your own project\nThe comparison uses 43,200 precomputed variants from the V7 building catalogue (PEXL 1.13.1_dev). Find weather, thermal mass and operating mode under Other assumptions. The accounting rules explain the system boundaries in German.\nDownload PEXL to calculate a project or load the Vienna apartment block in Excel. The five-storey block in the catalogue has 2,479.2 m² of net floor area. The separate Excel example has 2,479.5 m² and uses Stable 1.14.2.\nFor stock analysis, use the 5,400-case typology explorer, read its notebook or download the notebook (German). Analysis in Python",
     "crumbs": [
       "My building"
+    ]
+  },
+  {
+    "objectID": "results.html#jahresvergleich",
+    "href": "results.html#jahresvergleich",
+    "title": "Results and indicators",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nWhy do grid imports fall as electricity demand rises?\nHW and F use the same heat pump and PV array. Only F uses surplus PV electricity for preheating.\n\nElectricity supplyPV allocation\n\n\n\n\n\nAnnual electricity demand and supply.\n\n\n+1.81 MWh Electricity demand −4.56 MWh Grid imports\n\n\n\n\n\nAnnual allocation of PV generation.\n\n\n+6.37 MWh Local PV use −6.37 MWh Grid exports\n\n\n\n\nPEXL 1.14.2 · 70 kWp east–west · Whole-building annual totals. Differences use unrounded values. Load HW and F\n\nIn F, the heat pump uses 7.37 MWh of PV electricity for preheating. Direct PV use falls at the same time. Of the 6.37 MWh increase in local PV use, 1.81 MWh covers additional demand. The remaining 4.56 MWh replaces grid electricity.\nDoes peak demand on the grid also fall? Compare two days in the dashboard →",
+    "crumbs": [
+      "Analysis",
+      "Results"
+    ]
+  },
+  {
+    "objectID": "results.html#bewertung",
+    "href": "results.html#bewertung",
+    "title": "Results and indicators",
+    "section": "Primary energy and greenhouse gases",
+    "text": "Primary energy and greenhouse gases\n\nPrimary-energy balance\nThe accounting diagram shows how PEXL evaluates energy flows. Compare demand and supply within the same boundary. Then check the contributions from density, retrofit and mobility. These context factors affect the assessed balance. Electricity generated on site stays the same.\n\n\n\n\n\n\nNoteTraining example · PED and PED with mobility\n\n\n\n\n\n\n\n\nTwo assessment boundaries on the results sheet. The figures come from a different training project.\n\n\n\n\n\n\n\nGHG balance\nTo compare emissions with the GHG budget, switch from the annual balance to cumulative emissions over the assessment period. Check the gross floor area (GFA) reference and embodied emissions. HW and F differ in their control settings. Assessing an envelope retrofit also requires data on the building components involved.\n\n\nModel scope\nTime resolution and limits of concept design · Open the dashboard · Compare saved variants",
+    "crumbs": [
+      "Analysis",
+      "Results"
+    ]
+  },
+  {
+    "objectID": "excel-dashboard.html#tagesvergleich",
+    "href": "excel-dashboard.html#tagesvergleich",
+    "title": "Excel dashboard",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nDoes preheating also lower the annual peak in grid imports?\nWhole-building grid imports · Hourly means from 00:00 to 24:00\n\n22 March4 January\n\n\n\n\n\nHourly grid imports on 22 March.\n\n\n135.2 kWh HW daily total 70.4 kWh F daily total\n\n\n\n\n\nHourly grid imports on 4 January.\n\n\n571.1 kWh HW daily total 571.1 kWh F daily total\n\n\n\n\nPEXL 1.14.2 · Weather profile “Wien 2020” · Load HW and F · Control settings and temperature band\n\nDaily imports fall by 47.9% on 22 March. On 4 January, existing loads consume all 53.95 kWh of PV generation. No surplus remains for preheating. Both variants reach their annual maximum of 28.56 kW that day between 17:00 and 18:00.",
+    "crumbs": [
+      "Analysis",
+      "Dashboard"
+    ]
+  },
+  {
+    "objectID": "excel-dashboard.html#stunde",
+    "href": "excel-dashboard.html#stunde",
+    "title": "Excel dashboard",
+    "section": "Trace one hour",
+    "text": "Trace one hour\n\nElectricity demand and use\nSelect 22 March from 11:00 to 12:00 for F. Flexible space heating adds to the current load. Check which heating system draws this additional power. In F only the heat pump in system 1 is enabled for preheating.\n\n\nElectricity supply\nDuring this hour F uses 8.3 kWh of PV electricity directly and 27.5 kWh for preheating. There are no exports. With an external signal, include both conventional and flexible grid imports. The stationary battery and discharging vehicles contribute separately to supply.\n\n\nRoom temperature and thermal building mass\nIn F the residential zone reaches 22.9 °C at noon and the upper limit of 23.0 °C at 14:00. The reduction in imports before sunrise reflects heat retained from the previous day. At midnight the temperature is still 22.8 °C in F and 21.0 °C in HW. Temperature and PV use throughout the day\n\n\n\n\n\n\nNoteResearch / Expert\n\n\n\n\n\nIn the hourly export with Python, add Grid_to_building_min and VRGrid_to_building for each hour. Multiply the sum in Wh/m² by net floor area in m² and divide by 1,000. Over a one-hour interval, the energy in kWh has the same numerical value as the mean power in kW.\nFind the maximum across all 8,760 hours of each variant. Summing hourly energy gives annual grid imports. Sub-hourly peaks and 15-minute averages are outside this time resolution.",
+    "crumbs": [
+      "Analysis",
+      "Dashboard"
+    ]
+  },
+  {
+    "objectID": "excel-dashboard.html#weitere",
+    "href": "excel-dashboard.html#weitere",
+    "title": "Excel dashboard",
+    "section": "Further charts",
+    "text": "Further charts\n\nHow can I assess summer overheating?\nSelect a hot week. Compare the uncooled zone with and without night cooling. Keep weather, shading, occupancy and internal loads constant. Check the overnight temperature drop and the maximum the next day.\n\n\n\n\n\n\nWarningCaution\n\n\n\nCheck whether the window positions entered on the ventilation sheet are feasible at night. Individual exposed rooms can be appreciably warmer than the zone average.\n\n\n\n\nHot water storage\nCompare the increase in state of charge for WW-System 1 and WW-System 2 with electrical charging and enabled periods. The storage parameters determine the energy represented by each percentage.\n\n\nEVs and battery\nUse EV-SoC for vehicle charge levels by use and Batterie-SoC for the stationary battery. At a grid peak, check vehicle parking times, charging power and available discharge together.\n\n\nThermal daily averages and further views\nThe thermal model also reports daily mean gains and losses for both zones. Use the hourly profile to locate a peak.\n\n\n\n\n\n\nNoteTraining diagram · Thermal zones\n\n\n\n\n\n\n\n\nThermally decoupled zones and daily mean heat flows.\n\n\nTraining, slides 11 and 32 · Exported Aspern F7 profiles · Python scenario explorer\n\n\n\nHow does the envelope affect peak grid imports? Compare variants →",
+    "crumbs": [
+      "Analysis",
+      "Dashboard"
+    ]
+  },
+  {
+    "objectID": "comparison.html#wirkung",
+    "href": "comparison.html#wirkung",
+    "title": "Comparing variants",
+    "section": "Worked example Vienna · 5 storeys",
+    "text": "Worked example Vienna · 5 storeys\nHow much extra grid electricity does the heat pump need?\nB → W with the original envelope · H → HW after retrofit · 70 kWp east–west throughout\n\nAnnual importsPeak imports\n\n\n\n\n\nAnnual grid imports for two building envelopes.\n\n\n+135.85 MWh B → W +31.96 MWh H → HW\n\n\n\n\n\nHighest hourly grid import for each variant.\n\n\n+57.94 kW B → W +16.47 kW H → HW\n\n\n\n\nPEXL 1.14.2 · Whole building · Differences use unrounded values. Peaks come from the respective hourly time series. Vienna 5G project file\n\nRetrofitting the envelope reduces the extra grid electricity required by the heat pump by 103.88 MWh per year. The peak also shifts. With gas heating it occurs on 10 February, with the heat pump on 4 January, both between 17:00 and 18:00.",
+    "crumbs": [
+      "Analysis",
+      "Variant comparison"
+    ]
+  },
+  {
+    "objectID": "comparison.html#weitere-vergleiche",
+    "href": "comparison.html#weitere-vergleiche",
+    "title": "Comparing variants",
+    "section": "Compare the roof layout and controls",
+    "text": "Compare the roof layout and controls\nWhich layout makes better use of the roof? Compare HW with S. Annual grid imports are 63.93 MWh with 70 kWp east–west and 65.65 MWh with 50 kWp facing south. At equal capacity the ranking reverses. OW50 imports 66.38 MWh with 50 kWp east–west. This second comparison isolates the effect of the two generation profiles at the same installed capacity.\nWhat changes with the controls alone? Compare HW with F. Only Lokale PV Überschüsse verwenden (use local PV surplus) changes. The roof layout stays the same. Annual grid imports fall by 4.56 MWh. The peak on 4 January is unchanged.\n\nInterpreting balances together\nFor the primary energy balance, also check the context factors. The GHG comparison requires data on the building measures. The seven Wien 5G variants illustrate changes in operation. A separate retrofit example with four balances covers the life cycle.\n\n\n\n\n\n\nNoteTraining diagram · Primary energy comparison\n\n\n\n\n\n\n\n\nPrimary energy for individual measures and combinations in a different training project.\n\n\nTraining, slide 33 · Electricity costs and additional costs\n\n\n\n\n\nExample: storage capacity and charging power\nTo design a separate comparison, start with a reference without a battery. Combine 10 and 20 kWh with C-rates of 0.5 and 1 h⁻¹ each. 10 kWh at 1 h⁻¹ and 20 kWh at 0.5 h⁻¹ both give 10 kW. Use this pair to examine capacity at the same power. Keep PV, uses and controls constant. Check state of charge, peak exports, losses and full cycles.",
+    "crumbs": [
+      "Analysis",
+      "Variant comparison"
     ]
   }
 ]

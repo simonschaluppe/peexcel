@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -251,10 +251,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#vergleich-aufbauen" id="toc-vergleich-aufbauen" class="nav-link active" data-scroll-target="#vergleich-aufbauen">Vergleich aufbauen</a></li>
+  <li><a href="#wirkung" id="toc-wirkung" class="nav-link active" data-scroll-target="#wirkung">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  <li><a href="#vergleich-aufbauen" id="toc-vergleich-aufbauen" class="nav-link" data-scroll-target="#vergleich-aufbauen">Vergleich aufbauen</a></li>
   <li><a href="#retrofit" id="toc-retrofit" class="nav-link" data-scroll-target="#retrofit">Sanierungspakete vergleichen</a></li>
-  <li><a href="#bilanzen-gemeinsam-interpretieren" id="toc-bilanzen-gemeinsam-interpretieren" class="nav-link" data-scroll-target="#bilanzen-gemeinsam-interpretieren">Bilanzen gemeinsam interpretieren</a></li>
-  <li><a href="#beispiel-speichergröße-und-ladeleistung" id="toc-beispiel-speichergröße-und-ladeleistung" class="nav-link" data-scroll-target="#beispiel-speichergröße-und-ladeleistung">Beispiel: Speichergröße und Ladeleistung</a></li>
+  <li><a href="#weitere-vergleiche" id="toc-weitere-vergleiche" class="nav-link" data-scroll-target="#weitere-vergleiche">Dach und Regelung vergleichen</a></li>
   </ul>
 </nav>
     </div>
@@ -280,108 +280,195 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Vergleiche gespeicherte Varianten mit gleichen Bezugsflächen, Bilanzgrenzen und Zeiträumen.</p>
-<section id="vergleich-aufbauen" class="level2">
-<h2 class="anchored" data-anchor-id="vergleich-aufbauen">Vergleich aufbauen</h2>
-<p>Berechne und speichere die gewünschten Varianten einzeln oder per <a href="./variants.html#batch">Batch</a>. Prüfe, ob Bezugsflächen, Systemgrenzen, Wettergrundlagen und Bewertungsannahmen zusammenpassen. Soll der Vergleich den Einfluss einer anderen Bauweise zeigen, halte die übrigen Eingaben wie Energieversorgung und Mobilität möglichst gleich. Dokumentiere Unterschiede, die du bewusst mituntersuchst.</p>
-<div class="excel-operation">
-<p><strong>Wo im PEExcel?</strong> Öffne den Menübandeintrag <strong>klimaaktiv PEQ</strong> und wähle in <strong>Variantenverwaltung</strong> den Befehl <span class="excel-action">Vergleichen</span>.</p>
+<div class="intro">
+<p>Vergleiche im <a href="./examples.html#varianten">Wiener Wohnbau</a> den Wechsel von Gasheizung auf Wärmepumpe. Vier Varianten zeigen, wie die Gebäudehülle den Effekt des Heizungswechsels beeinflusst.</p>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Toolversion und Migration">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Toolversion und Migration
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Der beschriebene Ablauf bezieht sich auf das PEQ-Nachweistool <strong>v1.14.2</strong>. In neueren Versionen können Menüpfade und Bedienabläufe abweichen.</p>
-<p>Wie du bestehende Projekte und Varianten in eine neuere Arbeitsmappe überträgst, zeigt die Anleitung <a href="./migration.html">Migration auf eine neue Toolversion</a>.</p>
-</div>
-</div>
-<div class="quarto-figure quarto-figure-center" style="width: 280px; max-width: 100%; height: auto;">
-<figure class="figure">
-<p><img src="illustrations/variants/vergleich-menue.png" class="manual-figure img-fluid figure-img" alt="Menü der Variantenverwaltung mit eingerahmtem Befehl „Vergleichen“."></p>
-<figcaption>Menü der Variantenverwaltung mit eingerahmtem Befehl „Vergleichen“.</figcaption>
-</figure>
-</div>
-<ol type="1">
-<li><strong>Vergleichen</strong> öffnet den Dialog mit den gespeicherten Varianten.</li>
-</ol>
-<div class="quarto-figure quarto-figure-center" style="width: 260px; max-width: 100%; height: auto;">
-<figure class="figure">
-<p><img src="illustrations/variants/vergleich-auswahl.png" class="manual-figure img-fluid figure-img" alt="Dialog „Varianten vergleichen“ mit zwei gesetzten Häkchen, dem Auswahlzähler und der Schaltfläche „OK“."></p>
-<figcaption>Dialog „Varianten vergleichen“ mit zwei gesetzten Häkchen, dem Auswahlzähler und der Schaltfläche „OK“.</figcaption>
-</figure>
-</div>
-<ol type="1">
-<li><strong>Varianten auswählen.</strong> Setze links ein Häkchen bei jeder Variante, die du gemeinsam auswerten möchtest.</li>
-<li><strong>Auswahl prüfen.</strong> Der Zähler zeigt, wie viele Varianten ausgewählt sind.</li>
-<li><strong>Übernehmen.</strong> Klicke auf <strong>OK</strong>. Kontrolliere anschließend die Variantennamen im Vergleichsblatt <span class="excel-menu">🔍var</span>. Falls sich die Ergebnisanzeige nach dem Wechsel noch aktualisiert, prüfe die Namen und Diagramme nach Abschluss der Berechnung erneut.</li>
-</ol>
-<p>Beschränke die Diagrammbereiche bei Bedarf auf die tatsächlich auszuwertenden Varianten.</p>
+<section id="wirkung" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="wirkung">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Wie viel zusätzlichen Netzstrom braucht die Wärmepumpe?</strong></p>
+<p>B → W im Bestand · H → HW nach der Hüllsanierung · jeweils 70 kWp Ost-West</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Jahresbezug</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Bezugsspitze</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/examples/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."><img src="illustrations/examples/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website."></a></p>
-<figcaption>Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website.</figcaption>
+<p><a href="illustrations/wohnhaus/vergleich-jahr-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Jährlicher Netzbezug bei zwei Hüllqualitäten."><img src="illustrations/wohnhaus/vergleich-jahr-de.svg" class="img-fluid figure-img" alt="Beim Wechsel von Gasheizung zu Wärmepumpe steigt der Netzbezug im Bestand von 37,50 auf 173,34 MWh, mit sanierter Hülle von 31,97 auf 63,93 MWh."></a></p>
+<figcaption>Jährlicher Netzbezug bei zwei Hüllqualitäten.</figcaption>
 </figure>
 </div>
+<p><span class="messwert netz"><strong>+135,85 MWh</strong> B → W</span> <span class="messwert netz"><strong>+31,96 MWh</strong> H → HW</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/wohnhaus/vergleich-spitze-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Höchster stündlicher Netzbezug jeder Variante."><img src="illustrations/wohnhaus/vergleich-spitze-de.svg" class="img-fluid figure-img" alt="Das Jahresmaximum der Stundenmittel steigt im Bestand von 14,01 auf 71,95 kW, mit sanierter Hülle von 12,09 auf 28,56 kW."></a></p>
+<figcaption>Höchster stündlicher Netzbezug jeder Variante.</figcaption>
+</figure>
+</div>
+<p><span class="messwert netz"><strong>+57,94 kW</strong> B → W</span> <span class="messwert netz"><strong>+16,47 kW</strong> H → HW</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · Gesamtes Gebäude · Differenzen aus ungerundeten Werten. Die Spitzen stammen aus den jeweiligen Stundenreihen. <a href="./examples.html#varianten">Projektdatei Wien 5G</a></p>
+</div>
+<p>Mit sanierter Hülle fällt der zusätzliche Netzbezug der Wärmepumpe um <strong>103,88 MWh pro Jahr</strong> geringer aus. Auch der Zeitpunkt der Spitze wechselt. Mit Gasheizung liegt sie am 10. Februar, mit Wärmepumpe am 4. Jänner, jeweils von 17 bis 18 Uhr.</p>
+</section>
+<section id="vergleich-aufbauen" class="level2">
+<h2 class="anchored" data-anchor-id="vergleich-aufbauen">Vergleich aufbauen</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Wähle im Menüband <em>klimaaktiv PEQ</em> → <span class="excel-menu">Variantenverwaltung</span> → <span class="excel-action">Vergleichen</span>.</p>
+</div>
+<div class="bedienfolge kompakt">
+<div class="bedienschritt">
+<p><strong>1. Rechenstand prüfen</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/variants/vergleich-menue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Die Befehle Simulieren und Vergleichen in der Variantenverwaltung."><img src="illustrations/variants/vergleich-menue.png" class="img-fluid figure-img" alt="Unter Variantenverwaltung steht Vergleichen direkt unter Simulieren."></a></p>
+<figcaption>Die Befehle Simulieren und Vergleichen in der Variantenverwaltung.</figcaption>
+</figure>
+</div>
+<p><a href="./variants.html#import-variants">Importiere die Varianten</a> B, W, H und HW. Hast du Eingaben oder <a href="./variants.html#gemeinsame-daten">gemeinsame Daten</a> geändert, berechne die betroffenen Varianten mit <span class="excel-action">Simulieren</span> neu. Öffne anschließend <span class="excel-action">Vergleichen</span>.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>2. Varianten paarweise auswählen</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/variants/vergleich-auswahl.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Der Dialog zeigt zwei ausgewählte Varianten, den Zähler und OK."><img src="illustrations/variants/vergleich-auswahl.png" class="img-fluid figure-img" alt="Markierungen bei den beiden Häkchen, dem Auswahlzähler und OK."></a></p>
+<figcaption>Der Dialog zeigt zwei ausgewählte Varianten, den Zähler und OK.</figcaption>
+</figure>
+</div>
+<p>Markiere <strong>B und W</strong>, kontrolliere den Auswahlzähler und bestätige mit <span class="excel-action">OK</span>. Prüfe im Blatt <span class="excel-menu">🔍var</span> die Variantennamen. Gleiche die Jahreswerte mit dem <a href="./results.html#endenergiebilanz">Ergebnisblatt</a> ab. Wiederhole den Vergleich mit <strong>H und HW</strong>. Die Abbildung zeigt eine Beispielauswahl.</p>
+</div>
+</div>
+<p><strong>Welche Eingaben sind tatsächlich aktiv?</strong> <a href="./variants.html#load-variant">Lade die gespeicherte Variante</a> und prüfe die folgenden Felder in den Fachblättern. Nach einem Versionswechsel hilft das <a href="./migration.html#importprotokoll">Importprotokoll</a>.</p>
 </section>
 <section id="retrofit" class="level2">
 <h2 class="anchored" data-anchor-id="retrofit">Sanierungspakete vergleichen</h2>
-<p>Lege den Bestand als Referenz an. Halte Wetter, Nutzung, Bezugsflächen, Bilanzgrenzen und Zeitraum konstant.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Variante</th>
-<th>Hülle</th>
-<th>Wärmeerzeuger</th>
+<th style="text-align: left;">Variante</th>
+<th style="text-align: right;"><a href="./envelope.html#excel-bauphysik">Außenwand</a> U in W/(m²·K)</th>
+<th style="text-align: left;"><a href="./hvac.html#heizungswechsel">Raumheizung</a></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Bestand</td>
-<td>Bestand</td>
-<td>Bestand</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">1,31</td>
+<td style="text-align: left;">Erdgas</td>
 </tr>
 <tr class="even">
-<td>Hülle</td>
-<td>Saniert</td>
-<td>Bestand</td>
+<td style="text-align: left;">W</td>
+<td style="text-align: right;">1,31</td>
+<td style="text-align: left;">Wärmepumpe</td>
 </tr>
 <tr class="odd">
-<td>Heizung</td>
-<td>Bestand</td>
-<td>Wärmepumpe</td>
+<td style="text-align: left;">H</td>
+<td style="text-align: right;">0,134</td>
+<td style="text-align: left;">Erdgas</td>
 </tr>
 <tr class="even">
-<td>Kombination</td>
-<td>Saniert</td>
-<td>Wärmepumpe, an die neue Heizlast angepasst</td>
+<td style="text-align: left;">HW</td>
+<td style="text-align: right;">0,134</td>
+<td style="text-align: left;">Wärmepumpe</td>
 </tr>
 </tbody>
 </table>
-<p>Vergleiche zuerst den Heizwärmebedarf, dann den Endenergieeinsatz und schließlich die <a href="./climate-analysis.html#kumulierte-bilanz">kumulierten Emissionen</a> einschließlich der baulichen Maßnahmen. Die sanierte Hülle reduziert die Wärmemenge, die die Wärmepumpe liefern muss. Berechne die Kombination deshalb separat. Der Vergleich mit „Hülle“ zeigt den zusätzlichen Effekt des Heizungswechsels im sanierten Gebäude.</p>
-<p><a href="./presets.html#custom-envelope">Hüllpaket anlegen</a> · <a href="./results.html#cost-scope">Kosten einordnen</a></p>
+<p>Der U-Wert dient hier zur Kontrolle der Variante. Das <a href="./presets.html#custom-envelope">Hüllpaket</a> ändert auch Dach, Boden, Fenster und Luftdichtheit. In W und HW versorgt die Luft-Wasser-Wärmepumpe mit konstantem COP 3 die Raumheizung. Für Warmwasser bleibt in allen vier Varianten Erdgas aktiv.</p>
+<section id="warum-steigt-der-netzbezug-trotz-sinkendem-endenergiebedarf" class="level3">
+<h3 class="anchored" data-anchor-id="warum-steigt-der-netzbezug-trotz-sinkendem-endenergiebedarf">Warum steigt der Netzbezug trotz sinkendem Endenergiebedarf?</h3>
+<p>Vergleiche B und W im <a href="./results.html#endenergiebilanz">Ergebnisblatt</a>. Die Wärmepumpe ersetzt Erdgas für die Heizung. Der Strombedarf steigt stärker als die direkte PV-Nutzung.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Jahreswerte in MWh</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">W</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Erdgasbedarf</td>
+<td style="text-align: right;">515,49</td>
+<td style="text-align: right;">39,78</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Strombedarf</td>
+<td style="text-align: right;">64,52</td>
+<td style="text-align: right;">207,24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Summe Erdgas und Strom</strong></td>
+<td style="text-align: right;"><strong>580,01</strong></td>
+<td style="text-align: right;"><strong>247,02</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">davon Strom aus dem Netz</td>
+<td style="text-align: right;">37,50</td>
+<td style="text-align: right;">173,34</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Berechne den Mehrbezug für den Heizungswechsel mit beiden Hüllen. Die Differenz der beiden Effekte zeigt die Wechselwirkung.</p>
+<pre class="text"><code>(W − B) − (HW − H) = 103,88 MWh/a</code></pre>
+<p>Für den Jahresbezug verwende <a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex"><code>Grid_total_flexandnotflex</code></a> und dieselbe NGF. Für die Bezugsspitze bilde zuerst das <a href="./excel-dashboard.html#stunde">Jahresmaximum der Stundenmittel</a> je Variante. Die Differenz der Maxima bezieht sich hier auf zwei verschiedene Tage.</p>
+<p><a href="./variants.html#batch">Varianten im Batch berechnen</a> · <a href="./tutorial_batch.html">Jahreswerte und Stundenreihen mit Python exportieren</a></p>
+</div>
+</div>
+</div>
 </section>
-<section id="bilanzen-gemeinsam-interpretieren" class="level2">
-<h2 class="anchored" data-anchor-id="bilanzen-gemeinsam-interpretieren">Bilanzen gemeinsam interpretieren</h2>
-<p>Hüllqualität verändert Wärmebedarf; PV verändert Erzeugung und zeitliche Deckung; flexible HKLS und Speicher verschieben den Bezug. Mobilitätsmaßnahmen wirken auf eine zusätzliche Bilanzgrenze. Die kombinierte Wirkung ist aus dem berechneten Maßnahmenpaket abzulesen und nicht aus der bloßen Summe isolierter Verbesserungen.</p>
-<p>Die Primärenergiedarstellung enthält neben Bedarf und Deckung auch Kontextbeiträge. Diese sind Bewertungsgrößen und keine zusätzliche physische Erzeugung.</p>
-<p>Im verlinkten Sanierungsbeispiel nutzen alle drei Varianten bereits PV. Vergleiche zuerst den Netzbezug und die lokale PV-Nutzung in der Endenergiebilanz. Lies anschließend in der Primärenergie- und THG-Bilanz ab, wie die zeitliche Verschiebung des Bezugs bewertet wird. Für die Zuordnung zur Regelstrategie sind die exportierten Aktivierungsschalter maßgeblich.</p>
-<p><a href="./examples.html">Reale Sanierungsbeispiele: vier Bilanzen</a> · <a href="./variants.html">Varianten verwalten</a></p>
-<p>Quelle: <a href="downloads/schulung.pdf#page=33">Schulung, Folie 33</a>.</p>
 </section>
-<section id="beispiel-speichergröße-und-ladeleistung" class="level2">
-<h2 class="anchored" data-anchor-id="beispiel-speichergröße-und-ladeleistung">Beispiel: Speichergröße und Ladeleistung</h2>
-<p>Eine Referenz ohne stationäre Batterie sowie Varianten mit 10 und 20 kWh speichern. Für beide Speichergrößen beispielsweise 0,5 und 1 h⁻¹ als C-Rate untersuchen. PV, Wetter, Nutzungen und Komfortband gleich halten. Die resultierenden Leistungen betragen 5, 10, 10 und 20 kW.</p>
-<p>Nach der Berechnung Eigenverbrauch, Energie-Autonomie, Bezug, Einspeisespitze, Verluste, Vollzyklen und THG-Bilanz gegenüberstellen. Die Zahlen sind ein Beispiel für den Versuchsaufbau, keine Dimensionierungsempfehlung. Der <a href="./excel-dashboard.html">Stundenverlauf</a> erklärt, ob eine größere Kapazität tatsächlich genutzt wird oder vor allem die Leistung begrenzt.</p>
-<p><a href="./flexibility.html">Flexibilität auswerten</a> · <a href="./results.html#kennzahlen">Kennzahlen und Definitionen</a></p>
-<p><a href="./climate-analysis.html#variantenvergleich">Zum THG-Variantenvergleich</a></p>
+<section id="weitere-vergleiche" class="level2">
+<h2 class="anchored" data-anchor-id="weitere-vergleiche">Dach und Regelung vergleichen</h2>
+<p><strong>Welche Belegung nutzt das verfügbare Dach besser?</strong> Vergleiche <a href="./pv.html#dachbelegung">HW mit S</a>. Mit 70 kWp Ost-West bezieht das Gebäude jährlich <strong>63,93 MWh</strong>, mit 50 kWp Süd <strong>65,65 MWh</strong>. Bei gleicher Leistung kehrt sich die Reihenfolge um. <strong>OW50</strong> benötigt bei 50 kWp Ost-West <strong>66,38 MWh</strong>. Der zweite Vergleich trennt den Einfluss der installierten Leistung von dem der beiden Erzeugungsprofile.</p>
+<p><strong>Was bewirkt die Regelung allein?</strong> Vergleiche <strong>HW mit F</strong>. Bei identischer Dachbelegung ändert sich nur <span class="excel-field">Lokale PV Überschüsse verwenden</span>. Der <a href="./results.html#jahresvergleich">Jahresbezug</a> sinkt um 4,56 MWh. Die <a href="./excel-dashboard.html#tagesvergleich">Bezugsspitze am 4. Jänner</a> bleibt gleich.</p>
+<section id="bilanzen-gemeinsam-interpretieren" class="level3">
+<h3 class="anchored" data-anchor-id="bilanzen-gemeinsam-interpretieren">Bilanzen gemeinsam interpretieren</h3>
+<p>Für die <a href="./results.html#bewertung">Primärenergiebilanz</a> prüfe auch die Kontextfaktoren. Für den <a href="./climate-analysis.html#variantenvergleich">THG-Vergleich</a> müssen die baulichen Maßnahmen erfasst sein. Die sieben Varianten <em>Wien 5G</em> zeigen die Betriebsänderungen. Ein separates <a href="./examples.html#sechs">Sanierungsbeispiel mit vier Bilanzen</a> ergänzt die Lebenszyklusbetrachtung.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Schulungsabbildung · Primärenergievergleich">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Schulungsabbildung · Primärenergievergleich
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/examples/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Primärenergie einzelner Maßnahmen und ihrer Kombinationen in einem anderen Schulungsprojekt."><img src="illustrations/examples/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="Primärenergievergleich im Excel-Blatt mit mehreren Maßnahmenpaketen."></a></p>
+<figcaption>Primärenergie einzelner Maßnahmen und ihrer Kombinationen in einem anderen Schulungsprojekt.</figcaption>
+</figure>
+</div>
+<p><a href="downloads/schulung.pdf#page=33">Schulung, Folie 33</a> · <a href="./results.html#cost-scope">Stromkosten und ergänzende Kosten</a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="beispiel-speichergröße-und-ladeleistung" class="level3">
+<h3 class="anchored" data-anchor-id="beispiel-speichergröße-und-ladeleistung">Beispiel: Speichergröße und Ladeleistung</h3>
+<p>Für einen eigenen Vergleich lege eine Referenz ohne Batterie an. Kombiniere 10 und 20 kWh mit jeweils 0,5 und 1 h⁻¹. <strong>10 kWh bei 1 h⁻¹</strong> und <strong>20 kWh bei 0,5 h⁻¹</strong> ergeben beide 10 kW. An diesem Paar kannst du die Kapazität bei gleicher Leistung untersuchen. Halte PV, Nutzung und Regelung konstant. Prüfe <a href="./excel-dashboard.html#e-fahrzeuge-und-batterie">Ladezustand</a>, Einspeisespitze, Verluste und Vollzyklen.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

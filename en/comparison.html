@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -239,10 +239,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#vergleich-aufbauen" id="toc-vergleich-aufbauen" class="nav-link active" data-scroll-target="#vergleich-aufbauen">Setting up a comparison</a></li>
+  <li><a href="#wirkung" id="toc-wirkung" class="nav-link active" data-scroll-target="#wirkung">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#vergleich-aufbauen" id="toc-vergleich-aufbauen" class="nav-link" data-scroll-target="#vergleich-aufbauen">Set up the comparison</a></li>
   <li><a href="#retrofit" id="toc-retrofit" class="nav-link" data-scroll-target="#retrofit">Compare retrofit packages</a></li>
-  <li><a href="#interpreting-balances-together" id="toc-interpreting-balances-together" class="nav-link" data-scroll-target="#interpreting-balances-together">Interpreting balances together</a></li>
-  <li><a href="#example-storage-capacity-and-charging-power" id="toc-example-storage-capacity-and-charging-power" class="nav-link" data-scroll-target="#example-storage-capacity-and-charging-power">Example: storage capacity and charging power</a></li>
+  <li><a href="#weitere-vergleiche" id="toc-weitere-vergleiche" class="nav-link" data-scroll-target="#weitere-vergleiche">Compare the roof layout and controls</a></li>
   </ul>
 </nav>
     </div>
@@ -274,108 +274,195 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<p>Compare results of saved configurations, investigating individual measures and packages on the same accounting basis.</p>
-<section id="vergleich-aufbauen" class="level2">
-<h2 class="anchored" data-anchor-id="vergleich-aufbauen">Setting up a comparison</h2>
-<p>Calculate and save the required variants individually or by <a href="./variants.html#batch">batch</a>. Check that floor areas, assessment boundaries, weather data and assessment assumptions are comparable. Record deliberate differences.</p>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> Open the <strong>klimaaktiv PEQ</strong> tab and select <strong>Variantenverwaltung</strong> (Variant management) → <span class="excel-action">Vergleichen</span> (Compare).</p>
+<div class="intro">
+<p>Compare the switch from gas heating to a heat pump in the <a href="./examples.html#varianten">Vienna building</a>. Four variants show how the building envelope affects the outcome.</p>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Tool version and migration">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Tool version and migration
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>These steps describe PEQ-Nachweistool <strong>v1.14.2</strong>. Ribbon paths and workflow may differ in later versions.</p>
-<p>See <a href="./migration.html">Migrating to a new tool version</a> for instructions on transferring existing projects and variants to a newer workbook.</p>
-</div>
-</div>
-<div class="quarto-figure quarto-figure-center" style="width: 280px; max-width: 100%; height: auto;">
-<figure class="figure">
-<p><img src="../illustrations/variants/vergleich-menue.png" class="manual-figure img-fluid figure-img" alt="Excel variant management menu with the German Vergleichen command outlined."></p>
-<figcaption>The Compare command in variant management.</figcaption>
-</figure>
-</div>
-<ol type="1">
-<li><strong>Vergleichen</strong> opens the list of saved variants.</li>
-</ol>
-<div class="quarto-figure quarto-figure-center" style="width: 260px; max-width: 100%; height: auto;">
-<figure class="figure">
-<p><img src="../illustrations/variants/vergleich-auswahl.png" class="manual-figure img-fluid figure-img" alt="Variant selection dialog showing two checked options, the selection counter and OK."></p>
-<figcaption>Two saved variants selected for comparison.</figcaption>
-</figure>
-</div>
-<ol type="1">
-<li><strong>Select variants.</strong> Tick the checkbox for each variant to compare.</li>
-<li><strong>Check the selection.</strong> The counter shows how many variants you selected.</li>
-<li><strong>Confirm.</strong> Click <strong>OK</strong>. Once the results have updated, check the variant names on the <span class="excel-menu">🔍var</span> sheet.</li>
-</ol>
-<p>Restrict chart ranges to the variants you intend to compare.</p>
+<section id="wirkung" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="wirkung">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>How much extra grid electricity does the heat pump need?</strong></p>
+<p>B → W with the original envelope · H → HW after retrofit · 70 kWp east–west throughout</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Annual imports</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Peak imports</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/examples/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Primary-energy comparison of individual measures and combinations. This training figure does not show the website’s three Bsp refurbishment variants."><img src="../illustrations/examples/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="Primary-energy comparison of individual measures and combinations. This training figure does not show the website’s three Bsp refurbishment variants."></a></p>
-<figcaption>Primary-energy comparison of individual measures and combinations. This training figure does not show the website’s three Bsp refurbishment variants.</figcaption>
+<p><a href="../illustrations/wohnhaus/vergleich-jahr-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Annual grid imports for two building envelopes."><img src="../illustrations/wohnhaus/vergleich-jahr-en.svg" class="img-fluid figure-img" alt="Switching from gas heating to a heat pump raises annual grid imports from 37.50 to 173.34 MWh in the original building and from 31.97 to 63.93 MWh after retrofit."></a></p>
+<figcaption>Annual grid imports for two building envelopes.</figcaption>
 </figure>
 </div>
+<p><span class="messwert netz"><strong>+135.85 MWh</strong> B → W</span> <span class="messwert netz"><strong>+31.96 MWh</strong> H → HW</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/wohnhaus/vergleich-spitze-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Highest hourly grid import for each variant."><img src="../illustrations/wohnhaus/vergleich-spitze-en.svg" class="img-fluid figure-img" alt="The highest hourly mean rises from 14.01 to 71.95 kW with the original envelope and from 12.09 to 28.56 kW after retrofit."></a></p>
+<figcaption>Highest hourly grid import for each variant.</figcaption>
+</figure>
+</div>
+<p><span class="messwert netz"><strong>+57.94 kW</strong> B → W</span> <span class="messwert netz"><strong>+16.47 kW</strong> H → HW</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · Whole building · Differences use unrounded values. Peaks come from the respective hourly time series. <a href="./examples.html#varianten">Vienna 5G project file</a></p>
+</div>
+<p>Retrofitting the envelope reduces the extra grid electricity required by the heat pump by <strong>103.88 MWh per year</strong>. The peak also shifts. With gas heating it occurs on 10 February, with the heat pump on 4 January, both between 17:00 and 18:00.</p>
+</section>
+<section id="vergleich-aufbauen" class="level2">
+<h2 class="anchored" data-anchor-id="vergleich-aufbauen">Set up the comparison</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> On the <em>klimaaktiv PEQ</em> ribbon, select <span class="excel-menu">Variantenverwaltung</span> (variant management) → <span class="excel-action">Vergleichen</span> (compare).</p>
+</div>
+<div class="bedienfolge kompakt">
+<div class="bedienschritt">
+<p><strong>1. Check the calculation</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/variants/vergleich-menue.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Simulieren and Vergleichen in the variant management menu."><img src="../illustrations/variants/vergleich-menue.png" class="img-fluid figure-img" alt="Under Variantenverwaltung, Vergleichen is below Simulieren."></a></p>
+<figcaption>Simulieren and Vergleichen in the variant management menu.</figcaption>
+</figure>
+</div>
+<p><a href="./variants.html#import-variants">Import variants</a> B, W, H and HW. If you have changed inputs or <a href="./variants.html#shared-data">shared data</a>, run <span class="excel-action">Simulieren</span> again for the affected variants. Then select <span class="excel-action">Vergleichen</span>.</p>
+</div>
+<div class="bedienschritt">
+<p><strong>2. Select a pair</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/variants/vergleich-auswahl.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Two selected variants, the counter and OK."><img src="../illustrations/variants/vergleich-auswahl.png" class="img-fluid figure-img" alt="The two checkboxes, the selection counter and OK are marked."></a></p>
+<figcaption>Two selected variants, the counter and OK.</figcaption>
+</figure>
+</div>
+<p>Select <strong>B and W</strong>, check the count and confirm with <span class="excel-action">OK</span>. Check the names on the <span class="excel-menu">🔍var</span> sheet. Verify annual totals on the <a href="./results.html#endenergiebilanz">results sheet</a>. Repeat for <strong>H and HW</strong>. The screenshot shows a sample selection.</p>
+</div>
+</div>
+<p><strong>Which inputs are active?</strong> <a href="./variants.html#load-variant">Load the saved variant</a> and check the following fields on the relevant sheets. After a version change, consult the <a href="./migration.html#importprotokoll">import log</a>.</p>
 </section>
 <section id="retrofit" class="level2">
 <h2 class="anchored" data-anchor-id="retrofit">Compare retrofit packages</h2>
-<p>Use the existing building as the baseline. Keep weather, occupancy, reference areas, assessment boundaries and study period constant.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Variant</th>
-<th>Envelope</th>
-<th>Heat generator</th>
+<th style="text-align: left;">Variant</th>
+<th style="text-align: right;"><a href="./envelope.html#excel-bauphysik">Wall</a> U-value in W/(m²·K)</th>
+<th style="text-align: left;"><a href="./hvac.html#heizungswechsel">Space heating</a></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Baseline</td>
-<td>Existing</td>
-<td>Existing</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: right;">1.31</td>
+<td style="text-align: left;">Gas</td>
 </tr>
 <tr class="even">
-<td>Envelope</td>
-<td>Upgraded</td>
-<td>Existing</td>
+<td style="text-align: left;">W</td>
+<td style="text-align: right;">1.31</td>
+<td style="text-align: left;">Heat pump</td>
 </tr>
 <tr class="odd">
-<td>Heating</td>
-<td>Existing</td>
-<td>Heat pump</td>
+<td style="text-align: left;">H</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: left;">Gas</td>
 </tr>
 <tr class="even">
-<td>Combined</td>
-<td>Upgraded</td>
-<td>Heat pump sized for the new heating load</td>
+<td style="text-align: left;">HW</td>
+<td style="text-align: right;">0.134</td>
+<td style="text-align: left;">Heat pump</td>
 </tr>
 </tbody>
 </table>
-<p>Compare space heating demand, final energy use and <a href="./climate-analysis.html#kumulierte-bilanz">cumulative emissions</a> including the retrofit works. The improved envelope reduces the heat the pump must deliver. Simulate the combined package separately. Comparing it with “Envelope” isolates the added effect of changing the heating system after the envelope upgrade.</p>
-<p><a href="./presets.html#custom-envelope">Create an envelope preset</a> · <a href="./results.html#cost-scope">Interpret costs</a></p>
+<p>Use the wall U-value to identify the envelope specification. The <a href="./presets.html#custom-envelope">envelope package</a> also changes the roof, floor, windows and airtightness. In W and HW an air-to-water heat pump with a constant COP of 3 supplies space heating. All four variants retain gas for domestic hot water.</p>
+<section id="why-do-grid-imports-rise-as-final-energy-demand-falls" class="level3">
+<h3 class="anchored" data-anchor-id="why-do-grid-imports-rise-as-final-energy-demand-falls">Why do grid imports rise as final energy demand falls?</h3>
+<p>Compare B and W on the <a href="./results.html#endenergiebilanz">results sheet</a>. The heat pump replaces gas for space heating. Electricity demand increases by more than direct PV use.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Annual totals in MWh</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">W</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Natural gas demand</td>
+<td style="text-align: right;">515.49</td>
+<td style="text-align: right;">39.78</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electricity demand</td>
+<td style="text-align: right;">64.52</td>
+<td style="text-align: right;">207.24</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Gas and electricity combined</strong></td>
+<td style="text-align: right;"><strong>580.01</strong></td>
+<td style="text-align: right;"><strong>247.02</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">of which grid electricity</td>
+<td style="text-align: right;">37.50</td>
+<td style="text-align: right;">173.34</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Calculate the additional imports caused by the heating switch for each envelope. The difference between these effects measures their interaction.</p>
+<pre class="text"><code>(W − B) − (HW − H) = 103.88 MWh/year</code></pre>
+<p>For annual grid imports, use <a href="simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex"><code>Grid_total_flexandnotflex</code></a> and the same net floor area. For peak imports, find the <a href="./excel-dashboard.html#stunde">highest hourly mean</a> separately for each variant. Here the two maxima occur on different days.</p>
+<p><a href="./variants.html#batch">Run a batch</a> · <a href="../tutorial_batch.html">Export annual and hourly results with Python</a></p>
+</div>
+</div>
+</div>
 </section>
-<section id="interpreting-balances-together" class="level2">
-<h2 class="anchored" data-anchor-id="interpreting-balances-together">Interpreting balances together</h2>
-<p>Envelope quality changes heat demand; PV changes generation and supply timing; flexible building services and storage shift imports. Mobility measures affect an additional boundary. Read combined effects from the calculated package, not by simply adding isolated improvements.</p>
-<p>Primary-energy charts also include context contributions. These are assessment quantities, not additional physical generation.</p>
-<p>All three variants in the linked refurbishment example already use PV. Compare grid imports and local PV use in the final-energy balance first. Then use the primary-energy and GHG balances to assess the effect of shifting imports in time. Identify each control strategy from the activation settings recorded in its export.</p>
-<p><a href="./examples.html">Real refurbishment examples: four balances</a> · <a href="./variants.html">Managing variants</a></p>
-<p>Source: <a href="../downloads/schulung.pdf#page=33">Training, slide 33</a> (German).</p>
 </section>
-<section id="example-storage-capacity-and-charging-power" class="level2">
-<h2 class="anchored" data-anchor-id="example-storage-capacity-and-charging-power">Example: storage capacity and charging power</h2>
-<p>Save a reference without a stationary battery and variants with 10 and 20 kWh. For each capacity, test C-rates of 0.5 and 1 h⁻¹. Keep PV, weather, uses and comfort band unchanged. Resulting powers are 5, 10, 10 and 20 kW.</p>
-<p>Compare self-consumption, autonomy, imports, peak feed-in, losses, full cycles and GHG balance. These numbers illustrate an experiment, not a sizing recommendation. <a href="./excel-dashboard.html">Hourly profiles</a> explain whether larger capacity is used or power is the main limitation.</p>
-<p><a href="./flexibility.html">Evaluate flexibility</a> · <a href="./results.html#kennzahlen">Indicators and definitions</a></p>
-<p><a href="./climate-analysis.html#variantenvergleich">Open the GHG variant comparison</a></p>
+<section id="weitere-vergleiche" class="level2">
+<h2 class="anchored" data-anchor-id="weitere-vergleiche">Compare the roof layout and controls</h2>
+<p><strong>Which layout makes better use of the roof?</strong> Compare <a href="./pv.html#dachbelegung">HW with S</a>. Annual grid imports are <strong>63.93 MWh</strong> with 70 kWp east–west and <strong>65.65 MWh</strong> with 50 kWp facing south. At equal capacity the ranking reverses. <strong>OW50</strong> imports <strong>66.38 MWh</strong> with 50 kWp east–west. This second comparison isolates the effect of the two generation profiles at the same installed capacity.</p>
+<p><strong>What changes with the controls alone?</strong> Compare <strong>HW with F</strong>. Only <span class="excel-field">Lokale PV Überschüsse verwenden</span> (use local PV surplus) changes. The roof layout stays the same. <a href="./results.html#jahresvergleich">Annual grid imports</a> fall by 4.56 MWh. The <a href="./excel-dashboard.html#tagesvergleich">peak on 4 January</a> is unchanged.</p>
+<section id="interpreting-balances-together" class="level3">
+<h3 class="anchored" data-anchor-id="interpreting-balances-together">Interpreting balances together</h3>
+<p>For the <a href="./results.html#bewertung">primary energy balance</a>, also check the context factors. The <a href="./climate-analysis.html#variantenvergleich">GHG comparison</a> requires data on the building measures. The seven <em>Wien 5G</em> variants illustrate changes in operation. A separate <a href="./examples.html#sechs">retrofit example with four balances</a> covers the life cycle.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Training diagram · Primary energy comparison">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Training diagram · Primary energy comparison
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/examples/variant-comparison.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Primary energy for individual measures and combinations in a different training project."><img src="../illustrations/examples/variant-comparison.png" class="manual-figure img-fluid figure-img" alt="The Excel comparison sheet shows primary energy for several packages of measures."></a></p>
+<figcaption>Primary energy for individual measures and combinations in a different training project.</figcaption>
+</figure>
+</div>
+<p><a href="../downloads/schulung.pdf#page=33">Training, slide 33</a> · <a href="./results.html#cost-scope">Electricity costs and additional costs</a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="example-storage-capacity-and-charging-power" class="level3">
+<h3 class="anchored" data-anchor-id="example-storage-capacity-and-charging-power">Example: storage capacity and charging power</h3>
+<p>To design a separate comparison, start with a reference without a battery. Combine 10 and 20 kWh with C-rates of 0.5 and 1 h⁻¹ each. <strong>10 kWh at 1 h⁻¹</strong> and <strong>20 kWh at 0.5 h⁻¹</strong> both give 10 kW. Use this pair to examine capacity at the same power. Keep PV, uses and controls constant. Check <a href="./excel-dashboard.html#evs-and-battery">state of charge</a>, peak exports, losses and full cycles.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -251,13 +251,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul class="collapse">
-  <li><a href="#zeitraum-und-stundenverlauf-auswählen" id="toc-zeitraum-und-stundenverlauf-auswählen" class="nav-link active" data-scroll-target="#zeitraum-und-stundenverlauf-auswählen">Zeitraum und Stundenverlauf auswählen</a></li>
-  <li><a href="#strom-bedarf-und-nutzung" id="toc-strom-bedarf-und-nutzung" class="nav-link" data-scroll-target="#strom-bedarf-und-nutzung">Strom-Bedarf und Nutzung</a></li>
-  <li><a href="#strom-deckung" id="toc-strom-deckung" class="nav-link" data-scroll-target="#strom-deckung">Strom-Deckung</a></li>
-  <li><a href="#raumtemperatur-und-thermische-gebäudemasse" id="toc-raumtemperatur-und-thermische-gebäudemasse" class="nav-link" data-scroll-target="#raumtemperatur-und-thermische-gebäudemasse">Raumtemperatur und thermische Gebäudemasse</a></li>
-  <li><a href="#warmwasserspeicher" id="toc-warmwasserspeicher" class="nav-link" data-scroll-target="#warmwasserspeicher">Warmwasserspeicher</a></li>
-  <li><a href="#e-fahrzeuge-und-batterie" id="toc-e-fahrzeuge-und-batterie" class="nav-link" data-scroll-target="#e-fahrzeuge-und-batterie">E-Fahrzeuge und Batterie</a></li>
-  <li><a href="#thermische-tagesmittel-und-weitere-ansichten" id="toc-thermische-tagesmittel-und-weitere-ansichten" class="nav-link" data-scroll-target="#thermische-tagesmittel-und-weitere-ansichten">Thermische Tagesmittel und weitere Ansichten</a></li>
+  <li><a href="#tagesvergleich" id="toc-tagesvergleich" class="nav-link active" data-scroll-target="#tagesvergleich">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></a></li>
+  <li><a href="#zeitraum-und-stundenverlauf-auswählen" id="toc-zeitraum-und-stundenverlauf-auswählen" class="nav-link" data-scroll-target="#zeitraum-und-stundenverlauf-auswählen">Zeitraum einstellen</a></li>
+  <li><a href="#stunde" id="toc-stunde" class="nav-link" data-scroll-target="#stunde">Eine Stunde nachverfolgen</a></li>
+  <li><a href="#weitere" id="toc-weitere" class="nav-link" data-scroll-target="#weitere">Weitere Diagramme</a></li>
   </ul>
 </nav>
     </div>
@@ -283,43 +280,99 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><strong>Excel-Ort:</strong> Blatt <span class="excel-menu red">📈</span> (“Dashboard”).</p>
-<p>Das Dashboard zeigt <strong>stündliche Energieflüsse</strong> und Speicherzustände. Ein gemeinsamer Zeitraum ermöglicht es, Bedarf, Deckung und Speicherreaktion zusammen zu untersuchen. Der <a href="./dashboard.html">Python-Szenarioexplorer</a> ist eine separate Anwendung.</p>
-<div class="excel-path">
-<p><strong>Menüband:</strong> klimaaktiv PEQ → Ergebnisse → <span class="excel-action">Dashboard</span></p>
+<div class="intro">
+<p>Im <a href="./examples.html#wohnhaus-wien">Wiener Wohnbau</a> sinkt der <a href="./results.html#jahresvergleich">jährliche Netzbezug</a> durch Vorheizen um 7,1 %. Im Dashboard kannst du die Stunden mit dem höchsten Bezug den Stunden mit PV-Überschuss gegenüberstellen.</p>
 </div>
-<section id="zeitraum-und-stundenverlauf-auswählen" class="level2">
-<h2 class="anchored" data-anchor-id="zeitraum-und-stundenverlauf-auswählen">Zeitraum und Stundenverlauf auswählen</h2>
-<section id="im-excel-tool" class="level3 excel-operation">
-<h3 class="anchored" data-anchor-id="im-excel-tool">Im Excel-Tool</h3>
-<ol type="1">
-<li>In <span class="excel-action">Datum auswählen</span> den Zeitraum markieren; zusammenhängende Bereiche über die Zeitleiste auswählen.</li>
-<li>Für eine stündliche Auswertung ein überschaubares Fenster, etwa eine Woche, wählen. Die Kalenderauswahl <strong>TAGE</strong> im Screenshot legt das Datumsfenster fest; sie ist nicht selbst der Nachweis einer stündlichen Aggregation.</li>
-<li>Die Zeitachse der Diagramme kontrollieren: Stundenverläufe müssen Zeitstempel innerhalb der Tage zeigen.</li>
-<li>Nach einer Neuberechnung <span class="excel-action">Aktualisieren</span> verwenden, damit die Pivot-Darstellungen den neuen Rechenstand übernehmen.</li>
-</ol>
-</section>
+<section id="tagesvergleich" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="tagesvergleich">Praxisbeispiel <span class="fallname">Wien · 5 Geschosse</span></h2>
+<p><strong>Senkt das Vorheizen auch die jährliche Bezugsspitze?</strong></p>
+<p>Netzbezug des gesamten Gebäudes · Stundenmittel von 0 bis 24 Uhr</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">22. März</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4. Jänner</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/dashboard/excel-dashboard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Excel-Bedienung: Zeitraumauswahl und Aktualisieren oberhalb der dynamischen Diagramme. Die Abbildung zeigt Stundenzeitstempel im ausgewählten Januar-/Februarfenster sowie Strombedarf, Deckung und Speicherzustände."><img src="illustrations/dashboard/excel-dashboard.png" class="manual-figure img-fluid figure-img" alt="Excel-Bedienung: Zeitraumauswahl und Aktualisieren oberhalb der dynamischen Diagramme. Die Abbildung zeigt Stundenzeitstempel im ausgewählten Januar-/Februarfenster sowie Strombedarf, Deckung und Speicherzustände."></a></p>
-<figcaption>Excel-Bedienung: Zeitraumauswahl und Aktualisieren oberhalb der dynamischen Diagramme. Die Abbildung zeigt Stundenzeitstempel im ausgewählten Januar-/Februarfenster sowie Strombedarf, Deckung und Speicherzustände.</figcaption>
+<p><a href="illustrations/wohnhaus/bezug-0322-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Stündlicher Netzbezug am 22. März."><img src="illustrations/wohnhaus/bezug-0322-de.svg" class="img-fluid figure-img" alt="Am 22. März bezieht F morgens und abends weniger Netzstrom als HW. Zwischen 7 und 16 Uhr brauchen beide Varianten keinen Netzstrom."></a></p>
+<figcaption>Stündlicher Netzbezug am 22. März.</figcaption>
 </figure>
 </div>
+<p><span class="messwert netz"><strong>135,2 kWh</strong> Tagesbezug HW</span> <span class="messwert netz"><strong>70,4 kWh</strong> Tagesbezug F</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/wohnhaus/bezug-0104-de.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Stündlicher Netzbezug am 4. Jänner."><img src="illustrations/wohnhaus/bezug-0104-de.svg" class="img-fluid figure-img" alt="Die Stundenwerte für HW und F stimmen überein. Das Jahresmaximum liegt in beiden Varianten von 17 bis 18 Uhr bei 28,56 kW."></a></p>
+<figcaption>Stündlicher Netzbezug am 4. Jänner.</figcaption>
+</figure>
+</div>
+<p><span class="messwert netz"><strong>571,1 kWh</strong> Tagesbezug HW</span> <span class="messwert netz"><strong>571,1 kWh</strong> Tagesbezug F</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · Wetterprofil „Wien 2020“ · <a href="./examples.html#varianten">HW und F laden</a> · <a href="./flexibility.html#einen-vergleich-aufbauen">Regelung und Temperaturband</a></p>
+</div>
+<p>Am 22. März sinkt der Tagesbezug um <strong>47,9 %</strong>. Am 4. Jänner verbraucht das Gebäude die gesamten 53,95 kWh PV-Ertrag direkt. Für das Vorheizen bleibt kein Überschuss. Beide Varianten erreichen an diesem Tag zwischen <strong>17 und 18 Uhr</strong> ihr Jahresmaximum von <strong>28,56 kW</strong>.</p>
 </section>
-<section id="strom-bedarf-und-nutzung" class="level2">
-<h2 class="anchored" data-anchor-id="strom-bedarf-und-nutzung">Strom-Bedarf und Nutzung</h2>
-<p>Das obere Diagramm zeigt Nutzerstrom, unflexible HKLS-Bedarfe, EV-Ladung und zusätzliche flexible Nutzung. Speicherladung ist als eigener Beitrag zu lesen. Spitzen im Leistungsprofil lassen sich mit Freigabezeiten und Speicherzuständen vergleichen.</p>
+<section id="zeitraum-und-stundenverlauf-auswählen" class="level2">
+<h2 class="anchored" data-anchor-id="zeitraum-und-stundenverlauf-auswählen">Zeitraum einstellen</h2>
+<div class="excel-operation">
+<p><strong>Wo im PEXL?</strong> Öffne im Menüband <em>klimaaktiv PEQ</em> → <em>Ergebnisse</em> → <span class="excel-action">Dashboard</span> das Blatt <span class="excel-menu">📈</span>.</p>
+</div>
+<section id="im-excel-tool" class="level3">
+<h3 class="anchored" data-anchor-id="im-excel-tool">Im Excel-Tool</h3>
+<ol type="1">
+<li><a href="./variants.html#load-variant">Lade HW</a>, berechne die Variante und wähle im Dashboard <span class="excel-action">Aktualisieren</span>. Damit übernehmen die Pivot-Diagramme die neuen Stundenwerte.</li>
+<li>Stelle unter <span class="excel-field">Datum auswählen</span> die Zeitleiste auf <span class="excel-value">TAGE</span>. Markiere den <strong>22. März</strong>. Prüfe an der Zeitachse der Diagramme, ob die einzelnen Stunden sichtbar sind.</li>
+<li>Lies <em>Strom-Bedarf und Nutzung</em>, <em>Strom-Deckung</em> und <em>Raumtemperatur</em> für dieselbe Stunde ab. Wiederhole die Auswertung für <strong>F</strong> und anschließend für den <strong>4. Jänner</strong>. Aktualisiere die Ansicht nach jeder Neuberechnung.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="illustrations/dashboard/excel-dashboard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Zeitleiste und Aktualisieren im Excel-Dashboard. Die Schulungsansicht zeigt einen anderen Zeitraum und flächenspezifische Leistungen."><img src="illustrations/dashboard/excel-dashboard.png" class="manual-figure img-fluid figure-img" alt="Links oben befinden sich Datum auswählen und Aktualisieren. Darunter sind Bedarf, Deckung, Raumtemperatur und Speicherzustände zeitlich ausgerichtet."></a></p>
+<figcaption>Zeitleiste und Aktualisieren im Excel-Dashboard. Die Schulungsansicht zeigt einen anderen Zeitraum und flächenspezifische Leistungen.</figcaption>
+</figure>
+</div>
+<p>Bei einer Achse in <strong>W/m² NGF</strong> multiplizierst du mit der NGF und dividierst durch 1.000. Im Wiener Beispiel entsprechen 11,52 W/m² bei 2.479,5 m² rund 28,56 kW.</p>
 </section>
-<section id="strom-deckung" class="level2">
-<h2 class="anchored" data-anchor-id="strom-deckung">Strom-Deckung</h2>
-<p>Das zweite Diagramm unterscheidet konventionellen und flexiblen Netzbezug, PV-Nutzung, Batterieentnahme, E-Car-Entladung und PV-Netzeinspeisung. Gleichzeitig auftretende Beiträge anhand der jeweiligen Legende zuordnen; Vorzeichen und Bilanzgrenze beachten.</p>
 </section>
-<section id="raumtemperatur-und-thermische-gebäudemasse" class="level2">
-<h2 class="anchored" data-anchor-id="raumtemperatur-und-thermische-gebäudemasse">Raumtemperatur und thermische Gebäudemasse</h2>
-<p>Die Raumtemperaturen der gekühlten und ungekühlten Bereiche zeigen die thermische Reaktion. Flexible Vor-Konditionierung wird gegen Solltemperaturen und zulässige Temperaturbänder geprüft. Die Temperatur ist ein Zustandsindikator, keine gespeicherte Energiemenge in kWh.</p>
+<section id="stunde" class="level2">
+<h2 class="anchored" data-anchor-id="stunde">Eine Stunde nachverfolgen</h2>
+<section id="strom-bedarf-und-nutzung" class="level3">
+<h3 class="anchored" data-anchor-id="strom-bedarf-und-nutzung">Strom-Bedarf und Nutzung</h3>
+<p>Wähle für F den <strong>22. März von 11 bis 12 Uhr</strong>. Zum laufenden Strombedarf kommt die flexible Raumheizung hinzu. Prüfe, welches Heizsystem die zusätzliche Leistung aufnimmt. In F ist nur die <a href="./systems.html#vorheizen">Wärmepumpe in System 1</a> dafür freigegeben.</p>
+</section>
+<section id="strom-deckung" class="level3">
+<h3 class="anchored" data-anchor-id="strom-deckung">Strom-Deckung</h3>
+<p>In dieser Stunde nutzt F <strong>8,3 kWh</strong> PV-Strom direkt und <strong>27,5 kWh</strong> zum Vorheizen. Es verbleibt keine Einspeisung. Bei externem Signal lies den konventionellen und den flexiblen Netzbezug gemeinsam ab. Batterieentnahme und Rückspeisung aus Fahrzeugen sind eigene Deckungsbeiträge.</p>
+</section>
+<section id="raumtemperatur-und-thermische-gebäudemasse" class="level3">
+<h3 class="anchored" data-anchor-id="raumtemperatur-und-thermische-gebäudemasse">Raumtemperatur und thermische Gebäudemasse</h3>
+<p>Um 12 Uhr erreicht die Wohnzone in F <strong>22,9 °C</strong>, um 14 Uhr die zulässigen <strong>23,0 °C</strong>. Der geringere Netzbezug vor Sonnenaufgang geht auf den Vortag zurück. Um Mitternacht liegt die Temperatur in F noch bei 22,8 °C, in HW bei 21,0 °C. <a href="./flexibility.html#stromdeckung">Temperatur und PV-Nutzung im Tagesverlauf</a></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Forschung / Experte">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Forschung / Experte
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Im <a href="./tutorial_stromprofile.html">Stundenexport mit Python</a> addierst du je Stunde <a href="simulation-variables.html?version=1_14_2#sim-Grid_to_building_min"><code>Grid_to_building_min</code></a> und <a href="simulation-variables.html?version=1_14_2#sim-VRGrid_to_building"><code>VRGrid_to_building</code></a>. Multipliziere die Summe in Wh/m² mit der NGF in m² und dividiere durch 1.000. Für das einstündige Intervall entspricht der Zahlenwert in kWh dem Leistungsmittel in kW.</p>
+<p>Bestimme das Maximum über <strong>alle 8.760 Stunden</strong> jeder Variante. Die Summe der Stundenenergien ergibt den <a href="./results.html#endenergiebilanz">jährlichen Netzbezug</a>. Kürzere Leistungsspitzen und Viertelstundenwerte lassen sich mit dieser Auflösung nicht bestimmen.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="weitere" class="level2">
+<h2 class="anchored" data-anchor-id="weitere">Weitere Diagramme</h2>
 <section id="summer" class="level3">
 <h3 class="anchored" data-anchor-id="summer">Wie erkenne ich sommerliche Überwärmung?</h3>
-<p>Wähle eine heiße Woche und prüfe, welche Flächen aktiv gekühlt werden. Vergleiche für den ungekühlten Bereich zwei Varianten mit und ohne Nachtauskühlung. Halte Wetter, Verschattung, Belegung und interne Gewinne gleich. Wie weit sinkt die Raumtemperatur über Nacht und wie hoch steigt sie am Folgetag?</p>
+<p>Wähle eine heiße Woche. Vergleiche für den ungekühlten Bereich zwei Varianten mit und ohne Nachtauskühlung bei gleichem Wetter, gleicher Verschattung, Belegung und internen Last. Prüfe die nächtliche Abkühlung und das Temperaturmaximum am Folgetag.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Achtung">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -330,33 +383,47 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Prüfe, ob die im <a href="./hvac.html">Lüftungsblatt</a> angesetzten Fensterstellungen nachts möglich sind. Einzelne exponierte Räume können deutlich wärmer werden, als die zusammengefasste Zonentemperatur erkennen lässt.</p>
+<p>Prüfe, ob die im <a href="./hvac.html#lueftung">Lüftungsblatt</a> angesetzten Fensterstellungen nachts möglich sind. Einzelne exponierte Räume können deutlich wärmer werden als die zusammengefasste Zone.</p>
 </div>
 </div>
 </section>
+<section id="warmwasserspeicher" class="level3">
+<h3 class="anchored" data-anchor-id="warmwasserspeicher">Warmwasserspeicher</h3>
+<p>Vergleiche bei <em>WW-System 1</em> und <em>WW-System 2</em> den Anstieg des prozentualen Ladezustands mit der elektrischen Beladung und den Freigabezeiten. Die <a href="./systems.html#warmwasserspeicher">Speicherparameter</a> bestimmen, welcher Energiemenge der jeweilige Ladezustand entspricht.</p>
 </section>
-<section id="warmwasserspeicher" class="level2">
-<h2 class="anchored" data-anchor-id="warmwasserspeicher">Warmwasserspeicher</h2>
-<p>Die Zustände von WW-System 1 und 2 zeigen Beladung und Nutzung im ausgewählten Zeitraum. Prozentwerte entsprechend der Diagrammskalierung lesen; nicht als Temperatur oder absolute Speicherkapazität interpretieren.</p>
+<section id="e-fahrzeuge-und-batterie" class="level3">
+<h3 class="anchored" data-anchor-id="e-fahrzeuge-und-batterie">E-Fahrzeuge und Batterie</h3>
+<p>Verfolge im <em>EV-SoC</em> die Ladezustände nach Nutzung und im <em>Batterie-SoC</em> den stationären Speicher. Prüfe bei einer Bezugsspitze gleichzeitig die <a href="./mobility-analysis.html">Standzeiten der Fahrzeuge</a>, die Ladeleistung und die verfügbare Entladung.</p>
 </section>
-<section id="e-fahrzeuge-und-batterie" class="level2">
-<h2 class="anchored" data-anchor-id="e-fahrzeuge-und-batterie">E-Fahrzeuge und Batterie</h2>
-<p><strong>EV-SoC</strong> zeigt die Ladezustände nach Nutzung; <strong>Batterie-SoC</strong> den stationären elektrischen Speicher. Mindestladestand, flexible Beladung und Entladung im Zusammenhang mit den Stromflüssen beurteilen.</p>
-</section>
-<section id="thermische-tagesmittel-und-weitere-ansichten" class="level2">
-<h2 class="anchored" data-anchor-id="thermische-tagesmittel-und-weitere-ansichten">Thermische Tagesmittel und weitere Ansichten</h2>
-<p>Die Wärmegewinne und -verluste der beiden thermisch entkoppelten Zonen werden zusätzlich als Tagesmittel ausgewertet. Tagesmittel und Stundenleistung sind unterschiedliche Aggregationen.</p>
+<section id="thermische-tagesmittel-und-weitere-ansichten" class="level3">
+<h3 class="anchored" data-anchor-id="thermische-tagesmittel-und-weitere-ansichten">Thermische Tagesmittel und weitere Ansichten</h3>
+<p>Das thermische Modell weist Gewinne und Verluste der beiden Zonen auch als Tagesmittel aus. Für den Zeitpunkt einer Lastspitze verwende den Stundenverlauf.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Schulungsabbildung · Thermische Zonen">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Schulungsabbildung · Thermische Zonen
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="illustrations/model/thermal-model.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Modell und Dashboard: thermisch entkoppelte Zonen, Wärmebilanz und Tagesmittel der Wärmeflüsse. Schulungsabbildung; die untere Darstellung zeigt ausdrücklich Tagesmittelwerte."><img src="illustrations/model/thermal-model.png" class="manual-figure img-fluid figure-img" alt="Modell und Dashboard: thermisch entkoppelte Zonen, Wärmebilanz und Tagesmittel der Wärmeflüsse. Schulungsabbildung; die untere Darstellung zeigt ausdrücklich Tagesmittelwerte."></a></p>
-<figcaption>Modell und Dashboard: thermisch entkoppelte Zonen, Wärmebilanz und Tagesmittel der Wärmeflüsse. Schulungsabbildung; die untere Darstellung zeigt ausdrücklich Tagesmittelwerte.</figcaption>
+<p><a href="illustrations/model/thermal-model.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Thermisch entkoppelte Zonen und Tagesmittel der Wärmeflüsse."><img src="illustrations/model/thermal-model.png" class="manual-figure img-fluid figure-img" alt="Thermisches Modell und darunter die Tagesmittel der Wärmeflüsse."></a></p>
+<figcaption>Thermisch entkoppelte Zonen und Tagesmittel der Wärmeflüsse.</figcaption>
 </figure>
 </div>
-<p><a href="./flexibility.html">Flexibilität analysieren</a> · <a href="./mobility-analysis.html">Mobilitätsverhalten</a> · <a href="./systems.html">Speicherparameter</a> · <a href="./results.html">Ergebnisblatt</a> · <a href="./examples.html#aspern-f7">Aspern-F7-Profile auf der Website</a></p>
-<p>Die Website-Profile verwenden exportierte Kanäle. Fehlende Kanäle im Export bedeuten nicht, dass diese Größen im Excel-Dashboard fehlen.</p>
-<p>Quelle: <a href="downloads/schulung.pdf#page=32">Schulung, Folien 11 und 32</a>.</p>
+<p><a href="downloads/schulung.pdf#page=32">Schulung, Folien 11 und 32</a> · <a href="./examples.html#aspern-f7">Exportierte Profile in Aspern F7</a> · <a href="./dashboard.html">Python-Szenarioexplorer</a></p>
+</div>
+</div>
+</div>
+<p><a href="./comparison.html#wirkung">Wie verändert die Gebäudehülle die Bezugsspitze? Zum Variantenvergleich</a> →</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

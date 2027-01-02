@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../einstieg.css">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed fachseite quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -239,13 +239,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#selecting-a-period-and-hourly-profiles" id="toc-selecting-a-period-and-hourly-profiles" class="nav-link active" data-scroll-target="#selecting-a-period-and-hourly-profiles">Selecting a period and hourly profiles</a></li>
-  <li><a href="#electricity-demand-and-use" id="toc-electricity-demand-and-use" class="nav-link" data-scroll-target="#electricity-demand-and-use">Electricity demand and use</a></li>
-  <li><a href="#electricity-supply" id="toc-electricity-supply" class="nav-link" data-scroll-target="#electricity-supply">Electricity supply</a></li>
-  <li><a href="#room-temperature-and-thermal-building-mass" id="toc-room-temperature-and-thermal-building-mass" class="nav-link" data-scroll-target="#room-temperature-and-thermal-building-mass">Room temperature and thermal building mass</a></li>
-  <li><a href="#hot-water-storage" id="toc-hot-water-storage" class="nav-link" data-scroll-target="#hot-water-storage">Hot-water storage</a></li>
-  <li><a href="#evs-and-battery" id="toc-evs-and-battery" class="nav-link" data-scroll-target="#evs-and-battery">EVs and battery</a></li>
-  <li><a href="#thermal-daily-averages-and-further-views" id="toc-thermal-daily-averages-and-further-views" class="nav-link" data-scroll-target="#thermal-daily-averages-and-further-views">Thermal daily averages and further views</a></li>
+  <li><a href="#tagesvergleich" id="toc-tagesvergleich" class="nav-link active" data-scroll-target="#tagesvergleich">Worked example <span class="fallname">Vienna · 5 storeys</span></a></li>
+  <li><a href="#selecting-a-period-and-hourly-profiles" id="toc-selecting-a-period-and-hourly-profiles" class="nav-link" data-scroll-target="#selecting-a-period-and-hourly-profiles">Select a period</a></li>
+  <li><a href="#stunde" id="toc-stunde" class="nav-link" data-scroll-target="#stunde">Trace one hour</a></li>
+  <li><a href="#weitere" id="toc-weitere" class="nav-link" data-scroll-target="#weitere">Further charts</a></li>
   </ul>
 </nav>
     </div>
@@ -277,45 +274,99 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </header>
 
 
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong> <span class="excel-menu red">📈</span> (<strong>Dashboard</strong>).</p>
+<div class="intro">
+<p>Preheating cuts <a href="./results.html#jahresvergleich">annual grid imports</a> by 7.1% in the <a href="./examples.html#wohnhaus-wien">Vienna building</a>. Use the dashboard to compare the hours of highest grid demand with those when surplus PV electricity is available.</p>
 </div>
-<p>The dashboard shows <strong>hourly energy flows</strong> and storage states. A common time window lets you examine demand, supply and storage response together. The <a href="./dashboard.html">Python scenario explorer</a> is a separate application.</p>
-<div class="excel-path">
-<p><strong>Ribbon:</strong> klimaaktiv PEQ → Ergebnisse → <span class="excel-action">Dashboard</span></p>
-</div>
-<section id="selecting-a-period-and-hourly-profiles" class="level2">
-<h2 class="anchored" data-anchor-id="selecting-a-period-and-hourly-profiles">Selecting a period and hourly profiles</h2>
-<div class="excel-operation">
-<p><strong>Where in PEXL?</strong></p>
-<ol type="1">
-<li>Select a period under <span class="excel-action">Datum auswählen</span>; use the timeline for contiguous ranges.</li>
-<li>Choose a manageable window, such as one week. <strong>TAGE</strong> in the screenshot sets the date window; it is not itself evidence of hourly aggregation.</li>
-<li>Check chart time axes: hourly profiles must show timestamps within days.</li>
-<li>After recalculation, use <span class="excel-action">Aktualisieren</span> (refresh) so pivot views adopt the new results.</li>
-</ol>
-</div>
+<section id="tagesvergleich" class="level2 praxisbeispiel">
+<h2 class="praxisbeispiel anchored" data-anchor-id="tagesvergleich">Worked example <span class="fallname">Vienna · 5 storeys</span></h2>
+<p><strong>Does preheating also lower the annual peak in grid imports?</strong></p>
+<p>Whole-building grid imports · Hourly means from 00:00 to 24:00</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">22 March</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4 January</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/dashboard/excel-dashboard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Period selection and refresh above the dynamic charts. Hourly timestamps in the January/February window accompany electricity demand, supply and storage states."><img src="../illustrations/dashboard/excel-dashboard.png" class="manual-figure img-fluid figure-img" alt="Period selection and refresh above the dynamic charts. Hourly timestamps in the January/February window accompany electricity demand, supply and storage states."></a></p>
-<figcaption>Period selection and refresh above the dynamic charts. Hourly timestamps in the January/February window accompany electricity demand, supply and storage states.</figcaption>
+<p><a href="../illustrations/wohnhaus/bezug-0322-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Hourly grid imports on 22 March."><img src="../illustrations/wohnhaus/bezug-0322-en.svg" class="img-fluid figure-img" alt="On 22 March F imports less electricity than HW in the morning and evening. Both variants draw no grid electricity between 07:00 and 16:00."></a></p>
+<figcaption>Hourly grid imports on 22 March.</figcaption>
 </figure>
 </div>
+<p><span class="messwert netz"><strong>135.2 kWh</strong> HW daily total</span> <span class="messwert netz"><strong>70.4 kWh</strong> F daily total</span></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/wohnhaus/bezug-0104-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Hourly grid imports on 4 January."><img src="../illustrations/wohnhaus/bezug-0104-en.svg" class="img-fluid figure-img" alt="All hourly values match. Both variants reach the annual maximum of 28.56 kW between 17:00 and 18:00."></a></p>
+<figcaption>Hourly grid imports on 4 January.</figcaption>
+</figure>
+</div>
+<p><span class="messwert netz"><strong>571.1 kWh</strong> HW daily total</span> <span class="messwert netz"><strong>571.1 kWh</strong> F daily total</span></p>
+</div>
+</div>
+</div>
+<div class="bildquelle">
+<p>PEXL 1.14.2 · Weather profile “Wien 2020” · <a href="./examples.html#varianten">Load HW and F</a> · <a href="./flexibility.html#setting-up-a-comparison">Control settings and temperature band</a></p>
+</div>
+<p>Daily imports fall by <strong>47.9%</strong> on 22 March. On 4 January, existing loads consume all 53.95 kWh of PV generation. No surplus remains for preheating. Both variants reach their annual maximum of <strong>28.56 kW</strong> that day between <strong>17:00 and 18:00</strong>.</p>
 </section>
-<section id="electricity-demand-and-use" class="level2">
-<h2 class="anchored" data-anchor-id="electricity-demand-and-use">Electricity demand and use</h2>
-<p>The top chart shows user electricity, inflexible building-services demand, EV charging and additional flexible use. Read storage charging as a separate contribution. Compare power-profile peaks with enabled periods and storage states.</p>
+<section id="selecting-a-period-and-hourly-profiles" class="level2">
+<h2 class="anchored" data-anchor-id="selecting-a-period-and-hourly-profiles">Select a period</h2>
+<div class="excel-operation">
+<p><strong>Where in PEXL?</strong> On the <em>klimaaktiv PEQ</em> ribbon, select <em>Ergebnisse</em> → <span class="excel-action">Dashboard</span> to open the <span class="excel-menu">📈</span> sheet.</p>
+</div>
+<section id="im-excel-tool" class="level3">
+<h3 class="anchored" data-anchor-id="im-excel-tool">In Excel</h3>
+<ol type="1">
+<li><a href="./variants.html#load-variant">Load HW</a>, run the simulation and select <span class="excel-action">Aktualisieren</span> (refresh) to update the pivot charts with the new hourly values.</li>
+<li>Under <span class="excel-field">Datum auswählen</span> (select date), set the timeline to <span class="excel-value">TAGE</span> (days). Select <strong>22 March</strong>. Check the chart axes for individual hours.</li>
+<li>Read <em>Strom-Bedarf und Nutzung</em> (demand and use), <em>Strom-Deckung</em> (supply) and <em>Raumtemperatur</em> (room temperature) for the same hour. Repeat for <strong>F</strong>, then compare both variants on <strong>4 January</strong>. Refresh the dashboard after each simulation.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../illustrations/dashboard/excel-dashboard.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Timeline and refresh control in Excel. The training screenshot shows another period and power per unit of net floor area."><img src="../illustrations/dashboard/excel-dashboard.png" class="manual-figure img-fluid figure-img" alt="The date selector and refresh button are at the top left. The charts below align demand, supply, room temperature and storage over time."></a></p>
+<figcaption>Timeline and refresh control in Excel. The training screenshot shows another period and power per unit of net floor area.</figcaption>
+</figure>
+</div>
+<p>For an axis in <strong>W/m² NFA</strong>, multiply by net floor area and divide by 1,000. For the Vienna building, 11.52 W/m² across 2,479.5 m² is approximately 28.56 kW.</p>
 </section>
-<section id="electricity-supply" class="level2">
-<h2 class="anchored" data-anchor-id="electricity-supply">Electricity supply</h2>
-<p>The second chart distinguishes conventional and flexible imports, PV use, battery withdrawal, EV discharge and PV feed-in. Use each legend to identify simultaneous contributions; respect signs and boundaries.</p>
 </section>
-<section id="room-temperature-and-thermal-building-mass" class="level2">
-<h2 class="anchored" data-anchor-id="room-temperature-and-thermal-building-mass">Room temperature and thermal building mass</h2>
-<p>Temperatures of cooled and uncooled areas show thermal response. Check flexible preconditioning against setpoints and permitted temperature bands. Temperature is a state indicator, not stored energy in kWh.</p>
+<section id="stunde" class="level2">
+<h2 class="anchored" data-anchor-id="stunde">Trace one hour</h2>
+<section id="electricity-demand-and-use" class="level3">
+<h3 class="anchored" data-anchor-id="electricity-demand-and-use">Electricity demand and use</h3>
+<p>Select <strong>22 March from 11:00 to 12:00</strong> for F. Flexible space heating adds to the current load. Check which heating system draws this additional power. In F only the <a href="./systems.html#vorheizen">heat pump in system 1</a> is enabled for preheating.</p>
+</section>
+<section id="electricity-supply" class="level3">
+<h3 class="anchored" data-anchor-id="electricity-supply">Electricity supply</h3>
+<p>During this hour F uses <strong>8.3 kWh</strong> of PV electricity directly and <strong>27.5 kWh</strong> for preheating. There are no exports. With an external signal, include both conventional and flexible grid imports. The stationary battery and discharging vehicles contribute separately to supply.</p>
+</section>
+<section id="room-temperature-and-thermal-building-mass" class="level3">
+<h3 class="anchored" data-anchor-id="room-temperature-and-thermal-building-mass">Room temperature and thermal building mass</h3>
+<p>In F the residential zone reaches <strong>22.9 °C</strong> at noon and the upper limit of <strong>23.0 °C</strong> at 14:00. The reduction in imports before sunrise reflects heat retained from the previous day. At midnight the temperature is still 22.8 °C in F and 21.0 °C in HW. <a href="./flexibility.html#stromdeckung">Temperature and PV use throughout the day</a></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Research / Expert">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Research / Expert
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>In the <a href="../tutorial_stromprofile.html">hourly export with Python</a>, add <a href="simulation-variables.html?version=1_14_2#sim-Grid_to_building_min"><code>Grid_to_building_min</code></a> and <a href="simulation-variables.html?version=1_14_2#sim-VRGrid_to_building"><code>VRGrid_to_building</code></a> for each hour. Multiply the sum in Wh/m² by net floor area in m² and divide by 1,000. Over a one-hour interval, the energy in kWh has the same numerical value as the mean power in kW.</p>
+<p>Find the maximum across <strong>all 8,760 hours</strong> of each variant. Summing hourly energy gives <a href="./results.html#endenergiebilanz">annual grid imports</a>. Sub-hourly peaks and 15-minute averages are outside this time resolution.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="weitere" class="level2">
+<h2 class="anchored" data-anchor-id="weitere">Further charts</h2>
 <section id="summer" class="level3">
 <h3 class="anchored" data-anchor-id="summer">How can I assess summer overheating?</h3>
-<p>Select a hot week and check which areas have active cooling. For the uncooled zone, compare variants with and without night ventilation. Keep weather, shading, occupancy and internal gains constant. How far does the temperature fall overnight and how high does it rise the next day?</p>
+<p>Select a hot week. Compare the uncooled zone with and without night cooling. Keep weather, shading, occupancy and internal loads constant. Check the overnight temperature drop and the maximum the next day.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Caution">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -326,33 +377,47 @@ English guide. Some original screenshots, interactive tools, catalogues and note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Check that the window openings assumed on the <a href="./hvac.html">ventilation sheet</a> are feasible at night. Individual exposed rooms can be substantially warmer than the aggregate zone temperature suggests.</p>
+<p>Check whether the window positions entered on the <a href="./hvac.html#lueftung">ventilation sheet</a> are feasible at night. Individual exposed rooms can be appreciably warmer than the zone average.</p>
 </div>
 </div>
 </section>
+<section id="hot-water-storage" class="level3">
+<h3 class="anchored" data-anchor-id="hot-water-storage">Hot water storage</h3>
+<p>Compare the increase in state of charge for <em>WW-System 1</em> and <em>WW-System 2</em> with electrical charging and enabled periods. The <a href="./systems.html#warmwasserspeicher">storage parameters</a> determine the energy represented by each percentage.</p>
 </section>
-<section id="hot-water-storage" class="level2">
-<h2 class="anchored" data-anchor-id="hot-water-storage">Hot-water storage</h2>
-<p>States of hot-water systems 1 and 2 show charging and use during the selected period. Read percentages according to the chart scale; do not interpret them as temperature or absolute storage capacity.</p>
+<section id="evs-and-battery" class="level3">
+<h3 class="anchored" data-anchor-id="evs-and-battery">EVs and battery</h3>
+<p>Use <em>EV-SoC</em> for vehicle charge levels by use and <em>Batterie-SoC</em> for the stationary battery. At a grid peak, check <a href="./mobility-analysis.html">vehicle parking times</a>, charging power and available discharge together.</p>
 </section>
-<section id="evs-and-battery" class="level2">
-<h2 class="anchored" data-anchor-id="evs-and-battery">EVs and battery</h2>
-<p><strong>EV-SoC</strong> shows charge levels by use; <strong>Batterie-SoC</strong> shows stationary storage. Assess minimum charge, flexible charging and discharging alongside electricity flows.</p>
-</section>
-<section id="thermal-daily-averages-and-further-views" class="level2">
-<h2 class="anchored" data-anchor-id="thermal-daily-averages-and-further-views">Thermal daily averages and further views</h2>
-<p>Heat gains and losses of the two thermally decoupled zones are also evaluated as daily averages. Daily averages and hourly power are different aggregations.</p>
+<section id="thermal-daily-averages-and-further-views" class="level3">
+<h3 class="anchored" data-anchor-id="thermal-daily-averages-and-further-views">Thermal daily averages and further views</h3>
+<p>The thermal model also reports daily mean gains and losses for both zones. Use the hourly profile to locate a peak.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Training diagram · Thermal zones">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Training diagram · Thermal zones
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../illustrations/model/thermal-model.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Model and dashboard: thermally decoupled zones, heat balance and daily-average heat flows. The lower chart explicitly shows daily means."><img src="../illustrations/model/thermal-model.png" class="manual-figure img-fluid figure-img" alt="Model and dashboard: thermally decoupled zones, heat balance and daily-average heat flows. The lower chart explicitly shows daily means."></a></p>
-<figcaption>Model and dashboard: thermally decoupled zones, heat balance and daily-average heat flows. The lower chart explicitly shows daily means.</figcaption>
+<p><a href="../illustrations/model/thermal-model.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Thermally decoupled zones and daily mean heat flows."><img src="../illustrations/model/thermal-model.png" class="manual-figure img-fluid figure-img" alt="Thermal model with daily mean heat flows below."></a></p>
+<figcaption>Thermally decoupled zones and daily mean heat flows.</figcaption>
 </figure>
 </div>
-<p><a href="./flexibility.html">Flexibility analysis</a> · <a href="./mobility-analysis.html">Mobility behaviour</a> · <a href="./systems.html">Storage parameters</a> · <a href="./results.html">Results sheet</a> · <a href="./examples.html#aspern-f7">Aspern F7 website profiles</a></p>
-<p>Website profiles use exported channels. A missing export channel does not mean the quantity is absent from the Excel dashboard.</p>
-<p>Source: <a href="../downloads/schulung.pdf#page=32">Training, slides 11 and 32</a> (German).</p>
+<p><a href="../downloads/schulung.pdf#page=32">Training, slides 11 and 32</a> · <a href="./examples.html#aspern-f7">Exported Aspern F7 profiles</a> · <a href="./dashboard.html">Python scenario explorer</a></p>
+</div>
+</div>
+</div>
+<p><a href="./comparison.html#wirkung">How does the envelope affect peak grid imports? Compare variants</a> →</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
