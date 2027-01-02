@@ -1,96 +1,120 @@
 ---
 title: "Results and indicators"
+body-classes: fachseite
+toc-depth: 2
 ---
 
+::: {.intro #choosing-the-right-view}
+The results sheet shows the [annual balance](#reading-annual-balances) for the active variant. Use the [dashboard](excel-dashboard.qmd) to locate changes in grid imports over time. [Compare saved variants](comparison.qmd) to identify the measure responsible.
+:::
+
+## Worked example [Vienna · 5 storeys]{.fallname} {#jahresvergleich .praxisbeispiel}
+
+**Why do grid imports fall as electricity demand rises?**
+
+HW and F use the same heat pump and PV array. Only F uses surplus PV electricity for [preheating](flexibility.qmd#setting-up-a-comparison).
+
+:::: {.panel-tabset}
+
+### Electricity supply
+
+![Annual electricity demand and supply.](../illustrations/wohnhaus/bilanz-strom-en.svg){.lightbox fig-alt="From HW to F, electricity demand rises from 92.20 to 94.00 MWh. Grid imports fall from 63.93 to 59.37 MWh."}
+
+[**+1.81 MWh** Electricity demand]{.messwert} [**−4.56 MWh** Grid imports]{.messwert .netz}
+
+### PV allocation
+
+![Annual allocation of PV generation.](../illustrations/wohnhaus/bilanz-pv-en.svg){.lightbox fig-alt="With 71.08 MWh of generation, direct PV use falls from 28.27 to 27.26 MWh. F uses 7.37 MWh flexibly. Exports fall from 42.82 to 36.45 MWh."}
+
+[**+6.37 MWh** Local PV use]{.messwert} [**−6.37 MWh** Grid exports]{.messwert}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.14.2 · 70 kWp east–west · Whole-building annual totals. Differences use unrounded values. [Load HW and F](examples.qmd#varianten)
+:::
+
+In F, the heat pump uses 7.37 MWh of PV electricity for preheating. Direct PV use falls at the same time. Of the **6.37 MWh increase in local PV use**, 1.81 MWh covers additional demand. The remaining 4.56 MWh replaces grid electricity.
+
+[Does peak demand on the grid also fall? Compare two days in the dashboard](excel-dashboard.qmd#tagesvergleich) →
+
+## Reading annual balances {#reading-annual-balances}
+
 ::: {.excel-operation}
-**Where in PEXL?** [📊 Erg]{.excel-menu .red} (**Ergebnisse**).
+**Where in PEXL?** On the *klimaaktiv PEQ* ribbon, select *Ergebnisse* → [Ergebnisse]{.excel-action}. The [📊 Erg]{.excel-menu} sheet shows the current calculation.
 :::
 
-The results sheet shows the current variant. Open the [dashboard](excel-dashboard.qmd) for individual hours.
+### Project indicators
 
-::: {.excel-path}
-**Ribbon:** klimaaktiv PEQ → Ergebnisse → [Ergebnisse]{.excel-action}
+1. [Load HW](variants.qmd#load-variant) and run the simulation. Under *Projektkennwerte*, check the name and [floor areas](model.qmd#bezugsflaechen) for the Vienna building. Net floor area (NFA) is 2,479.5 m².
+2. Read electricity demand, local PV use and grid imports in the final energy balance. Multiply specific annual values in kWh/(m² NFA·year) by 2,479.5 and divide by 1,000 for whole-building MWh/year.
+3. Repeat for F. On the *Energieflexibilität* sheet, check that [Lokale PV Überschüsse verwenden]{.excel-field} (use local PV surplus) is active. The external signal stays off in both variants.
+
+## Final energy balance {#endenergiebilanz}
+
+Start with electricity for space heating in the demand and supply matrix. In F, flexible PV use supplements direct supply. For total grid imports, read the sum across all electricity uses. Both variants use [natural gas](hvac.qmd#warmwasser) for domestic hot water.
+
+| Electricity in MWh/year | HW | F |
+|:--|--:|--:|
+| Direct PV use | 28.27 | 27.26 |
+| Flexible PV use | 0.00 | 7.37 |
+| Grid imports | 63.93 | 59.37 |
+| **Electricity demand** | **92.20** | **94.00** |
+| Grid exports | 42.82 | 36.45 |
+
+Exports leave the building. Together with local PV use, they account for all PV generation. Both the battery and private motorised transport are disabled in HW and F.
+
+### Flexibility and battery
+
+With an external signal, total grid imports include flexible imports. For a battery, trace charging, discharging and losses separately. Compare [states of charge](excel-dashboard.qmd#evs-and-battery) with electricity flows to see when charging takes place. For charging at different locations, check the [mobility balance](mobility-analysis.qmd).
+
+## Check the indicators {#kennzahlen}
+
+### Self-consumption and energy autonomy
+
+PEXL divides local PV use by two different annual totals. In F these are 71.08 MWh of PV generation and 94.00 MWh of electricity demand.
+
+| Indicator in PEXL 1.14.2 | HW | F |
+|:--|--:|--:|
+| [PV self-consumption share](simulation-variables.html?version=1_14_2#out-PV_own_consumption) | 39.77% | 48.72% |
+| [Energy autonomy](simulation-variables.html?version=1_14_2#out-EUI_self_sufficiency) | 30.66% | 36.84% |
+
+::: {.callout-note collapse=true title="Research / Expert"}
+These formulas correspond to the OUT fields in PEXL 1.14.2. Both the direct and the flexible self-consumption shares use `PV_total` as their denominator.
+
+```text
+PV_own_consumption_direct = PV_total_direct / PV_total
+PV_own_consumption_flex   = PV_total_flex / PV_total
+PV_own_consumption = PV_own_consumption_direct + PV_own_consumption_flex
+EUI_self_sufficiency = (PV_total_direct + PV_total_flex) / EUI_el_total
+Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min
+```
+
+[Total grid imports in the catalogue](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) · [All indicators and units](simulation-variables.qmd#out-catalog)
 :::
 
-## Choosing the right view
+### Which costs does PEXL report? {#cost-scope}
 
-| Question | View |
-|---|---|
-| How much energy is required and supplied over the year? | Annual balances on this page |
-| When do demand, surplus and storage charging occur? | [Excel dashboard](excel-dashboard.qmd) |
-| What do temperature bands, signals and storage change? | [Flexibility analysis](flexibility.qmd) |
-| How do parking periods and use affect charging? | [Mobility behaviour](mobility-analysis.qmd) |
-| Which combination of measures performs better? | [Variant comparison](comparison.qmd) |
-| How does the life-cycle balance compare with the GHG budget? | [LCA analysis](climate-analysis.qmd) |
-
-
-## Reading annual balances
-
-[![Explained example balances for PED and PED with mobility. German source labels.](../illustrations/balances/energiebilanz_erklaert.svg){.full-figure}](../illustrations/balances/energiebilanz_erklaert.svg)
-
-The figures are a training example, not targets for your project. Identify the boundary first, then compare demand, supply and balance. Adding mobility changes the contributions included. The [balance diagram](declaration.qmd#bilanzschema) relates energy flows to assessment.
-
-[Interpret GHG budgets, time series and the comparison on sheet ☁️🔍](climate-analysis.qmd).
-
-## Project indicators
-
-Check project/variant name, areas, use mix, development density, and cooled and mechanically ventilated shares. Note whether each balance refers to net floor area (NGF) or gross floor area (BGF).
+`cost_total` covers electricity costs. Check the import tariff, export remuneration and billing period. When estimating life-cycle costs for a [retrofit package](comparison.qmd#retrofit), account separately for investment, other energy carriers, maintenance and replacement.
 
 ## Heat balance {#waermebilanz}
 
 Charts compare transmission and ventilation losses, night ventilation, solar and internal gains, and heating/cooling demand. Read the whole district, cooled and uncooled areas, and heating/cooling periods separately. Heating and cooling capacities are power quantities, not annual energy.
 
-## Final-energy balance {#endenergiebilanz}
+## Primary energy and greenhouse gases {#bewertung}
 
-The demand–supply matrix assigns user electricity, building services, hot water, storage charging and mobility to supply sources. Row and column sums make energy use traceable. Read imports, local use, storage flows and feed-in within their boundaries; do not indiscriminately add them.
+### Primary-energy balance
 
-## Flexibility and battery
+The [accounting diagram](declaration.qmd#bilanzschema) shows how PEXL evaluates energy flows. Compare demand and supply within the same boundary. Then check the contributions from density, retrofit and mobility. These context factors affect the assessed balance. Electricity generated on site stays the same.
 
-Enabled periods, flexible use, battery charge/discharge, losses and cycles describe how available potential is used. Annual indicators complement the dashboard's time-resolved analysis.
+::: {.callout-note collapse=true title="Training example · PED and PED with mobility"}
+![Two assessment boundaries on the results sheet. The figures come from a different training project.](../illustrations/balances/energiebilanz_erklaert.svg){.lightbox .full-figure fig-alt="Annotated primary energy balances with and without mobility. German labels."}
+:::
 
-## Primary-energy balance
+### GHG balance
 
-Demand and supply are assessed using conversion factors. Local renewables and flexible imports appear as substitution equivalents; context factors account for development density, refurbishment and mobility. The import/export presentation covers exchange across the district boundary. Read each presentation using its own signs and system boundary.
+To [compare emissions with the GHG budget](climate-analysis.qmd#budgetvergleich), switch from the annual balance to cumulative emissions over the assessment period. Check the gross floor area (GFA) reference and [embodied emissions](climate.qmd). HW and F differ in their control settings. Assessing an envelope retrofit also requires data on the building components involved.
 
-## GHG balance
+### Model scope {#konzeptplanung}
 
-Construction and operational contributions, including mobility, are shown cumulatively. Emissions, credits, budget and balance are separate quantities. Check assessment period and gross-floor-area reference. [LCA inputs](climate.qmd) and [verification](declaration.qmd) are documented separately.
-
-[Variant comparison](comparison.qmd) · [Excel dashboard](excel-dashboard.qmd) · [Real website examples](examples.qmd)
-
-Source: [Training, slides 21–25](../downloads/schulung.pdf#page=25); interface structure follows manual pp. 74–82 (German).
-
-## Available indicators {#kennzahlen}
-
-[Browse all OUT variables](simulation-variables.qmd#kennzahlenkatalog): units, labels and assignments from the active schema, including costs, flexibility and storage.
-
-Annual results complement hourly charts. Keep indicator, reference area and balance boundary consistent when comparing.
-
-| Area | Indicators | Interpretation |
-|---|---|---|
-| Buildings | Heating/cooling demand, heat gains and losses | Distinguish annual energy from power and temperature |
-| Electricity | Demand, grid import, PV use and feed-in | Read local supply separately from external mobility charging |
-| PV self-consumption | Direct, flexible and total shares | Share of PV generation assigned to the respective local uses |
-| Energy autonomy | Local direct and flexible PV use relative to electricity demand | A PV-related indicator, not supply security or islanding capability |
-| Grid feed-in | Peak PV export in kW and its timestamp | Maximum on an hourly basis; no statement about shorter peaks or grid voltages |
-| Stationary battery | Annual charge/discharge, losses, round-trip efficiency, equivalent full cycles | Assess use and losses together; full cycles alone do not determine service life |
-| Flexibility | Annual and summer/winter enabled-time shares, flexible grid and PV use | Enablement is an opportunity; actual use depends on demand and storage state |
-| Mobility | Distance travelled, electric/fossil destination-traffic demand, EV charging and full cycles | Generated traffic and physical charging have different boundaries |
-| Assessment | Primary energy, operational/embodied GHG contributions, total balance and distance to budget | Assessed quantities complement physical flows |
-
-### Self-consumption and energy autonomy
-
-The **PV self-consumption share** divides direct plus flexible local PV use by PV generation. **Energy autonomy** uses the same numerator but total electricity demand as denominator. Higher PV yield can affect these two shares differently.
-
-When comparing tools, align definitions, including mobility and storage charging. The same term, such as “self-sufficiency”, does not guarantee the same boundary.
-
-
-### Which costs does PEXL report? {#cost-scope}
-
-The OUT catalogue lists `cost_total` under **electricity costs**. Check the import tariff, feed-in remuneration and billing period. Before adding fields, verify whether grid imports already include flexible imports and how the export credit is signed.
-
-For the life cycle cost of a [retrofit package](comparison.qmd#retrofit), include investment, other energy carriers, maintenance and replacement in an external calculation. Use the same price base and study period across variants.
-
-## Model scope {#konzeptplanung}
-
-[Capabilities, resolution and additional investigations](model.qmd#konzeptplanung).
+[Time resolution and limits of concept design](model.qmd#konzeptplanung) · [Open the dashboard](excel-dashboard.qmd) · [Compare saved variants](comparison.qmd)

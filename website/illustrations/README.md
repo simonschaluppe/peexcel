@@ -286,6 +286,14 @@ Die zehn PNG-Dateien unter model/wien-*.png zeigen Variante HW aus beispiele/Wie
 
 Für den Vergleich B/H die Hüllparameter gemeinsam prüfen, für B/W und H/HW die Heizsysteme. Die Mobilitätsansichten zeigen einen gesonderten Fall. Der MIV bleibt im Wiener Beispiel ausgeschaltet.
 
+### Jahresbilanz, Dashboard und Variantenvergleich am Wiener Wohnhaus
+
+Die Diagramme in `wohnhaus/` verwenden die Varianten aus `beispiele/Wien-5G-1.14.2.xlsx` und das Wetterprofil „Wien 2020“. Für eine Aktualisierung mit dem ausgewiesenen PEXL-Stand simulieren, alle Differenzen vor dem Runden bilden und die deutschen und englischen SVGs sowie die Kennwerte in beiden QMD-Fassungen gemeinsam prüfen. Die Farben stammen aus `farben.css`. Die Schraffur kennzeichnet im Bezugsvergleich die Referenz und in der PV-Bilanz die Einspeisung.
+
+- `bilanz-{strom,pv}` zeigt für HW und F die direkte und flexible PV-Nutzung. Der Netzbezug ergänzt sie zum Strombedarf, die Einspeisung zum PV-Ertrag. OUT-Jahreswerte in kWh/(m² NGF·a) mit 2,4795 auf MWh/a für das Gebäude umrechnen.
+- `bezug-{0322,0104}` zeigt am 22. März und 4. Jänner jeweils HW und F auf der Skala 0–30 kW. Je Stunde `Grid_to_building_min` und `VRGrid_to_building` in Wh/m² NGF addieren. Der Faktor 2,4795 ergibt die Stundenenergie in kWh und damit den Zahlenwert des Stundenmittels in kW.
+- `vergleich-{jahr,spitze}` vergleicht B mit W und H mit HW. Für jede Variante die Summe der 8.760 Stundenenergien mit `Grid_total_flexandnotflex` abgleichen und das höchste Stundenmittel samt Zeitintervall bestimmen.
+
 ### Gebäudevergleich
 
 Die Originalplaketten v7-peq.webp, v7-peqm.webp und v7-knpeq.webp in branding/ stammen aus dem freigegebenen Gebäudevergleich. Die Gebäudeskizzen entstehen in gebaeude/gebaeude.js für die gewählte Modellgeometrie. Der dargestellte PV-Anteil dient zur Orientierung. Für die Bilanzen zählen die vorberechneten Werte. Die Diagrammfarben werden in farben.css gepflegt.

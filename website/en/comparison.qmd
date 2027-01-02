@@ -1,70 +1,123 @@
 ---
 title: "Comparing variants"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-Compare results of saved configurations, investigating individual measures and packages on the same accounting basis.
+::: {.intro}
+Compare the switch from gas heating to a heat pump in the [Vienna building](examples.qmd#varianten). Four variants show how the building envelope affects the outcome.
+:::
 
-## Setting up a comparison {#vergleich-aufbauen}
+## Worked example [Vienna · 5 storeys]{.fallname} {#wirkung .praxisbeispiel}
 
-Calculate and save the required variants individually or by [batch](variants.qmd#batch). Check that floor areas, assessment boundaries, weather data and assessment assumptions are comparable. Record deliberate differences.
+**How much extra grid electricity does the heat pump need?**
+
+B → W with the original envelope · H → HW after retrofit · 70 kWp east–west throughout
+
+:::: {.panel-tabset}
+
+### Annual imports
+
+![Annual grid imports for two building envelopes.](../illustrations/wohnhaus/vergleich-jahr-en.svg){.lightbox fig-alt="Switching from gas heating to a heat pump raises annual grid imports from 37.50 to 173.34 MWh in the original building and from 31.97 to 63.93 MWh after retrofit."}
+
+[**+135.85 MWh** B → W]{.messwert .netz} [**+31.96 MWh** H → HW]{.messwert .netz}
+
+### Peak imports
+
+![Highest hourly grid import for each variant.](../illustrations/wohnhaus/vergleich-spitze-en.svg){.lightbox fig-alt="The highest hourly mean rises from 14.01 to 71.95 kW with the original envelope and from 12.09 to 28.56 kW after retrofit."}
+
+[**+57.94 kW** B → W]{.messwert .netz} [**+16.47 kW** H → HW]{.messwert .netz}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.14.2 · Whole building · Differences use unrounded values. Peaks come from the respective hourly time series. [Vienna 5G project file](examples.qmd#varianten)
+:::
+
+Retrofitting the envelope reduces the extra grid electricity required by the heat pump by **103.88 MWh per year**. The peak also shifts. With gas heating it occurs on 10 February, with the heat pump on 4 January, both between 17:00 and 18:00.
+
+## Set up the comparison {#vergleich-aufbauen}
 
 ::: {.excel-operation}
-**Where in PEXL?** Open the **klimaaktiv PEQ** tab and select **Variantenverwaltung** (Variant management) → [Vergleichen]{.excel-action} (Compare).
+**Where in PEXL?** On the *klimaaktiv PEQ* ribbon, select [Variantenverwaltung]{.excel-menu} (variant management) → [Vergleichen]{.excel-action} (compare).
 :::
 
-::: {.callout-note title="Tool version and migration"}
-These steps describe PEQ-Nachweistool **v1.14.2**. Ribbon paths and workflow may differ in later versions.
+:::: {.bedienfolge .kompakt}
 
-See [Migrating to a new tool version](migration.qmd) for instructions on transferring existing projects and variants to a newer workbook.
+::: {.bedienschritt}
+
+**1. Check the calculation**
+
+![Simulieren and Vergleichen in the variant management menu.](../illustrations/variants/vergleich-menue.png){.lightbox fig-alt="Under Variantenverwaltung, Vergleichen is below Simulieren."}
+
+[Import variants](variants.qmd#import-variants) B, W, H and HW. If you have changed inputs or [shared data](variants.qmd#shared-data), run [Simulieren]{.excel-action} again for the affected variants. Then select [Vergleichen]{.excel-action}.
+
 :::
 
-[![The Compare command in variant management.](../illustrations/variants/vergleich-menue.png){.manual-figure style="width: 280px; max-width: 100%; height: auto;" fig-alt="Excel variant management menu with the German Vergleichen command outlined."}](../illustrations/variants/vergleich-menue.png)
+::: {.bedienschritt}
 
-1. **Vergleichen** opens the list of saved variants.
+**2. Select a pair**
 
-[![Two saved variants selected for comparison.](../illustrations/variants/vergleich-auswahl.png){.manual-figure style="width: 260px; max-width: 100%; height: auto;" fig-alt="Variant selection dialog showing two checked options, the selection counter and OK."}](../illustrations/variants/vergleich-auswahl.png)
+![Two selected variants, the counter and OK.](../illustrations/variants/vergleich-auswahl.png){.lightbox fig-alt="The two checkboxes, the selection counter and OK are marked."}
 
-1. **Select variants.** Tick the checkbox for each variant to compare.
-2. **Check the selection.** The counter shows how many variants you selected.
-3. **Confirm.** Click **OK**. Once the results have updated, check the variant names on the [🔍var]{.excel-menu} sheet.
+Select **B and W**, check the count and confirm with [OK]{.excel-action}. Check the names on the [🔍var]{.excel-menu} sheet. Verify annual totals on the [results sheet](results.qmd#endenergiebilanz). Repeat for **H and HW**. The screenshot shows a sample selection.
 
-Restrict chart ranges to the variants you intend to compare.
+:::
 
-![Primary-energy comparison of individual measures and combinations. This training figure does not show the website's three Bsp refurbishment variants.](../illustrations/examples/variant-comparison.png){.manual-figure}
+::::
+
+**Which inputs are active?** [Load the saved variant](variants.qmd#load-variant) and check the following fields on the relevant sheets. After a version change, consult the [import log](migration.qmd#importprotokoll).
 
 ## Compare retrofit packages {#retrofit}
 
-Use the existing building as the baseline. Keep weather, occupancy, reference areas, assessment boundaries and study period constant.
+| Variant | [Wall](envelope.qmd#excel-bauphysik) U-value in W/(m²·K) | [Space heating](hvac.qmd#heizungswechsel) |
+|:--|--:|:--|
+| B | 1.31 | Gas |
+| W | 1.31 | Heat pump |
+| H | 0.134 | Gas |
+| HW | 0.134 | Heat pump |
 
-| Variant | Envelope | Heat generator |
-|---|---|---|
-| Baseline | Existing | Existing |
-| Envelope | Upgraded | Existing |
-| Heating | Existing | Heat pump |
-| Combined | Upgraded | Heat pump sized for the new heating load |
+Use the wall U-value to identify the envelope specification. The [envelope package](presets.qmd#custom-envelope) also changes the roof, floor, windows and airtightness. In W and HW an air-to-water heat pump with a constant COP of 3 supplies space heating. All four variants retain gas for domestic hot water.
 
-Compare space heating demand, final energy use and [cumulative emissions](climate-analysis.qmd#kumulierte-bilanz) including the retrofit works. The improved envelope reduces the heat the pump must deliver. Simulate the combined package separately. Comparing it with “Envelope” isolates the added effect of changing the heating system after the envelope upgrade.
+### Why do grid imports rise as final energy demand falls?
 
-[Create an envelope preset](presets.qmd#custom-envelope) · [Interpret costs](results.qmd#cost-scope)
+Compare B and W on the [results sheet](results.qmd#endenergiebilanz). The heat pump replaces gas for space heating. Electricity demand increases by more than direct PV use.
 
-## Interpreting balances together
+| Annual totals in MWh | B | W |
+|:--|--:|--:|
+| Natural gas demand | 515.49 | 39.78 |
+| Electricity demand | 64.52 | 207.24 |
+| **Gas and electricity combined** | **580.01** | **247.02** |
+| of which grid electricity | 37.50 | 173.34 |
 
-Envelope quality changes heat demand; PV changes generation and supply timing; flexible building services and storage shift imports. Mobility measures affect an additional boundary. Read combined effects from the calculated package, not by simply adding isolated improvements.
+::: {.callout-note collapse=true title="Research / Expert"}
+Calculate the additional imports caused by the heating switch for each envelope. The difference between these effects measures their interaction.
 
-Primary-energy charts also include context contributions. These are assessment quantities, not additional physical generation.
+```text
+(W − B) − (HW − H) = 103.88 MWh/year
+```
 
-All three variants in the linked refurbishment example already use PV. Compare grid imports and local PV use in the final-energy balance first. Then use the primary-energy and GHG balances to assess the effect of shifting imports in time. Identify each control strategy from the activation settings recorded in its export.
+For annual grid imports, use [`Grid_total_flexandnotflex`](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) and the same net floor area. For peak imports, find the [highest hourly mean](excel-dashboard.qmd#stunde) separately for each variant. Here the two maxima occur on different days.
 
-[Real refurbishment examples: four balances](examples.qmd) · [Managing variants](variants.qmd)
+[Run a batch](variants.qmd#batch) · [Export annual and hourly results with Python](../tutorial_batch.html)
+:::
 
-Source: [Training, slide 33](../downloads/schulung.pdf#page=33) (German).
+## Compare the roof layout and controls {#weitere-vergleiche}
 
-## Example: storage capacity and charging power
+**Which layout makes better use of the roof?** Compare [HW with S](pv.qmd#dachbelegung). Annual grid imports are **63.93 MWh** with 70 kWp east–west and **65.65 MWh** with 50 kWp facing south. At equal capacity the ranking reverses. **OW50** imports **66.38 MWh** with 50 kWp east–west. This second comparison isolates the effect of the two generation profiles at the same installed capacity.
 
-Save a reference without a stationary battery and variants with 10 and 20 kWh. For each capacity, test C-rates of 0.5 and 1 h⁻¹. Keep PV, weather, uses and comfort band unchanged. Resulting powers are 5, 10, 10 and 20 kW.
+**What changes with the controls alone?** Compare **HW with F**. Only [Lokale PV Überschüsse verwenden]{.excel-field} (use local PV surplus) changes. The roof layout stays the same. [Annual grid imports](results.qmd#jahresvergleich) fall by 4.56 MWh. The [peak on 4 January](excel-dashboard.qmd#tagesvergleich) is unchanged.
 
-Compare self-consumption, autonomy, imports, peak feed-in, losses, full cycles and GHG balance. These numbers illustrate an experiment, not a sizing recommendation. [Hourly profiles](excel-dashboard.qmd) explain whether larger capacity is used or power is the main limitation.
+### Interpreting balances together
 
-[Evaluate flexibility](flexibility.qmd) · [Indicators and definitions](results.qmd#kennzahlen)
+For the [primary energy balance](results.qmd#bewertung), also check the context factors. The [GHG comparison](climate-analysis.qmd#variantenvergleich) requires data on the building measures. The seven *Wien 5G* variants illustrate changes in operation. A separate [retrofit example with four balances](examples.qmd#sechs) covers the life cycle.
 
-[Open the GHG variant comparison](climate-analysis.qmd#variantenvergleich)
+::: {.callout-note collapse=true title="Training diagram · Primary energy comparison"}
+![Primary energy for individual measures and combinations in a different training project.](../illustrations/examples/variant-comparison.png){.lightbox .manual-figure fig-alt="The Excel comparison sheet shows primary energy for several packages of measures."}
+
+[Training, slide 33](../downloads/schulung.pdf#page=33) · [Electricity costs and additional costs](results.qmd#cost-scope)
+:::
+
+### Example: storage capacity and charging power
+
+To design a separate comparison, start with a reference without a battery. Combine 10 and 20 kWh with C-rates of 0.5 and 1 h⁻¹ each. **10 kWh at 1 h⁻¹** and **20 kWh at 0.5 h⁻¹** both give 10 kW. Use this pair to examine capacity at the same power. Keep PV, uses and controls constant. Check [state of charge](excel-dashboard.qmd#evs-and-battery), peak exports, losses and full cycles.

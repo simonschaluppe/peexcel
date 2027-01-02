@@ -1,66 +1,103 @@
 ---
 title: "Excel dashboard"
+body-classes: fachseite
+toc-depth: 2
 ---
 
+::: {.intro}
+Preheating cuts [annual grid imports](results.qmd#jahresvergleich) by 7.1% in the [Vienna building](examples.qmd#wohnhaus-wien). Use the dashboard to compare the hours of highest grid demand with those when surplus PV electricity is available.
+:::
+
+## Worked example [Vienna · 5 storeys]{.fallname} {#tagesvergleich .praxisbeispiel}
+
+**Does preheating also lower the annual peak in grid imports?**
+
+Whole-building grid imports · Hourly means from 00:00 to 24:00
+
+:::: {.panel-tabset}
+
+### 22 March
+
+![Hourly grid imports on 22 March.](../illustrations/wohnhaus/bezug-0322-en.svg){.lightbox fig-alt="On 22 March F imports less electricity than HW in the morning and evening. Both variants draw no grid electricity between 07:00 and 16:00."}
+
+[**135.2 kWh** HW daily total]{.messwert .netz} [**70.4 kWh** F daily total]{.messwert .netz}
+
+### 4 January
+
+![Hourly grid imports on 4 January.](../illustrations/wohnhaus/bezug-0104-en.svg){.lightbox fig-alt="All hourly values match. Both variants reach the annual maximum of 28.56 kW between 17:00 and 18:00."}
+
+[**571.1 kWh** HW daily total]{.messwert .netz} [**571.1 kWh** F daily total]{.messwert .netz}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.14.2 · Weather profile “Wien 2020” · [Load HW and F](examples.qmd#varianten) · [Control settings and temperature band](flexibility.qmd#setting-up-a-comparison)
+:::
+
+Daily imports fall by **47.9%** on 22 March. On 4 January, existing loads consume all 53.95 kWh of PV generation. No surplus remains for preheating. Both variants reach their annual maximum of **28.56 kW** that day between **17:00 and 18:00**.
+
+## Select a period {#selecting-a-period-and-hourly-profiles}
+
 ::: {.excel-operation}
-**Where in PEXL?** [📈]{.excel-menu .red} (**Dashboard**).
+**Where in PEXL?** On the *klimaaktiv PEQ* ribbon, select *Ergebnisse* → [Dashboard]{.excel-action} to open the [📈]{.excel-menu} sheet.
 :::
 
-The dashboard shows **hourly energy flows** and storage states. A common time window lets you examine demand, supply and storage response together. The [Python scenario explorer](dashboard.qmd) is a separate application.
+### In Excel {#im-excel-tool}
 
-::: {.excel-path}
-**Ribbon:** klimaaktiv PEQ → Ergebnisse → [Dashboard]{.excel-action}
+1. [Load HW](variants.qmd#load-variant), run the simulation and select [Aktualisieren]{.excel-action} (refresh) to update the pivot charts with the new hourly values.
+2. Under [Datum auswählen]{.excel-field} (select date), set the timeline to [TAGE]{.excel-value} (days). Select **22 March**. Check the chart axes for individual hours.
+3. Read *Strom-Bedarf und Nutzung* (demand and use), *Strom-Deckung* (supply) and *Raumtemperatur* (room temperature) for the same hour. Repeat for **F**, then compare both variants on **4 January**. Refresh the dashboard after each simulation.
+
+![Timeline and refresh control in Excel. The training screenshot shows another period and power per unit of net floor area.](../illustrations/dashboard/excel-dashboard.png){.lightbox .manual-figure fig-alt="The date selector and refresh button are at the top left. The charts below align demand, supply, room temperature and storage over time."}
+
+For an axis in **W/m² NFA**, multiply by net floor area and divide by 1,000. For the Vienna building, 11.52 W/m² across 2,479.5 m² is approximately 28.56 kW.
+
+## Trace one hour {#stunde}
+
+### Electricity demand and use
+
+Select **22 March from 11:00 to 12:00** for F. Flexible space heating adds to the current load. Check which heating system draws this additional power. In F only the [heat pump in system 1](systems.qmd#vorheizen) is enabled for preheating.
+
+### Electricity supply {#electricity-supply}
+
+During this hour F uses **8.3 kWh** of PV electricity directly and **27.5 kWh** for preheating. There are no exports. With an external signal, include both conventional and flexible grid imports. The stationary battery and discharging vehicles contribute separately to supply.
+
+### Room temperature and thermal building mass
+
+In F the residential zone reaches **22.9 °C** at noon and the upper limit of **23.0 °C** at 14:00. The reduction in imports before sunrise reflects heat retained from the previous day. At midnight the temperature is still 22.8 °C in F and 21.0 °C in HW. [Temperature and PV use throughout the day](flexibility.qmd#stromdeckung)
+
+::: {.callout-note collapse=true title="Research / Expert"}
+In the [hourly export with Python](../tutorial_stromprofile.html), add [`Grid_to_building_min`](simulation-variables.html?version=1_14_2#sim-Grid_to_building_min) and [`VRGrid_to_building`](simulation-variables.html?version=1_14_2#sim-VRGrid_to_building) for each hour. Multiply the sum in Wh/m² by net floor area in m² and divide by 1,000. Over a one-hour interval, the energy in kWh has the same numerical value as the mean power in kW.
+
+Find the maximum across **all 8,760 hours** of each variant. Summing hourly energy gives [annual grid imports](results.qmd#endenergiebilanz). Sub-hourly peaks and 15-minute averages are outside this time resolution.
 :::
 
-## Selecting a period and hourly profiles
-
-::: {.excel-operation}
-**Where in PEXL?**
-
-1. Select a period under [Datum auswählen]{.excel-action}; use the timeline for contiguous ranges.
-2. Choose a manageable window, such as one week. **TAGE** in the screenshot sets the date window; it is not itself evidence of hourly aggregation.
-3. Check chart time axes: hourly profiles must show timestamps within days.
-4. After recalculation, use [Aktualisieren]{.excel-action} (refresh) so pivot views adopt the new results.
-:::
-
-![Period selection and refresh above the dynamic charts. Hourly timestamps in the January/February window accompany electricity demand, supply and storage states.](../illustrations/dashboard/excel-dashboard.png){.manual-figure}
-
-## Electricity demand and use
-
-The top chart shows user electricity, inflexible building-services demand, EV charging and additional flexible use. Read storage charging as a separate contribution. Compare power-profile peaks with enabled periods and storage states.
-
-## Electricity supply
-
-The second chart distinguishes conventional and flexible imports, PV use, battery withdrawal, EV discharge and PV feed-in. Use each legend to identify simultaneous contributions; respect signs and boundaries.
-
-## Room temperature and thermal building mass
-
-Temperatures of cooled and uncooled areas show thermal response. Check flexible preconditioning against setpoints and permitted temperature bands. Temperature is a state indicator, not stored energy in kWh.
+## Further charts {#weitere}
 
 ### How can I assess summer overheating? {#summer}
 
-Select a hot week and check which areas have active cooling. For the uncooled zone, compare variants with and without night ventilation. Keep weather, shading, occupancy and internal gains constant. How far does the temperature fall overnight and how high does it rise the next day?
+Select a hot week. Compare the uncooled zone with and without night cooling. Keep weather, shading, occupancy and internal loads constant. Check the overnight temperature drop and the maximum the next day.
 
 ::: {.callout-warning title="Caution"}
-Check that the window openings assumed on the [ventilation sheet](hvac.qmd) are feasible at night. Individual exposed rooms can be substantially warmer than the aggregate zone temperature suggests.
+Check whether the window positions entered on the [ventilation sheet](hvac.qmd#lueftung) are feasible at night. Individual exposed rooms can be appreciably warmer than the zone average.
 :::
 
-## Hot-water storage
+### Hot water storage
 
-States of hot-water systems 1 and 2 show charging and use during the selected period. Read percentages according to the chart scale; do not interpret them as temperature or absolute storage capacity.
+Compare the increase in state of charge for *WW-System 1* and *WW-System 2* with electrical charging and enabled periods. The [storage parameters](systems.qmd#warmwasserspeicher) determine the energy represented by each percentage.
 
-## EVs and battery
+### EVs and battery
 
-**EV-SoC** shows charge levels by use; **Batterie-SoC** shows stationary storage. Assess minimum charge, flexible charging and discharging alongside electricity flows.
+Use *EV-SoC* for vehicle charge levels by use and *Batterie-SoC* for the stationary battery. At a grid peak, check [vehicle parking times](mobility-analysis.qmd), charging power and available discharge together.
 
-## Thermal daily averages and further views
+### Thermal daily averages and further views
 
-Heat gains and losses of the two thermally decoupled zones are also evaluated as daily averages. Daily averages and hourly power are different aggregations.
+The thermal model also reports daily mean gains and losses for both zones. Use the hourly profile to locate a peak.
 
-![Model and dashboard: thermally decoupled zones, heat balance and daily-average heat flows. The lower chart explicitly shows daily means.](../illustrations/model/thermal-model.png){.manual-figure}
+::: {.callout-note collapse=true title="Training diagram · Thermal zones"}
+![Thermally decoupled zones and daily mean heat flows.](../illustrations/model/thermal-model.png){.lightbox .manual-figure fig-alt="Thermal model with daily mean heat flows below."}
 
-[Flexibility analysis](flexibility.qmd) · [Mobility behaviour](mobility-analysis.qmd) · [Storage parameters](systems.qmd) · [Results sheet](results.qmd) · [Aspern F7 website profiles](examples.qmd#aspern-f7)
+[Training, slides 11 and 32](../downloads/schulung.pdf#page=32) · [Exported Aspern F7 profiles](examples.qmd#aspern-f7) · [Python scenario explorer](dashboard.qmd)
+:::
 
-Website profiles use exported channels. A missing export channel does not mean the quantity is absent from the Excel dashboard.
-
-Source: [Training, slides 11 and 32](../downloads/schulung.pdf#page=32) (German).
+[How does the envelope affect peak grid imports? Compare variants](comparison.qmd#wirkung) →

@@ -1,63 +1,103 @@
 ---
 title: "Excel-Dashboard"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-**Excel-Ort:** Blatt [📈]{.excel-menu .red} ("Dashboard").
-
-Das Dashboard zeigt **stündliche Energieflüsse** und Speicherzustände. Ein gemeinsamer Zeitraum ermöglicht es, Bedarf, Deckung und Speicherreaktion zusammen zu untersuchen. Der [Python-Szenarioexplorer](dashboard.qmd) ist eine separate Anwendung.
-
-::: {.excel-path}
-**Menüband:** klimaaktiv PEQ → Ergebnisse → [Dashboard]{.excel-action}
+::: {.intro}
+Im [Wiener Wohnbau](examples.qmd#wohnhaus-wien) sinkt der [jährliche Netzbezug](results.qmd#jahresvergleich) durch Vorheizen um 7,1 %. Im Dashboard kannst du die Stunden mit dem höchsten Bezug den Stunden mit PV-Überschuss gegenüberstellen.
 :::
 
-## Zeitraum und Stundenverlauf auswählen
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#tagesvergleich .praxisbeispiel}
+
+**Senkt das Vorheizen auch die jährliche Bezugsspitze?**
+
+Netzbezug des gesamten Gebäudes · Stundenmittel von 0 bis 24 Uhr
+
+:::: {.panel-tabset}
+
+### 22. März
+
+![Stündlicher Netzbezug am 22. März.](illustrations/wohnhaus/bezug-0322-de.svg){.lightbox fig-alt="Am 22. März bezieht F morgens und abends weniger Netzstrom als HW. Zwischen 7 und 16 Uhr brauchen beide Varianten keinen Netzstrom."}
+
+[**135,2 kWh** Tagesbezug HW]{.messwert .netz} [**70,4 kWh** Tagesbezug F]{.messwert .netz}
+
+### 4. Jänner
+
+![Stündlicher Netzbezug am 4. Jänner.](illustrations/wohnhaus/bezug-0104-de.svg){.lightbox fig-alt="Die Stundenwerte für HW und F stimmen überein. Das Jahresmaximum liegt in beiden Varianten von 17 bis 18 Uhr bei 28,56 kW."}
+
+[**571,1 kWh** Tagesbezug HW]{.messwert .netz} [**571,1 kWh** Tagesbezug F]{.messwert .netz}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.14.2 · Wetterprofil „Wien 2020“ · [HW und F laden](examples.qmd#varianten) · [Regelung und Temperaturband](flexibility.qmd#einen-vergleich-aufbauen)
+:::
+
+Am 22. März sinkt der Tagesbezug um **47,9 %**. Am 4. Jänner verbraucht das Gebäude die gesamten 53,95 kWh PV-Ertrag direkt. Für das Vorheizen bleibt kein Überschuss. Beide Varianten erreichen an diesem Tag zwischen **17 und 18 Uhr** ihr Jahresmaximum von **28,56 kW**.
+
+## Zeitraum einstellen {#zeitraum-und-stundenverlauf-auswählen}
 
 ::: {.excel-operation}
-### Im Excel-Tool
-1. In [Datum auswählen]{.excel-action} den Zeitraum markieren; zusammenhängende Bereiche über die Zeitleiste auswählen.
-2. Für eine stündliche Auswertung ein überschaubares Fenster, etwa eine Woche, wählen. Die Kalenderauswahl **TAGE** im Screenshot legt das Datumsfenster fest; sie ist nicht selbst der Nachweis einer stündlichen Aggregation.
-3. Die Zeitachse der Diagramme kontrollieren: Stundenverläufe müssen Zeitstempel innerhalb der Tage zeigen.
-4. Nach einer Neuberechnung [Aktualisieren]{.excel-action} verwenden, damit die Pivot-Darstellungen den neuen Rechenstand übernehmen.
+**Wo im PEXL?** Öffne im Menüband *klimaaktiv PEQ* → *Ergebnisse* → [Dashboard]{.excel-action} das Blatt [📈]{.excel-menu}.
 :::
 
-![Excel-Bedienung: Zeitraumauswahl und Aktualisieren oberhalb der dynamischen Diagramme. Die Abbildung zeigt Stundenzeitstempel im ausgewählten Januar-/Februarfenster sowie Strombedarf, Deckung und Speicherzustände.](illustrations/dashboard/excel-dashboard.png){.manual-figure}
+### Im Excel-Tool
 
-## Strom-Bedarf und Nutzung
+1. [Lade HW](variants.qmd#load-variant), berechne die Variante und wähle im Dashboard [Aktualisieren]{.excel-action}. Damit übernehmen die Pivot-Diagramme die neuen Stundenwerte.
+2. Stelle unter [Datum auswählen]{.excel-field} die Zeitleiste auf [TAGE]{.excel-value}. Markiere den **22. März**. Prüfe an der Zeitachse der Diagramme, ob die einzelnen Stunden sichtbar sind.
+3. Lies *Strom-Bedarf und Nutzung*, *Strom-Deckung* und *Raumtemperatur* für dieselbe Stunde ab. Wiederhole die Auswertung für **F** und anschließend für den **4. Jänner**. Aktualisiere die Ansicht nach jeder Neuberechnung.
 
-Das obere Diagramm zeigt Nutzerstrom, unflexible HKLS-Bedarfe, EV-Ladung und zusätzliche flexible Nutzung. Speicherladung ist als eigener Beitrag zu lesen. Spitzen im Leistungsprofil lassen sich mit Freigabezeiten und Speicherzuständen vergleichen.
+![Zeitleiste und Aktualisieren im Excel-Dashboard. Die Schulungsansicht zeigt einen anderen Zeitraum und flächenspezifische Leistungen.](illustrations/dashboard/excel-dashboard.png){.lightbox .manual-figure fig-alt="Links oben befinden sich Datum auswählen und Aktualisieren. Darunter sind Bedarf, Deckung, Raumtemperatur und Speicherzustände zeitlich ausgerichtet."}
 
-## Strom-Deckung
+Bei einer Achse in **W/m² NGF** multiplizierst du mit der NGF und dividierst durch 1.000. Im Wiener Beispiel entsprechen 11,52 W/m² bei 2.479,5 m² rund 28,56 kW.
 
-Das zweite Diagramm unterscheidet konventionellen und flexiblen Netzbezug, PV-Nutzung, Batterieentnahme, E-Car-Entladung und PV-Netzeinspeisung. Gleichzeitig auftretende Beiträge anhand der jeweiligen Legende zuordnen; Vorzeichen und Bilanzgrenze beachten.
+## Eine Stunde nachverfolgen {#stunde}
 
-## Raumtemperatur und thermische Gebäudemasse
+### Strom-Bedarf und Nutzung
 
-Die Raumtemperaturen der gekühlten und ungekühlten Bereiche zeigen die thermische Reaktion. Flexible Vor-Konditionierung wird gegen Solltemperaturen und zulässige Temperaturbänder geprüft. Die Temperatur ist ein Zustandsindikator, keine gespeicherte Energiemenge in kWh.
+Wähle für F den **22. März von 11 bis 12 Uhr**. Zum laufenden Strombedarf kommt die flexible Raumheizung hinzu. Prüfe, welches Heizsystem die zusätzliche Leistung aufnimmt. In F ist nur die [Wärmepumpe in System 1](systems.qmd#vorheizen) dafür freigegeben.
+
+### Strom-Deckung {#strom-deckung}
+
+In dieser Stunde nutzt F **8,3 kWh** PV-Strom direkt und **27,5 kWh** zum Vorheizen. Es verbleibt keine Einspeisung. Bei externem Signal lies den konventionellen und den flexiblen Netzbezug gemeinsam ab. Batterieentnahme und Rückspeisung aus Fahrzeugen sind eigene Deckungsbeiträge.
+
+### Raumtemperatur und thermische Gebäudemasse
+
+Um 12 Uhr erreicht die Wohnzone in F **22,9 °C**, um 14 Uhr die zulässigen **23,0 °C**. Der geringere Netzbezug vor Sonnenaufgang geht auf den Vortag zurück. Um Mitternacht liegt die Temperatur in F noch bei 22,8 °C, in HW bei 21,0 °C. [Temperatur und PV-Nutzung im Tagesverlauf](flexibility.qmd#stromdeckung)
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Im [Stundenexport mit Python](tutorial_stromprofile.ipynb) addierst du je Stunde [`Grid_to_building_min`](simulation-variables.html?version=1_14_2#sim-Grid_to_building_min) und [`VRGrid_to_building`](simulation-variables.html?version=1_14_2#sim-VRGrid_to_building). Multipliziere die Summe in Wh/m² mit der NGF in m² und dividiere durch 1.000. Für das einstündige Intervall entspricht der Zahlenwert in kWh dem Leistungsmittel in kW.
+
+Bestimme das Maximum über **alle 8.760 Stunden** jeder Variante. Die Summe der Stundenenergien ergibt den [jährlichen Netzbezug](results.qmd#endenergiebilanz). Kürzere Leistungsspitzen und Viertelstundenwerte lassen sich mit dieser Auflösung nicht bestimmen.
+:::
+
+## Weitere Diagramme {#weitere}
 
 ### Wie erkenne ich sommerliche Überwärmung? {#summer}
 
-Wähle eine heiße Woche und prüfe, welche Flächen aktiv gekühlt werden. Vergleiche für den ungekühlten Bereich zwei Varianten mit und ohne Nachtauskühlung. Halte Wetter, Verschattung, Belegung und interne Gewinne gleich. Wie weit sinkt die Raumtemperatur über Nacht und wie hoch steigt sie am Folgetag?
+Wähle eine heiße Woche. Vergleiche für den ungekühlten Bereich zwei Varianten mit und ohne Nachtauskühlung bei gleichem Wetter, gleicher Verschattung, Belegung und internen Last. Prüfe die nächtliche Abkühlung und das Temperaturmaximum am Folgetag.
 
 ::: {.callout-warning title="Achtung"}
-Prüfe, ob die im [Lüftungsblatt](hvac.qmd) angesetzten Fensterstellungen nachts möglich sind. Einzelne exponierte Räume können deutlich wärmer werden, als die zusammengefasste Zonentemperatur erkennen lässt.
+Prüfe, ob die im [Lüftungsblatt](hvac.qmd#lueftung) angesetzten Fensterstellungen nachts möglich sind. Einzelne exponierte Räume können deutlich wärmer werden als die zusammengefasste Zone.
 :::
 
-## Warmwasserspeicher
+### Warmwasserspeicher
 
-Die Zustände von WW-System 1 und 2 zeigen Beladung und Nutzung im ausgewählten Zeitraum. Prozentwerte entsprechend der Diagrammskalierung lesen; nicht als Temperatur oder absolute Speicherkapazität interpretieren.
+Vergleiche bei *WW-System 1* und *WW-System 2* den Anstieg des prozentualen Ladezustands mit der elektrischen Beladung und den Freigabezeiten. Die [Speicherparameter](systems.qmd#warmwasserspeicher) bestimmen, welcher Energiemenge der jeweilige Ladezustand entspricht.
 
-## E-Fahrzeuge und Batterie
+### E-Fahrzeuge und Batterie
 
-**EV-SoC** zeigt die Ladezustände nach Nutzung; **Batterie-SoC** den stationären elektrischen Speicher. Mindestladestand, flexible Beladung und Entladung im Zusammenhang mit den Stromflüssen beurteilen.
+Verfolge im *EV-SoC* die Ladezustände nach Nutzung und im *Batterie-SoC* den stationären Speicher. Prüfe bei einer Bezugsspitze gleichzeitig die [Standzeiten der Fahrzeuge](mobility-analysis.qmd), die Ladeleistung und die verfügbare Entladung.
 
-## Thermische Tagesmittel und weitere Ansichten
+### Thermische Tagesmittel und weitere Ansichten
 
-Die Wärmegewinne und -verluste der beiden thermisch entkoppelten Zonen werden zusätzlich als Tagesmittel ausgewertet. Tagesmittel und Stundenleistung sind unterschiedliche Aggregationen.
+Das thermische Modell weist Gewinne und Verluste der beiden Zonen auch als Tagesmittel aus. Für den Zeitpunkt einer Lastspitze verwende den Stundenverlauf.
 
-![Modell und Dashboard: thermisch entkoppelte Zonen, Wärmebilanz und Tagesmittel der Wärmeflüsse. Schulungsabbildung; die untere Darstellung zeigt ausdrücklich Tagesmittelwerte.](illustrations/model/thermal-model.png){.manual-figure}
+::: {.callout-note collapse=true title="Schulungsabbildung · Thermische Zonen"}
+![Thermisch entkoppelte Zonen und Tagesmittel der Wärmeflüsse.](illustrations/model/thermal-model.png){.lightbox .manual-figure fig-alt="Thermisches Modell und darunter die Tagesmittel der Wärmeflüsse."}
 
-[Flexibilität analysieren](flexibility.qmd) · [Mobilitätsverhalten](mobility-analysis.qmd) · [Speicherparameter](systems.qmd) · [Ergebnisblatt](results.qmd) · [Aspern-F7-Profile auf der Website](examples.qmd#aspern-f7)
+[Schulung, Folien 11 und 32](downloads/schulung.pdf#page=32) · [Exportierte Profile in Aspern F7](examples.qmd#aspern-f7) · [Python-Szenarioexplorer](dashboard.qmd)
+:::
 
-Die Website-Profile verwenden exportierte Kanäle. Fehlende Kanäle im Export bedeuten nicht, dass diese Größen im Excel-Dashboard fehlen.
-
-Quelle: [Schulung, Folien 11 und 32](downloads/schulung.pdf#page=32).
+[Wie verändert die Gebäudehülle die Bezugsspitze? Zum Variantenvergleich](comparison.qmd#wirkung) →

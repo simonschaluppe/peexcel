@@ -1,70 +1,123 @@
 ---
 title: "Variantenvergleich"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-Vergleiche gespeicherte Varianten mit gleichen Bezugsflächen, Bilanzgrenzen und Zeiträumen.
+::: {.intro}
+Vergleiche im [Wiener Wohnbau](examples.qmd#varianten) den Wechsel von Gasheizung auf Wärmepumpe. Vier Varianten zeigen, wie die Gebäudehülle den Effekt des Heizungswechsels beeinflusst.
+:::
+
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#wirkung .praxisbeispiel}
+
+**Wie viel zusätzlichen Netzstrom braucht die Wärmepumpe?**
+
+B → W im Bestand · H → HW nach der Hüllsanierung · jeweils 70 kWp Ost-West
+
+:::: {.panel-tabset}
+
+### Jahresbezug
+
+![Jährlicher Netzbezug bei zwei Hüllqualitäten.](illustrations/wohnhaus/vergleich-jahr-de.svg){.lightbox fig-alt="Beim Wechsel von Gasheizung zu Wärmepumpe steigt der Netzbezug im Bestand von 37,50 auf 173,34 MWh, mit sanierter Hülle von 31,97 auf 63,93 MWh."}
+
+[**+135,85 MWh** B → W]{.messwert .netz} [**+31,96 MWh** H → HW]{.messwert .netz}
+
+### Bezugsspitze
+
+![Höchster stündlicher Netzbezug jeder Variante.](illustrations/wohnhaus/vergleich-spitze-de.svg){.lightbox fig-alt="Das Jahresmaximum der Stundenmittel steigt im Bestand von 14,01 auf 71,95 kW, mit sanierter Hülle von 12,09 auf 28,56 kW."}
+
+[**+57,94 kW** B → W]{.messwert .netz} [**+16,47 kW** H → HW]{.messwert .netz}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.14.2 · Gesamtes Gebäude · Differenzen aus ungerundeten Werten. Die Spitzen stammen aus den jeweiligen Stundenreihen. [Projektdatei Wien 5G](examples.qmd#varianten)
+:::
+
+Mit sanierter Hülle fällt der zusätzliche Netzbezug der Wärmepumpe um **103,88 MWh pro Jahr** geringer aus. Auch der Zeitpunkt der Spitze wechselt. Mit Gasheizung liegt sie am 10. Februar, mit Wärmepumpe am 4. Jänner, jeweils von 17 bis 18 Uhr.
 
 ## Vergleich aufbauen {#vergleich-aufbauen}
 
-Berechne und speichere die gewünschten Varianten einzeln oder per [Batch](variants.qmd#batch). Prüfe, ob Bezugsflächen, Systemgrenzen, Wettergrundlagen und Bewertungsannahmen zusammenpassen. Soll der Vergleich den Einfluss einer anderen Bauweise zeigen, halte die übrigen Eingaben wie Energieversorgung und Mobilität möglichst gleich. Dokumentiere Unterschiede, die du bewusst mituntersuchst.
-
 ::: {.excel-operation}
-**Wo im PEExcel?** Öffne den Menübandeintrag **klimaaktiv PEQ** und wähle in **Variantenverwaltung** den Befehl [Vergleichen]{.excel-action}.
+**Wo im PEXL?** Wähle im Menüband *klimaaktiv PEQ* → [Variantenverwaltung]{.excel-menu} → [Vergleichen]{.excel-action}.
 :::
 
-::: {.callout-note title="Toolversion und Migration"}
-Der beschriebene Ablauf bezieht sich auf das PEQ-Nachweistool **v1.14.2**. In neueren Versionen können Menüpfade und Bedienabläufe abweichen.
+:::: {.bedienfolge .kompakt}
 
-Wie du bestehende Projekte und Varianten in eine neuere Arbeitsmappe überträgst, zeigt die Anleitung [Migration auf eine neue Toolversion](migration.qmd).
+::: {.bedienschritt}
+
+**1. Rechenstand prüfen**
+
+![Die Befehle Simulieren und Vergleichen in der Variantenverwaltung.](illustrations/variants/vergleich-menue.png){.lightbox fig-alt="Unter Variantenverwaltung steht Vergleichen direkt unter Simulieren."}
+
+[Importiere die Varianten](variants.qmd#import-variants) B, W, H und HW. Hast du Eingaben oder [gemeinsame Daten](variants.qmd#gemeinsame-daten) geändert, berechne die betroffenen Varianten mit [Simulieren]{.excel-action} neu. Öffne anschließend [Vergleichen]{.excel-action}.
+
 :::
 
-[![Menü der Variantenverwaltung mit eingerahmtem Befehl „Vergleichen“.](illustrations/variants/vergleich-menue.png){.manual-figure style="width: 280px; max-width: 100%; height: auto;" fig-alt="Menü der Variantenverwaltung mit eingerahmtem Befehl „Vergleichen“."}](illustrations/variants/vergleich-menue.png)
+::: {.bedienschritt}
 
-1. **Vergleichen** öffnet den Dialog mit den gespeicherten Varianten.
+**2. Varianten paarweise auswählen**
 
-[![Dialog „Varianten vergleichen“ mit zwei gesetzten Häkchen, dem Auswahlzähler und der Schaltfläche „OK“.](illustrations/variants/vergleich-auswahl.png){.manual-figure style="width: 260px; max-width: 100%; height: auto;" fig-alt="Dialog „Varianten vergleichen“ mit zwei gesetzten Häkchen, dem Auswahlzähler und der Schaltfläche „OK“."}](illustrations/variants/vergleich-auswahl.png)
+![Der Dialog zeigt zwei ausgewählte Varianten, den Zähler und OK.](illustrations/variants/vergleich-auswahl.png){.lightbox fig-alt="Markierungen bei den beiden Häkchen, dem Auswahlzähler und OK."}
 
-1. **Varianten auswählen.** Setze links ein Häkchen bei jeder Variante, die du gemeinsam auswerten möchtest.
-2. **Auswahl prüfen.** Der Zähler zeigt, wie viele Varianten ausgewählt sind.
-3. **Übernehmen.** Klicke auf **OK**. Kontrolliere anschließend die Variantennamen im Vergleichsblatt [🔍var]{.excel-menu}. Falls sich die Ergebnisanzeige nach dem Wechsel noch aktualisiert, prüfe die Namen und Diagramme nach Abschluss der Berechnung erneut.
+Markiere **B und W**, kontrolliere den Auswahlzähler und bestätige mit [OK]{.excel-action}. Prüfe im Blatt [🔍var]{.excel-menu} die Variantennamen. Gleiche die Jahreswerte mit dem [Ergebnisblatt](results.qmd#endenergiebilanz) ab. Wiederhole den Vergleich mit **H und HW**. Die Abbildung zeigt eine Beispielauswahl.
 
-Beschränke die Diagrammbereiche bei Bedarf auf die tatsächlich auszuwertenden Varianten.
+:::
 
-![Excel-Auswertung: Primärenergievergleich einzelner Maßnahmen und Kombinationen. Schulungsabbildung; diese Varianten sind nicht die drei Bsp-Sanierungsvarianten der Website.](illustrations/examples/variant-comparison.png){.manual-figure}
+::::
+
+**Welche Eingaben sind tatsächlich aktiv?** [Lade die gespeicherte Variante](variants.qmd#load-variant) und prüfe die folgenden Felder in den Fachblättern. Nach einem Versionswechsel hilft das [Importprotokoll](migration.qmd#importprotokoll).
 
 ## Sanierungspakete vergleichen {#retrofit}
 
-Lege den Bestand als Referenz an. Halte Wetter, Nutzung, Bezugsflächen, Bilanzgrenzen und Zeitraum konstant.
+| Variante | [Außenwand](envelope.qmd#excel-bauphysik) U in W/(m²·K) | [Raumheizung](hvac.qmd#heizungswechsel) |
+|:--|--:|:--|
+| B | 1,31 | Erdgas |
+| W | 1,31 | Wärmepumpe |
+| H | 0,134 | Erdgas |
+| HW | 0,134 | Wärmepumpe |
 
-| Variante | Hülle | Wärmeerzeuger |
-|---|---|---|
-| Bestand | Bestand | Bestand |
-| Hülle | Saniert | Bestand |
-| Heizung | Bestand | Wärmepumpe |
-| Kombination | Saniert | Wärmepumpe, an die neue Heizlast angepasst |
+Der U-Wert dient hier zur Kontrolle der Variante. Das [Hüllpaket](presets.qmd#custom-envelope) ändert auch Dach, Boden, Fenster und Luftdichtheit. In W und HW versorgt die Luft-Wasser-Wärmepumpe mit konstantem COP 3 die Raumheizung. Für Warmwasser bleibt in allen vier Varianten Erdgas aktiv.
 
-Vergleiche zuerst den Heizwärmebedarf, dann den Endenergieeinsatz und schließlich die [kumulierten Emissionen](climate-analysis.qmd#kumulierte-bilanz) einschließlich der baulichen Maßnahmen. Die sanierte Hülle reduziert die Wärmemenge, die die Wärmepumpe liefern muss. Berechne die Kombination deshalb separat. Der Vergleich mit „Hülle“ zeigt den zusätzlichen Effekt des Heizungswechsels im sanierten Gebäude.
+### Warum steigt der Netzbezug trotz sinkendem Endenergiebedarf?
 
-[Hüllpaket anlegen](presets.qmd#custom-envelope) · [Kosten einordnen](results.qmd#cost-scope)
+Vergleiche B und W im [Ergebnisblatt](results.qmd#endenergiebilanz). Die Wärmepumpe ersetzt Erdgas für die Heizung. Der Strombedarf steigt stärker als die direkte PV-Nutzung.
 
-## Bilanzen gemeinsam interpretieren
+| Jahreswerte in MWh | B | W |
+|:--|--:|--:|
+| Erdgasbedarf | 515,49 | 39,78 |
+| Strombedarf | 64,52 | 207,24 |
+| **Summe Erdgas und Strom** | **580,01** | **247,02** |
+| davon Strom aus dem Netz | 37,50 | 173,34 |
 
-Hüllqualität verändert Wärmebedarf; PV verändert Erzeugung und zeitliche Deckung; flexible HKLS und Speicher verschieben den Bezug. Mobilitätsmaßnahmen wirken auf eine zusätzliche Bilanzgrenze. Die kombinierte Wirkung ist aus dem berechneten Maßnahmenpaket abzulesen und nicht aus der bloßen Summe isolierter Verbesserungen.
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Berechne den Mehrbezug für den Heizungswechsel mit beiden Hüllen. Die Differenz der beiden Effekte zeigt die Wechselwirkung.
 
-Die Primärenergiedarstellung enthält neben Bedarf und Deckung auch Kontextbeiträge. Diese sind Bewertungsgrößen und keine zusätzliche physische Erzeugung.
+```text
+(W − B) − (HW − H) = 103,88 MWh/a
+```
 
-Im verlinkten Sanierungsbeispiel nutzen alle drei Varianten bereits PV. Vergleiche zuerst den Netzbezug und die lokale PV-Nutzung in der Endenergiebilanz. Lies anschließend in der Primärenergie- und THG-Bilanz ab, wie die zeitliche Verschiebung des Bezugs bewertet wird. Für die Zuordnung zur Regelstrategie sind die exportierten Aktivierungsschalter maßgeblich.
+Für den Jahresbezug verwende [`Grid_total_flexandnotflex`](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) und dieselbe NGF. Für die Bezugsspitze bilde zuerst das [Jahresmaximum der Stundenmittel](excel-dashboard.qmd#stunde) je Variante. Die Differenz der Maxima bezieht sich hier auf zwei verschiedene Tage.
 
-[Reale Sanierungsbeispiele: vier Bilanzen](examples.qmd) · [Varianten verwalten](variants.qmd)
+[Varianten im Batch berechnen](variants.qmd#batch) · [Jahreswerte und Stundenreihen mit Python exportieren](tutorial_batch.ipynb)
+:::
 
-Quelle: [Schulung, Folie 33](downloads/schulung.pdf#page=33).
+## Dach und Regelung vergleichen {#weitere-vergleiche}
 
-## Beispiel: Speichergröße und Ladeleistung
+**Welche Belegung nutzt das verfügbare Dach besser?** Vergleiche [HW mit S](pv.qmd#dachbelegung). Mit 70 kWp Ost-West bezieht das Gebäude jährlich **63,93 MWh**, mit 50 kWp Süd **65,65 MWh**. Bei gleicher Leistung kehrt sich die Reihenfolge um. **OW50** benötigt bei 50 kWp Ost-West **66,38 MWh**. Der zweite Vergleich trennt den Einfluss der installierten Leistung von dem der beiden Erzeugungsprofile.
 
-Eine Referenz ohne stationäre Batterie sowie Varianten mit 10 und 20 kWh speichern. Für beide Speichergrößen beispielsweise 0,5 und 1 h⁻¹ als C-Rate untersuchen. PV, Wetter, Nutzungen und Komfortband gleich halten. Die resultierenden Leistungen betragen 5, 10, 10 und 20 kW.
+**Was bewirkt die Regelung allein?** Vergleiche **HW mit F**. Bei identischer Dachbelegung ändert sich nur [Lokale PV Überschüsse verwenden]{.excel-field}. Der [Jahresbezug](results.qmd#jahresvergleich) sinkt um 4,56 MWh. Die [Bezugsspitze am 4. Jänner](excel-dashboard.qmd#tagesvergleich) bleibt gleich.
 
-Nach der Berechnung Eigenverbrauch, Energie-Autonomie, Bezug, Einspeisespitze, Verluste, Vollzyklen und THG-Bilanz gegenüberstellen. Die Zahlen sind ein Beispiel für den Versuchsaufbau, keine Dimensionierungsempfehlung. Der [Stundenverlauf](excel-dashboard.qmd) erklärt, ob eine größere Kapazität tatsächlich genutzt wird oder vor allem die Leistung begrenzt.
+### Bilanzen gemeinsam interpretieren
 
-[Flexibilität auswerten](flexibility.qmd) · [Kennzahlen und Definitionen](results.qmd#kennzahlen)
+Für die [Primärenergiebilanz](results.qmd#bewertung) prüfe auch die Kontextfaktoren. Für den [THG-Vergleich](climate-analysis.qmd#variantenvergleich) müssen die baulichen Maßnahmen erfasst sein. Die sieben Varianten *Wien 5G* zeigen die Betriebsänderungen. Ein separates [Sanierungsbeispiel mit vier Bilanzen](examples.qmd#sechs) ergänzt die Lebenszyklusbetrachtung.
 
-[Zum THG-Variantenvergleich](climate-analysis.qmd#variantenvergleich)
+::: {.callout-note collapse=true title="Schulungsabbildung · Primärenergievergleich"}
+![Primärenergie einzelner Maßnahmen und ihrer Kombinationen in einem anderen Schulungsprojekt.](illustrations/examples/variant-comparison.png){.lightbox .manual-figure fig-alt="Primärenergievergleich im Excel-Blatt mit mehreren Maßnahmenpaketen."}
+
+[Schulung, Folie 33](downloads/schulung.pdf#page=33) · [Stromkosten und ergänzende Kosten](results.qmd#cost-scope)
+:::
+
+### Beispiel: Speichergröße und Ladeleistung
+
+Für einen eigenen Vergleich lege eine Referenz ohne Batterie an. Kombiniere 10 und 20 kWh mit jeweils 0,5 und 1 h⁻¹. **10 kWh bei 1 h⁻¹** und **20 kWh bei 0,5 h⁻¹** ergeben beide 10 kW. An diesem Paar kannst du die Kapazität bei gleicher Leistung untersuchen. Halte PV, Nutzung und Regelung konstant. Prüfe [Ladezustand](excel-dashboard.qmd#e-fahrzeuge-und-batterie), Einspeisespitze, Verluste und Vollzyklen.

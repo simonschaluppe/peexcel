@@ -1,93 +1,120 @@
 ---
 title: "Ergebnisse und Kennzahlen"
+body-classes: fachseite
+toc-depth: 2
 ---
 
-**Excel-Ort:** Blatt [📊 Erg]{.excel-menu .red} ("Ergebnisse").
-
-Das Ergebnisblatt zeigt die aktuelle Variante. Für einzelne Stunden öffne das [Dashboard](excel-dashboard.qmd).
-
-::: {.excel-path}
-**Menüband:** klimaaktiv PEQ → Ergebnisse → [Ergebnisse]{.excel-action}
+::: {.intro #die-passende-auswertung-wählen}
+Das Ergebnisblatt zeigt die [Jahresbilanz](#jahresbilanzen-lesen) der aktiven Variante. Wann sich der Netzbezug ändert, siehst du im [Dashboard](excel-dashboard.qmd). Welche Maßnahme dafür ausschlaggebend ist, prüfst du im [Variantenvergleich](comparison.qmd).
 :::
 
-## Die passende Auswertung wählen
+## Praxisbeispiel [Wien · 5 Geschosse]{.fallname} {#jahresvergleich .praxisbeispiel}
 
-| Fragestellung | Ansicht |
-|---|---|
-| Wie viel Energie wird über das Jahr benötigt und gedeckt? | Jahresbilanzen auf dieser Seite |
-| Wann entstehen Bedarf, Überschuss und Speicherladung? | [Excel-Dashboard](excel-dashboard.qmd) |
-| Was bewirken Temperaturband, Signale und Speicher? | [Flexibilität analysieren](flexibility.qmd) |
-| Wie beeinflussen Standzeiten und Nutzung das Laden? | [Mobilitätsverhalten](mobility-analysis.qmd) |
-| Welche Maßnahmenkombination ist günstiger? | [Variantenvergleich](comparison.qmd) |
-| Wie liegt die Lebenszyklusbilanz zum THG-Budget? | [Ökobilanz analysieren](climate-analysis.qmd) |
+**Warum sinkt der Netzbezug, obwohl der Strombedarf steigt?**
 
+HW und F nutzen dieselbe Wärmepumpe und dieselbe PV-Anlage. Nur F verwendet PV-Überschüsse zum [Vorheizen](flexibility.qmd#einen-vergleich-aufbauen).
 
-## Jahresbilanzen lesen
+:::: {.panel-tabset}
 
-[![Erläuterte Beispielbilanz für PEQ und PEQ mit Mobilität.](illustrations/balances/energiebilanz_erklaert.svg){.full-figure}](illustrations/balances/energiebilanz_erklaert.svg)
+### Strombedarf decken
 
-Die Zahlen sind ein Schulungsbeispiel, keine Zielwerte für dein Projekt. Lies zuerst die Bilanzgrenze und vergleiche dann Bedarf, Deckung und Saldo. Die Erweiterung um Mobilität verändert die einbezogenen Beiträge. Das [Bilanzschema](declaration.qmd#bilanzschema) ordnet Energieflüsse und Bewertung ein.
+![Strombedarf und Deckung im Jahr.](illustrations/wohnhaus/bilanz-strom-de.svg){.lightbox fig-alt="Von HW zu F steigt der Strombedarf von 92,20 auf 94,00 MWh. Der Netzbezug sinkt von 63,93 auf 59,37 MWh."}
 
-[THG-Budget, Zeitverlauf und Vergleich im Blatt ☁️🔍 interpretieren](climate-analysis.qmd).
+[**+1,81 MWh** Strombedarf]{.messwert} [**−4,56 MWh** Netzbezug]{.messwert .netz}
 
-## Projektkennwerte
+### PV-Ertrag nutzen
 
-Projekt-/Variantenbezeichnung, Flächen, Nutzungsmischung, bauliche Dichte sowie gekühlte und mechanisch belüftete Anteile prüfen. Die Bezugsgrößen NGF und BGF sind bei jeder Bilanz zu beachten.
+![Aufteilung des PV-Ertrags im Jahr.](illustrations/wohnhaus/bilanz-pv-de.svg){.lightbox fig-alt="Bei 71,08 MWh PV-Ertrag sinkt die direkte Nutzung von 28,27 auf 27,26 MWh. F nutzt 7,37 MWh flexibel. Die Einspeisung sinkt von 42,82 auf 36,45 MWh."}
+
+[**+6,37 MWh** lokale PV-Nutzung]{.messwert} [**−6,37 MWh** Einspeisung]{.messwert}
+
+::::
+
+::: {.bildquelle}
+PEXL 1.14.2 · 70 kWp Ost-West · Jahreswerte für das gesamte Gebäude. Differenzen aus ungerundeten Werten. [HW und F laden](examples.qmd#varianten)
+:::
+
+In F nutzt die Wärmepumpe 7,37 MWh PV-Strom flexibel. Gleichzeitig geht die direkte PV-Nutzung zurück. Von den **6,37 MWh zusätzlicher lokaler PV-Nutzung** decken 1,81 MWh den Mehrbedarf. Die übrigen 4,56 MWh ersetzen Netzstrom.
+
+[Sinkt auch die Bezugsspitze? Zwei Tage im Dashboard vergleichen](excel-dashboard.qmd#tagesvergleich) →
+
+## Jahresbilanzen lesen {#jahresbilanzen-lesen}
+
+::: {.excel-operation}
+**Wo im PEXL?** Wähle im Menüband *klimaaktiv PEQ* → *Ergebnisse* → [Ergebnisse]{.excel-action}. Das Blatt [📊 Erg]{.excel-menu} zeigt den aktuellen Rechenstand.
+:::
+
+### Projektkennwerte
+
+1. [Lade HW](variants.qmd#load-variant) und berechne die Variante. Prüfe unter *Projektkennwerte* den Namen und die [Bezugsflächen](model.qmd#bezugsflaechen) des Wiener Wohnhauses. Die Nettogrundfläche (NGF) beträgt 2.479,5 m².
+2. Lies in der Endenergiebilanz den Strombedarf, die lokale PV-Nutzung und den Netzbezug ab. Multipliziere spezifische Jahreswerte in kWh/(m² NGF·a) mit 2.479,5 und dividiere durch 1.000, um MWh/a für das Gebäude zu erhalten.
+3. Wiederhole die Auswertung für F. Prüfe im Blatt *Energieflexibilität*, ob [Lokale PV Überschüsse verwenden]{.excel-field} aktiv ist. Das externe Signal bleibt in beiden Varianten ausgeschaltet.
+
+## Endenergiebilanz {#endenergiebilanz}
+
+Lies die Bedarf-Deckungs-Matrix zuerst für die elektrische Raumheizung. In F kommt zur direkten Deckung die flexible PV-Nutzung hinzu. Wechsle für den gesamten Netzbezug zur Summe über alle elektrischen Verbraucher. Die Warmwasserbereitung läuft in beiden Varianten mit [Erdgas](hvac.qmd#warmwasser).
+
+| Strombilanz in MWh/a | HW | F |
+|:--|--:|--:|
+| PV direkt genutzt | 28,27 | 27,26 |
+| PV flexibel genutzt | 0,00 | 7,37 |
+| Netzbezug | 63,93 | 59,37 |
+| **Strombedarf** | **92,20** | **94,00** |
+| Einspeisung ins Netz | 42,82 | 36,45 |
+
+Die Einspeisung verlässt das Gebäude. Sie ergänzt die lokale Nutzung zum PV-Ertrag. Für HW und F sind Batterie und motorisierter Individualverkehr ausgeschaltet.
+
+### Flexibilität und Batterie
+
+Bei externem Signal zählt auch der flexible Netzbezug zum Gesamtbezug. Bei aktiver Batterie verfolge Ladung, Entladung und Verluste getrennt. Wann tatsächlich geladen wird, zeigen die [Speicherzustände](excel-dashboard.qmd#e-fahrzeuge-und-batterie) zusammen mit den Stromflüssen. Für das Laden an unterschiedlichen Standorten prüfe die [Mobilitätsbilanz](mobility-analysis.qmd).
+
+## Kennzahlen nachvollziehen {#kennzahlen}
+
+### Eigenverbrauch und Energie-Autonomie
+
+PEXL bezieht die lokale PV-Nutzung auf zwei verschiedene Jahressummen. In F sind das 71,08 MWh PV-Ertrag und 94,00 MWh Strombedarf.
+
+| Kennzahl in PEXL 1.14.2 | HW | F |
+|:--|--:|--:|
+| [PV-Eigenverbrauchsanteil](simulation-variables.html?version=1_14_2#out-PV_own_consumption) | 39,77 % | 48,72 % |
+| [Energie-Autonomie](simulation-variables.html?version=1_14_2#out-EUI_self_sufficiency) | 30,66 % | 36,84 % |
+
+::: {.callout-note collapse=true title="Forschung / Experte"}
+Die Formeln stammen aus den OUT-Feldern von PEXL 1.14.2. Der direkte und der flexible Eigenverbrauchsanteil beziehen sich jeweils auf `PV_total`.
+
+```text
+PV_own_consumption_direct = PV_total_direct / PV_total
+PV_own_consumption_flex   = PV_total_flex / PV_total
+PV_own_consumption = PV_own_consumption_direct + PV_own_consumption_flex
+EUI_self_sufficiency = (PV_total_direct + PV_total_flex) / EUI_el_total
+Grid_total_flexandnotflex = VRGrid_to_building + Grid_to_min
+```
+
+[Gesamter Netzbezug im Katalog](simulation-variables.html?version=1_14_2#out-Grid_total_flexandnotflex) · [Alle Kennzahlen und Einheiten](simulation-variables.qmd#out-catalog)
+:::
+
+### Welche Kosten enthält PEXL? {#cost-scope}
+
+`cost_total` gehört zu den Stromkosten. Prüfe Bezugstarif, Einspeisevergütung und Abrechnungszeitraum. Für die Lebenszykluskosten eines [Sanierungspakets](comparison.qmd#retrofit) ergänze Investitionen, weitere Energieträger, Wartung und Ersatz in einer eigenen Rechnung.
 
 ## Wärmebilanz {#waermebilanz}
 
 Die Diagramme stellen Transmissions- und Lüftungsverluste, Nachtlüftung, solare und interne Gewinne sowie Heizwärme- und Kühlbedarf gegenüber. Gesamtquartier, gekühlter und ungekühlter Bereich sowie Heiz-/Kühlperiode sind getrennt zu lesen. Heiz- und Kühlleistung sind Leistungsgrößen; sie sind nicht mit Jahresenergie gleichzusetzen.
 
-## Endenergiebilanz {#endenergiebilanz}
+## Primärenergie und Treibhausgase {#bewertung}
 
-Die Bedarf-Deckungs-Matrix ordnet Nutzerstrom, HKLS, Warmwasser, Speicherbeladung und Mobilität den Deckungsquellen zu. Reihen- und Spaltensummen machen den Energieeinsatz nachvollziehbar. Bezug, lokale Nutzung, Speicherflüsse und Einspeisung entsprechend ihrer Bilanzgrenze lesen, nicht unterschiedslos addieren.
+### Primärenergiebilanz
 
-## Flexibilität und Batterie
+Im [Bilanzschema](declaration.qmd#bilanzschema) siehst du, wie PEXL die Energieflüsse bewertet. Vergleiche zunächst Bedarf und Deckung innerhalb derselben Bilanzgrenze. Lies anschließend die Beiträge aus baulicher Dichte, Sanierung und Mobilität ab. Diese Kontextfaktoren verändern den bewerteten Saldo. Die im Gebäude erzeugte Strommenge bleibt dabei gleich.
 
-Freigabezeiten, flexible Nutzung, Batterieladung/-entladung, Verluste und Zyklen kennzeichnen die Nutzung vorhandener Potenziale. Die Jahreskennwerte ergänzen die zeitaufgelöste Analyse im Dashboard.
+::: {.callout-note collapse=true title="Schulungsbeispiel · PEQ und PEQ mit Mobilität"}
+![Die beiden Bilanzgrenzen im Ergebnisblatt. Die Werte stammen aus der Schulung und beziehen sich auf ein anderes Projekt.](illustrations/balances/energiebilanz_erklaert.svg){.lightbox .full-figure fig-alt="Kommentierte Primärenergiebilanzen ohne und mit Mobilität."}
+:::
 
-## Primärenergiebilanz
+### THG-Bilanz
 
-Bedarf und Deckung werden mit Konversionsfaktoren bewertet. Lokale Erneuerbare und flexibler Bezug erscheinen als Substitutionsäquivalente; Kontextfaktoren berücksichtigen bauliche Dichte, Sanierung und Mobilität. Die Import-/Exportdarstellung betrachtet den Austausch über die Quartiersgrenze. Beide Darstellungen müssen mit ihrer jeweiligen Vorzeichen- und Systemgrenze gelesen werden.
+Für den [Vergleich mit dem THG-Budget](climate-analysis.qmd#budgetvergleich) wechsle von der Jahresbilanz zur kumulierten Bilanz über den Bewertungszeitraum. Prüfe den Bezug auf die Bruttogrundfläche (BGF) und die [baulichen Beiträge](climate.qmd). Der Vergleich HW/F erfasst eine Änderung der Regelung. Für die Bewertung einer Hüllsanierung sind zusätzlich die eingesetzten Bauteile zu erfassen.
 
-## THG-Bilanz
+### Modellumfang {#konzeptplanung}
 
-Bauliche und betriebliche Beiträge einschließlich Mobilität werden kumuliert dargestellt. Emissionen, Gutschriften, Budget und Saldo sind getrennte Größen. Bewertungszeitraum und BGF-Bezug prüfen; [Ökobilanz-Eingaben](climate.qmd) und [Nachweisführung](declaration.qmd) sind separat dokumentiert.
-
-[Variantenvergleich](comparison.qmd) · [Excel-Dashboard](excel-dashboard.qmd) · [Reale Website-Beispiele](examples.qmd)
-
-
-## Vorhandene Kennzahlen {#kennzahlen}
-
-[Alle OUT-Variablen durchsuchen](simulation-variables.qmd#kennzahlenkatalog): Einheiten, Labels und Zuordnungen aus dem aktiven Schema – einschließlich Kosten, Flexibilität und Speicher.
-
-Die Jahresauswertung ergänzt die stündlichen Diagramme. Kennzahl, Bezugsfläche und Bilanzgrenze müssen beim Vergleich gleich bleiben.
-
-| Bereich | Kennzahlen | Interpretation |
-|---|---|---|
-| Gebäude | Heizwärme- und Kühlbedarf, Wärmegewinne und -verluste | Jahresenergie von Leistung und Temperatur unterscheiden |
-| Strom | Bedarf, Netzbezug, PV-Nutzung und Einspeisung | Lokale Versorgung und externe Mobilitätsladung getrennt lesen |
-| PV-Eigenverbrauch | Direkter, flexibler und gesamter Eigenverbrauchsanteil | Anteil der PV-Erzeugung, der den entsprechenden lokalen Nutzungen zugeordnet wird |
-| Energie-Autonomie | Lokale direkte und flexible PV-Nutzung bezogen auf den elektrischen Bedarf | PV-bezogene Kennzahl; nicht mit Versorgungssicherheit oder Inselbetriebsfähigkeit gleichsetzen |
-| Netzeinspeisung | PV-Spitzeneinspeisung in kW und zugehöriger Zeitpunkt | Maximum auf der stündlichen Zeitbasis; keine Aussage über kürzere Spitzen oder Netzspannungen |
-| Stationäre Batterie | Jährliche Beladung und Entladung, Lade-/Entladeverluste, Round-Trip-Effizienz, äquivalente Vollzyklen | Nutzung und Verluste gemeinsam beurteilen; Vollzyklen allein bestimmen keine Lebensdauer |
-| Flexibilität | Freigabeanteil im Jahr sowie Sommer/Winter, flexible Netz- und PV-Nutzung | Freigabe ist eine Gelegenheit; die tatsächliche Nutzung hängt von Bedarf und Speicherzustand ab |
-| Mobilität | Fahrleistung, elektrischer und fossiler Zielverkehrsbedarf, EV-Ladung und EV-Vollzyklen | Verursachter Verkehr und physische Ladung haben unterschiedliche Bilanzgrenzen |
-| Bewertung | Primärenergie, betriebliche und graue THG-Beiträge, Gesamtbilanz und Budgetabstand | Bewertete Größen ergänzen die physischen Energieflüsse |
-
-### Eigenverbrauch und Energie-Autonomie
-
-Der **PV-Eigenverbrauchsanteil** setzt die Summe aus direkter und flexibler lokaler PV-Nutzung ins Verhältnis zur PV-Erzeugung. Die **Energie-Autonomie** verwendet dieselbe lokale PV-Nutzung im Zähler, aber den elektrischen Gesamtbedarf als Nenner. Ein größerer PV-Ertrag kann diese beiden Anteile unterschiedlich verändern.
-
-Bei Vergleichen mit anderen Tools die Definitionen einschließlich Mobilität und Speicherladung abgleichen. Ein identischer Begriff wie „Autarkie“ garantiert keine identische Bilanzgrenze.
-
-
-### Welche Kosten enthält PEXL? {#cost-scope}
-
-Im OUT-Katalog gehört `cost_total` zu den **Stromkosten**. Prüfe Bezugstarif, Einspeisevergütung und Abrechnungszeitraum. Kläre vor dem Addieren einzelner Felder, ob der flexible Bezug bereits im Netzbezug enthalten ist und mit welchem Vorzeichen die Vergütung eingeht.
-
-Für die Lebenszykluskosten eines [Sanierungspakets](comparison.qmd#retrofit) ergänze in einer externen Rechnung Investitionen, weitere Energieträger, Wartung und Ersatz. Verwende für alle Varianten denselben Preisstand und Betrachtungszeitraum.
-
-## Modellumfang {#konzeptplanung}
-
-[Möglichkeiten, zeitliche Auflösung und ergänzende Untersuchungen](model.qmd#konzeptplanung).
+[Zeitliche Auflösung und Grenzen der Konzeptplanung](model.qmd#konzeptplanung) · [Zum Dashboard](excel-dashboard.qmd) · [Gespeicherte Varianten vergleichen](comparison.qmd)
